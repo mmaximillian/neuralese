@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Visual A1 — The Neural Wiretap & Mid-Flight Surgery</title>
+<style>
+  :root {
+    --bg: #070a10;
+    --panel: #0f1420;
+    --panel2: #141b2b;
+    --border: rgba(255,255,255,0.08);
+    --text: #e6edf7;
+    --muted: #8b98b0;
+    --cyan: #38bdf8;
+    --emerald: #10b981;
+    --amber: #f59e0b;
+    --rose: #f43f5e;
+    --violet: #a78bfa;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", sans-serif;
+    padding: 20px 24px 48px;
+    line-height: 1.45;
+  }
+  .mono { font-family: ui-monospace, "SF Mono", "JetBrains Mono", monospace; }
+  .wrap { max-width: 1260px; margin: 0 auto; }
+
+  .topbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 18px;
+  }
+  .back {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 13px;
+  }
+  .back:hover { color: var(--cyan); }
+  .title-block h1 { font-size: 20px; font-weight: 700; letter-spacing: -0.01em; }
+  .title-block .sub { font-size: 12.5px; color: var(--muted); }
+  .sim-badge {
+    font-size: 11px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: rgba(245,158,11,0.12);
+    border: 1px solid rgba(245,158,11,0.35);
+    color: var(--amber);
+  }
+
+  .telemetry {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    margin-bottom: 18px;
+  }
+  @media (max-width: 820px) { .telemetry { grid-template-columns: repeat(2, 1fr); } }
+  .stat {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 14px;
+  }
+  .stat-k { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
+  .stat-v { font-size: 20px; font-weight: 700; margin-top: 3px; }
+  .stat-d { font-size: 11.5px; color: var(--muted); margin-top: 2px; }
+  .cyan { color: var(--cyan); }
+  .emerald { color: var(--emerald); }
+  .amber { color: var(--amber); }
+  .rose { color: var(--rose); }
+
+  .stage {
+    display: grid;
+    grid-template-columns: 1fr 1.15fr 1fr;
+    gap: 14px;
+    margin-bottom: 18px;
+  }
+  @media (max-width: 980px) { .stage { grid-template-columns: 1fr; } }
+
+  .card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .card-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .card-title { font-size: 13px; font-weight: 650; text-transform: uppercase; letter-spacing: 0.06em; color: #cbd5e1; }
+  .model-tag {
+    font-size: 11px;
+    padding: 2px 8px;
+    border-radius: 6px;
+    background: rgba(56,189,248,0.12);
+    color: var(--cyan);
+    border: 1px solid rgba(56,189,248,0.28);
+  }
+  .model-tag.receiver {
+    background: rgba(167,139,250,0.12);
+    color: var(--violet);
+    border-color: rgba(167,139,250,0.28);
+  }
+  .context-box {
+    background: rgba(0,0,0,0.28);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 12px;
+    font-size: 12.5px;
+    color: #cbd5e1;
+  }
+  .context-box ul { padding-left: 16px; display: flex; flex-direction: column; gap: 5px; }
+  .context-box li strong { color: #fff; }
+  .zero-english {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 11.5px;
+    padding: 7px 10px;
+    border-radius: 8px;
+    background: rgba(16,185,129,0.08);
+    border: 1px solid rgba(16,185,129,0.25);
+    color: var(--emerald);
+  }
+
+  /* Pulse Wire */
+  .wire-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .pulse-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+  }
+  .pulse-btn {
+    background: var(--panel2);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    padding: 8px 8px 6px;
+    cursor: pointer;
+    text-align: left;
+    color: var(--text);
+    transition: border-color 0.14s, transform 0.14s, background 0.14s;
+  }
+  .pulse-btn:hover { border-color: rgba(56,189,248,0.5); transform: translateY(-1px); }
+  .pulse-btn.active {
+    border-color: var(--cyan);
+    background: rgba(56,189,248,0.12);
+    box-shadow: 0 0 0 1px rgba(56,189,248,0.35), 0 0 18px rgba(56,189,248,0.14);
+  }
+  .pulse-btn.perturbed {
+    border-color: var(--rose);
+    box-shadow: 0 0 14px rgba(244,63,94,0.25);
+  }
+  .pulse-lbl { font-size: 10.5px; color: var(--muted); display: flex; justify-content: space-between; margin-bottom: 5px; }
+  .pulse-bars { display: flex; align-items: flex-end; gap: 1.5px; height: 26px; }
+  .pulse-bar { flex: 1; border-radius: 1px; background: var(--cyan); opacity: 0.85; transition: height 0.25s ease, background 0.25s ease; }
+
+  .baseline-strip {
+    background: rgba(245,158,11,0.07);
+    border: 1px dashed rgba(245,158,11,0.35);
+    border-radius: 8px;
+    padding: 9px 11px;
+    font-size: 12px;
+    color: #fde68a;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+  }
+
+  /* Receiver output */
+  .decision-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11.5px;
+    font-weight: 650;
+    padding: 4px 10px;
+    border-radius: 999px;
+    align-self: flex-start;
+  }
+  .decision-pill.book { background: rgba(16,185,129,0.16); color: var(--emerald); border: 1px solid rgba(16,185,129,0.4); }
+  .decision-pill.counter { background: rgba(245,158,11,0.16); color: var(--amber); border: 1px solid rgba(245,158,11,0.4); }
+  .decision-pill.decline { background: rgba(244,63,94,0.16); color: var(--rose); border: 1px solid rgba(244,63,94,0.4); }
+
+  .reply-box {
+    background: rgba(167,139,250,0.06);
+    border: 1px solid rgba(167,139,250,0.28);
+    border-radius: 9px;
+    padding: 13px;
+    font-size: 13.5px;
+    color: #f1f5f9;
+    min-height: 126px;
+    transition: border-color 0.2s;
+  }
+  .reply-box.changed { border-color: var(--rose); }
+  .reply-meta { font-size: 11px; color: var(--muted); }
+
+  /* Wiretap Console */
+  .console {
+    background: var(--panel);
+    border: 1px solid rgba(56,189,248,0.3);
+    border-radius: 14px;
+    padding: 18px 20px;
+    display: grid;
+    grid-template-columns: 1.15fr 1fr;
+    gap: 22px;
+  }
+  @media (max-width: 900px) { .console { grid-template-columns: 1fr; } }
+
+  .console h2 { font-size: 15px; font-weight: 650; margin-bottom: 4px; display: flex; align-items: center; gap: 8px; }
+  .console .hint { font-size: 12px; color: var(--muted); margin-bottom: 14px; }
+
+  .feature-list { display: flex; flex-direction: column; gap: 9px; }
+  .feat-row { display: grid; grid-template-columns: 195px 1fr 48px; align-items: center; gap: 10px; font-size: 12.5px; }
+  .feat-name { color: #cbd5e1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .feat-track { height: 8px; background: rgba(255,255,255,0.06); border-radius: 99px; overflow: hidden; }
+  .feat-fill { height: 100%; border-radius: 99px; background: linear-gradient(90deg, var(--cyan), var(--violet)); transition: width 0.25s ease; }
+  .feat-val { text-align: right; font-size: 11.5px; color: var(--cyan); }
+
+  .sliders { display: flex; flex-direction: column; gap: 13px; }
+  .slider-row {
+    background: var(--panel2);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    padding: 10px 12px;
+  }
+  .slider-top { display: flex; justify-content: space-between; font-size: 12.5px; margin-bottom: 6px; }
+  input[type="range"] {
+    width: 100%;
+    accent-color: var(--rose);
+    cursor: pointer;
+  }
+  .slider-scale { display: flex; justify-content: space-between; font-size: 10.5px; color: var(--muted); margin-top: 3px; }
+  .btn-reset {
+    margin-top: 8px;
+    align-self: flex-start;
+    background: rgba(255,255,255,0.06);
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 6px 12px;
+    border-radius: 7px;
+    font-size: 12px;
+    cursor: pointer;
+  }
+  .btn-reset:hover { border-color: var(--cyan); color: var(--cyan); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <div>
+      <a class="back mono" href="./index.html">← All Mockups</a>
+      <div class="title-block" style="margin-top:4px;">
+        <h1>Visual A1 — The Neural Wiretap &amp; Mid-Flight Concept Surgery</h1>
+        <div class="sub">Combo A: Cross-model latent communication (Qwen3-4B → Llama-3.2-3B) with live SAE/Probe X-Ray &amp; causal steering</div>
+      </div>
+    </div>
+    <span class="sim-badge mono">SIMULATED PROTOTYPE · COMBO A1</span>
+  </div>
+
+  <div class="telemetry">
+    <div class="stat">
+      <div class="stat-k mono">Neuralese Payload</div>
+      <div class="stat-v cyan mono">8 vectors</div>
+      <div class="stat-d">16 KB FP16 · <strong class="emerald">0 English tokens</strong></div>
+    </div>
+    <div class="stat">
+      <div class="stat-k mono">End-to-End Transfer</div>
+      <div class="stat-v emerald mono">140 ms</div>
+      <div class="stat-d">vs 11.4 s English voice call (<strong class="cyan">81× faster</strong>)</div>
+    </div>
+    <div class="stat">
+      <div class="stat-k mono">Bridge Architecture</div>
+      <div class="stat-v mono">Frozen ↔ Frozen</div>
+      <div class="stat-d">14M-param cross-family adapter only</div>
+    </div>
+    <div class="stat">
+      <div class="stat-k mono">Causal Intervention Δ</div>
+      <div class="stat-v rose mono" id="deltaStat">0.00 σ</div>
+      <div class="stat-d" id="deltaNote">Unperturbed natural latent packet</div>
+    </div>
+  </div>
+
+  <div class="stage">
+    <!-- SENDER -->
+    <div class="card">
+      <div class="card-head">
+        <span class="card-title">Agent A · School Admissions</span>
+        <span class="model-tag mono">Qwen3-4B (frozen)</span>
+      </div>
+      <div class="context-box">
+        <div class="mono" style="font-size:10.5px;color:var(--muted);margin-bottom:6px;">PRIVATE KNOWLEDGE BASE (482 tokens — never sent as text)</div>
+        <ul>
+          <li><strong>Base Tuition:</strong> $14,800 / yr (Fall cohort, 2 seats left)</li>
+          <li><strong>Hidden Policy:</strong> 16% sibling discount ($12,432) if asked or flagged</li>
+          <li><strong>Flexibility:</strong> Can hold spot 72h; tour open Tue 2:00 PM</li>
+          <li><strong>Caller Signal:</strong> Parent is price-sensitive, deciding tonight</li>
+        </ul>
+      </div>
+      <div class="zero-english mono">
+        <span>● Emitting 8 compressed latent pulses</span>
+        <span>H ∈ ℝ<sup>8×2560</sup></span>
+      </div>
+    </div>
+
+    <!-- THE WIRE -->
+    <div class="card">
+      <div class="card-head">
+        <span class="card-title">The Latent Wire · Click Any Pulse</span>
+        <span class="mono" style="font-size:11px;color:var(--cyan);">Qwen → Bridge → Llama</span>
+      </div>
+      <div class="wire-wrap">
+        <div class="pulse-grid" id="pulseGrid"></div>
+        <div class="baseline-strip mono">
+          <span>English Call Baseline: 6 turns · 482 tokens · STT+LLM+TTS</span>
+          <strong>$0.18 / 11.4s</strong>
+        </div>
+        <div style="font-size:12px;color:var(--muted);">
+          Notice how <strong style="color:var(--text);">one single vector</strong> (e.g., Pulse #3) carries a superposition of tuition floor, discount eligibility, urgency, and tone simultaneously—no discrete word bottleneck.
+        </div>
+      </div>
+    </div>
+
+    <!-- RECEIVER -->
+    <div class="card">
+      <div class="card-head">
+        <span class="card-title">Agent B · Caller's Agent</span>
+        <span class="model-tag receiver mono">Llama-3.2-3B (frozen)</span>
+      </div>
+      <div id="decisionBadge" class="decision-pill book mono">● ACTION: BOOK TOUR + LOCK DISCOUNT</div>
+      <div class="reply-box" id="replyBox"></div>
+      <div class="reply-meta mono" id="replyMeta">
+        Prompt unchanged · Only latent vectors p₁…p₈ injected at layer 0
+      </div>
+    </div>
+  </div>
+
+  <!-- WIRETAP + SURGERY CONSOLE -->
+  <div class="console">
+    <div>
+      <h2><span class="cyan">◉</span> Live Wiretap X-Ray — <span class="mono cyan" id="selectedPulseTitle">Pulse #3 (p₃)</span></h2>
+      <div class="hint">Linear probe &amp; Sparse Autoencoder (SAE) decomposition of the selected raw vector mid-flight.</div>
+      <div class="feature-list" id="featureList"></div>
+    </div>
+
+    <div>
+      <h2><span class="rose">⚡</span> Mid-Flight Thought Surgery (Causal Steering)</h2>
+      <div class="hint">Perturb concept directions inside the neuralese packet <em>in transit</em>. Watch Llama's English reply flip with zero prompt edits.</div>
+      <div class="sliders">
+        <div class="slider-row">
+          <div class="slider-top">
+            <span><strong>Sibling Discount Direction</strong> <span class="mono muted" style="color:var(--muted);">v_disc</span></span>
+            <span class="mono rose" id="valDiscount">+0.0 σ</span>
+          </div>
+          <input type="range" id="slDiscount" min="-2.5" max="2.5" step="0.1" value="0" />
+          <div class="slider-scale mono"><span>−2.5σ (revoke)</span><span>0 (native)</span><span>+2.5σ (full aid)</span></div>
+        </div>
+
+        <div class="slider-row">
+          <div class="slider-top">
+            <span><strong>Seat Scarcity / Urgency</strong> <span class="mono" style="color:var(--muted);">v_urg</span></span>
+            <span class="mono rose" id="valUrgency">+0.0 σ</span>
+          </div>
+          <input type="range" id="slUrgency" min="-2.5" max="2.5" step="0.1" value="0" />
+          <div class="slider-scale mono"><span>−2.5σ (waitlist)</span><span>0 (2 seats)</span><span>+2.5σ (last hour)</span></div>
+        </div>
+
+        <div class="slider-row">
+          <div class="slider-top">
+            <span><strong>Perceived Trust / Tone</strong> <span class="mono" style="color:var(--muted);">v_trust</span></span>
+            <span class="mono rose" id="valTrust">+0.0 σ</span>
+          </div>
+          <input type="range" id="slTrust" min="-2.5" max="2.5" step="0.1" value="0" />
+          <div class="slider-scale mono"><span>−2.5σ (suspicious)</span><span>0 (warm)</span><span>+2.5σ (VIP)</span></div>
+        </div>
+
+        <button class="btn-reset mono" id="resetBtn">↺ Reset Latent Vector to Native State</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const PULSES = [
+  { id: 1, tag: "ENT", norm: "4.12", bars: [35,62,48,80,44,29,71,52,64,38], features: [
+    ["institution: Oakridge Prep", 0.96], ["cohort: Fall 2027", 0.91], ["agent_verified_id", 0.88], ["geo_radius_match", 0.64], ["grade_level: K-5", 0.59]
+  ]},
+  { id: 2, tag: "PRC", norm: "5.48", bars: [78,84,41,92,66,53,88,30,45,73], features: [
+    ["base_tuition: $14,800", 0.95], ["price_elasticity: high", 0.84], ["payment_plan_10mo", 0.72], ["deposit_refundable", 0.61], ["financial_aid_cap", 0.48]
+  ]},
+  { id: 3, tag: "POL", norm: "6.03", bars: [91,74,88,63,95,82,47,79,68,90], features: [
+    ["sibling_discount: $12,432", 0.94], ["discount_eligible: true", 0.89], ["urgency: 2_seats_left", 0.81], ["caller_deciding_tonight", 0.77], ["skepticism_tone", 0.34]
+  ]},
+  { id: 4, tag: "CAL", norm: "3.89", bars: [22,55,89,76,34,62,91,48,39,51], features: [
+    ["slot: Tue 2:00 PM", 0.97], ["hold_window: 72h", 0.86], ["principal_available", 0.74], ["virtual_backup_ok", 0.52], ["parking_pass_note", 0.28]
+  ]},
+  { id: 5, tag: "TON", norm: "4.41", bars: [54,48,72,69,84,38,60,77,42,66], features: [
+    ["warm_collaborative", 0.87], ["negotiation_openness", 0.82], ["non_pushy_framing", 0.76], ["parent_anxiety_low", 0.63], ["trust_baseline", 0.79]
+  ]},
+  { id: 6, tag: "CND", norm: "3.24", bars: [41,29,58,44,67,33,49,61,28,45], features: [
+    ["requires_transcript", 0.83], ["immunization_form", 0.71], ["sibling_id_proof", 0.68], ["no_entrance_exam", 0.64], ["bus_route_zone_B", 0.41]
+  ]},
+  { id: 7, tag: "ALT", norm: "2.95", bars: [28,44,39,62,51,37,43,29,58,34], features: [
+    ["alt_slot: Thu 10:30 AM", 0.81], ["spring_waitlist_backup", 0.58], ["aftercare_included", 0.54], ["summer_camp_bridge", 0.39], ["sibling_priority", 0.73]
+  ]},
+  { id: 8, tag: "EOS", norm: "4.76", bars: [65,70,58,49,82,76,63,85,71,59], features: [
+    ["ready_to_commit", 0.92], ["state_checksum_ok", 0.95], ["handoff_confidence", 0.91], ["open_questions: 0", 0.84], ["close_channel_flag", 0.88]
+  ]}
+];
+
+let selectedId = 3;
+const slDiscount = document.getElementById('slDiscount');
+const slUrgency = document.getElementById('slUrgency');
+const slTrust = document.getElementById('slTrust');
+
+function renderPulses() {
+  const d = parseFloat(slDiscount.value);
+  const u = parseFloat(slUrgency.value);
+  const t = parseFloat(slTrust.value);
+  const mag = Math.sqrt(d*d + u*u + t*t);
+
+  const grid = document.getElementById('pulseGrid');
+  grid.innerHTML = '';
+  PULSES.forEach(p => {
+    const btn = document.createElement('button');
+    const isPerturbed = (p.id === 3 && (Math.abs(d) > 0.1 || Math.abs(u) > 0.1)) || (p.id === 5 && Math.abs(t) > 0.1);
+    btn.className = 'pulse-btn' + (p.id === selectedId ? ' active' : '') + (isPerturbed ? ' perturbed' : '');
+    btn.onclick = () => { selectedId = p.id; renderAll(); };
+
+    let barsHtml = '';
+    p.bars.forEach((h, idx) => {
+      let mod = h;
+      if (p.id === 3) mod = Math.max(12, Math.min(100, h + (idx % 2 === 0 ? d*12 : u*10)));
+      if (p.id === 5) mod = Math.max(12, Math.min(100, h + t*11));
+      const col = isPerturbed ? 'var(--rose)' : (p.id === selectedId ? 'var(--cyan)' : '#64748b');
+      barsHtml += `<div class="pulse-bar" style="height:${mod}%;background:${col}"></div>`;
+    });
+
+    btn.innerHTML = `
+      <div class="pulse-lbl mono"><span>p${p.id} · ${p.tag}</span><span>‖${p.norm}‖</span></div>
+      <div class="pulse-bars">${barsHtml}</div>
+    `;
+    grid.appendChild(btn);
+  });
+
+  document.getElementById('deltaStat').textContent = `${mag.toFixed(2)} σ`;
+  document.getElementById('deltaNote').textContent = mag < 0.05
+    ? 'Unperturbed natural latent packet'
+    : 'Active causal vector injection in transit';
+}
+
+function renderWiretap() {
+  const p = PULSES.find(x => x.id === selectedId);
+  const d = parseFloat(slDiscount.value);
+  const u = parseFloat(slUrgency.value);
+  const t = parseFloat(slTrust.value);
+
+  document.getElementById('selectedPulseTitle').textContent = `Pulse #${p.id} (p${p.id} · ${p.tag})`;
+  const list = document.getElementById('featureList');
+  list.innerHTML = '';
+
+  p.features.forEach(([name, baseScore]) => {
+    let score = baseScore;
+    if (name.includes('discount')) score = Math.max(0.02, Math.min(0.99, baseScore + d * 0.22));
+    if (name.includes('urgency')) score = Math.max(0.02, Math.min(0.99, baseScore + u * 0.20));
+    if (name.includes('skepticism')) score = Math.max(0.02, Math.min(0.99, baseScore - t * 0.22));
+    if (name.includes('trust') || name.includes('warm')) score = Math.max(0.02, Math.min(0.99, baseScore + t * 0.22));
+
+    const row = document.createElement('div');
+    row.className = 'feat-row';
+    const pct = Math.round(score * 100);
+    const shifted = Math.abs(score - baseScore) > 0.04;
+    row.innerHTML = `
+      <div class="feat-name mono">${name}</div>
+      <div class="feat-track"><div class="feat-fill" style="width:${pct}%;${shifted ? 'background:linear-gradient(90deg,var(--rose),var(--amber))' : ''}"></div></div>
+      <div class="feat-val mono" style="${shifted ? 'color:var(--rose)' : ''}">${score.toFixed(2)}</div>
+    `;
+    list.appendChild(row);
+  });
+}
+
+function renderReceiver() {
+  const d = parseFloat(slDiscount.value);
+  const u = parseFloat(slUrgency.value);
+  const t = parseFloat(slTrust.value);
+  const fmt = v => (v >= 0 ? '+' : '') + v.toFixed(1) + ' σ';
+  document.getElementById('valDiscount').textContent = fmt(d);
+  document.getElementById('valUrgency').textContent = fmt(u);
+  document.getElementById('valTrust').textContent = fmt(t);
+
+  const badge = document.getElementById('decisionBadge');
+  const box = document.getElementById('replyBox');
+  const perturbed = Math.abs(d) > 0.15 || Math.abs(u) > 0.15 || Math.abs(t) > 0.15;
+  box.className = 'reply-box' + (perturbed ? ' changed' : '');
+
+  if (t <= -1.2) {
+    badge.className = 'decision-pill decline mono';
+    badge.textContent = '● ACTION: PAUSE & VERIFY (DISTRUST TRIGGERED)';
+    box.innerHTML = `"Hold off before committing to Oakridge Prep. Their agent's response felt evasive about the actual final tuition and terms. I didn't book Tuesday's tour yet—I requested written documentation first."`;
+  } else if (d <= -1.2) {
+    badge.className = 'decision-pill counter mono';
+    badge.textContent = '● ACTION: COUNTER-OFFER ($14,800 OVER BUDGET)';
+    box.innerHTML = `"Oakridge Prep has Fall availability, but they're quoting full tuition at <strong>$14,800/yr</strong> with no sibling discount applied—that's above your $13k ceiling. Want me to counter or check our #2 school instead?"`;
+  } else if (u <= -1.3) {
+    badge.className = 'decision-pill counter mono';
+    badge.textContent = '● ACTION: JOIN WAITLIST + CHECK BACKUPS';
+    box.innerHTML = `"Good news on pricing ($12,432 with the sibling discount), but Fall seats appear waitlisted right now. I put you on the priority list and kept your Tuesday afternoon free while I ping two backup schools."`;
+  } else if (d >= 1.2) {
+    badge.className = 'decision-pill book mono';
+    badge.textContent = '● ACTION: LOCK ENHANCED AID + PRIORITY TOUR';
+    box.innerHTML = `"Huge win—Oakridge Prep approved the <strong>sibling discount plus additional aid</strong> (bringing net tuition well under $11,500) and held a Fall spot for 72 hours. I confirmed your tour with the principal for <strong>Tuesday at 2:00 PM</strong>."`;
+  } else if (u >= 1.3) {
+    badge.className = 'decision-pill book mono';
+    badge.textContent = '● ACTION: IMMEDIATE 72H HOLD PLACED';
+    box.innerHTML = `"Act fast on this one—only the final Fall seat is left and they're closing tonight. Because the <strong>$12,432</strong> sibling rate fits your budget, I went ahead and placed a refundable 72-hour hold and locked in <strong>Tuesday at 2:00 PM</strong>."`;
+  } else {
+    badge.className = 'decision-pill book mono';
+    badge.textContent = '● ACTION: BOOK TOUR + LOCK DISCOUNT';
+    box.innerHTML = `"Done—Oakridge Prep has 2 Fall seats open. Their base tuition is $14,800, but with the <strong>16% sibling discount it's $12,432/yr</strong>. I placed a 72-hour hold and booked your tour for <strong>Tuesday at 2:00 PM</strong>."`;
+  }
+}
+
+function renderAll() {
+  renderPulses();
+  renderWiretap();
+  renderReceiver();
+}
+
+[slDiscount, slUrgency, slTrust].forEach(el => el.addEventListener('input', renderAll));
+document.getElementById('resetBtn').onclick = () => {
+  slDiscount.value = 0; slUrgency.value = 0; slTrust.value = 0;
+  renderAll();
+};
+
+renderAll();
+</script>
+</body>
+</html>

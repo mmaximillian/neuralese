@@ -1,0 +1,112 @@
+{
+  "Phi-4 static embed_tokens": {
+    "loto_fixed_0.01": {
+      "mean": 0.8125,
+      "lo": 0.7188,
+      "hi": 0.9062,
+      "n_topics": 8
+    },
+    "loto_max_grid": {
+      "mean": 0.8125,
+      "lo": 0.7188,
+      "hi": 0.9062,
+      "n_topics": 8
+    },
+    "split_4v4_fwd": {
+      "mean": 0.625,
+      "lo": 0.5,
+      "hi": 0.75,
+      "n_topics": 4
+    },
+    "split_4v4_rev": {
+      "mean": 0.6875,
+      "lo": 0.5625,
+      "hi": 0.75,
+      "n_topics": 4
+    }
+  },
+  "Qwen3 static embed_tokens": {
+    "loto_fixed_0.01": {
+      "mean": 0.9688,
+      "lo": 0.9062,
+      "hi": 1.0,
+      "n_topics": 8
+    },
+    "loto_max_grid": {
+      "mean": 0.9688,
+      "lo": 0.9062,
+      "hi": 1.0,
+      "n_topics": 8
+    },
+    "split_4v4_fwd": {
+      "mean": 1.0,
+      "lo": 1.0,
+      "hi": 1.0,
+      "n_topics": 4
+    },
+    "split_4v4_rev": {
+      "mean": 0.9375,
+      "lo": 0.8125,
+      "hi": 1.0,
+      "n_topics": 4
+    }
+  },
+  "BoW unigrams (TF-L2 Ridge)": {
+    "loto_fixed_0.01": {
+      "mean": 0.8438,
+      "lo": 0.7188,
+      "hi": 0.9688,
+      "n_topics": 8
+    },
+    "loto_max_grid": {
+      "mean": 0.8438,
+      "lo": 0.7188,
+      "hi": 0.9688,
+      "n_topics": 8
+    },
+    "split_4v4_fwd": {
+      "mean": 0.75,
+      "lo": 0.5625,
+      "hi": 0.9375,
+      "n_topics": 4
+    },
+    "split_4v4_rev": {
+      "mean": 0.625,
+      "lo": 0.5,
+      "hi": 0.75,
+      "n_topics": 4
+    }
+  },
+  "BoW unigrams+bigrams (Ridge)": {
+    "loto_fixed_0.01": {
+      "mean": 0.8125,
+      "lo": 0.6562,
+      "hi": 0.9375,
+      "n_topics": 8
+    },
+    "loto_max_grid": {
+      "mean": 0.8125,
+      "lo": 0.6562,
+      "hi": 0.9375,
+      "n_topics": 8
+    },
+    "split_4v4_fwd": {
+      "mean": 0.6875,
+      "lo": 0.5,
+      "hi": 0.875,
+      "n_topics": 4
+    },
+    "split_4v4_rev": {
+      "mean": 0.6875,
+      "lo": 0.5625,
+      "hi": 0.75,
+      "n_topics": 4
+    }
+  },
+  "Naive Bayes unigrams (LOTO)": {
+    "mean": 0.7188,
+    "lo": 0.6562,
+    "hi": 0.75,
+    "n_topics": 8
+  }
+}

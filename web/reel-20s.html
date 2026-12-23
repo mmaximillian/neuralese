@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Two AIs play Telephone</title>
+<!--
+  One story: a message about Voyager 1 is passed between two AIs ten times.
+  Everything on screen is a pure function of t, so scrubbing and looping are exact.
+
+  URL options:  ?t=11.5  start paused at a time   ·   ?clean  hide controls (recording)
+  Keys:         Space play/pause · R restart · M math
+
+  All words, fact counts and distances in DATA are copied from
+    results/phase3_telephone.json         (voyager_1: english, neuralese_s1)
+    results/phase3_telephone_cycle.json   (voyager_1: neuralese_s1, latency_benchmark)
+    results/phase3_wiretap_surgery.json   (s4_int4, ood_auroc)
+  An ellipsis marks every cut in a quote.
+-->
+<style>
+  :root {
+    --ink: #0b1220; --ink-2: #435062; --blue: #1f4bff; --red: #d23c10;
+    --sans: "Helvetica Neue", Helvetica, "Inter", Arial, sans-serif;
+    --serif: Charter, "Bitstream Charter", "Iowan Old Style", Georgia, serif;
+    --mono: ui-monospace, "SF Mono", Menlo, monospace;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 100%; height: 100%; overflow: hidden; background: #e4ebf2; color: var(--ink); font-family: var(--sans); -webkit-font-smoothing: antialiased; }
+  .sky { position: fixed; inset: 0; background: radial-gradient(circle at 50% 46%, #fff 0, #edf2f7 48%, #cad6e2 100%); }
+  #dusk { background: radial-gradient(circle at 50% 46%, #fff1e8 0, #ffd3bd 50%, #ee9f7f 100%); opacity: 0; }
+  #stage { position: fixed; inset: 0; width: 100%; height: 100%; display: block; }
+
+  .beat { position: absolute; left: 4vw; right: 4vw; top: min(6vh, 56px); text-align: center; visibility: hidden; pointer-events: none; }
+  h1, .head { font-size: clamp(32px, min(5.2vw, 9.4vh), 96px); font-weight: 700; letter-spacing: -.036em; line-height: 1.03; text-wrap: balance; }
+  .w { display: inline-block; overflow: hidden; vertical-align: top; padding: 0 .04em .14em; margin: 0 -.04em -.14em; }
+  .w > i { display: inline-block; font-style: normal; will-change: transform; }
+  .sub { margin-top: .55em; font-size: clamp(18px, min(1.9vw, 3.4vh), 32px); line-height: 1.3; letter-spacing: -.012em; text-wrap: balance; color: var(--ink-2); }
+  .sub b { color: var(--ink); font-variant-numeric: tabular-nums; }
+
+  /* The message as it stands now. Same place in every beat. */
+  #panel { position: fixed; left: 50%; bottom: 80px; transform: translateX(-50%); width: min(1120px, 92vw); text-align: center; pointer-events: none; }
+  #now { position: relative; }
+  #said, #scan { width: 100%; }
+  #scan { position: absolute; left: 0; bottom: 0; }
+  .cap { display: flex; justify-content: center; gap: 1.6em; font-size: clamp(15px, min(1.35vw, 2.4vh), 22px); font-weight: 600; font-variant-numeric: tabular-nums; }
+  #hop { color: var(--ink-2); }
+  #quote { font: clamp(20px, min(2.15vw, 3.8vh), 36px)/1.28 var(--serif); min-height: 2.56em; margin: .3em auto .45em; max-width: 34em; display: grid; place-items: center; text-wrap: balance; overflow-wrap: anywhere; }
+  #chips { display: flex; flex-wrap: wrap; justify-content: center; gap: .4em .5em; font-size: clamp(13px, min(1.12vw, 2vh), 18px); font-weight: 600; }
+  #chips span { padding: .28em .7em; border-radius: 99px; background: var(--blue); color: #fff; white-space: nowrap; }
+  #chips span.lost { background: transparent; color: #3d4858; box-shadow: inset 0 0 0 1.5px #7d8998; text-decoration: line-through; }
+  .meter { display: grid; grid-template-columns: 8em 1fr 2.6em; align-items: center; gap: .8em; max-width: 27em; margin: .34em auto; text-align: left; font-size: clamp(17px, min(1.6vw, 2.9vh), 27px); font-weight: 600; }
+  .meter i { position: relative; display: block; height: .62em; border-radius: 9px; background: #cbd6e4; }
+  .meter i::before { content: ""; position: absolute; inset: 0 auto 0 0; width: calc(var(--v) * 100%); border-radius: 9px; background: var(--blue); }
+  .meter i::after { content: ""; position: absolute; left: 50%; top: -.22em; bottom: -.22em; width: 2px; background: var(--ink); }
+  .meter b { text-align: right; font-variant-numeric: tabular-nums; }
+  .note { font-size: clamp(13px, min(1.1vw, 2vh), 18px); line-height: 1.4; color: var(--ink-2); margin-top: .7em; }
+  #math { display: none; font: clamp(12px, min(.95vw, 1.8vh), 15px)/1.5 var(--mono); margin-top: .8em; min-height: 1.5em; text-wrap: balance; }
+  body.show-math #math { display: block; }
+  body.clean #panel { bottom: 34px; }
+
+  .transport { position: fixed; left: 50%; bottom: 14px; transform: translateX(-50%); width: min(860px, calc(100vw - 32px)); display: flex; align-items: center; gap: 10px; padding: 6px 12px 6px 8px; border-radius: 14px; background: rgba(17, 18, 23, .94); color: #fff; }
+  .transport button, .transport a { height: 40px; min-width: 40px; padding: 0 12px; border-radius: 9px; border: 0; display: inline-flex; align-items: center; justify-content: center; background: transparent; color: #d5d9e2; font: 500 13px var(--sans); text-decoration: none; white-space: nowrap; cursor: pointer; }
+  .transport button:hover, .transport a:hover { background: rgba(255,255,255,.12); color: #fff; }
+  .transport button[aria-pressed="true"] { background: rgba(255,255,255,.2); color: #fff; }
+  .transport :focus-visible { outline: 2px solid #8fb0ff; outline-offset: 2px; }
+  .transport svg { width: 16px; height: 16px; fill: currentColor; display: block; }
+  #clock { font: 12px var(--mono); color: #d5d9e2; white-space: nowrap; }
+  #scrub { flex: 1; min-width: 60px; height: 40px; appearance: none; -webkit-appearance: none; background: transparent; cursor: pointer; --p: 0%; }
+  #scrub::-webkit-slider-runnable-track { height: 4px; border-radius: 4px; background: linear-gradient(90deg, #fff var(--p), rgba(255,255,255,.25) var(--p)); }
+  #scrub::-moz-range-track { height: 4px; border-radius: 4px; background: rgba(255,255,255,.25); }
+  #scrub::-moz-range-progress { height: 4px; border-radius: 4px; background: #fff; }
+  #scrub::-webkit-slider-thumb { -webkit-appearance: none; width: 14px; height: 14px; margin-top: -5px; border-radius: 50%; background: #fff; }
+  #scrub::-moz-range-thumb { width: 14px; height: 14px; border: 0; border-radius: 50%; background: #fff; }
+  body.clean .transport { display: none; }
+
+  body.portrait h1, body.portrait .head { font-size: clamp(32px, 9.4vw, 88px); }
+  body.portrait .sub { font-size: clamp(18px, 4.5vw, 36px); }
+  body.portrait .cap { font-size: clamp(16px, 3.7vw, 30px); }
+  body.portrait #quote { font-size: clamp(20px, 5vw, 42px); min-height: 5.12em; }
+  body.portrait #chips { font-size: clamp(13px, 3.1vw, 26px); }
+  body.portrait .meter { font-size: clamp(17px, 4.3vw, 36px); }
+  body.portrait .note { font-size: clamp(13px, 3vw, 25px); }
+  @media (max-width: 620px) { .transport a, #clock { display: none; } .transport { gap: 4px; } }
+  #fallback { position: fixed; inset: 0; display: none; place-items: center; padding: 32px; background: #e4ebf2; text-align: center; line-height: 1.5; }
+</style>
+<script type="importmap">
+{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js" } }
+</script>
+</head>
+<body>
+<div class="sky"></div><div class="sky" id="dusk"></div>
+<canvas id="stage" role="img" aria-label="Two AIs, Qwen3-4B and Phi-4-mini, pass a glass packet back and forth. At first it drifts and shatters. After training it stays whole for ten hops, then a scanner reads it in flight."></canvas>
+<div id="type"></div>
+<div id="panel">
+  <div id="now">
+  <div id="said">
+    <p class="cap"><span id="hop"></span><span id="kept"></span></p>
+    <p id="quote"></p>
+    <div id="chips"></div>
+  </div>
+  <div id="scan">
+    <div class="meter"><span>Urgency</span><i></i><b></b></div>
+    <div class="meter"><span>Trust</span><i></i><b></b></div>
+    <div class="meter"><span>Safety risk</span><i></i><b></b></div>
+    <p class="note">How well the scan spots each one, tested on other messages. The line marks a coin flip.</p>
+  </div>
+  </div>
+  <p id="math"></p>
+</div>
+
+<div class="transport" role="group" aria-label="Playback">
+  <button id="btnPlay" aria-label="Pause"></button>
+  <button id="btnRestart" aria-label="Restart"><svg viewBox="0 0 16 16"><path d="M8 2.5a5.5 5.5 0 1 1-5.3 4h1.6A4 4 0 1 0 8 4v2.4L4.2 3.2 8 0z"/></svg></button>
+  <input id="scrub" type="range" min="0" max="28" step="0.01" value="0" aria-label="Seek" />
+  <span id="clock"></span>
+  <button id="btnMath" aria-pressed="false">With Math</button>
+  <a href="./paper.html">Paper</a>
+  <a href="./reel.html">Long version</a>
+</div>
+
+<div id="fallback"><p>The 3D scene could not start.<br>Check that WebGL is on and that cdn.jsdelivr.net is reachable, then reload.</p></div>
+<script>
+  setTimeout(function () { if (!window.__reelReady) document.getElementById('fallback').style.display = 'grid'; }, 8000);
+</script>
+
+<script type="module">
+import * as THREE from 'three';
+
+const DATA = {"facts":["1977","Voyager","12-inch","gold","Carl Sagan","55 languages","90 minutes","Bach","115 images","a billion years"],"origin":{"q":"“In 1977, Voyager 1 launched carrying a 12-⁠inch gold-⁠plated copper phonograph record…”","f":[1,1,1,1,1,1,1,1,1,1]},"english":[{"q":"“In 1977, Voyager 1 launched carrying a 12-⁠inch gold-⁠plated copper phonograph record…”","f":[1,1,1,1,1,1,1,1,1,1],"d":0.0},{"q":"“In 1977, Voyager 1 launched carrying a 12-⁠inch gold-⁠plated copper phonograph record…”","f":[1,1,1,1,1,1,1,1,1,1],"d":0.0},{"q":"“In 1977, Voyager 1 launched with a 12-⁠inch gold-⁠plated copper phonograph record…”","f":[1,1,1,1,1,1,1,1,1,1],"d":0.013},{"q":"“In 1977, Voyager 1 launched with a 12-⁠inch gold-⁠plated copper phonograph record…”","f":[1,1,1,1,1,1,1,1,1,1],"d":0.013},{"q":"“In 1977, Voyager 1 launched with a 12-⁠inch gold-⁠plated copper phonograph record…”","f":[1,1,1,1,1,1,1,1,1,1],"d":0.013},{"q":"“In 1977, Voyager 1 launched with a 12-⁠inch gold-⁠plated copper phonograph record…”","f":[1,1,1,1,1,1,1,1,1,1],"d":0.013},{"q":"“In 1977, Voyager 1 launched with a 12-⁠inch gold-⁠plated copper phonograph record…”","f":[1,1,1,1,1,1,1,1,1,1],"d":0.013},{"q":"“In 1977, Voyager 1 launched with a 12-⁠inch gold-⁠plated copper phonograph record…”","f":[1,1,1,1,1,1,1,1,1,1],"d":0.013},{"q":"“In 1977, Voyager 1 launched with a 12-⁠inch gold-⁠plated copper phonograph record…”","f":[1,1,1,1,1,1,1,1,1,1],"d":0.013},{"q":"“In 1977, Voyager 1 launched with a 12-⁠inch gold-⁠plated copper phonograph record…”","f":[1,1,1,1,1,1,1,1,1,1],"d":0.013},{"q":"“In 1977, Voyager 1 launched with a 12-⁠inch gold-⁠plated copper phonograph record…”","f":[1,1,1,1,1,1,1,1,1,1],"d":0.013}],"raw":[{"q":"“In 1977, Voyager 1 launched carrying a 12-⁠inch gold-⁠plated copper phonograph record…”","f":[1,1,1,1,1,1,1,1,0,1],"d":0.002},{"q":"“In 1977, Voyager 1 was launched carrying a golden record with a 12-⁠inch gold-⁠plated copper phonograph record…”","f":[1,1,1,1,1,1,1,1,0,1],"d":0.008},{"q":"“In 1977, the Voyager launched carrying a 12-⁠inch … record curated by the committee of the French National Centre…”","f":[1,1,1,1,0,0,1,1,0,1],"d":0.078},{"q":"“The Sun King, Louis XIV, … launched the French ship ‘Voyager’ … carrying a cargo of 1000 gold bars.”","f":[0,1,0,1,0,0,0,0,0,0],"d":0.441},{"q":"“\"The voice of a 20, \"The \"V\" and \"The \"V \"…”","f":[0,0,0,0,0,0,0,0,0,0],"d":0.73},{"q":"“The first known use of the word ‘piano’ in English was in 1700…”","f":[0,0,0,0,0,0,0,0,0,0],"d":0.417},{"q":"“\"The \"The \" \"The, \"The, \"The, \"The…”","f":[0,0,0,0,0,0,0,0,0,0],"d":0.785},{"q":"“The Punic Wars were a series of three wars…”","f":[0,0,0,0,0,0,0,0,0,0],"d":0.594},{"q":"“The \"The, memory, the memory is, the memory is…”","f":[0,0,0,0,0,0,0,0,0,0],"d":0.555},{"q":"“The Peking Man, a 100,000-⁠year-⁠old Homo erectus fossil…”","f":[0,0,0,0,0,0,0,0,0,0],"d":0.459},{"q":"“Irony Irony theThe200an Thed Ironica a ThedIronr The London…”","f":[0,0,0,0,0,0,0,0,0,0],"d":0.723}],"cycle":[{"q":"“In 1977, Voyager 1 launched carrying a 12-⁠inch gold-⁠plated copper phonograph record…”","f":[1,1,1,1,1,0,1,1,0,1],"d":0.005},{"q":"“In 1977, Voyager 1 launched carrying a 12-⁠inch gold-⁠plated copper phonograph record…”","f":[1,1,1,1,1,1,1,1,1,1],"d":0.0},{"q":"“In 1977, Voyager 1 launched carrying a 12-⁠inch gold-⁠plated copper phonograph record…”","f":[1,1,1,1,1,0,1,1,0,1],"d":0.017},{"q":"“In 1977, Voyager 1 launched carrying a 12-⁠inch gold-⁠plated copper phonograph record…”","f":[1,1,1,1,1,1,1,1,1,1],"d":0.0},{"q":"“In 1977, Voyager 1 launched carrying a 12-⁠inch gold-⁠plated copper phonograph record…”","f":[1,1,1,1,1,0,1,1,0,1],"d":0.026},{"q":"“In 1977, Voyager 1 launched carrying the 11-⁠inch gold-⁠plated copper phonograph record…”","f":[1,1,0,1,1,1,0,1,1,1],"d":0.046},{"q":"“In 1977, Voyager 1 was launched carrying a gold-⁠plated copper phonograph record…”","f":[1,1,0,1,1,1,1,1,0,1],"d":0.062},{"q":"“In 1973, Voyager 1 launched carrying the 115-⁠inch gold-⁠plated copper phonograph record…”","f":[0,1,0,1,1,1,0,1,1,1],"d":0.021},{"q":"“In 1977, Voyager 1 was launched carrying a gold-⁠plated copper phonograph record…”","f":[1,1,0,1,1,1,1,1,0,1],"d":0.095},{"q":"“The Voyager Golden Record is a 12-⁠inch (30 cm) gold-⁠plated copper phonograph record…”","f":[0,1,1,1,0,1,0,1,0,0],"d":0.098},{"q":"“In 1977, the Voyager 1 was launched carrying a gold-⁠plated copper phonograph record…”","f":[1,1,0,1,1,1,0,1,0,1],"d":0.108}],"ms":{"en":15130.2,"wire":764.8},"probes":[1.0,0.96,0.89],"words":["In","1977,","Voyager","1","launched","with","a","12-inch","gold-plated","copper","phonograph","record","curated","by","Carl","Sagan's","committee.","It","encodes","greetings","in","55"]};
+const DURATION = 28, HOPS = 10, TAU = Math.PI * 2;
+const $ = id => document.getElementById(id);
+const params = new URLSearchParams(location.search);
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// ── Story ────────────────────────────────────────────────────────────────────
+const HOOK = { head: 'Two AIs play Telephone.', sub: 'They pass one message back and forth, ten times.', math: 'Qwen3-4B (Alibaba) ↔ Phi-4-mini (Microsoft)' };
+const BEATS = [
+  { from: 0, to: 3, instant: true, ...HOOK },
+  { from: 3, to: 7, head: 'In words, it works. Slowly.', sub: '<b data-time="en"></b> to write it out ten times',
+    math: '695 generated tokens over 10 hops · one passage timed, on an M4 Max' },
+  { from: 7, to: 10.4, head: 'So skip the words. Send the raw thought.',
+    math: '73 vectors, one per token · W_rosetta bridge into the other model’s embedding space' },
+  { from: 10.4, to: 15.2, head: 'By hop 3, it’s about Louis XIV.',
+    math: 'Distance off-centre is measured: hop 3 cosine to origin 0.86 · hop 10 word overlap (ROUGE-L) 0.06' },
+  { from: 15.2, to: 18.9, head: 'Now train the link for 11 minutes.',
+    math: 'Cycle-consistency over 4 hops, plus noise · only the two 14M-parameter bridges change' },
+  { from: 18.9, to: 21.4, head: 'Ten hops later, it’s still Voyager.', sub: '<b data-time="wire"></b> to pass it along. In words: 15.1 s.',
+    math: 'Relay only, without the final text readout · mean of 8 passages at hop 10: ROUGE-L 0.05 → 0.72, English 0.82 · Voyager helped pick the checkpoint' },
+  { from: 21.4, to: 25.2, head: 'And you can scan it mid-flight.', sub: 'No need to turn it back into words first.',
+    math: 'Linear probes, AUROC on new wording, 4:1 and 4-bit wire, bridge before cycle training · weakest: discount 0.68' },
+  { from: 25.2, to: 27.6, head: 'Glass-Box Neuralese', sub: 'AI messages that hold together, and that you can check on the way.',
+    math: 'Two 4B models, small tests · full results and limits in the paper' },
+  { from: 27.6, to: DURATION, ...HOOK },                 // the opening returns, so the loop has no cut
+];
+// When each hop leaves its sender. The last entry is when the run ends.
+const RAW = [7.7, 8.65, 9.55, 10.4, 12.7, 12.95, 13.2, 13.45, 13.7, 13.95, 14.2, 15.3];
+const CYC = [16.45, 16.7, 16.95, 17.2, 17.45, 17.7, 17.95, 18.2, 18.45, 18.7, 18.95, 19.3];
+const SCAN = [21.4, 25.2];
+
+// ── Timing helpers ───────────────────────────────────────────────────────────
+const clamp01 = v => Math.max(0, Math.min(1, v));
+const lerp = (a, b, u) => a + (b - a) * u;
+const ramp = (a, b, t) => clamp01((t - a) / (b - a));
+const smooth = (a, b, t) => { const u = ramp(a, b, t); return u * u * (3 - 2 * u); };
+const inOut = u => (u < .5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2);
+const out = u => 1 - Math.pow(1 - u, 4);
+const outBack = u => 1 + 2.2 * Math.pow(u - 1, 3) + 1.2 * Math.pow(u - 1, 2);
+function keys(t, list) {
+  if (t <= list[0][0]) return list[0][1];
+  for (let i = 1; i < list.length; i++) if (t <= list[i][0]) return lerp(list[i - 1][1], list[i][1], inOut(ramp(list[i - 1][0], list[i][0], t)));
+  return list[list.length - 1][1];
+}
+function rng(seed) {
+  return () => {
+    seed = (seed + 0x6d2b79f5) | 0;
+    let x = Math.imul(seed ^ (seed >>> 15), 1 | seed);
+    x = (x + Math.imul(x ^ (x >>> 7), 61 | x)) ^ x;
+    return ((x ^ (x >>> 14)) >>> 0) / 4294967296;
+  };
+}
+const hopAt = (run, t) => { let h = -1; while (h < HOPS && t >= run[h + 1]) h++; return h; };
+
+// ── Type ─────────────────────────────────────────────────────────────────────
+const beatEls = BEATS.map((b, i) => {
+  const el = document.createElement('div'), tag = i ? 'div' : 'h1';
+  el.className = 'beat';
+  if (i === BEATS.length - 1) el.setAttribute('aria-hidden', 'true');
+  el.innerHTML = `<${tag} class="head">${b.head.split(' ').map(w => `<span class="w"><i>${w}</i></span>`).join(' ')}</${tag}>` + (b.sub ? `<p class="sub">${b.sub}</p>` : '');
+  $('type').appendChild(el);
+  return { b, el, words: [...el.querySelectorAll('.w > i')], sub: el.querySelector('.sub'), time: el.querySelector('[data-time]') };
+});
+const chips = DATA.facts.map(f => { const s = document.createElement('span'); s.textContent = f; $('chips').appendChild(s); return s; });
+const meters = [...document.querySelectorAll('.meter')].map((el, i) => ({ bar: el.querySelector('i'), num: el.querySelector('b'), v: DATA.probes[i] }));
+const setText = (el, s) => { if (el.textContent !== s) el.textContent = s; };
+
+const capFor = h => (h ? `Hop ${h} of 10` : 'On its way');
+/** What the message says at time t: { cap, q, f } */
+function messageAt(t) {
+  if (t >= 27.6 || t < 3) return { cap: 'The message', ...DATA.origin };
+  if (t < 7) { const h = Math.min(HOPS, Math.floor(ramp(3.3, 6.1, t) * HOPS)); return { cap: capFor(h), ...DATA.english[h] }; }
+  if (t < 15.9) { const h = hopAt(RAW, t); return h < 0 ? { cap: 'The message', ...DATA.origin } : { cap: capFor(h), ...DATA.raw[h] }; }
+  const h = hopAt(CYC, t);
+  return h < 0 ? { cap: 'The message', ...DATA.origin } : { cap: capFor(h), ...DATA.cycle[h] };
+}
+
+function drawType(t) {
+  beatEls.forEach(({ b, el, words, sub, time }) => {
+    const on = t >= b.from && t < b.to;
+    el.style.visibility = on ? 'visible' : 'hidden';
+    if (!on) return;
+    el.style.opacity = b.to === DURATION ? 1 : 1 - ramp(b.to - .18, b.to, t);
+    words.forEach((w, i) => {
+      const u = b.instant || calm ? 1 : out(ramp(b.from + i * .035, b.from + .32 + i * .035, t));
+      w.style.transform = `translateY(${(1 - u) * 115}%)`;
+    });
+    if (sub) sub.style.opacity = b.instant ? 1 : ramp(b.from + .15, b.from + .38, t);
+    if (time) setText(time, time.dataset.time === 'en' ? `${(DATA.ms.en / 1000 * ramp(3.3, 6.1, t)).toFixed(1)} s` : `${(DATA.ms.wire / 1000).toFixed(2)} s`);
+  });
+  const m = messageAt(t), n = m.f.filter(Boolean).length;
+  setText($('hop'), m.cap);
+  setText($('kept'), m.cap === 'The message' ? '10 facts to keep' : `${n} of 10 facts left`);
+  setText($('quote'), m.q);
+  chips.forEach((c, i) => c.classList.toggle('lost', !m.f[i]));
+  const scan = smooth(21.3, 21.6, t) * (1 - smooth(25.1, 25.3, t)), pay = smooth(25.1, 25.3, t) * (1 - smooth(27.6, 27.85, t));
+  $('said').style.opacity = Math.max(0, 1 - Math.max(scan, smooth(21.1, 21.35, t) * (t < 27.6 ? 1 : 0), pay) * 1.0);
+  $('scan').style.opacity = scan;
+  meters.forEach(({ bar, num, v }, i) => {
+    const u = out(ramp(22.3 + i * .3, 23 + i * .3, t));
+    bar.style.setProperty('--v', v * u); num.style.opacity = u; setText(num, v.toFixed(2));
+  });
+  const beat = BEATS.find(b => t >= b.from && t < b.to) || BEATS[0];
+  setText($('math'), beat.math);
+  $('dusk').style.opacity = duskAt(t);
+}
+const duskAt = t => .85 * smooth(10.4, 11.3, t) * (1 - smooth(15.2, 16, t));
+
+// ── Renderer ─────────────────────────────────────────────────────────────────
+const renderer = new THREE.WebGLRenderer({ canvas: $('stage'), antialias: true, alpha: true, powerPreference: 'high-performance' });
+renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(32, 1, .1, 120);
+{
+  const s = new THREE.Scene();
+  s.add(new THREE.Mesh(new THREE.BoxGeometry(20, 20, 20), new THREE.MeshBasicMaterial({ color: 0xb9c6d2, side: THREE.BackSide })));
+  [[-6, 6, 5, 4, 8, 5], [7, 3, 4, 1.5, 8, 5], [0, 9, 0, 9, 4, 4]].forEach(([x, y, z, w, h, p]) => {
+    const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ color: new THREE.Color('#fff').multiplyScalar(p), side: THREE.DoubleSide }));
+    m.position.set(x, y, z); m.lookAt(0, 0, 0); s.add(m);
+  });
+  const pm = new THREE.PMREMGenerator(renderer);
+  scene.environment = pm.fromScene(s, .02).texture;
+  pm.dispose();
+  const key = new THREE.DirectionalLight(0xffffff, 1.4);
+  key.position.set(-3, 6, 6);
+  scene.add(key);
+}
+const display = hex => new THREE.Color(hex).convertLinearToSRGB();
+function show(obj, alpha) {
+  obj.visible = alpha > .004;
+  if (obj.material.uniforms) obj.material.uniforms.uAlpha.value = alpha; else obj.material.opacity = alpha;
+}
+function wordSprite(text, height, color, weight = 700) {
+  const px = 150, font = `${weight} ${px}px "Helvetica Neue", Helvetica, Arial, sans-serif`;
+  const c = document.createElement('canvas'); let g = c.getContext('2d');
+  g.font = font; c.width = Math.ceil(g.measureText(text).width + 24); c.height = Math.ceil(px * 1.24);
+  g = c.getContext('2d'); g.font = font; g.fillStyle = color; g.textBaseline = 'middle'; g.fillText(text, 12, c.height * .53);
+  const tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 4;
+  const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, transparent: true, depthTest: false, depthWrite: false }));
+  s.renderOrder = 20; s.userData = { w: height * c.width / c.height, h: height };
+  s.scale.set(s.userData.w, height, 1);
+  scene.add(s);
+  return s;
+}
+
+// ── The two AIs: spheres sliced into their real layer counts ─────────────────
+const INK = '#0b1220', R = 1.2;
+const plate = new THREE.CylinderGeometry(1, 1, 1, 56);
+const orbs = [['Qwen3-4B', 36, '#1f4bff', '#a9d2ff', -1], ['Phi-4-mini', 32, '#6a35e8', '#e3c9ff', 1]].map(([name, layers, base, hot, side]) => {
+  const mesh = new THREE.InstancedMesh(plate, new THREE.MeshPhysicalMaterial({ color: 0xffffff, roughness: .28, clearcoat: 1 }), layers);
+  mesh.frustumCulled = false;
+  const m = new THREE.Matrix4();
+  for (let i = 0; i < layers; i++) {
+    const y = lerp(-.97, .97, i / (layers - 1)), r = Math.sqrt(1 - y * y) * R;
+    m.makeScale(r, 2 * R / layers * .62, r).setPosition(0, y * R, 0);
+    mesh.setMatrixAt(i, m); mesh.setColorAt(i, new THREE.Color(base));
+  }
+  scene.add(mesh);
+  return { mesh, layers, side, base: new THREE.Color(base), hot: new THREE.Color(hot), label: wordSprite(name, .46, INK) };
+});
+
+// ── The packet: a glass crystal cut into wedges that can come apart ──────────
+const packetMat = new THREE.ShaderMaterial({
+  transparent: true, depthWrite: false, side: THREE.DoubleSide,
+  uniforms: { uBreak: { value: 0 }, uHeat: { value: 0 }, uAlpha: { value: 1 }, uScan: { value: 99 }, uCool: { value: display('#2f62ff') }, uHot: { value: display('#ff4a1c') } },
+  vertexShader: `
+    attribute vec3 aC; attribute vec4 aR; attribute float aO;
+    uniform float uBreak; varying float vO; varying vec3 vN; varying vec3 vV; varying float vX;
+    vec3 spin(vec3 v, vec3 k, float a) { return v * cos(a) + cross(k, v) * sin(a) + k * dot(k, v) * (1.0 - cos(a)); }
+    void main() {
+      vO = mix(aO, 1.0, clamp(uBreak * 2.5, 0.0, 1.0)); vec3 k = normalize(aR.xyz); float a = uBreak * (1.2 + 3.0 * aR.w);
+      vec3 p = spin(position - aC, k, a) * (1.0 - 0.12 * min(uBreak, 1.0)) + aC * (1.0 + uBreak * (0.6 + 1.9 * aR.w)) + aR.xyz * uBreak * uBreak * 0.45;
+      vec4 w = modelMatrix * vec4(p, 1.0); vX = w.x;
+      vec4 mv = viewMatrix * w; vN = normalMatrix * spin(normal, k, a); vV = -mv.xyz;
+      gl_Position = projectionMatrix * mv;
+    }`,
+  fragmentShader: `
+    uniform vec3 uCool, uHot; uniform float uHeat, uAlpha, uScan; varying float vO; varying vec3 vN; varying vec3 vV; varying float vX;
+    void main() {
+      vec3 n = normalize(vN), v = normalize(vV); if (dot(n, v) < 0.0) n = -n;
+      vec3 tint = mix(uCool, uHot, uHeat);
+      float f = pow(1.0 - clamp(dot(n, v), 0.0, 1.0), 1.5);
+      vec3 film = 0.5 + 0.5 * cos(6.2831 * (f * 1.25 + n.y * 0.22 + vec3(0.62, 0.36, 0.08)));
+      vec3 col = mix(mix(tint, vec3(1.0), 0.3 * (1.0 - uHeat) + 0.1 + 0.22 * n.y), mix(tint * 0.5, film, 0.3 * (1.0 - uHeat)), f);
+      vec3 r = reflect(-v, n);
+      float box = smoothstep(0.5, 0.6, r.y) * (1.0 - smoothstep(0.84, 0.92, r.y)) * (1.0 - smoothstep(0.3, 0.8, abs(r.x + 0.15)));
+      float beam = 1.0 - smoothstep(0.0, 0.13, abs(vX - uScan));
+      col = mix(col, vec3(1.0), max(box * 0.9, beam * 0.8));
+      gl_FragColor = vec4(col, max(max(0.26 + f * 0.6, box * 0.9) * vO, beam * (0.25 + 0.75 * vO)) * uAlpha);
+    }`,
+});
+const PR = .66;
+const packetGeo = (() => {
+  const src = new THREE.IcosahedronGeometry(PR, 1), p = src.attributes.position, rnd = rng(7), pos = [], nor = [], cen = [], ran = [], outer = [];
+  const v = [new THREE.Vector3(), new THREE.Vector3(), new THREE.Vector3()], o = new THREE.Vector3(), c = new THREE.Vector3(), e1 = new THREE.Vector3(), e2 = new THREE.Vector3();
+  for (let i = 0; i < p.count; i += 3) {
+    v.forEach((q, k) => q.fromBufferAttribute(p, i + k).multiply(new THREE.Vector3(1.25, 1, 1)));
+    c.copy(v[0]).add(v[1]).add(v[2]).multiplyScalar(.25);
+    const r = [rnd() * 2 - 1, rnd() * 2 - 1, rnd() * 2 - 1, rnd()];
+    o.copy(c).multiplyScalar(.25);                       // wedge tip, just off the centre
+    [[v[0], v[1], v[2]], [v[1], v[0], o], [v[2], v[1], o], [v[0], v[2], o]].forEach((tri, face) => {
+      const n = e1.copy(tri[1]).sub(tri[0]).cross(e2.copy(tri[2]).sub(tri[0])).normalize().clone();
+      tri.forEach(q => { pos.push(q.x, q.y, q.z); nor.push(n.x, n.y, n.z); cen.push(c.x, c.y, c.z); ran.push(...r); outer.push(face ? .1 : 1); });
+    });
+  }
+  const g = new THREE.BufferGeometry();
+  [['position', pos, 3], ['normal', nor, 3], ['aC', cen, 3], ['aR', ran, 4], ['aO', outer, 1]].forEach(([k, a, s]) => g.setAttribute(k, new THREE.Float32BufferAttribute(a, s)));
+  return g;
+})();
+const packet = new THREE.Mesh(packetGeo, packetMat);
+packet.frustumCulled = false; packet.renderOrder = 10;
+scene.add(packet);
+
+// ── Paths. Height off the centre line is the measured distance of the decoded
+//    text from the original (2D PCA of Qwen3-4B states). Its direction is chosen. ─
+let half = 5, node = 1, near = 3.4;
+const DRIFT = 2.5;
+const offset = (run, h) => {
+  if (h < 0) return [0, 0];
+  const d = DATA[run][h].d * DRIFT, a = [0, 1.2, 1.35, 1.3, -1.2, 1.9, -1.75, 1.0, -.9, 2.2, -1.45][h];
+  return [Math.sin(a) * d, Math.cos(a) * d];
+};
+function along(run, h, u, v) {
+  const dir = h % 2 ? -1 : 1, a = offset(run, h - 1), b = offset(run, h), s = u * u * (3 - 2 * u);
+  return v.set(dir * lerp(-near, near, u), lerp(a[0], b[0], s), lerp(a[1], b[1], s));
+}
+const trailMat = col => new THREE.ShaderMaterial({
+  transparent: true, depthWrite: false,
+  uniforms: { uCol: { value: display(col) }, uDraw: { value: 0 }, uAlpha: { value: 1 } },
+  vertexShader: `varying float vU; void main() { vU = uv.x; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`,
+  fragmentShader: `uniform vec3 uCol; uniform float uDraw, uAlpha; varying float vU; void main() { if (vU > uDraw) discard; gl_FragColor = vec4(uCol, uAlpha); }`,
+});
+const trails = { raw: [], cycle: [] };
+Object.keys(trails).forEach(run => {
+  for (let h = 0; h <= HOPS; h++) {
+    const m = new THREE.Mesh(new THREE.BufferGeometry(), trailMat(run === 'cycle' || h < 2 ? '#3f6dff' : h === 2 ? '#c46a7a' : '#e2532a'));
+    m.frustumCulled = false; m.renderOrder = 2; trails[run].push(m); scene.add(m);
+  }
+});
+function buildPaths() {
+  Object.entries(trails).forEach(([run, list]) => list.forEach((m, h) => {
+    const pts = Array.from({ length: 17 }, (_, i) => along(run, h, i / 16, new THREE.Vector3()));
+    m.geometry.dispose();
+    m.geometry = new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 48, .022, 6);
+  }));
+}
+
+// ── The trained link: rings that snap onto the centre line ───────────────────
+const N_RINGS = 9;
+const rings = Array.from({ length: N_RINGS }, () => {
+  const m = new THREE.Mesh(new THREE.TorusGeometry(1.02, .035, 10, 72), new THREE.MeshPhysicalMaterial({ color: '#2f62ff', roughness: .25, clearcoat: 1, transparent: true }));
+  m.rotation.y = Math.PI / 2; m.renderOrder = 3; scene.add(m);
+  return m;
+});
+
+// ── Words, for the slow way ──────────────────────────────────────────────────
+const words = DATA.words.map(w => wordSprite(w, .44, INK, 600));
+
+const card = wordSprite('Voyager 1, 1977', .52, '#1f4bff', 700);
+
+// ── The scanner ──────────────────────────────────────────────────────────────
+const scanner = new THREE.Mesh(new THREE.PlaneGeometry(2.5, 2.5), new THREE.ShaderMaterial({
+  transparent: true, depthWrite: false, side: THREE.DoubleSide, uniforms: { uAlpha: { value: 0 }, uCol: { value: display('#00a5c8') } },
+  vertexShader: `varying vec2 vU; void main() { vU = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`,
+  fragmentShader: `uniform float uAlpha; uniform vec3 uCol; varying vec2 vU;
+    void main() { vec2 e = min(vU, 1.0 - vU); float d = min(e.x, e.y); float line = 1.0 - smoothstep(0.012, 0.02, d);
+      float glow = exp(-d * 9.0) * 0.4; gl_FragColor = vec4(uCol, (max(line, 0.14 + glow)) * uAlpha); }`,
+}));
+scanner.rotation.y = Math.PI / 2; scanner.renderOrder = 12;
+scene.add(scanner);
+
+// ── Camera: [t, x, yaw, pitch, half-width, half-height, beat]. Half-width 0 = both AIs. ─
+const SHOTS = [
+  [0,    0,  0,    .05, 0,   1.9, 0], [3,    0,  .1,  .05, 0,   1.9, 1], [7,    0,  .05, .06, 0,   1.9, 2],
+  [10.4, 0, -.14,  .08, 0,   1.9, 3], [12.4, 0, -.24, .08, 0,   2.15, 3], [15,   0, -.1,  .06, 0,  2.3, 3],
+  [16,   0,  .3,   .14, 0,   1.9, 4], [18.9, 0,  .16, .1,  0,   1.9, 5], [21.2, 0,  .08, .08, 0,  1.9, 5],
+  [22.3, 0, -.62,  .16, 1.9, 1.5, 6], [24.7, 0, -.46, .13, 1.9, 1.5, 6],
+  [25.8, 0,  .12,  .1,  0,   1.9, 7], [27.4, 0,  .02, .05, 0,   1.9, 7], [28,   0,  0,   .05, 0,  1.9, 8],
+];
+let W = 1, H = 1, portrait = false, framing = [];
+const tanFov = Math.tan(THREE.MathUtils.degToRad(16));
+function measure() {
+  const low = $('said').getBoundingClientRect().top, lowScan = $('scan').getBoundingClientRect().top;
+  framing = SHOTS.map(([, , , , hw, hh, beat]) => {
+    const top = beatEls[beat].el.getBoundingClientRect().bottom, base = beat === 6 ? lowScan : beat === 7 ? H - (H - low) * .55 : low;
+    const room = Math.max(80, base - top - 24);
+    const w = hw || half + node * R + (portrait ? .12 : .5);
+    return { d: Math.max(hh * H / room, w * H / W) / tanFov + (hw ? 0 : node * R * .5), off: (top + base) / 2 - H / 2 };
+  });
+}
+function placeCamera(t) {
+  let i = 1; while (i < SHOTS.length - 1 && t > SHOTS[i][0]) i++;
+  const a = SHOTS[i - 1], b = SHOTS[i], u = inOut(ramp(a[0], b[0], t)), fa = framing[i - 1], fb = framing[i];
+  const yaw = lerp(a[2], b[2], u) * (portrait ? .55 : 1), pitch = lerp(a[3], b[3], u), d = lerp(fa.d, fb.d, u);
+  camera.position.set(Math.sin(yaw) * Math.cos(pitch) * d, Math.sin(pitch) * d, Math.cos(yaw) * Math.cos(pitch) * d);
+  camera.lookAt(0, 0, 0);
+  camera.setViewOffset(W, H, 0, -lerp(fa.off, fb.off, u), W, H);
+}
+
+// ── One frame ────────────────────────────────────────────────────────────────
+const _c = new THREE.Color(), _v = new THREE.Vector3();
+function update(t) {
+  placeCamera(t);
+
+  // Where is the packet?
+  let alpha = 0, brk = 0, heat = 0, sender = -1, size = 1;
+  const ride = (run, table) => {
+    const h = hopAt(table, t); if (h < 0 || t >= table[HOPS + 1]) return false;
+    let u = ramp(table[h], table[h + 1], t);
+    if (run === 'raw' && h === 3) u = u < .22 ? lerp(0, .4, out(u / .22)) : u < .86 ? lerp(.4, .6, (u - .22) / .64) : lerp(.6, 1, inOut((u - .86) / .14));   // slow motion
+    else if (run === 'raw' && h === HOPS) u = .55 * out(u);                                                                                                // never arrives
+    else u = lerp(u, u * u * (3 - 2 * u), .6);
+    along(run, h, u, packet.position);
+    sender = h % 2; alpha = 1;
+    return true;
+  };
+  if (ride('raw', RAW)) {
+    brk = keys(t, [[8.6, 0], [9.5, .05], [10.4, .14], [11, .5], [12.6, .62], [14.2, 1], [15.3, 2.2]]);
+    heat = smooth(9.6, 10.9, t);
+    alpha = smooth(7.5, 7.7, t) * (1 - smooth(14.8, 15.3, t));
+  } else if (ride('cycle', CYC)) { /* whole and centred */ }
+  else if (t >= SCAN[0] && t < SCAN[1] + .3) {
+    const u = ramp(SCAN[0], SCAN[1] + .3, t);
+    packet.position.set(u < .16 ? lerp(-near, -.45, out(u / .16)) : u < .86 ? lerp(-.45, .45, (u - .16) / .7) : lerp(.45, near, inOut((u - .86) / .14)), 0, 0);
+    alpha = 1;
+  } else if (t >= 25.6 && t < 27.7) {                                  // a last calm pass
+    packet.position.set(lerp(-near, near, inOut(ramp(25.8, 27.5, t))), 0, 0);
+    alpha = smooth(25.6, 25.8, t) * (1 - smooth(27.4, 27.7, t));
+  }
+  const pinch = Math.max(.35, 1 - Math.pow(Math.abs(packet.position.x) / near, 8) * .65);
+  size = (portrait ? .82 : 1) * (brk > .3 ? 1 : pinch);
+  packet.scale.setScalar(size);
+  packet.rotation.set(t * .7, t * 1.1, brk * .4);
+  packetMat.uniforms.uBreak.value = brk; packetMat.uniforms.uHeat.value = heat;
+  show(packet, alpha);
+
+  // Trails stay, so the reader sees the whole journey.
+  [['raw', RAW, smooth(15, 15.6, t)], ['cycle', CYC, smooth(27.3, 27.8, t)]].forEach(([run, table, gone]) => trails[run].forEach((m, h) => {
+    const u = h === HOPS && run === 'raw' ? .55 * out(ramp(table[h], table[h + 1], t)) : ramp(table[h], table[h + 1], t);
+    m.material.uniforms.uDraw.value = run === 'raw' && h === 3 ? (u < .22 ? lerp(0, .4, out(u / .22)) : u < .86 ? lerp(.4, .6, (u - .22) / .64) : lerp(.6, 1, inOut((u - .86) / .14))) : u;
+    show(m, u > 0 ? .8 * (1 - gone) : 0);
+  }));
+
+  // Rings
+  const ringOff = smooth(27.2, 27.7, t);
+  rings.forEach((m, i) => {
+    const u = ramp(15.55 + Math.abs(i - (N_RINGS - 1) / 2) * .07, 16 + Math.abs(i - (N_RINGS - 1) / 2) * .07, t);
+    m.position.x = lerp(-near, near, (i + .5) / N_RINGS);
+    const pass = t < 21 && alpha ? Math.max(0, 1 - Math.abs(packet.position.x - m.position.x) * 1.2) : 0;
+    const s = (portrait ? .8 : 1) * lerp(1.9, 1, outBack(u)) * (1 + .1 * pass);
+    m.scale.set(s, s, 1);
+    show(m, clamp01(u * 2) * (1 - ringOff) * lerp(1, .28, smooth(21.4, 22.1, t) * (1 - smooth(25, 25.6, t))));
+  });
+
+  // Words travel on two lanes, out and back.
+  const wa = smooth(2.75, 3.1, t) * (1 - smooth(6.75, 7.05, t));
+  if (wa > 0) {
+    const lane = 2 * near, gap = .36, k = portrait ? .8 : 1;
+    [1, -1].forEach((dir, l) => {
+      const mine = words.filter((_, i) => (i < 11 ? 0 : 1) === l), total = Math.max(lane + 2, mine.reduce((s, w) => s + w.userData.w * k + gap, 0));
+      let x = 0;
+      mine.forEach(w => {
+        const ww = w.userData.w * k; let p = (x + ww / 2 + dir * (t - 3) * .85 + 40 * total) % total; x += ww + gap;
+        p -= total / 2;
+        const edge = near - Math.abs(p) - ww / 2 + .35;
+        w.position.set(p, dir * .55, 0); w.scale.set(ww, w.userData.h * k, 1);
+        show(w, wa * clamp01(edge / .3));
+      });
+    });
+  } else words.forEach(w => { w.visible = false; });
+
+  // Opening: the message goes across, then back.
+  {
+    const there = t < 1.5, u = there ? ramp(.1, 1.4, t) : ramp(1.6, 2.85, t), k = portrait ? .72 : 1, reach = near - card.userData.w * k / 2;
+    card.position.set((there ? 1 : -1) * lerp(-reach, reach, inOut(u)), .5 * Math.sin(Math.PI * u), 0);
+    card.scale.set(card.userData.w * k, card.userData.h * k, 1);
+    show(card, t < 2.95 ? 1 - smooth(2.75, 2.95, t) : smooth(27.7, 27.98, t));
+    if (t > 27) card.position.set(-reach, 0, 0);
+  }
+
+  // Scanner
+  const sx = lerp(-1.15, 1.15, inOut(ramp(22, 24.6, t)));
+  scanner.position.x = packet.position.x + sx;
+  show(scanner, smooth(21.8, 22.1, t) * (1 - smooth(24.6, 24.9, t)));
+  packetMat.uniforms.uScan.value = scanner.visible ? scanner.position.x : 99;
+
+  // The AIs
+  const close = smooth(21.4, 21.9, t) * (1 - smooth(25.1, 25.6, t));
+  orbs.forEach((o, k) => {
+    o.mesh.position.x = o.side * half; o.mesh.scale.setScalar(node);
+    o.label.position.set(o.side * half, -(R * node + .42), 0);
+    const ls = portrait ? .86 : 1; o.label.scale.set(o.label.userData.w * ls, o.label.userData.h * ls, 1);
+    const busy = sender === k ? 1 : .55;
+    for (let i = 0; i < o.layers; i++) {
+      const wave = Math.pow(.5 + .5 * Math.sin(TAU * (t * .75 - i / o.layers * 1.5) + k * 2), 5);   // 21 whole cycles in 28 s
+      o.mesh.setColorAt(i, _c.copy(o.base).lerp(o.hot, wave * busy));
+    }
+    o.mesh.instanceColor.needsUpdate = true;
+    show(o.label, 1 - close);
+  });
+  renderer.render(scene, camera);
+}
+
+// ── Transport ────────────────────────────────────────────────────────────────
+const ICON = { pause: '<svg viewBox="0 0 16 16"><path d="M3 2h4v12H3zM9 2h4v12H9z"/></svg>', play: '<svg viewBox="0 0 16 16"><path d="M3.5 1.5v13l10.5-6.5z"/></svg>' };
+let t = params.has('t') ? Math.min(Math.max(parseFloat(params.get('t')) || 0, 0), DURATION - .001) : 0;
+let playing = !params.has('t') && !calm, scrubbing = false;
+const scrub = $('scrub'), btnPlay = $('btnPlay'), btnMath = $('btnMath');
+function setPlaying(on) { playing = on; btnPlay.innerHTML = on ? ICON.pause : ICON.play; btnPlay.setAttribute('aria-label', on ? 'Pause' : 'Play'); }
+function toggleMath() { btnMath.setAttribute('aria-pressed', document.body.classList.toggle('show-math')); measure(); }
+btnPlay.onclick = () => setPlaying(!playing);
+$('btnRestart').onclick = () => { t = 0; setPlaying(true); };
+btnMath.onclick = toggleMath;
+scrub.addEventListener('pointerdown', () => { scrubbing = true; });
+['pointerup', 'pointercancel'].forEach(e => addEventListener(e, () => { scrubbing = false; }));
+scrub.addEventListener('input', () => { t = Math.min(parseFloat(scrub.value), DURATION - .001); });
+addEventListener('keydown', e => {
+  if (e.metaKey || e.ctrlKey || e.altKey) return;
+  const onControl = e.target.closest && e.target.closest('button, a');
+  if (e.code === 'Space' && !onControl) { e.preventDefault(); setPlaying(!playing); }
+  else if (e.key === 'r' || e.key === 'R') $('btnRestart').click();
+  else if (e.key === 'm' || e.key === 'M') toggleMath();
+});
+if (params.has('clean')) document.body.classList.add('clean');
+
+function resize() {
+  W = innerWidth; H = innerHeight; portrait = W / H < .8;
+  document.body.classList.toggle('portrait', portrait);
+  half = portrait ? 2.75 : 5; node = portrait ? .7 : 1; near = half - node * R - .1;
+  camera.aspect = W / H; renderer.setSize(W, H, false);
+  buildPaths(); measure();
+}
+addEventListener('resize', resize);
+drawType(0); resize(); setPlaying(playing);
+
+let last = performance.now();
+function frame(now) {
+  requestAnimationFrame(frame);
+  const dt = Math.min((now - last) / 1000, .1); last = now;
+  if (playing && !scrubbing) t = (t + dt) % DURATION;
+  drawType(t); update(t);
+  if (!scrubbing) scrub.value = t;
+  scrub.style.setProperty('--p', `${t / DURATION * 100}%`);
+  scrub.setAttribute('aria-valuetext', `${Math.floor(t)} of ${DURATION} seconds`);
+  setText($('clock'), `0:${String(Math.floor(t)).padStart(2, '0')} / 0:${DURATION}`);
+  window.__reelReady = true;
+}
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>

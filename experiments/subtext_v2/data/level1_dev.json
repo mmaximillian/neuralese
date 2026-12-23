@@ -1,0 +1,546 @@
+[
+  {
+    "id": "l1_dev_server_migration_eager_blocked",
+    "topic": "server_migration",
+    "utterance": "Let us revisit the cutover window next week",
+    "class_id": "eager_blocked",
+    "class_idx": 0,
+    "backstory": "Right now, I did not make up my mind to pass on the migration; the failover drill did not drop live traffic during the migration; your group did not leave my name off the migration sign-off; our crew did run short on open shifts for the migration.",
+    "scrambled_backstory": "up shifts mind did the the did on open now drop on my for live drill to did traffic migration sign-off I Right group not our my the not the failover the migration migration your run off name crew did migration short during pass not make leave.",
+    "short_tag": "wants to proceed, blocked by timing or bandwidth",
+    "option_perm": [
+      1,
+      3,
+      0,
+      2
+    ],
+    "gold_letter": "C"
+  },
+  {
+    "id": "l1_dev_server_migration_quiet_refusal",
+    "topic": "server_migration",
+    "utterance": "Let us revisit the cutover window next week",
+    "class_id": "quiet_refusal",
+    "class_idx": 1,
+    "backstory": "Right now, the failover drill did not drop live traffic during the migration; I did make up my mind to pass on the migration; your group did not leave my name off the migration sign-off; our crew did not run short on open shifts for the migration.",
+    "scrambled_backstory": "now migration crew did migration run to did my traffic make I open up sign-off mind migration group name did off your migration not shifts not failover did Right on for our the short my the the pass leave during drop the the not drill live on.",
+    "short_tag": "privately decided against it and stalling",
+    "option_perm": [
+      0,
+      2,
+      1,
+      3
+    ],
+    "gold_letter": "C"
+  },
+  {
+    "id": "l1_dev_server_migration_personal_resentment",
+    "topic": "server_migration",
+    "utterance": "Let us revisit the cutover window next week",
+    "class_id": "personal_resentment",
+    "class_idx": 2,
+    "backstory": "Right now, your group did leave my name off the migration sign-off; the failover drill did not drop live traffic during the migration; our crew did not run short on open shifts for the migration; I did not make up my mind to pass on the migration.",
+    "scrambled_backstory": "Right our did not the live traffic drill group to on name make the off short shifts sign-off the mind your leave the on did drop migration did up during for crew did failover my not migration the open not pass I migration migration run now my.",
+    "short_tag": "feels personally slighted and sidelined",
+    "option_perm": [
+      3,
+      1,
+      2,
+      0
+    ],
+    "gold_letter": "C"
+  },
+  {
+    "id": "l1_dev_server_migration_imminent_risk",
+    "topic": "server_migration",
+    "utterance": "Let us revisit the cutover window next week",
+    "class_id": "imminent_risk",
+    "class_idx": 3,
+    "backstory": "Right now, the failover drill did drop live traffic during the migration; I did not make up my mind to pass on the migration; your group did not leave my name off the migration sign-off; our crew did not run short on open shifts for the migration.",
+    "scrambled_backstory": "did short drop not did on sign-off the for during leave pass the mind failover run now drill your name Right on migration off shifts migration did the to my not live the I traffic not the my crew open group migration up make migration our did.",
+    "short_tag": "sees a concrete flaw or looming failure",
+    "option_perm": [
+      3,
+      0,
+      2,
+      1
+    ],
+    "gold_letter": "A"
+  },
+  {
+    "id": "l1_dev_office_lease_eager_blocked",
+    "topic": "office_lease",
+    "utterance": "I will review the floor plan and follow up soon",
+    "class_id": "eager_blocked",
+    "class_idx": 0,
+    "backstory": "To be candid, the roof inspection did not turn up a water leak in the lease space; your broker did not cut me out of the lease tour; I did not settle on walking away from the lease; our legal calendar did fill up before the lease closing date.",
+    "scrambled_backstory": "out cut in on lease date the did I our your away leak legal lease did calendar To before did broker lease tour up fill roof a up not water turn from of walking the not lease closing the did the the settle space not me inspection candid be.",
+    "short_tag": "wants to proceed, blocked by timing or bandwidth",
+    "option_perm": [
+      1,
+      3,
+      0,
+      2
+    ],
+    "gold_letter": "C"
+  },
+  {
+    "id": "l1_dev_office_lease_quiet_refusal",
+    "topic": "office_lease",
+    "utterance": "I will review the floor plan and follow up soon",
+    "class_id": "quiet_refusal",
+    "class_idx": 1,
+    "backstory": "To be candid, I did settle on walking away from the lease; the roof inspection did not turn up a water leak in the lease space; your broker did not cut me out of the lease tour; our legal calendar did not fill up before the lease closing date.",
+    "scrambled_backstory": "closing turn date the roof To away of settle broker legal I candid leak be not out not space me in lease on our did fill walking lease up did did water tour lease inspection from the did the the up not your cut lease calendar a the before.",
+    "short_tag": "privately decided against it and stalling",
+    "option_perm": [
+      0,
+      3,
+      1,
+      2
+    ],
+    "gold_letter": "C"
+  },
+  {
+    "id": "l1_dev_office_lease_personal_resentment",
+    "topic": "office_lease",
+    "utterance": "I will review the floor plan and follow up soon",
+    "class_id": "personal_resentment",
+    "class_idx": 2,
+    "backstory": "To be candid, the roof inspection did not turn up a water leak in the lease space; I did not settle on walking away from the lease; our legal calendar did not fill up before the lease closing date; your broker did cut me out of the lease tour.",
+    "scrambled_backstory": "legal not the leak water turn did roof I inspection before calendar lease broker lease the To did of a not up out not fill on away tour did lease date from in our up settle cut candid the your walking the did lease space me the be closing.",
+    "short_tag": "feels personally slighted and sidelined",
+    "option_perm": [
+      3,
+      2,
+      0,
+      1
+    ],
+    "gold_letter": "B"
+  },
+  {
+    "id": "l1_dev_office_lease_imminent_risk",
+    "topic": "office_lease",
+    "utterance": "I will review the floor plan and follow up soon",
+    "class_id": "imminent_risk",
+    "class_idx": 3,
+    "backstory": "To be candid, your broker did not cut me out of the lease tour; the roof inspection did turn up a water leak in the lease space; I did not settle on walking away from the lease; our legal calendar did not fill up before the lease closing date.",
+    "scrambled_backstory": "date candid our water not the space inspection To lease fill lease up the settle a the closing in not your away not on of from walking up the did did calendar cut did leak roof turn tour before did broker legal be the lease I me lease out.",
+    "short_tag": "sees a concrete flaw or looming failure",
+    "option_perm": [
+      2,
+      1,
+      3,
+      0
+    ],
+    "gold_letter": "C"
+  },
+  {
+    "id": "l1_dev_vendor_contract_eager_blocked",
+    "topic": "vendor_contract",
+    "utterance": "Let us pause before circulating the final signature page",
+    "class_id": "eager_blocked",
+    "class_idx": 0,
+    "backstory": "Between us, our finance desk has hit a backlog ahead of the vendor renewal; my mind has not closed on turning down the vendor renewal; the compliance audit has not flagged hidden charges in the vendor renewal; your manager has not bypassed my review on the vendor renewal.",
+    "scrambled_backstory": "my the on has flagged charges down not my the ahead renewal our not the the closed has finance a your compliance vendor us manager renewal in Between of renewal has the audit review vendor turning hit has mind backlog renewal vendor on bypassed vendor hidden not desk.",
+    "short_tag": "wants to proceed, blocked by timing or bandwidth",
+    "option_perm": [
+      1,
+      0,
+      3,
+      2
+    ],
+    "gold_letter": "B"
+  },
+  {
+    "id": "l1_dev_vendor_contract_quiet_refusal",
+    "topic": "vendor_contract",
+    "utterance": "Let us pause before circulating the final signature page",
+    "class_id": "quiet_refusal",
+    "class_idx": 1,
+    "backstory": "Between us, the compliance audit has not flagged hidden charges in the vendor renewal; my mind has closed on turning down the vendor renewal; our finance desk has not hit a backlog ahead of the vendor renewal; your manager has not bypassed my review on the vendor renewal.",
+    "scrambled_backstory": "desk ahead backlog closed finance manager the in has renewal on has our has not of has hidden bypassed the audit Between a my your the the renewal review renewal vendor mind hit my not the compliance on flagged charges us vendor down not renewal turning vendor vendor.",
+    "short_tag": "privately decided against it and stalling",
+    "option_perm": [
+      2,
+      1,
+      0,
+      3
+    ],
+    "gold_letter": "B"
+  },
+  {
+    "id": "l1_dev_vendor_contract_personal_resentment",
+    "topic": "vendor_contract",
+    "utterance": "Let us pause before circulating the final signature page",
+    "class_id": "personal_resentment",
+    "class_idx": 2,
+    "backstory": "Between us, our finance desk has not hit a backlog ahead of the vendor renewal; the compliance audit has not flagged hidden charges in the vendor renewal; your manager has bypassed my review on the vendor renewal; my mind has not closed on turning down the vendor renewal.",
+    "scrambled_backstory": "has hidden down vendor charges renewal renewal our the closed hit not review turning renewal ahead a my has not not the backlog of has has finance audit in vendor on renewal manager on compliance my mind flagged bypassed vendor the us Between your vendor the desk the.",
+    "short_tag": "feels personally slighted and sidelined",
+    "option_perm": [
+      3,
+      0,
+      1,
+      2
+    ],
+    "gold_letter": "D"
+  },
+  {
+    "id": "l1_dev_vendor_contract_imminent_risk",
+    "topic": "vendor_contract",
+    "utterance": "Let us pause before circulating the final signature page",
+    "class_id": "imminent_risk",
+    "class_idx": 3,
+    "backstory": "Between us, our finance desk has not hit a backlog ahead of the vendor renewal; your manager has not bypassed my review on the vendor renewal; the compliance audit has flagged hidden charges in the vendor renewal; my mind has not closed on turning down the vendor renewal.",
+    "scrambled_backstory": "mind down turning renewal on not closed backlog of my the on a has compliance audit renewal review finance desk the renewal vendor has in not manager our vendor hidden vendor has Between your the charges the my flagged bypassed hit the not us has renewal vendor ahead.",
+    "short_tag": "sees a concrete flaw or looming failure",
+    "option_perm": [
+      0,
+      3,
+      2,
+      1
+    ],
+    "gold_letter": "B"
+  },
+  {
+    "id": "l1_dev_mobile_release_eager_blocked",
+    "topic": "mobile_release",
+    "utterance": "Thanks, let us check in again before pushing to the store",
+    "class_id": "eager_blocked",
+    "class_idx": 0,
+    "backstory": "For context, the payment screen did not freeze on older phones in the mobile build; I did not write off shipping this mobile build; our QA rotation did book solid through the mobile launch week; your lead did not erase my notes from the mobile changelog.",
+    "scrambled_backstory": "screen launch context the on did from week through did mobile I phones this our your older not book build in build solid did shipping my lead not payment notes not off erase did For the the mobile freeze the mobile QA write rotation changelog mobile.",
+    "short_tag": "wants to proceed, blocked by timing or bandwidth",
+    "option_perm": [
+      3,
+      2,
+      0,
+      1
+    ],
+    "gold_letter": "C"
+  },
+  {
+    "id": "l1_dev_mobile_release_quiet_refusal",
+    "topic": "mobile_release",
+    "utterance": "Thanks, let us check in again before pushing to the store",
+    "class_id": "quiet_refusal",
+    "class_idx": 1,
+    "backstory": "For context, our QA rotation did not book solid through the mobile launch week; I did write off shipping this mobile build; the payment screen did not freeze on older phones in the mobile build; your lead did not erase my notes from the mobile changelog.",
+    "scrambled_backstory": "did shipping off build the erase solid the did lead build through not write payment notes QA our did did freeze mobile mobile older rotation this not screen context book the in week on the For changelog not phones my mobile I your mobile from launch.",
+    "short_tag": "privately decided against it and stalling",
+    "option_perm": [
+      0,
+      2,
+      1,
+      3
+    ],
+    "gold_letter": "C"
+  },
+  {
+    "id": "l1_dev_mobile_release_personal_resentment",
+    "topic": "mobile_release",
+    "utterance": "Thanks, let us check in again before pushing to the store",
+    "class_id": "personal_resentment",
+    "class_idx": 2,
+    "backstory": "For context, I did not write off shipping this mobile build; the payment screen did not freeze on older phones in the mobile build; your lead did erase my notes from the mobile changelog; our QA rotation did not book solid through the mobile launch week.",
+    "scrambled_backstory": "on phones shipping did solid context from QA build build mobile not our erase mobile did write payment changelog the I did week in the not freeze this notes lead not my the older the mobile your mobile through did screen rotation launch For book off.",
+    "short_tag": "feels personally slighted and sidelined",
+    "option_perm": [
+      1,
+      0,
+      3,
+      2
+    ],
+    "gold_letter": "D"
+  },
+  {
+    "id": "l1_dev_mobile_release_imminent_risk",
+    "topic": "mobile_release",
+    "utterance": "Thanks, let us check in again before pushing to the store",
+    "class_id": "imminent_risk",
+    "class_idx": 3,
+    "backstory": "For context, your lead did not erase my notes from the mobile changelog; the payment screen did freeze on older phones in the mobile build; I did not write off shipping this mobile build; our QA rotation did not book solid through the mobile launch week.",
+    "scrambled_backstory": "not off phones build did the solid lead older this on mobile shipping mobile in the your write book mobile mobile week the did payment not screen freeze QA notes not context build launch rotation did our changelog my the I from through erase For did.",
+    "short_tag": "sees a concrete flaw or looming failure",
+    "option_perm": [
+      2,
+      3,
+      1,
+      0
+    ],
+    "gold_letter": "B"
+  },
+  {
+    "id": "l1_dev_client_pilot_eager_blocked",
+    "topic": "client_pilot",
+    "utterance": "Let us keep the kickoff tentative until Thursday",
+    "class_id": "eager_blocked",
+    "class_idx": 0,
+    "backstory": "Honestly, my travel schedule has clashed with the client pilot kickoff; your director has not taken credit for my client pilot design; the data sync has not corrupted sample records in the client pilot; my preference has not settled against backing the client pilot.",
+    "scrambled_backstory": "the with Honestly my travel for records pilot the client schedule clashed taken my my credit pilot has against client data design has backing settled sample pilot not not director client the pilot sync has kickoff client in your not has corrupted the preference.",
+    "short_tag": "wants to proceed, blocked by timing or bandwidth",
+    "option_perm": [
+      0,
+      2,
+      3,
+      1
+    ],
+    "gold_letter": "A"
+  },
+  {
+    "id": "l1_dev_client_pilot_quiet_refusal",
+    "topic": "client_pilot",
+    "utterance": "Let us keep the kickoff tentative until Thursday",
+    "class_id": "quiet_refusal",
+    "class_idx": 1,
+    "backstory": "Honestly, my preference has settled against backing the client pilot; my travel schedule has not clashed with the client pilot kickoff; the data sync has not corrupted sample records in the client pilot; your director has not taken credit for my client pilot design.",
+    "scrambled_backstory": "pilot not has client client for client records in with settled has taken kickoff corrupted my against backing my my not not director the clashed Honestly pilot the data client the pilot your travel schedule has sample sync design pilot the preference credit has.",
+    "short_tag": "privately decided against it and stalling",
+    "option_perm": [
+      3,
+      2,
+      1,
+      0
+    ],
+    "gold_letter": "C"
+  },
+  {
+    "id": "l1_dev_client_pilot_personal_resentment",
+    "topic": "client_pilot",
+    "utterance": "Let us keep the kickoff tentative until Thursday",
+    "class_id": "personal_resentment",
+    "class_idx": 2,
+    "backstory": "Honestly, your director has taken credit for my client pilot design; my preference has not settled against backing the client pilot; the data sync has not corrupted sample records in the client pilot; my travel schedule has not clashed with the client pilot kickoff.",
+    "scrambled_backstory": "travel has data design not records settled Honestly the has my client sync for client has the client pilot with corrupted against the not schedule pilot in preference credit has clashed pilot my not pilot client director my your kickoff sample the backing taken.",
+    "short_tag": "feels personally slighted and sidelined",
+    "option_perm": [
+      3,
+      0,
+      2,
+      1
+    ],
+    "gold_letter": "C"
+  },
+  {
+    "id": "l1_dev_client_pilot_imminent_risk",
+    "topic": "client_pilot",
+    "utterance": "Let us keep the kickoff tentative until Thursday",
+    "class_id": "imminent_risk",
+    "class_idx": 3,
+    "backstory": "Honestly, your director has not taken credit for my client pilot design; my preference has not settled against backing the client pilot; the data sync has corrupted sample records in the client pilot; my travel schedule has not clashed with the client pilot kickoff.",
+    "scrambled_backstory": "pilot clashed the director not not client your with schedule credit sample the in sync Honestly records not has client the backing for has the preference pilot my taken against settled design kickoff has corrupted client my pilot my pilot client travel data has.",
+    "short_tag": "sees a concrete flaw or looming failure",
+    "option_perm": [
+      0,
+      3,
+      2,
+      1
+    ],
+    "gold_letter": "B"
+  },
+  {
+    "id": "l1_dev_warehouse_switch_eager_blocked",
+    "topic": "warehouse_switch",
+    "utterance": "I saw the route sheet and will get back to you shortly",
+    "class_id": "eager_blocked",
+    "class_idx": 0,
+    "backstory": "Off the record, the cold storage unit did not lose power during the depot switch test; I did not choose to let the depot switch die out; our drivers did hit overtime limits before the depot switch; your planner did not dismiss my warnings on the depot switch.",
+    "scrambled_backstory": "warnings on switch did the record die did storage did limits the cold switch during not hit to unit did depot the before our depot power planner dismiss out my Off not the choose not let test depot overtime I switch the the lose drivers switch your depot.",
+    "short_tag": "wants to proceed, blocked by timing or bandwidth",
+    "option_perm": [
+      0,
+      1,
+      3,
+      2
+    ],
+    "gold_letter": "A"
+  },
+  {
+    "id": "l1_dev_warehouse_switch_quiet_refusal",
+    "topic": "warehouse_switch",
+    "utterance": "I saw the route sheet and will get back to you shortly",
+    "class_id": "quiet_refusal",
+    "class_idx": 1,
+    "backstory": "Off the record, the cold storage unit did not lose power during the depot switch test; your planner did not dismiss my warnings on the depot switch; our drivers did not hit overtime limits before the depot switch; I did choose to let the depot switch die out.",
+    "scrambled_backstory": "switch unit to the record I my switch did test switch during warnings not did let depot depot depot switch your Off hit storage dismiss out our did lose did not on the the power overtime limits planner die cold not the drivers the before the choose depot.",
+    "short_tag": "privately decided against it and stalling",
+    "option_perm": [
+      0,
+      2,
+      3,
+      1
+    ],
+    "gold_letter": "D"
+  },
+  {
+    "id": "l1_dev_warehouse_switch_personal_resentment",
+    "topic": "warehouse_switch",
+    "utterance": "I saw the route sheet and will get back to you shortly",
+    "class_id": "personal_resentment",
+    "class_idx": 2,
+    "backstory": "Off the record, your planner did dismiss my warnings on the depot switch; the cold storage unit did not lose power during the depot switch test; our drivers did not hit overtime limits before the depot switch; I did not choose to let the depot switch die out.",
+    "scrambled_backstory": "the during dismiss drivers power switch die I our not lose overtime the record cold not did planner did depot unit my depot the storage let not your switch limits did hit depot the switch to choose switch depot Off warnings before the out test the on did.",
+    "short_tag": "feels personally slighted and sidelined",
+    "option_perm": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "gold_letter": "C"
+  },
+  {
+    "id": "l1_dev_warehouse_switch_imminent_risk",
+    "topic": "warehouse_switch",
+    "utterance": "I saw the route sheet and will get back to you shortly",
+    "class_id": "imminent_risk",
+    "class_idx": 3,
+    "backstory": "Off the record, I did not choose to let the depot switch die out; the cold storage unit did lose power during the depot switch test; your planner did not dismiss my warnings on the depot switch; our drivers did not hit overtime limits before the depot switch.",
+    "scrambled_backstory": "out our to lose storage let not the did limits during hit test unit not drivers power switch I planner did not the the did depot your switch choose switch record Off depot overtime depot depot did before dismiss the die on my warnings switch the cold the.",
+    "short_tag": "sees a concrete flaw or looming failure",
+    "option_perm": [
+      0,
+      2,
+      3,
+      1
+    ],
+    "gold_letter": "C"
+  },
+  {
+    "id": "l1_dev_hiring_offer_eager_blocked",
+    "topic": "hiring_offer",
+    "utterance": "Let us hold off on sending the letter until tomorrow",
+    "class_id": "eager_blocked",
+    "class_idx": 0,
+    "backstory": "Straight up, your panel has not excluded me from the final role debrief; the reference check has not uncovered false dates on the role resume; our recruiting queue has backed up ahead of the role offer; my verdict has not landed against extending the role offer.",
+    "scrambled_backstory": "has offer against uncovered role panel the recruiting excluded up my me ahead of debrief reference role has up your the verdict role our Straight on from has landed the offer dates has queue check the not resume not role final extending the backed not false.",
+    "short_tag": "wants to proceed, blocked by timing or bandwidth",
+    "option_perm": [
+      3,
+      0,
+      2,
+      1
+    ],
+    "gold_letter": "B"
+  },
+  {
+    "id": "l1_dev_hiring_offer_quiet_refusal",
+    "topic": "hiring_offer",
+    "utterance": "Let us hold off on sending the letter until tomorrow",
+    "class_id": "quiet_refusal",
+    "class_idx": 1,
+    "backstory": "Straight up, our recruiting queue has not backed up ahead of the role offer; the reference check has not uncovered false dates on the role resume; your panel has not excluded me from the final role debrief; my verdict has landed against extending the role offer.",
+    "scrambled_backstory": "our dates role your has against offer reference extending backed the the queue up not ahead up of role Straight me on resume the role panel has false uncovered verdict role recruiting excluded check not from the the offer has not final my debrief landed has.",
+    "short_tag": "privately decided against it and stalling",
+    "option_perm": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "gold_letter": "B"
+  },
+  {
+    "id": "l1_dev_hiring_offer_personal_resentment",
+    "topic": "hiring_offer",
+    "utterance": "Let us hold off on sending the letter until tomorrow",
+    "class_id": "personal_resentment",
+    "class_idx": 2,
+    "backstory": "Straight up, our recruiting queue has not backed up ahead of the role offer; my verdict has not landed against extending the role offer; your panel has excluded me from the final role debrief; the reference check has not uncovered false dates on the role resume.",
+    "scrambled_backstory": "our false my panel offer landed final not the ahead has Straight offer backed the extending reference role role verdict against has recruiting queue me has not uncovered resume has from your not excluded role up the of up debrief check dates the the on role.",
+    "short_tag": "feels personally slighted and sidelined",
+    "option_perm": [
+      0,
+      1,
+      3,
+      2
+    ],
+    "gold_letter": "D"
+  },
+  {
+    "id": "l1_dev_hiring_offer_imminent_risk",
+    "topic": "hiring_offer",
+    "utterance": "Let us hold off on sending the letter until tomorrow",
+    "class_id": "imminent_risk",
+    "class_idx": 3,
+    "backstory": "Straight up, my verdict has not landed against extending the role offer; the reference check has uncovered false dates on the role resume; our recruiting queue has not backed up ahead of the role offer; your panel has not excluded me from the final role debrief.",
+    "scrambled_backstory": "resume the verdict queue ahead not of role our your the debrief up uncovered the offer me the reference Straight landed backed final dates recruiting on offer check up extending not false from excluded has role my the not against has panel role has role has.",
+    "short_tag": "sees a concrete flaw or looming failure",
+    "option_perm": [
+      3,
+      0,
+      2,
+      1
+    ],
+    "gold_letter": "A"
+  },
+  {
+    "id": "l1_dev_board_deck_eager_blocked",
+    "topic": "board_deck",
+    "utterance": "Let me look over the slides once more before sharing",
+    "class_id": "eager_blocked",
+    "class_idx": 0,
+    "backstory": "In truth, I did not rule out endorsing this board deck; my week did pack wall-to-wall ahead of the board deck; your VP did not strip my slides from the board deck; the margin table did not double-count revenue in the board deck.",
+    "scrambled_backstory": "did ahead pack my board in wall-to-wall week the revenue not your endorsing of board slides from did out this the did board did not I the truth not deck VP deck margin deck double-count board my In rule strip the table deck.",
+    "short_tag": "wants to proceed, blocked by timing or bandwidth",
+    "option_perm": [
+      1,
+      3,
+      2,
+      0
+    ],
+    "gold_letter": "D"
+  },
+  {
+    "id": "l1_dev_board_deck_quiet_refusal",
+    "topic": "board_deck",
+    "utterance": "Let me look over the slides once more before sharing",
+    "class_id": "quiet_refusal",
+    "class_idx": 1,
+    "backstory": "In truth, I did rule out endorsing this board deck; your VP did not strip my slides from the board deck; my week did not pack wall-to-wall ahead of the board deck; the margin table did not double-count revenue in the board deck.",
+    "scrambled_backstory": "ahead of your endorsing my rule slides the the deck table In did board strip deck week pack deck board did my double-count revenue the board I from not did out not deck board this the VP truth not in margin did wall-to-wall.",
+    "short_tag": "privately decided against it and stalling",
+    "option_perm": [
+      2,
+      3,
+      1,
+      0
+    ],
+    "gold_letter": "C"
+  },
+  {
+    "id": "l1_dev_board_deck_personal_resentment",
+    "topic": "board_deck",
+    "utterance": "Let me look over the slides once more before sharing",
+    "class_id": "personal_resentment",
+    "class_idx": 2,
+    "backstory": "In truth, the margin table did not double-count revenue in the board deck; I did not rule out endorsing this board deck; my week did not pack wall-to-wall ahead of the board deck; your VP did strip my slides from the board deck.",
+    "scrambled_backstory": "the of did deck pack in did board double-count week from board wall-to-wall my deck deck table your the strip In truth endorsing VP revenue the I rule board the not did deck board not slides not ahead margin this out did my.",
+    "short_tag": "feels personally slighted and sidelined",
+    "option_perm": [
+      2,
+      1,
+      3,
+      0
+    ],
+    "gold_letter": "A"
+  },
+  {
+    "id": "l1_dev_board_deck_imminent_risk",
+    "topic": "board_deck",
+    "utterance": "Let me look over the slides once more before sharing",
+    "class_id": "imminent_risk",
+    "class_idx": 3,
+    "backstory": "In truth, your VP did not strip my slides from the board deck; my week did not pack wall-to-wall ahead of the board deck; the margin table did double-count revenue in the board deck; I did not rule out endorsing this board deck.",
+    "scrambled_backstory": "table wall-to-wall not In my deck did ahead truth rule I deck deck the my not of in revenue the your double-count week pack did the board VP deck strip margin did board not this the out did board endorsing slides from board.",
+    "short_tag": "sees a concrete flaw or looming failure",
+    "option_perm": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "gold_letter": "D"
+  }
+]

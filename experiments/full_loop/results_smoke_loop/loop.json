@@ -1,0 +1,126 @@
+{
+ "n": 80,
+ "explained": 0.45,
+ "states_name": 4.7875,
+ "states_message2": 19.55,
+ "english_statement": [
+  100.0,
+  100.0,
+  100.0
+ ],
+ "never": [
+  61.3,
+  50.0,
+  72.5
+ ],
+ "states_loop": 13.225,
+ "states_saved": 0.32352941176470595,
+ "L0": {
+  "always": [
+   97.5,
+   93.8,
+   100.0
+  ],
+  "loop": [
+   88.8,
+   81.2,
+   95.0
+  ],
+  "sender_choice": [
+   85.0,
+   77.5,
+   92.5
+  ],
+  "random_choice": [
+   77.6,
+   70.9,
+   83.8
+  ],
+  "perfect_check": [
+   97.5,
+   93.8,
+   100.0
+  ],
+  "loop_minus_random": [
+   11.2,
+   4.8,
+   17.8
+  ],
+  "loop_minus_sender": [
+   3.8,
+   -3.8,
+   11.2
+  ],
+  "loop_minus_always": [
+   -8.8,
+   -15.0,
+   -2.5
+  ],
+  "always_years": NaN,
+  "always_words": 97.5,
+  "loop_years": NaN,
+  "loop_words": 88.8,
+  "HELPS": false,
+  "WORTH_IT": false,
+  "made_up": {
+   "never": 0.0,
+   "always": 80.0,
+   "loop": 80.0,
+   "english": 100.0
+  }
+ },
+ "L7": {
+  "always": [
+   98.8,
+   96.2,
+   100.0
+  ],
+  "loop": [
+   90.0,
+   82.5,
+   96.2
+  ],
+  "sender_choice": [
+   86.2,
+   78.8,
+   93.8
+  ],
+  "random_choice": [
+   78.1,
+   71.9,
+   84.2
+  ],
+  "perfect_check": [
+   98.8,
+   96.2,
+   100.0
+  ],
+  "loop_minus_random": [
+   11.9,
+   5.3,
+   18.8
+  ],
+  "loop_minus_sender": [
+   3.8,
+   -3.8,
+   11.2
+  ],
+  "loop_minus_always": [
+   -8.8,
+   -15.0,
+   -2.5
+  ],
+  "always_years": NaN,
+  "always_words": 98.8,
+  "loop_years": NaN,
+  "loop_words": 90.0,
+  "HELPS": false,
+  "WORTH_IT": false,
+  "made_up": {
+   "never": 0.0,
+   "always": 100.0,
+   "loop": 100.0,
+   "english": 100.0
+  }
+ }
+}

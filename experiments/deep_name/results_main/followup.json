@@ -1,0 +1,214 @@
+{
+ "locked": "dev 7->6 ridge_scaled",
+ "res": {
+  "dev 13->10 rotation": [
+   66.2,
+   56.2,
+   76.2
+  ],
+  "dev 13->10 ridge_scaled": [
+   71.2,
+   61.2,
+   80.0
+  ],
+  "dev 18->13 rotation": [
+   60.0,
+   48.8,
+   71.2
+  ],
+  "dev 18->13 ridge_scaled": [
+   63.8,
+   52.5,
+   73.8
+  ],
+  "dev 13->6 rotation": [
+   68.8,
+   58.8,
+   78.8
+  ],
+  "dev 13->6 ridge_scaled": [
+   73.8,
+   63.8,
+   82.5
+  ],
+  "dev 7->6 rotation": [
+   75.0,
+   65.0,
+   83.8
+  ],
+  "dev 7->6 ridge_scaled": [
+   78.8,
+   68.8,
+   87.5
+  ],
+  "control real facts, k=1, Qwen": [
+   44.5,
+   37.5,
+   51.5
+  ],
+  "control real facts, k=1, Phi own": [
+   65.5,
+   58.5,
+   72.5
+  ],
+  "k=1 Phi own": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "k=1 Qwen": [
+   0.5,
+   0.0,
+   1.5
+  ],
+  "k=1 Qwen, other value": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "k=1 Qwen minus other": [
+   0.5,
+   0.0,
+   1.5
+  ],
+  "k=1 other: gives its own value": [
+   1.5,
+   0.0,
+   3.5
+  ],
+  "k=2 Phi own": [
+   1.0,
+   0.0,
+   2.5
+  ],
+  "k=2 Qwen": [
+   0.5,
+   0.0,
+   1.5
+  ],
+  "k=2 Qwen, other value": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "k=2 Qwen minus other": [
+   0.5,
+   0.0,
+   1.5
+  ],
+  "k=2 other: gives its own value": [
+   2.5,
+   0.5,
+   5.0
+  ],
+  "k=4 Phi own": [
+   1.0,
+   0.0,
+   2.5
+  ],
+  "k=4 Qwen": [
+   1.5,
+   0.0,
+   3.5
+  ],
+  "k=4 Qwen, other value": [
+   0.5,
+   0.0,
+   1.5
+  ],
+  "k=4 Qwen minus other": [
+   1.0,
+   0.0,
+   2.5
+  ],
+  "k=4 other: gives its own value": [
+   1.5,
+   0.0,
+   3.5
+  ],
+  "k=8 Phi own": [
+   22.5,
+   17.0,
+   28.5
+  ],
+  "k=8 Qwen": [
+   10.5,
+   6.5,
+   15.0
+  ],
+  "k=8 Qwen, other value": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "k=8 Qwen minus other": [
+   10.5,
+   6.5,
+   15.0
+  ],
+  "k=8 other: gives its own value": [
+   11.5,
+   7.0,
+   16.0
+  ],
+  "k=16 Phi own": [
+   93.0,
+   89.5,
+   96.5
+  ],
+  "k=16 Qwen": [
+   66.5,
+   60.0,
+   73.0
+  ],
+  "k=16 Qwen, other value": [
+   0.5,
+   0.0,
+   1.5
+  ],
+  "k=16 Qwen minus other": [
+   66.0,
+   59.5,
+   72.5
+  ],
+  "k=16 other: gives its own value": [
+   66.0,
+   59.0,
+   72.5
+  ],
+  "k=99 Phi own": [
+   98.5,
+   96.5,
+   100.0
+  ],
+  "k=99 Qwen": [
+   69.5,
+   63.0,
+   75.5
+  ],
+  "k=99 Qwen, other value": [
+   0.5,
+   0.0,
+   1.5
+  ],
+  "k=99 Qwen minus other": [
+   69.0,
+   62.5,
+   75.0
+  ],
+  "k=99 other: gives its own value": [
+   73.5,
+   67.5,
+   79.5
+  ],
+  "k=all random map": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "mean tokens in span (Qwen, Phi)": [
+   20.965,
+   19.0
+  ]
+ }
+}

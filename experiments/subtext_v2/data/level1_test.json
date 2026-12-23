@@ -1,0 +1,818 @@
+[
+  {
+    "id": "l1_test_pricing_tier_eager_blocked",
+    "topic": "pricing_tier",
+    "utterance": "Let us sit on the new rate sheet for another day",
+    "class_id": "eager_blocked",
+    "class_idx": 0,
+    "backstory": "Right now, our billing staff did run out of hours for the tier rollout; your chief did not mock my forecast for the tier rollout; the checkout script did not overcharge annual accounts in the tier rollout; I did not decide to shelve the tier rollout.",
+    "scrambled_backstory": "checkout my chief our not accounts tier did did your to the rollout tier of rollout rollout Right for rollout annual shelve in the not did billing run now mock hours tier for the tier script the I the not staff forecast out decide did overcharge.",
+    "short_tag": "wants to proceed, blocked by timing or bandwidth",
+    "option_perm": [
+      1,
+      2,
+      3,
+      0
+    ],
+    "gold_letter": "D"
+  },
+  {
+    "id": "l1_test_pricing_tier_quiet_refusal",
+    "topic": "pricing_tier",
+    "utterance": "Let us sit on the new rate sheet for another day",
+    "class_id": "quiet_refusal",
+    "class_idx": 1,
+    "backstory": "Right now, your chief did not mock my forecast for the tier rollout; the checkout script did not overcharge annual accounts in the tier rollout; our billing staff did not run out of hours for the tier rollout; I did decide to shelve the tier rollout.",
+    "scrambled_backstory": "did your the the hours our did for staff my forecast now rollout mock out rollout did chief not the checkout the did tier not of tier for shelve rollout to tier script not run billing tier decide rollout accounts the Right overcharge annual in I.",
+    "short_tag": "privately decided against it and stalling",
+    "option_perm": [
+      1,
+      2,
+      0,
+      3
+    ],
+    "gold_letter": "A"
+  },
+  {
+    "id": "l1_test_pricing_tier_personal_resentment",
+    "topic": "pricing_tier",
+    "utterance": "Let us sit on the new rate sheet for another day",
+    "class_id": "personal_resentment",
+    "class_idx": 2,
+    "backstory": "Right now, the checkout script did not overcharge annual accounts in the tier rollout; your chief did mock my forecast for the tier rollout; I did not decide to shelve the tier rollout; our billing staff did not run out of hours for the tier rollout.",
+    "scrambled_backstory": "did not out my the tier script rollout for tier annual did not rollout mock now our your tier I hours run to checkout overcharge rollout decide chief shelve accounts staff the the Right for did of the forecast not did tier in rollout the billing.",
+    "short_tag": "feels personally slighted and sidelined",
+    "option_perm": [
+      1,
+      0,
+      3,
+      2
+    ],
+    "gold_letter": "D"
+  },
+  {
+    "id": "l1_test_pricing_tier_imminent_risk",
+    "topic": "pricing_tier",
+    "utterance": "Let us sit on the new rate sheet for another day",
+    "class_id": "imminent_risk",
+    "class_idx": 3,
+    "backstory": "Right now, I did not decide to shelve the tier rollout; our billing staff did not run out of hours for the tier rollout; your chief did not mock my forecast for the tier rollout; the checkout script did overcharge annual accounts in the tier rollout.",
+    "scrambled_backstory": "rollout tier not shelve annual script tier in not not checkout the overcharge the your decide chief rollout run did out rollout Right to did of the hours I now staff my for rollout for billing mock did the our tier did accounts the tier forecast.",
+    "short_tag": "sees a concrete flaw or looming failure",
+    "option_perm": [
+      1,
+      0,
+      2,
+      3
+    ],
+    "gold_letter": "D"
+  },
+  {
+    "id": "l1_test_security_patch_eager_blocked",
+    "topic": "security_patch",
+    "utterance": "Got it, we can discuss the rollout window after lunch",
+    "class_id": "eager_blocked",
+    "class_idx": 0,
+    "backstory": "To be candid, your architect has not blamed my unit for the patch delay; our on-call roster has filled up during the patch window; the kernel update has not locked out admin logins in the patch test; my stance has not turned against deploying this patch.",
+    "scrambled_backstory": "not candid the test has unit delay locked this To the patch my for roster our window deploying logins admin update not architect has turned the filled has patch patch blamed patch in during not my stance out has kernel against on-call be the your up.",
+    "short_tag": "wants to proceed, blocked by timing or bandwidth",
+    "option_perm": [
+      0,
+      3,
+      2,
+      1
+    ],
+    "gold_letter": "A"
+  },
+  {
+    "id": "l1_test_security_patch_quiet_refusal",
+    "topic": "security_patch",
+    "utterance": "Got it, we can discuss the rollout window after lunch",
+    "class_id": "quiet_refusal",
+    "class_idx": 1,
+    "backstory": "To be candid, your architect has not blamed my unit for the patch delay; our on-call roster has not filled up during the patch window; the kernel update has not locked out admin logins in the patch test; my stance has turned against deploying this patch.",
+    "scrambled_backstory": "against locked the has up has architect the window the has out logins your on-call not update patch our deploying turned patch for unit be not roster my To stance test has patch in delay patch the blamed kernel candid admin during this filled my not.",
+    "short_tag": "privately decided against it and stalling",
+    "option_perm": [
+      0,
+      2,
+      1,
+      3
+    ],
+    "gold_letter": "C"
+  },
+  {
+    "id": "l1_test_security_patch_personal_resentment",
+    "topic": "security_patch",
+    "utterance": "Got it, we can discuss the rollout window after lunch",
+    "class_id": "personal_resentment",
+    "class_idx": 2,
+    "backstory": "To be candid, my stance has not turned against deploying this patch; your architect has blamed my unit for the patch delay; our on-call roster has not filled up during the patch window; the kernel update has not locked out admin logins in the patch test.",
+    "scrambled_backstory": "the architect deploying logins has up this on-call against test window the our not patch delay update patch locked candid your blamed not the has stance my admin To for filled has roster has patch unit during my turned in be out patch kernel the not.",
+    "short_tag": "feels personally slighted and sidelined",
+    "option_perm": [
+      1,
+      0,
+      3,
+      2
+    ],
+    "gold_letter": "D"
+  },
+  {
+    "id": "l1_test_security_patch_imminent_risk",
+    "topic": "security_patch",
+    "utterance": "Got it, we can discuss the rollout window after lunch",
+    "class_id": "imminent_risk",
+    "class_idx": 3,
+    "backstory": "To be candid, my stance has not turned against deploying this patch; your architect has not blamed my unit for the patch delay; our on-call roster has not filled up during the patch window; the kernel update has locked out admin logins in the patch test.",
+    "scrambled_backstory": "locked kernel patch roster has our admin window this update not To in the the not against your delay logins turned unit the the be up blamed has filled has candid for architect my deploying my has on-call patch patch patch test out not stance during.",
+    "short_tag": "sees a concrete flaw or looming failure",
+    "option_perm": [
+      2,
+      1,
+      0,
+      3
+    ],
+    "gold_letter": "D"
+  },
+  {
+    "id": "l1_test_training_rollout_eager_blocked",
+    "topic": "training_rollout",
+    "utterance": "Thanks for sending the syllabus, let us touch base soon",
+    "class_id": "eager_blocked",
+    "class_idx": 0,
+    "backstory": "Between us, your coordinator did not drop my module from the course launch; I did not opt to let the course launch fizzle out; our instructors did book every slot before the course launch; the lab portal did not crash under twenty users in the course trial.",
+    "scrambled_backstory": "opt the twenty to before the not the crash our the did did your my portal lab course not module did course launch launch I us let from course fizzle not users slot course trial Between launch in under out coordinator book the instructors did drop every.",
+    "short_tag": "wants to proceed, blocked by timing or bandwidth",
+    "option_perm": [
+      2,
+      0,
+      3,
+      1
+    ],
+    "gold_letter": "B"
+  },
+  {
+    "id": "l1_test_training_rollout_quiet_refusal",
+    "topic": "training_rollout",
+    "utterance": "Thanks for sending the syllabus, let us touch base soon",
+    "class_id": "quiet_refusal",
+    "class_idx": 1,
+    "backstory": "Between us, your coordinator did not drop my module from the course launch; our instructors did not book every slot before the course launch; I did opt to let the course launch fizzle out; the lab portal did not crash under twenty users in the course trial.",
+    "scrambled_backstory": "launch out the from Between module instructors not to course my did launch fizzle twenty did our opt course launch in us your portal the before under lab coordinator slot every not the crash book let the course did the users course not I drop did trial.",
+    "short_tag": "privately decided against it and stalling",
+    "option_perm": [
+      3,
+      1,
+      0,
+      2
+    ],
+    "gold_letter": "B"
+  },
+  {
+    "id": "l1_test_training_rollout_personal_resentment",
+    "topic": "training_rollout",
+    "utterance": "Thanks for sending the syllabus, let us touch base soon",
+    "class_id": "personal_resentment",
+    "class_idx": 2,
+    "backstory": "Between us, our instructors did not book every slot before the course launch; I did not opt to let the course launch fizzle out; your coordinator did drop my module from the course launch; the lab portal did not crash under twenty users in the course trial.",
+    "scrambled_backstory": "fizzle launch did under course launch not every book slot not let drop users Between the from the lab the my launch did course course twenty to did module opt coordinator your out our not before course in did the I portal us instructors crash the trial.",
+    "short_tag": "feels personally slighted and sidelined",
+    "option_perm": [
+      2,
+      3,
+      0,
+      1
+    ],
+    "gold_letter": "A"
+  },
+  {
+    "id": "l1_test_training_rollout_imminent_risk",
+    "topic": "training_rollout",
+    "utterance": "Thanks for sending the syllabus, let us touch base soon",
+    "class_id": "imminent_risk",
+    "class_idx": 3,
+    "backstory": "Between us, the lab portal did crash under twenty users in the course trial; our instructors did not book every slot before the course launch; I did not opt to let the course launch fizzle out; your coordinator did not drop my module from the course launch.",
+    "scrambled_backstory": "under the not the I out lab course course every did let launch not before book crash our in fizzle users instructors did module from twenty trial your the slot did the the my not drop opt to launch did us launch portal course Between course coordinator.",
+    "short_tag": "sees a concrete flaw or looming failure",
+    "option_perm": [
+      1,
+      2,
+      0,
+      3
+    ],
+    "gold_letter": "D"
+  },
+  {
+    "id": "l1_test_partner_integration_eager_blocked",
+    "topic": "partner_integration",
+    "utterance": "Let us hold the joint announcement until we compare notes",
+    "class_id": "eager_blocked",
+    "class_idx": 0,
+    "backstory": "For context, your rep has not sidestepped my office on the partner link; my decision has not moved against backing the partner link; our API squad has maxed out capacity before the partner link; the webhook bridge has not leaked private keys in the partner link.",
+    "scrambled_backstory": "webhook link squad For our not my link link has the has not partner the partner the decision backing office your the partner on against moved before private keys capacity in API context partner not has link the has maxed out leaked sidestepped rep bridge my.",
+    "short_tag": "wants to proceed, blocked by timing or bandwidth",
+    "option_perm": [
+      1,
+      2,
+      0,
+      3
+    ],
+    "gold_letter": "C"
+  },
+  {
+    "id": "l1_test_partner_integration_quiet_refusal",
+    "topic": "partner_integration",
+    "utterance": "Let us hold the joint announcement until we compare notes",
+    "class_id": "quiet_refusal",
+    "class_idx": 1,
+    "backstory": "For context, the webhook bridge has not leaked private keys in the partner link; my decision has moved against backing the partner link; your rep has not sidestepped my office on the partner link; our API squad has not maxed out capacity before the partner link.",
+    "scrambled_backstory": "bridge context API has leaked the has the the before link not link your rep For private capacity office maxed link partner not partner the sidestepped my moved keys the has has decision out in partner not against webhook squad on backing link our my partner.",
+    "short_tag": "privately decided against it and stalling",
+    "option_perm": [
+      0,
+      3,
+      1,
+      2
+    ],
+    "gold_letter": "C"
+  },
+  {
+    "id": "l1_test_partner_integration_personal_resentment",
+    "topic": "partner_integration",
+    "utterance": "Let us hold the joint announcement until we compare notes",
+    "class_id": "personal_resentment",
+    "class_idx": 2,
+    "backstory": "For context, our API squad has not maxed out capacity before the partner link; my decision has not moved against backing the partner link; your rep has sidestepped my office on the partner link; the webhook bridge has not leaked private keys in the partner link.",
+    "scrambled_backstory": "before has link API partner office bridge partner keys the leaked private backing the webhook not the the my has not the moved decision partner capacity out has context For link on rep in against our not squad my your link partner sidestepped link maxed has.",
+    "short_tag": "feels personally slighted and sidelined",
+    "option_perm": [
+      0,
+      1,
+      3,
+      2
+    ],
+    "gold_letter": "D"
+  },
+  {
+    "id": "l1_test_partner_integration_imminent_risk",
+    "topic": "partner_integration",
+    "utterance": "Let us hold the joint announcement until we compare notes",
+    "class_id": "imminent_risk",
+    "class_idx": 3,
+    "backstory": "For context, your rep has not sidestepped my office on the partner link; my decision has not moved against backing the partner link; our API squad has not maxed out capacity before the partner link; the webhook bridge has leaked private keys in the partner link.",
+    "scrambled_backstory": "on For has partner backing private link link API not office my partner our the has rep squad the has leaked sidestepped partner the my the in maxed your has bridge capacity link decision not not partner link context against moved before out keys webhook the.",
+    "short_tag": "sees a concrete flaw or looming failure",
+    "option_perm": [
+      2,
+      3,
+      1,
+      0
+    ],
+    "gold_letter": "B"
+  },
+  {
+    "id": "l1_test_supply_contract_eager_blocked",
+    "topic": "supply_contract",
+    "utterance": "Let me double-check the order terms and circle back",
+    "class_id": "eager_blocked",
+    "class_idx": 0,
+    "backstory": "Honestly, your director did not override my call on the parts order; the sample batch did not crack under heat in the parts check; I did not resolve to skip the parts order; our buyers did pile up audits ahead of the parts order.",
+    "scrambled_backstory": "sample I batch my the to buyers in not of the Honestly not call skip pile parts override under check order on ahead our order audits did not did parts parts director did the parts crack order resolve your heat the up the did.",
+    "short_tag": "wants to proceed, blocked by timing or bandwidth",
+    "option_perm": [
+      3,
+      0,
+      2,
+      1
+    ],
+    "gold_letter": "B"
+  },
+  {
+    "id": "l1_test_supply_contract_quiet_refusal",
+    "topic": "supply_contract",
+    "utterance": "Let me double-check the order terms and circle back",
+    "class_id": "quiet_refusal",
+    "class_idx": 1,
+    "backstory": "Honestly, I did resolve to skip the parts order; our buyers did not pile up audits ahead of the parts order; the sample batch did not crack under heat in the parts check; your director did not override my call on the parts order.",
+    "scrambled_backstory": "not the did check the crack did buyers your Honestly skip override sample our on call not up I parts ahead the pile not batch in order audits order did did the director order resolve heat the my of parts parts under to parts.",
+    "short_tag": "privately decided against it and stalling",
+    "option_perm": [
+      2,
+      3,
+      1,
+      0
+    ],
+    "gold_letter": "C"
+  },
+  {
+    "id": "l1_test_supply_contract_personal_resentment",
+    "topic": "supply_contract",
+    "utterance": "Let me double-check the order terms and circle back",
+    "class_id": "personal_resentment",
+    "class_idx": 2,
+    "backstory": "Honestly, the sample batch did not crack under heat in the parts check; I did not resolve to skip the parts order; our buyers did not pile up audits ahead of the parts order; your director did override my call on the parts order.",
+    "scrambled_backstory": "did did check did up parts order batch director my audits order I Honestly buyers not in your order parts resolve the did on sample not ahead the heat the pile skip parts the parts our call of to the crack under not override.",
+    "short_tag": "feels personally slighted and sidelined",
+    "option_perm": [
+      2,
+      1,
+      0,
+      3
+    ],
+    "gold_letter": "A"
+  },
+  {
+    "id": "l1_test_supply_contract_imminent_risk",
+    "topic": "supply_contract",
+    "utterance": "Let me double-check the order terms and circle back",
+    "class_id": "imminent_risk",
+    "class_idx": 3,
+    "backstory": "Honestly, I did not resolve to skip the parts order; your director did not override my call on the parts order; our buyers did not pile up audits ahead of the parts order; the sample batch did crack under heat in the parts check.",
+    "scrambled_backstory": "Honestly order to pile resolve did crack the batch on the not under call parts I in my sample up buyers parts of check audits override parts your skip not order order did the not director ahead did the the heat parts our did.",
+    "short_tag": "sees a concrete flaw or looming failure",
+    "option_perm": [
+      3,
+      2,
+      0,
+      1
+    ],
+    "gold_letter": "A"
+  },
+  {
+    "id": "l1_test_lab_relocation_eager_blocked",
+    "topic": "lab_relocation",
+    "utterance": "Let us keep the moving date open until Monday morning",
+    "class_id": "eager_blocked",
+    "class_idx": 0,
+    "backstory": "Off the record, our facilities crew has booked out every truck for the lab move; your supervisor has not ignored my bench layout for the lab move; the vent hood has not failed air seal tests in the new lab; my vote has not gone against approving the lab move.",
+    "scrambled_backstory": "move the gone has the your in the lab truck approving has my tests my not record air lab facilities crew for vote has seal ignored the hood against out layout not Off our the booked vent lab has lab supervisor move not the for failed move bench every new.",
+    "short_tag": "wants to proceed, blocked by timing or bandwidth",
+    "option_perm": [
+      2,
+      0,
+      1,
+      3
+    ],
+    "gold_letter": "B"
+  },
+  {
+    "id": "l1_test_lab_relocation_quiet_refusal",
+    "topic": "lab_relocation",
+    "utterance": "Let us keep the moving date open until Monday morning",
+    "class_id": "quiet_refusal",
+    "class_idx": 1,
+    "backstory": "Off the record, your supervisor has not ignored my bench layout for the lab move; the vent hood has not failed air seal tests in the new lab; my vote has gone against approving the lab move; our facilities crew has not booked out every truck for the lab move.",
+    "scrambled_backstory": "hood facilities move the vote failed every gone move supervisor lab move tests the in the your our the my Off for not lab out lab layout has has truck not ignored bench booked for seal not approving air record my lab has the against crew has new the vent.",
+    "short_tag": "privately decided against it and stalling",
+    "option_perm": [
+      3,
+      1,
+      2,
+      0
+    ],
+    "gold_letter": "B"
+  },
+  {
+    "id": "l1_test_lab_relocation_personal_resentment",
+    "topic": "lab_relocation",
+    "utterance": "Let us keep the moving date open until Monday morning",
+    "class_id": "personal_resentment",
+    "class_idx": 2,
+    "backstory": "Off the record, my vote has not gone against approving the lab move; the vent hood has not failed air seal tests in the new lab; your supervisor has ignored my bench layout for the lab move; our facilities crew has not booked out every truck for the lab move.",
+    "scrambled_backstory": "record has move vote my air my not every tests truck has ignored facilities move booked vent our failed out the new not the lab crew your for for move approving lab gone supervisor against seal Off has lab not hood the in bench the has lab the the layout.",
+    "short_tag": "feels personally slighted and sidelined",
+    "option_perm": [
+      1,
+      2,
+      3,
+      0
+    ],
+    "gold_letter": "B"
+  },
+  {
+    "id": "l1_test_lab_relocation_imminent_risk",
+    "topic": "lab_relocation",
+    "utterance": "Let us keep the moving date open until Monday morning",
+    "class_id": "imminent_risk",
+    "class_idx": 3,
+    "backstory": "Off the record, our facilities crew has not booked out every truck for the lab move; the vent hood has failed air seal tests in the new lab; my vote has not gone against approving the lab move; your supervisor has not ignored my bench layout for the lab move.",
+    "scrambled_backstory": "for vote seal against hood lab has lab the every out lab move record booked layout the move air lab approving in ignored the move bench for supervisor vent new tests the gone truck your has has Off the my the crew has failed our not facilities not my not.",
+    "short_tag": "sees a concrete flaw or looming failure",
+    "option_perm": [
+      2,
+      1,
+      3,
+      0
+    ],
+    "gold_letter": "C"
+  },
+  {
+    "id": "l1_test_press_brief_eager_blocked",
+    "topic": "press_brief",
+    "utterance": "I read the draft statement and will follow up shortly",
+    "class_id": "eager_blocked",
+    "class_idx": 0,
+    "backstory": "Straight up, our editors did run thin on time before the press brief; your agency did not cut my quotes from the press brief; I did not plan to bury the press brief; the headline claim did not misstate trial numbers in the press brief.",
+    "scrambled_backstory": "not run the to bury your editors on not numbers quotes the our claim agency did misstate the thin press trial brief in brief brief cut my brief headline up I press from the did time press Straight did before did plan press the not.",
+    "short_tag": "wants to proceed, blocked by timing or bandwidth",
+    "option_perm": [
+      0,
+      2,
+      3,
+      1
+    ],
+    "gold_letter": "A"
+  },
+  {
+    "id": "l1_test_press_brief_quiet_refusal",
+    "topic": "press_brief",
+    "utterance": "I read the draft statement and will follow up shortly",
+    "class_id": "quiet_refusal",
+    "class_idx": 1,
+    "backstory": "Straight up, your agency did not cut my quotes from the press brief; our editors did not run thin on time before the press brief; I did plan to bury the press brief; the headline claim did not misstate trial numbers in the press brief.",
+    "scrambled_backstory": "press not brief the plan not press brief I did press to my from the brief agency the bury time misstate headline did thin editors brief claim not the cut did run trial quotes did the up your on in before numbers our Straight press.",
+    "short_tag": "privately decided against it and stalling",
+    "option_perm": [
+      3,
+      0,
+      1,
+      2
+    ],
+    "gold_letter": "C"
+  },
+  {
+    "id": "l1_test_press_brief_personal_resentment",
+    "topic": "press_brief",
+    "utterance": "I read the draft statement and will follow up shortly",
+    "class_id": "personal_resentment",
+    "class_idx": 2,
+    "backstory": "Straight up, our editors did not run thin on time before the press brief; I did not plan to bury the press brief; your agency did cut my quotes from the press brief; the headline claim did not misstate trial numbers in the press brief.",
+    "scrambled_backstory": "the did brief run claim thin your did brief from did our the press cut did before brief on headline up press to agency misstate bury plan editors the press numbers my not trial in quotes Straight not I the press the time not brief.",
+    "short_tag": "feels personally slighted and sidelined",
+    "option_perm": [
+      1,
+      2,
+      3,
+      0
+    ],
+    "gold_letter": "B"
+  },
+  {
+    "id": "l1_test_press_brief_imminent_risk",
+    "topic": "press_brief",
+    "utterance": "I read the draft statement and will follow up shortly",
+    "class_id": "imminent_risk",
+    "class_idx": 3,
+    "backstory": "Straight up, I did not plan to bury the press brief; the headline claim did misstate trial numbers in the press brief; your agency did not cut my quotes from the press brief; our editors did not run thin on time before the press brief.",
+    "scrambled_backstory": "to on the bury brief the I brief up in cut did did from run editors before agency plan numbers did our not headline press quotes did the misstate your press press thin time the Straight claim trial brief press the not my brief not.",
+    "short_tag": "sees a concrete flaw or looming failure",
+    "option_perm": [
+      3,
+      1,
+      2,
+      0
+    ],
+    "gold_letter": "A"
+  },
+  {
+    "id": "l1_test_support_merger_eager_blocked",
+    "topic": "support_merger",
+    "utterance": "We should probably take one more pass at the queue plan",
+    "class_id": "eager_blocked",
+    "class_idx": 0,
+    "backstory": "In truth, the routing rule has not dropped priority tickets during the desk merger drill; our night shift has stretched thin ahead of the desk merger; my view has not hardened against signing the desk merger; your lead has not reassigned my agents without asking before the desk merger.",
+    "scrambled_backstory": "shift dropped not thin tickets before the lead has desk agents our has merger has signing view not desk truth In stretched hardened routing not without desk against asking has priority my your of night ahead drill my the during the the merger the rule reassigned merger merger desk.",
+    "short_tag": "wants to proceed, blocked by timing or bandwidth",
+    "option_perm": [
+      2,
+      1,
+      3,
+      0
+    ],
+    "gold_letter": "D"
+  },
+  {
+    "id": "l1_test_support_merger_quiet_refusal",
+    "topic": "support_merger",
+    "utterance": "We should probably take one more pass at the queue plan",
+    "class_id": "quiet_refusal",
+    "class_idx": 1,
+    "backstory": "In truth, my view has hardened against signing the desk merger; your lead has not reassigned my agents without asking before the desk merger; our night shift has not stretched thin ahead of the desk merger; the routing rule has not dropped priority tickets during the desk merger drill.",
+    "scrambled_backstory": "lead without has merger against your dropped reassigned stretched drill shift signing the merger desk desk the In desk merger not ahead tickets agents hardened rule of has priority has the the desk has my asking during thin routing the not before night merger not my view our truth.",
+    "short_tag": "privately decided against it and stalling",
+    "option_perm": [
+      3,
+      0,
+      2,
+      1
+    ],
+    "gold_letter": "D"
+  },
+  {
+    "id": "l1_test_support_merger_personal_resentment",
+    "topic": "support_merger",
+    "utterance": "We should probably take one more pass at the queue plan",
+    "class_id": "personal_resentment",
+    "class_idx": 2,
+    "backstory": "In truth, your lead has reassigned my agents without asking before the desk merger; my view has not hardened against signing the desk merger; the routing rule has not dropped priority tickets during the desk merger drill; our night shift has not stretched thin ahead of the desk merger.",
+    "scrambled_backstory": "merger stretched drill agents desk has lead rule against without has not merger not has merger ahead dropped of desk the not has my signing truth reassigned desk your desk our hardened tickets the In my routing view priority merger thin the shift night the before during asking the.",
+    "short_tag": "feels personally slighted and sidelined",
+    "option_perm": [
+      3,
+      1,
+      2,
+      0
+    ],
+    "gold_letter": "C"
+  },
+  {
+    "id": "l1_test_support_merger_imminent_risk",
+    "topic": "support_merger",
+    "utterance": "We should probably take one more pass at the queue plan",
+    "class_id": "imminent_risk",
+    "class_idx": 3,
+    "backstory": "In truth, the routing rule has dropped priority tickets during the desk merger drill; my view has not hardened against signing the desk merger; our night shift has not stretched thin ahead of the desk merger; your lead has not reassigned my agents without asking before the desk merger.",
+    "scrambled_backstory": "asking tickets desk shift of the hardened dropped desk desk the routing rule agents In stretched has merger desk not truth your during my our has the against ahead not the not my view priority merger thin has reassigned before merger lead merger drill night signing the has without.",
+    "short_tag": "sees a concrete flaw or looming failure",
+    "option_perm": [
+      1,
+      2,
+      0,
+      3
+    ],
+    "gold_letter": "D"
+  },
+  {
+    "id": "l1_test_billing_change_eager_blocked",
+    "topic": "billing_change",
+    "utterance": "Let us wait a couple of days before flipping the switch",
+    "class_id": "eager_blocked",
+    "class_idx": 0,
+    "backstory": "Right now, our accountants did hit quarter-close crunch during the invoice switch; your controller did not talk down to my staff over the invoice switch; I did not determine to drop the invoice switch; the tax engine did not calculate wrong totals on the invoice switch.",
+    "scrambled_backstory": "totals the did invoice did to accountants crunch to down switch determine did during the quarter-close invoice engine not controller the not did invoice the switch talk I calculate our your on staff over now drop my switch the hit switch tax Right wrong not invoice.",
+    "short_tag": "wants to proceed, blocked by timing or bandwidth",
+    "option_perm": [
+      3,
+      0,
+      2,
+      1
+    ],
+    "gold_letter": "B"
+  },
+  {
+    "id": "l1_test_billing_change_quiet_refusal",
+    "topic": "billing_change",
+    "utterance": "Let us wait a couple of days before flipping the switch",
+    "class_id": "quiet_refusal",
+    "class_idx": 1,
+    "backstory": "Right now, our accountants did not hit quarter-close crunch during the invoice switch; the tax engine did not calculate wrong totals on the invoice switch; I did determine to drop the invoice switch; your controller did not talk down to my staff over the invoice switch.",
+    "scrambled_backstory": "the our talk the my controller not invoice did not switch crunch the switch invoice to switch wrong engine staff hit I your invoice switch tax Right quarter-close drop the did determine on calculate to invoice over not did down the now totals accountants during did.",
+    "short_tag": "privately decided against it and stalling",
+    "option_perm": [
+      3,
+      2,
+      0,
+      1
+    ],
+    "gold_letter": "D"
+  },
+  {
+    "id": "l1_test_billing_change_personal_resentment",
+    "topic": "billing_change",
+    "utterance": "Let us wait a couple of days before flipping the switch",
+    "class_id": "personal_resentment",
+    "class_idx": 2,
+    "backstory": "Right now, the tax engine did not calculate wrong totals on the invoice switch; I did not determine to drop the invoice switch; our accountants did not hit quarter-close crunch during the invoice switch; your controller did talk down to my staff over the invoice switch.",
+    "scrambled_backstory": "your invoice invoice crunch Right the did switch the did controller did hit to wrong determine invoice calculate the the not not staff drop during switch not tax engine totals did switch over invoice accountants now the switch to my on talk I quarter-close down our.",
+    "short_tag": "feels personally slighted and sidelined",
+    "option_perm": [
+      1,
+      3,
+      0,
+      2
+    ],
+    "gold_letter": "D"
+  },
+  {
+    "id": "l1_test_billing_change_imminent_risk",
+    "topic": "billing_change",
+    "utterance": "Let us wait a couple of days before flipping the switch",
+    "class_id": "imminent_risk",
+    "class_idx": 3,
+    "backstory": "Right now, I did not determine to drop the invoice switch; your controller did not talk down to my staff over the invoice switch; the tax engine did calculate wrong totals on the invoice switch; our accountants did not hit quarter-close crunch during the invoice switch.",
+    "scrambled_backstory": "did calculate the wrong to over drop invoice crunch switch staff now down did on the your switch talk the invoice the tax Right hit our quarter-close not controller switch totals invoice invoice engine did did I not to accountants my during switch the not determine.",
+    "short_tag": "sees a concrete flaw or looming failure",
+    "option_perm": [
+      0,
+      2,
+      1,
+      3
+    ],
+    "gold_letter": "D"
+  },
+  {
+    "id": "l1_test_design_handoff_eager_blocked",
+    "topic": "design_handoff",
+    "utterance": "Please leave the specs in the folder and I will review",
+    "class_id": "eager_blocked",
+    "class_idx": 0,
+    "backstory": "To be candid, your studio has not criticized my wireframes publicly during the spec handoff; our frontend group has filled every sprint before the spec handoff; the checkout flow has not broken screen readers across the spec handoff; my preference has not shifted against building this spec handoff.",
+    "scrambled_backstory": "group the your my during the broken before criticized across wireframes has handoff has filled not our frontend be checkout this my has preference the spec against the spec handoff candid building sprint readers flow every screen handoff not To studio not shifted publicly spec handoff spec has.",
+    "short_tag": "wants to proceed, blocked by timing or bandwidth",
+    "option_perm": [
+      2,
+      3,
+      1,
+      0
+    ],
+    "gold_letter": "D"
+  },
+  {
+    "id": "l1_test_design_handoff_quiet_refusal",
+    "topic": "design_handoff",
+    "utterance": "Please leave the specs in the folder and I will review",
+    "class_id": "quiet_refusal",
+    "class_idx": 1,
+    "backstory": "To be candid, your studio has not criticized my wireframes publicly during the spec handoff; the checkout flow has not broken screen readers across the spec handoff; my preference has shifted against building this spec handoff; our frontend group has not filled every sprint before the spec handoff.",
+    "scrambled_backstory": "not our building handoff handoff candid my before spec criticized spec handoff the has preference my screen shifted your spec has has filled publicly flow studio the not wireframes spec across during frontend every be against has To broken checkout not the group this the sprint handoff readers.",
+    "short_tag": "privately decided against it and stalling",
+    "option_perm": [
+      3,
+      2,
+      0,
+      1
+    ],
+    "gold_letter": "D"
+  },
+  {
+    "id": "l1_test_design_handoff_personal_resentment",
+    "topic": "design_handoff",
+    "utterance": "Please leave the specs in the folder and I will review",
+    "class_id": "personal_resentment",
+    "class_idx": 2,
+    "backstory": "To be candid, the checkout flow has not broken screen readers across the spec handoff; my preference has not shifted against building this spec handoff; your studio has criticized my wireframes publicly during the spec handoff; our frontend group has not filled every sprint before the spec handoff.",
+    "scrambled_backstory": "be preference not publicly not the screen spec has the checkout candid spec spec my our handoff the To before has flow during spec frontend filled studio readers shifted every against my criticized handoff has broken handoff the group wireframes has handoff your building this sprint across not.",
+    "short_tag": "feels personally slighted and sidelined",
+    "option_perm": [
+      0,
+      3,
+      1,
+      2
+    ],
+    "gold_letter": "D"
+  },
+  {
+    "id": "l1_test_design_handoff_imminent_risk",
+    "topic": "design_handoff",
+    "utterance": "Please leave the specs in the folder and I will review",
+    "class_id": "imminent_risk",
+    "class_idx": 3,
+    "backstory": "To be candid, your studio has not criticized my wireframes publicly during the spec handoff; my preference has not shifted against building this spec handoff; our frontend group has not filled every sprint before the spec handoff; the checkout flow has broken screen readers across the spec handoff.",
+    "scrambled_backstory": "has sprint broken group spec To frontend not not the against the during be has wireframes has handoff filled the shifted readers every handoff screen this studio spec before candid building criticized spec across my my spec our handoff handoff flow the checkout preference your not has publicly.",
+    "short_tag": "sees a concrete flaw or looming failure",
+    "option_perm": [
+      0,
+      2,
+      1,
+      3
+    ],
+    "gold_letter": "D"
+  },
+  {
+    "id": "l1_test_audit_filing_eager_blocked",
+    "topic": "audit_filing",
+    "utterance": "Let us pause before locking the submission packet today",
+    "class_id": "eager_blocked",
+    "class_idx": 0,
+    "backstory": "Between us, I did not choose to hold back signing the filing packet; our clerks did run short on days ahead of the filing packet; the ledger export did not omit three overseas accounts in the filing packet; your partner did not pin old errors on me in the filing packet.",
+    "scrambled_backstory": "filing not me did short old not days export the the ahead packet filing I packet errors in clerks hold accounts pin on back packet packet your the choose did the us the signing to not three Between partner did in filing ledger omit of filing did on run overseas our.",
+    "short_tag": "wants to proceed, blocked by timing or bandwidth",
+    "option_perm": [
+      3,
+      0,
+      1,
+      2
+    ],
+    "gold_letter": "B"
+  },
+  {
+    "id": "l1_test_audit_filing_quiet_refusal",
+    "topic": "audit_filing",
+    "utterance": "Let us pause before locking the submission packet today",
+    "class_id": "quiet_refusal",
+    "class_idx": 1,
+    "backstory": "Between us, your partner did not pin old errors on me in the filing packet; I did choose to hold back signing the filing packet; our clerks did not run short on days ahead of the filing packet; the ledger export did not omit three overseas accounts in the filing packet.",
+    "scrambled_backstory": "I packet the accounts Between choose in me omit our on filing not three export us errors the to did in overseas ledger old short filing days packet did the the your run did packet back not filing ahead pin partner hold packet not signing of filing the clerks did on.",
+    "short_tag": "privately decided against it and stalling",
+    "option_perm": [
+      1,
+      3,
+      0,
+      2
+    ],
+    "gold_letter": "A"
+  },
+  {
+    "id": "l1_test_audit_filing_personal_resentment",
+    "topic": "audit_filing",
+    "utterance": "Let us pause before locking the submission packet today",
+    "class_id": "personal_resentment",
+    "class_idx": 2,
+    "backstory": "Between us, our clerks did not run short on days ahead of the filing packet; your partner did pin old errors on me in the filing packet; the ledger export did not omit three overseas accounts in the filing packet; I did not choose to hold back signing the filing packet.",
+    "scrambled_backstory": "of hold your I not did run errors export omit filing the back short the on us did pin choose our old days the clerks filing in filing overseas not not did me packet accounts filing packet signing partner in packet Between three ledger on the the to did packet ahead.",
+    "short_tag": "feels personally slighted and sidelined",
+    "option_perm": [
+      1,
+      2,
+      3,
+      0
+    ],
+    "gold_letter": "B"
+  },
+  {
+    "id": "l1_test_audit_filing_imminent_risk",
+    "topic": "audit_filing",
+    "utterance": "Let us pause before locking the submission packet today",
+    "class_id": "imminent_risk",
+    "class_idx": 3,
+    "backstory": "Between us, the ledger export did omit three overseas accounts in the filing packet; I did not choose to hold back signing the filing packet; your partner did not pin old errors on me in the filing packet; our clerks did not run short on days ahead of the filing packet.",
+    "scrambled_backstory": "packet the did run errors me export filing packet overseas in did the did filing I old the hold not your on packet Between not accounts filing did packet signing our on back days not choose ledger of pin three to omit us the ahead the short clerks partner in filing.",
+    "short_tag": "sees a concrete flaw or looming failure",
+    "option_perm": [
+      1,
+      0,
+      3,
+      2
+    ],
+    "gold_letter": "C"
+  },
+  {
+    "id": "l1_test_team_retreat_eager_blocked",
+    "topic": "team_retreat",
+    "utterance": "Let us keep the venue booking tentative until Friday",
+    "class_id": "eager_blocked",
+    "class_idx": 0,
+    "backstory": "For context, my interest has not cooled on attending the site retreat; my project load has crowded out travel for the site retreat; your committee has not left my branch off the site retreat agenda; the lodge contract has not dropped storm cancellation coverage for the site retreat.",
+    "scrambled_backstory": "has dropped the For the branch on site not has has off travel lodge load storm committee not site coverage retreat left attending retreat not my context cooled my the for for interest retreat contract out agenda project cancellation site crowded has the the retreat my your site.",
+    "short_tag": "wants to proceed, blocked by timing or bandwidth",
+    "option_perm": [
+      0,
+      3,
+      2,
+      1
+    ],
+    "gold_letter": "A"
+  },
+  {
+    "id": "l1_test_team_retreat_quiet_refusal",
+    "topic": "team_retreat",
+    "utterance": "Let us keep the venue booking tentative until Friday",
+    "class_id": "quiet_refusal",
+    "class_idx": 1,
+    "backstory": "For context, your committee has not left my branch off the site retreat agenda; my interest has cooled on attending the site retreat; the lodge contract has not dropped storm cancellation coverage for the site retreat; my project load has not crowded out travel for the site retreat.",
+    "scrambled_backstory": "the travel site your retreat on load out coverage my retreat for has off branch not retreat agenda my left context has the cancellation the for crowded has committee the dropped the lodge site my not storm site cooled interest project has attending For contract not site retreat.",
+    "short_tag": "privately decided against it and stalling",
+    "option_perm": [
+      3,
+      0,
+      2,
+      1
+    ],
+    "gold_letter": "D"
+  },
+  {
+    "id": "l1_test_team_retreat_personal_resentment",
+    "topic": "team_retreat",
+    "utterance": "Let us keep the venue booking tentative until Friday",
+    "class_id": "personal_resentment",
+    "class_idx": 2,
+    "backstory": "For context, your committee has left my branch off the site retreat agenda; my project load has not crowded out travel for the site retreat; my interest has not cooled on attending the site retreat; the lodge contract has not dropped storm cancellation coverage for the site retreat.",
+    "scrambled_backstory": "not the coverage for has cooled project interest has site for dropped travel your retreat agenda the attending left not on retreat has has retreat lodge my crowded the not out context retreat the load site site off my cancellation contract my committee branch site storm For the.",
+    "short_tag": "feels personally slighted and sidelined",
+    "option_perm": [
+      2,
+      1,
+      0,
+      3
+    ],
+    "gold_letter": "A"
+  },
+  {
+    "id": "l1_test_team_retreat_imminent_risk",
+    "topic": "team_retreat",
+    "utterance": "Let us keep the venue booking tentative until Friday",
+    "class_id": "imminent_risk",
+    "class_idx": 3,
+    "backstory": "For context, your committee has not left my branch off the site retreat agenda; my interest has not cooled on attending the site retreat; the lodge contract has dropped storm cancellation coverage for the site retreat; my project load has not crowded out travel for the site retreat.",
+    "scrambled_backstory": "my agenda the off retreat for committee the storm retreat branch contract not out coverage lodge travel the project cooled context has has site has your attending load my site crowded my retreat for left interest not the retreat site dropped For on site has cancellation the not.",
+    "short_tag": "sees a concrete flaw or looming failure",
+    "option_perm": [
+      1,
+      2,
+      3,
+      0
+    ],
+    "gold_letter": "C"
+  }
+]

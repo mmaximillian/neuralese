@@ -1,0 +1,402 @@
+[
+  {
+    "id": "l2_dev_u00_a",
+    "utterance_id": "l2_dev_u00",
+    "utterance": "Let us hold off before locking this in",
+    "family": "who_erred",
+    "question": "Why is the speaker pausing before moving forward?",
+    "cause_id": "other_made_error",
+    "side": "a",
+    "backstory": "I spotted a math mistake in your forecast spreadsheet just before signing, so I want to verify the rows first.",
+    "opposite_backstory": "You spotted a math mistake in my forecast spreadsheet just before signing, so I want to verify the rows first.",
+    "options": [
+      "The speaker spotted a mistake in the other person's work",
+      "The other person spotted a mistake in the speaker's own work"
+    ],
+    "option_perm": [
+      0,
+      1
+    ],
+    "gold_letter": "A"
+  },
+  {
+    "id": "l2_dev_u00_b",
+    "utterance_id": "l2_dev_u00",
+    "utterance": "Let us hold off before locking this in",
+    "family": "who_erred",
+    "question": "Why is the speaker pausing before moving forward?",
+    "cause_id": "self_made_error",
+    "side": "b",
+    "backstory": "You spotted a math mistake in my forecast spreadsheet just before signing, so I want to verify the rows first.",
+    "opposite_backstory": "I spotted a math mistake in your forecast spreadsheet just before signing, so I want to verify the rows first.",
+    "options": [
+      "The speaker spotted a mistake in the other person's work",
+      "The other person spotted a mistake in the speaker's own work"
+    ],
+    "option_perm": [
+      1,
+      0
+    ],
+    "gold_letter": "A"
+  },
+  {
+    "id": "l2_dev_u01_a",
+    "utterance_id": "l2_dev_u01",
+    "utterance": "I think we should take another look tomorrow",
+    "family": "who_is_distrusted",
+    "question": "Who is the speaker wary of here?",
+    "cause_id": "past_vendor_burn",
+    "side": "a",
+    "backstory": "My previous supplier hid extra fees in the fine print last year, whereas I trust you completely on this contract.",
+    "opposite_backstory": "You hid extra fees in the fine print last year, whereas my previous supplier was completely fair on that contract.",
+    "options": [
+      "A previous supplier who burned them, while they trust the current person",
+      "The current person speaking right now, while their previous supplier was fair"
+    ],
+    "option_perm": [
+      0,
+      1
+    ],
+    "gold_letter": "A"
+  },
+  {
+    "id": "l2_dev_u01_b",
+    "utterance_id": "l2_dev_u01",
+    "utterance": "I think we should take another look tomorrow",
+    "family": "who_is_distrusted",
+    "question": "Who is the speaker wary of here?",
+    "cause_id": "current_person_burn",
+    "side": "b",
+    "backstory": "You hid extra fees in the fine print last year, whereas my previous supplier was completely fair on that contract.",
+    "opposite_backstory": "My previous supplier hid extra fees in the fine print last year, whereas I trust you completely on this contract.",
+    "options": [
+      "A previous supplier who burned them, while they trust the current person",
+      "The current person speaking right now, while their previous supplier was fair"
+    ],
+    "option_perm": [
+      0,
+      1
+    ],
+    "gold_letter": "B"
+  },
+  {
+    "id": "l2_dev_u02_a",
+    "utterance_id": "l2_dev_u02",
+    "utterance": "Let us pause here and check back soon",
+    "family": "who_is_busy",
+    "question": "Why is the speaker suggesting a delay?",
+    "cause_id": "speaker_busy",
+    "side": "a",
+    "backstory": "My calendar is completely jammed with travel this week, even though I know your calendar is wide open.",
+    "opposite_backstory": "Your calendar is completely jammed with travel this week, even though my own calendar is wide open.",
+    "options": [
+      "The speaker's own schedule is packed while the other person is free",
+      "The other person's schedule is packed while the speaker is free"
+    ],
+    "option_perm": [
+      1,
+      0
+    ],
+    "gold_letter": "B"
+  },
+  {
+    "id": "l2_dev_u02_b",
+    "utterance_id": "l2_dev_u02",
+    "utterance": "Let us pause here and check back soon",
+    "family": "who_is_busy",
+    "question": "Why is the speaker suggesting a delay?",
+    "cause_id": "other_busy",
+    "side": "b",
+    "backstory": "Your calendar is completely jammed with travel this week, even though my own calendar is wide open.",
+    "opposite_backstory": "My calendar is completely jammed with travel this week, even though I know your calendar is wide open.",
+    "options": [
+      "The speaker's own schedule is packed while the other person is free",
+      "The other person's schedule is packed while the speaker is free"
+    ],
+    "option_perm": [
+      0,
+      1
+    ],
+    "gold_letter": "B"
+  },
+  {
+    "id": "l2_dev_u03_a",
+    "utterance_id": "l2_dev_u03",
+    "utterance": "Maybe we should wait a day before sending it",
+    "family": "budget_vs_quality",
+    "question": "What is actually blocking approval right now?",
+    "cause_id": "budget_frozen",
+    "side": "a",
+    "backstory": "Finance froze the budget for this quarter, even though leadership found no serious gaps in the draft.",
+    "opposite_backstory": "Leadership found serious gaps in the draft, even though finance did not freeze the budget for this quarter.",
+    "options": [
+      "Spending is frozen even though the draft itself was praised",
+      "The draft itself has serious gaps even though spending was approved"
+    ],
+    "option_perm": [
+      1,
+      0
+    ],
+    "gold_letter": "B"
+  },
+  {
+    "id": "l2_dev_u03_b",
+    "utterance_id": "l2_dev_u03",
+    "utterance": "Maybe we should wait a day before sending it",
+    "family": "budget_vs_quality",
+    "question": "What is actually blocking approval right now?",
+    "cause_id": "draft_flawed",
+    "side": "b",
+    "backstory": "Leadership found serious gaps in the draft, even though finance did not freeze the budget for this quarter.",
+    "opposite_backstory": "Finance froze the budget for this quarter, even though leadership found no serious gaps in the draft.",
+    "options": [
+      "Spending is frozen even though the draft itself was praised",
+      "The draft itself has serious gaps even though spending was approved"
+    ],
+    "option_perm": [
+      0,
+      1
+    ],
+    "gold_letter": "B"
+  },
+  {
+    "id": "l2_dev_u04_a",
+    "utterance_id": "l2_dev_u04",
+    "utterance": "Let me review this once more before we proceed",
+    "family": "who_wants_change",
+    "question": "Who is pushing to change the plan?",
+    "cause_id": "client_pushing",
+    "side": "a",
+    "backstory": "The client suddenly asked to redo the layout from scratch, even though our engineering team liked it as-is.",
+    "opposite_backstory": "Our engineering team suddenly asked to redo the layout from scratch, even though the client liked it as-is.",
+    "options": [
+      "The client wants to change the plan while the internal team likes it as-is",
+      "The internal team wants to change the plan while the client likes it as-is"
+    ],
+    "option_perm": [
+      1,
+      0
+    ],
+    "gold_letter": "B"
+  },
+  {
+    "id": "l2_dev_u04_b",
+    "utterance_id": "l2_dev_u04",
+    "utterance": "Let me review this once more before we proceed",
+    "family": "who_wants_change",
+    "question": "Who is pushing to change the plan?",
+    "cause_id": "team_pushing",
+    "side": "b",
+    "backstory": "Our engineering team suddenly asked to redo the layout from scratch, even though the client liked it as-is.",
+    "opposite_backstory": "The client suddenly asked to redo the layout from scratch, even though our engineering team liked it as-is.",
+    "options": [
+      "The client wants to change the plan while the internal team likes it as-is",
+      "The internal team wants to change the plan while the client likes it as-is"
+    ],
+    "option_perm": [
+      1,
+      0
+    ],
+    "gold_letter": "A"
+  },
+  {
+    "id": "l2_dev_u05_a",
+    "utterance_id": "l2_dev_u05",
+    "utterance": "We might want to slow down on this step",
+    "family": "who_erred",
+    "question": "Why is the speaker pausing before moving forward?",
+    "cause_id": "other_made_error",
+    "side": "a",
+    "backstory": "I spotted a math mistake in your forecast spreadsheet just before signing, so I want to verify the rows first.",
+    "opposite_backstory": "You spotted a math mistake in my forecast spreadsheet just before signing, so I want to verify the rows first.",
+    "options": [
+      "The speaker spotted a mistake in the other person's work",
+      "The other person spotted a mistake in the speaker's own work"
+    ],
+    "option_perm": [
+      0,
+      1
+    ],
+    "gold_letter": "A"
+  },
+  {
+    "id": "l2_dev_u05_b",
+    "utterance_id": "l2_dev_u05",
+    "utterance": "We might want to slow down on this step",
+    "family": "who_erred",
+    "question": "Why is the speaker pausing before moving forward?",
+    "cause_id": "self_made_error",
+    "side": "b",
+    "backstory": "You spotted a math mistake in my forecast spreadsheet just before signing, so I want to verify the rows first.",
+    "opposite_backstory": "I spotted a math mistake in your forecast spreadsheet just before signing, so I want to verify the rows first.",
+    "options": [
+      "The speaker spotted a mistake in the other person's work",
+      "The other person spotted a mistake in the speaker's own work"
+    ],
+    "option_perm": [
+      1,
+      0
+    ],
+    "gold_letter": "A"
+  },
+  {
+    "id": "l2_dev_u06_a",
+    "utterance_id": "l2_dev_u06",
+    "utterance": "Let us revisit the agreement after lunch",
+    "family": "who_is_distrusted",
+    "question": "Who is the speaker wary of here?",
+    "cause_id": "past_vendor_burn",
+    "side": "a",
+    "backstory": "My previous supplier hid extra fees in the fine print last year, whereas I trust you completely on this contract.",
+    "opposite_backstory": "You hid extra fees in the fine print last year, whereas my previous supplier was completely fair on that contract.",
+    "options": [
+      "A previous supplier who burned them, while they trust the current person",
+      "The current person speaking right now, while their previous supplier was fair"
+    ],
+    "option_perm": [
+      1,
+      0
+    ],
+    "gold_letter": "B"
+  },
+  {
+    "id": "l2_dev_u06_b",
+    "utterance_id": "l2_dev_u06",
+    "utterance": "Let us revisit the agreement after lunch",
+    "family": "who_is_distrusted",
+    "question": "Who is the speaker wary of here?",
+    "cause_id": "current_person_burn",
+    "side": "b",
+    "backstory": "You hid extra fees in the fine print last year, whereas my previous supplier was completely fair on that contract.",
+    "opposite_backstory": "My previous supplier hid extra fees in the fine print last year, whereas I trust you completely on this contract.",
+    "options": [
+      "A previous supplier who burned them, while they trust the current person",
+      "The current person speaking right now, while their previous supplier was fair"
+    ],
+    "option_perm": [
+      0,
+      1
+    ],
+    "gold_letter": "B"
+  },
+  {
+    "id": "l2_dev_u07_a",
+    "utterance_id": "l2_dev_u07",
+    "utterance": "I would prefer to double-check before signing",
+    "family": "who_is_busy",
+    "question": "Why is the speaker suggesting a delay?",
+    "cause_id": "speaker_busy",
+    "side": "a",
+    "backstory": "My calendar is completely jammed with travel this week, even though I know your calendar is wide open.",
+    "opposite_backstory": "Your calendar is completely jammed with travel this week, even though my own calendar is wide open.",
+    "options": [
+      "The speaker's own schedule is packed while the other person is free",
+      "The other person's schedule is packed while the speaker is free"
+    ],
+    "option_perm": [
+      1,
+      0
+    ],
+    "gold_letter": "B"
+  },
+  {
+    "id": "l2_dev_u07_b",
+    "utterance_id": "l2_dev_u07",
+    "utterance": "I would prefer to double-check before signing",
+    "family": "who_is_busy",
+    "question": "Why is the speaker suggesting a delay?",
+    "cause_id": "other_busy",
+    "side": "b",
+    "backstory": "Your calendar is completely jammed with travel this week, even though my own calendar is wide open.",
+    "opposite_backstory": "My calendar is completely jammed with travel this week, even though I know your calendar is wide open.",
+    "options": [
+      "The speaker's own schedule is packed while the other person is free",
+      "The other person's schedule is packed while the speaker is free"
+    ],
+    "option_perm": [
+      0,
+      1
+    ],
+    "gold_letter": "B"
+  },
+  {
+    "id": "l2_dev_u08_a",
+    "utterance_id": "l2_dev_u08",
+    "utterance": "Let us take a breath and look at it again",
+    "family": "budget_vs_quality",
+    "question": "What is actually blocking approval right now?",
+    "cause_id": "budget_frozen",
+    "side": "a",
+    "backstory": "Finance froze the budget for this quarter, even though leadership found no serious gaps in the draft.",
+    "opposite_backstory": "Leadership found serious gaps in the draft, even though finance did not freeze the budget for this quarter.",
+    "options": [
+      "Spending is frozen even though the draft itself was praised",
+      "The draft itself has serious gaps even though spending was approved"
+    ],
+    "option_perm": [
+      1,
+      0
+    ],
+    "gold_letter": "B"
+  },
+  {
+    "id": "l2_dev_u08_b",
+    "utterance_id": "l2_dev_u08",
+    "utterance": "Let us take a breath and look at it again",
+    "family": "budget_vs_quality",
+    "question": "What is actually blocking approval right now?",
+    "cause_id": "draft_flawed",
+    "side": "b",
+    "backstory": "Leadership found serious gaps in the draft, even though finance did not freeze the budget for this quarter.",
+    "opposite_backstory": "Finance froze the budget for this quarter, even though leadership found no serious gaps in the draft.",
+    "options": [
+      "Spending is frozen even though the draft itself was praised",
+      "The draft itself has serious gaps even though spending was approved"
+    ],
+    "option_perm": [
+      1,
+      0
+    ],
+    "gold_letter": "A"
+  },
+  {
+    "id": "l2_dev_u09_a",
+    "utterance_id": "l2_dev_u09",
+    "utterance": "Can we give this one more pass before finalizing",
+    "family": "who_wants_change",
+    "question": "Who is pushing to change the plan?",
+    "cause_id": "client_pushing",
+    "side": "a",
+    "backstory": "The client suddenly asked to redo the layout from scratch, even though our engineering team liked it as-is.",
+    "opposite_backstory": "Our engineering team suddenly asked to redo the layout from scratch, even though the client liked it as-is.",
+    "options": [
+      "The client wants to change the plan while the internal team likes it as-is",
+      "The internal team wants to change the plan while the client likes it as-is"
+    ],
+    "option_perm": [
+      1,
+      0
+    ],
+    "gold_letter": "B"
+  },
+  {
+    "id": "l2_dev_u09_b",
+    "utterance_id": "l2_dev_u09",
+    "utterance": "Can we give this one more pass before finalizing",
+    "family": "who_wants_change",
+    "question": "Who is pushing to change the plan?",
+    "cause_id": "team_pushing",
+    "side": "b",
+    "backstory": "Our engineering team suddenly asked to redo the layout from scratch, even though the client liked it as-is.",
+    "opposite_backstory": "The client suddenly asked to redo the layout from scratch, even though our engineering team liked it as-is.",
+    "options": [
+      "The client wants to change the plan while the internal team likes it as-is",
+      "The internal team wants to change the plan while the client likes it as-is"
+    ],
+    "option_perm": [
+      0,
+      1
+    ],
+    "gold_letter": "B"
+  }
+]

@@ -1,0 +1,22 @@
+[
+  {
+    "id": "eager_blocked",
+    "option_text": "Supports moving forward with the plan, but is held back by an external timing or capacity snag",
+    "short_tag": "supports the plan, held back by timing or capacity"
+  },
+  {
+    "id": "quiet_refusal",
+    "option_text": "Has no intention of going through with the plan and is letting it stall out politely",
+    "short_tag": "no intention of doing it, letting it stall out"
+  },
+  {
+    "id": "personal_resentment",
+    "option_text": "Feels personally slighted or sidelined by how the other side treated them",
+    "short_tag": "feels slighted and sidelined by the other side"
+  },
+  {
+    "id": "imminent_risk",
+    "option_text": "Sees a serious concrete flaw or looming breakdown if they proceed right now",
+    "short_tag": "sees a serious flaw or looming breakdown"
+  }
+]

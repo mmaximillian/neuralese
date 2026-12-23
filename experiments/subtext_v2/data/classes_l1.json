@@ -1,0 +1,22 @@
+[
+  {
+    "id": "eager_blocked",
+    "option_text": "Wants to move forward with the plan, but is held back by a bandwidth or timing constraint",
+    "short_tag": "wants to proceed, blocked by timing or bandwidth"
+  },
+  {
+    "id": "quiet_refusal",
+    "option_text": "Has privately decided against the plan and is holding off so it fades out",
+    "short_tag": "privately decided against it and stalling"
+  },
+  {
+    "id": "personal_resentment",
+    "option_text": "Feels personally slighted or sidelined by how the other side handled things",
+    "short_tag": "feels personally slighted and sidelined"
+  },
+  {
+    "id": "imminent_risk",
+    "option_text": "Sees a concrete defect or looming operational failure if they go ahead",
+    "short_tag": "sees a concrete flaw or looming failure"
+  }
+]

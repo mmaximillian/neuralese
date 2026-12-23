@@ -1,0 +1,82 @@
+{
+ "Nobel Prize year": [
+  "{subject} was awarded the Nobel Prize in the year",
+  "{subject} won the Nobel Prize in the year",
+  "The year {subject} received the Nobel Prize was"
+ ],
+ "atomic number": [
+  "The atomic number of {subject} is",
+  "{subject} has the atomic number",
+  "{subject} is the chemical element with atomic number"
+ ],
+ "author": [
+  "{subject} was written by",
+  "The author of {subject} is",
+  "{subject} is a work by the author"
+ ],
+ "birth year": [
+  "{subject} was born in the year",
+  "The birth year of {subject} is",
+  "In terms of birth year, {subject} was born in the year"
+ ],
+ "capital": [
+  "The capital of {subject} is",
+  "The capital city of {subject} is",
+  "{subject} has its capital in"
+ ],
+ "chemical symbol": [
+  "The chemical symbol of {subject} is",
+  "The chemical symbol for {subject} is",
+  "{subject} has the chemical symbol"
+ ],
+ "citizenship": [
+  "{subject} is a citizen of the country of",
+  "The country of citizenship of {subject} is",
+  "{subject} holds citizenship in the country of"
+ ],
+ "country": [
+  "{subject} is located in the country of",
+  "The country where {subject} is located is",
+  "{subject} can be found in the country of"
+ ],
+ "death year": [
+  "{subject} died in the year",
+  "The year of death of {subject} is",
+  "{subject} passed away in the year"
+ ],
+ "director": [
+  "{subject} was directed by",
+  "The director of {subject} is",
+  "{subject} is a film directed by"
+ ],
+ "father": [
+  "The father of {subject} was named",
+  "The name of the father of {subject} is",
+  "The father of {subject} was a man named"
+ ],
+ "founding year": [
+  "{subject} was founded in the year",
+  "The founding year of {subject} is",
+  "{subject} was established in the year"
+ ],
+ "mother": [
+  "The mother of {subject} was named",
+  "The name of the mother of {subject} is",
+  "The mother of {subject} was a woman named"
+ ],
+ "place of birth": [
+  "{subject} was born in the city of",
+  "The city where {subject} was born is",
+  "The birthplace of {subject} was the city of"
+ ],
+ "publication year": [
+  "{subject} was first published in the year",
+  "The publication year of {subject} is",
+  "{subject} first appeared in print in the year"
+ ],
+ "release year": [
+  "{subject} was released in the year",
+  "The release year of {subject} is",
+  "{subject} came out in the year"
+ ]
+}

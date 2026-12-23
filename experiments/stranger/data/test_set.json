@@ -1,0 +1,1726 @@
+{
+  "test_seed": 42,
+  "n_qa": 150,
+  "n_recon": 20,
+  "qa": [
+    {
+      "id": "qa_000",
+      "title": "Super_Bowl_50",
+      "passage": "The Panthers used the San Jose State practice facility and stayed at the San Jose Marriott. The Broncos practiced at Stanford University and stayed at the Santa Clara Marriott.",
+      "question": "In what city's Marriott did the Panthers stay?",
+      "answer": "San Jose",
+      "all_answers": [
+        "San Jose"
+      ]
+    },
+    {
+      "id": "qa_001",
+      "title": "Oxygen",
+      "passage": "Due to its electronegativity, oxygen forms chemical bonds with almost all other elements to give corresponding oxides. The surface of most metals, such as aluminium and titanium, are oxidized in the presence of air and become coated with a thin film of oxide that passivates the metal and slows further corrosion. Many oxides of the transition metals are non-stoichiometric compounds, with slightly less metal than the chemical formula would show. For example, the mineral FeO (w\u00fcstite) is written as Fe\n1 \u2212 xO, where x is usually around 0.05.",
+      "question": "What is usual form of oxygen bound compounds?",
+      "answer": "oxides",
+      "all_answers": [
+        "oxides"
+      ]
+    },
+    {
+      "id": "qa_002",
+      "title": "Chloroplast",
+      "passage": "Next, the two plastid-dividing rings, or PD rings form. The inner plastid-dividing ring is located in the inner side of the chloroplast's inner membrane, and is formed first. The outer plastid-dividing ring is found wrapped around the outer chloroplast membrane. It consists of filaments about 5 nanometers across, arranged in rows 6.4 nanometers apart, and shrinks to squeeze the chloroplast. This is when chloroplast constriction begins.\nIn a few species like Cyanidioschyzon merol\u00e6, chloroplasts have a third plastid-dividing ring located in the chloroplast's intermembrane space.",
+      "question": "How large are the outer PD ring's filaments?",
+      "answer": "about 5 nanometers across",
+      "all_answers": [
+        "about 5 nanometers across",
+        "5 nanometers across"
+      ]
+    },
+    {
+      "id": "qa_003",
+      "title": "Super_Bowl_50",
+      "passage": "CBS broadcast Super Bowl 50 in the U.S., and charged an average of $5 million for a 30-second commercial during the game. The Super Bowl 50 halftime show was headlined by the British rock group Coldplay with special guest performers Beyonc\u00e9 and Bruno Mars, who headlined the Super Bowl XLVII and Super Bowl XLVIII halftime shows, respectively. It was the third-most watched U.S. broadcast ever.",
+      "question": "What halftime performer previously headlined Super Bowl XLVIII?",
+      "answer": "Bruno Mars",
+      "all_answers": [
+        "Bruno Mars",
+        "Mars"
+      ]
+    },
+    {
+      "id": "qa_004",
+      "title": "United_Methodist_Church",
+      "passage": "The United Methodist Church (UMC) practices infant and adult baptism. Baptized Members are those who have been baptized as an infant or child, but who have not subsequently professed their own faith. These Baptized Members become Professing Members through confirmation and sometimes the profession of faith. Individuals who were not previously baptized are baptized as part of their profession of faith and thus become Professing Members in this manner. Individuals may also become a Professing Member through transfer from another Christian denomination.",
+      "question": "How to Baptized Members become Professing Members?",
+      "answer": "confirmation and sometimes the profession of faith",
+      "all_answers": [
+        "confirmation and sometimes the profession of faith",
+        "through confirmation and sometimes the profession of faith.",
+        "confirmation"
+      ]
+    },
+    {
+      "id": "qa_005",
+      "title": "Oxygen",
+      "passage": "The unusually high concentration of oxygen gas on Earth is the result of the oxygen cycle. This biogeochemical cycle describes the movement of oxygen within and between its three main reservoirs on Earth: the atmosphere, the biosphere, and the lithosphere. The main driving factor of the oxygen cycle is photosynthesis, which is responsible for modern Earth's atmosphere. Photosynthesis releases oxygen into the atmosphere, while respiration and decay remove it from the atmosphere. In the present equilibrium, production and consumption occur at the same rate of roughly 1/2000th of the entire atmospheric oxygen per year.",
+      "question": "In how many places is oxygen stored in its cycle?",
+      "answer": "three",
+      "all_answers": [
+        "three",
+        "three main reservoirs"
+      ]
+    },
+    {
+      "id": "qa_006",
+      "title": "Nikola_Tesla",
+      "passage": "On 30 July 1891, at the age of 35, Tesla became a naturalized citizen of the United States, and established his South Fifth Avenue laboratory, and later another at 46 E. Houston Street, in New York. He lit electric lamps wirelessly at both locations, demonstrating the potential of wireless power transmission. In the same year, he patented the Tesla coil.",
+      "question": "How old was Tesla when he became a citizen of the US?",
+      "answer": "35",
+      "all_answers": [
+        "35"
+      ]
+    },
+    {
+      "id": "qa_007",
+      "title": "Imperialism",
+      "passage": "Imperialism is defined as \"A policy of extending a country\u2019s power and influence through diplomacy or military force.\" Imperialism is particularly focused on the control that one group, often a state power, has on another group of people. This is often through various forms of \"othering\" (see other) based on racial, religious, or cultural stereotypes. There are \"formal\" or \"informal\" imperialisms. \"Formal imperialism\" is defined as \"physical control or full-fledged colonial rule\". \"Informal imperialism\" is less direct; however, it is still a powerful form of dominance.",
+      "question": "imperialism often divides countries by using which technique?",
+      "answer": "othering",
+      "all_answers": [
+        "othering"
+      ]
+    },
+    {
+      "id": "qa_008",
+      "title": "Martin_Luther",
+      "passage": "On the other hand, Luther also points out that the Ten Commandments \u2013 when considered not as God's condemning judgment but as an expression of his eternal will, that is, of the natural law \u2013 also positively teach how the Christian ought to live. This has traditionally been called the \"third use of the law.\" For Luther, also Christ's life, when understood as an example, is nothing more than an illustration of the Ten Commandments, which a Christian should follow in his or her vocations on a daily basis.",
+      "question": "What should a Christian follow in his life?",
+      "answer": "Ten Commandments",
+      "all_answers": [
+        "Ten Commandments",
+        "his or her vocations on a daily basis"
+      ]
+    },
+    {
+      "id": "qa_009",
+      "title": "Scottish_Parliament",
+      "passage": "Committees comprise a small number of MSPs, with membership reflecting the balance of parties across Parliament. There are different committees with their functions set out in different ways. Mandatory Committees are committees which are set down under the Scottish Parliament's standing orders, which govern their remits and proceedings. The current Mandatory Committees in the fourth Session of the Scottish Parliament are: Public Audit; Equal Opportunities; European and External Relations; Finance; Public Petitions; Standards, Procedures and Public Appointments; and Delegated Powers and Law Reform.",
+      "question": "What type of committee is set down under the SP's standing orders?",
+      "answer": "Mandatory",
+      "all_answers": [
+        "Mandatory",
+        "Mandatory Committees"
+      ]
+    },
+    {
+      "id": "qa_010",
+      "title": "Prime_number",
+      "passage": "There are infinitely many primes, as demonstrated by Euclid around 300 BC. There is no known simple formula that separates prime numbers from composite numbers. However, the distribution of primes, that is to say, the statistical behaviour of primes in the large, can be modelled. The first result in that direction is the prime number theorem, proven at the end of the 19th century, which says that the probability that a given, randomly chosen number n is prime is inversely proportional to its number of digits, or to the logarithm of n.",
+      "question": "When was the prime number theorem proven?",
+      "answer": "at the end of the 19th century",
+      "all_answers": [
+        "at the end of the 19th century",
+        "end of the 19th century"
+      ]
+    },
+    {
+      "id": "qa_011",
+      "title": "Computational_complexity_theory",
+      "passage": "Similarly, it is not known if L (the set of all problems that can be solved in logarithmic space) is strictly contained in P or equal to P. Again, there are many complexity classes between the two, such as NL and NC, and it is not known if they are distinct or equal classes.",
+      "question": "Though unkown, what are the most commonly ascribed attributes of L in relation to P",
+      "answer": "strictly contained in P or equal to P",
+      "all_answers": [
+        "strictly contained in P or equal to P",
+        "contained in P or equal to P."
+      ]
+    },
+    {
+      "id": "qa_012",
+      "title": "Geology",
+      "passage": "In the laboratory, biostratigraphers analyze rock samples from outcrop and drill cores for the fossils found in them. These fossils help scientists to date the core and to understand the depositional environment in which the rock units formed. Geochronologists precisely date rocks within the stratigraphic section in order to provide better absolute bounds on the timing and rates of deposition. Magnetic stratigraphers look for signs of magnetic reversals in igneous rock units within the drill cores. Other scientists perform stable isotope studies on the rocks to gain information about past climate.",
+      "question": "Why is it important to precisely date rocks within the stratigraphic section?",
+      "answer": "provide better absolute bounds on the timing and rates of deposition",
+      "all_answers": [
+        "provide better absolute bounds on the timing and rates of deposition",
+        "gain information about past climate"
+      ]
+    },
+    {
+      "id": "qa_013",
+      "title": "American_Broadcasting_Company",
+      "passage": "The American Broadcasting Company (ABC) (stylized in its logo as abc since 1957) is an American commercial broadcast television network that is owned by the Disney\u2013ABC Television Group, a subsidiary of Disney Media Networks division of The Walt Disney Company. The network is part of the Big Three television networks. The network is headquartered on Columbus Avenue and West 66th Street in Manhattan, with additional major offices and production facilities in New York City, Los Angeles and Burbank, California.",
+      "question": "What company owns the American Broadcasting Company?",
+      "answer": "The Walt Disney Company",
+      "all_answers": [
+        "The Walt Disney Company",
+        "Disney\u2013ABC Television Group"
+      ]
+    },
+    {
+      "id": "qa_014",
+      "title": "Victoria_and_Albert_Museum",
+      "passage": "Writers whose papers are in the library are as diverse as Charles Dickens and Beatrix Potter. Illuminated manuscripts in the library dating from the 12th to 16th centuries include: the Eadwine Psalter[citation needed], Canterbury; Pocket Book of Hours, Reims; Missal from the Royal Abbey of Saint Denis, Paris; the Simon Marmion Book of Hours, Bruges; 1524 Charter illuminated by Lucas Horenbout, London; the Armagnac manuscript of the trial and rehabilitation of Joan of Arc, Rouen. also the Victorian period is represented by William Morris.",
+      "question": "The V&A library's collection of illuminated manuscripts are dated to which centuries?",
+      "answer": "from the 12th to 16th",
+      "all_answers": [
+        "from the 12th to 16th",
+        "12th to 16th"
+      ]
+    },
+    {
+      "id": "qa_015",
+      "title": "Normans",
+      "passage": "The descendants of Rollo's Vikings and their Frankish wives would replace the Norse religion and Old Norse language with Catholicism (Christianity) and the Gallo-Romance language of the local people, blending their maternal Frankish heritage with Old Norse traditions and customs to synthesize a unique \"Norman\" culture in the north of France. The Norman language was forged by the adoption of the indigenous langue d'o\u00efl branch of Romance by a Norse-speaking ruling class, and it developed into the regional language that survives today.",
+      "question": "What part of France were the Normans located?",
+      "answer": "north",
+      "all_answers": [
+        "north",
+        "the north"
+      ]
+    },
+    {
+      "id": "qa_016",
+      "title": "Warsaw",
+      "passage": "One of the most famous people born in Warsaw was Maria Sk\u0142odowska-Curie, who achieved international recognition for her research on radioactivity and was the first female recipient of the Nobel Prize. Famous musicians include W\u0142adys\u0142aw Szpilman and Fr\u00e9d\u00e9ric Chopin. Though Chopin was born in the village of \u017belazowa Wola, about 60 km (37 mi) from Warsaw, he moved to the city with his family when he was seven months old. Casimir Pulaski, a Polish general and hero of the American Revolutionary War, was born here in 1745.",
+      "question": "Who was Fr\u00e9d\u00e9ric Chopin?",
+      "answer": "Famous musicians",
+      "all_answers": [
+        "Famous musicians",
+        "musicians"
+      ]
+    },
+    {
+      "id": "qa_017",
+      "title": "Black_Death",
+      "passage": "It is recognised that an epidemiological account of the plague is as important as an identification of symptoms, but researchers are hampered by the lack of reliable statistics from this period. Most work has been done on the spread of the plague in England, and even estimates of overall population at the start vary by over 100% as no census was undertaken between the time of publication of the Domesday Book and the year 1377. Estimates of plague victims are usually extrapolated from figures from the clergy.",
+      "question": "Why are researchers struggling to identify the history of the plague?",
+      "answer": "the lack of reliable statistics from this period",
+      "all_answers": [
+        "the lack of reliable statistics from this period",
+        "the lack of reliable statistics",
+        "lack of reliable statistics"
+      ]
+    },
+    {
+      "id": "qa_018",
+      "title": "Nikola_Tesla",
+      "passage": "In 1935, in an annual birthday celebration interview, Tesla announced a method of transmitting mechanical energy with minimal loss over any terrestrial distance, a related new means of communication, and a method of accurately determining the location of underground mineral deposits.",
+      "question": "When did Tesla make these claims?",
+      "answer": "1935",
+      "all_answers": [
+        "1935",
+        "In 1935"
+      ]
+    },
+    {
+      "id": "qa_019",
+      "title": "Victoria_(Australia)",
+      "passage": "The Victorian Alps in the northeast are the coldest part of Victoria. The Alps are part of the Great Dividing Range mountain system extending east-west through the centre of Victoria. Average temperatures are less than 9 \u00b0C (48 \u00b0F) in winter and below 0 \u00b0C (32 \u00b0F) in the highest parts of the ranges. The state's lowest minimum temperature of \u221211.7 \u00b0C (10.9 \u00b0F) was recorded at Omeo on 13 June 1965, and again at Falls Creek on 3 July 1970. Temperature extremes for the state are listed in the table below:",
+      "question": "Of what mountain system are the Victorian Alps a part?",
+      "answer": "Great Dividing Range",
+      "all_answers": [
+        "Great Dividing Range",
+        "the Great Dividing Range"
+      ]
+    },
+    {
+      "id": "qa_020",
+      "title": "Economic_inequality",
+      "passage": "Studies on income inequality and growth have sometimes found evidence confirming the Kuznets curve hypothesis, which states that with economic development, inequality first increases, then decreases. Economist Thomas Piketty challenges this notion, claiming that from 1914 to 1945 wars and \"violent economic and political shocks\" reduced inequality. Moreover, Piketty argues that the \"magical\" Kuznets curve hypothesis, with its emphasis on the balancing of economic growth in the long run, cannot account for the significant increase in economic inequality throughout the developed world since the 1970s.",
+      "question": "What have studies on income inequality sometimes found evidence confirming?",
+      "answer": "Kuznets curve hypothesis",
+      "all_answers": [
+        "Kuznets curve hypothesis"
+      ]
+    },
+    {
+      "id": "qa_021",
+      "title": "Construction",
+      "passage": "Several project structures can assist the owner in this integration, including design-build, partnering and construction management. In general, each of these project structures allows the owner to integrate the services of architects, interior designers, engineers and constructors throughout design and construction. In response, many companies are growing beyond traditional offerings of design or construction services alone and are placing more emphasis on establishing relationships with other necessary participants through the design-build process.",
+      "question": "Many construction companies are now placing more emphasis on what?",
+      "answer": "establishing relationships with other necessary participants through the design-build process",
+      "all_answers": [
+        "establishing relationships with other necessary participants through the design-build process",
+        "establishing relationships with other necessary participants"
+      ]
+    },
+    {
+      "id": "qa_022",
+      "title": "Amazon_rainforest",
+      "passage": "During the mid-Eocene, it is believed that the drainage basin of the Amazon was split along the middle of the continent by the Purus Arch. Water on the eastern side flowed toward the Atlantic, while to the west water flowed toward the Pacific across the Amazonas Basin. As the Andes Mountains rose, however, a large basin was created that enclosed a lake; now known as the Solim\u00f5es Basin. Within the last 5\u201310 million years, this accumulating water broke through the Purus Arch, joining the easterly flow toward the Atlantic.",
+      "question": "Where did water on the eastern side of the amazon basin travel after the split?",
+      "answer": "the Atlantic",
+      "all_answers": [
+        "the Atlantic",
+        "Atlantic"
+      ]
+    },
+    {
+      "id": "qa_023",
+      "title": "Geology",
+      "passage": "Sir Charles Lyell first published his famous book, Principles of Geology, in 1830. This book, which influenced the thought of Charles Darwin, successfully promoted the doctrine of uniformitarianism. This theory states that slow geological processes have occurred throughout the Earth's history and are still occurring today. In contrast, catastrophism is the theory that Earth's features formed in single, catastrophic events and remained unchanged thereafter. Though Hutton believed in uniformitarianism, the idea was not widely accepted at the time.",
+      "question": "Which famous evolutionist was influenced by the book Principles of Geology?",
+      "answer": "Charles Darwin",
+      "all_answers": [
+        "Charles Darwin"
+      ]
+    },
+    {
+      "id": "qa_024",
+      "title": "Victoria_and_Albert_Museum",
+      "passage": "Before the return of the collections after the war, the Britain Can Make It exhibition was held between September and November 1946, attracting nearly a million and a half visitors. This was organised by the Council of Industrial Design established by the British government in 1944 \"to promote by all practicable means the improvement of design in the products of British industry\". The success of this exhibition led to the planning of the Festival of Britain (1951). By 1948 most of the collections had been returned to the museum.",
+      "question": "The success of the Britain Can Make It exhibition led to the planning of what exhibition in 1951?",
+      "answer": "Festival of Britain",
+      "all_answers": [
+        "Festival of Britain",
+        "the Festival of Britain"
+      ]
+    },
+    {
+      "id": "qa_025",
+      "title": "Southern_California",
+      "passage": "From 2005 to 2014, there were two Major League Soccer teams in Los Angeles \u2014 the LA Galaxy and Chivas USA \u2014 that both played at the StubHub Center and were local rivals. However, Chivas were suspended following the 2014 MLS season, with a second MLS team scheduled to return in 2018.",
+      "question": "When is the suspended team scheduled to return?",
+      "answer": "2018",
+      "all_answers": [
+        "2018",
+        "in 2018"
+      ]
+    },
+    {
+      "id": "qa_026",
+      "title": "1973_oil_crisis",
+      "passage": "Compact trucks were introduced, such as the Toyota Hilux and the Datsun Truck, followed by the Mazda Truck (sold as the Ford Courier), and the Isuzu-built Chevrolet LUV. Mitsubishi rebranded its Forte as the Dodge D-50 a few years after the oil crisis. Mazda, Mitsubishi and Isuzu had joint partnerships with Ford, Chrysler, and GM, respectively. Later the American makers introduced their domestic replacements (Ford Ranger, Dodge Dakota and the Chevrolet S10/GMC S-15), ending their captive import policy.",
+      "question": "Name a type of Toyota compact trucks?",
+      "answer": "Toyota Hilux",
+      "all_answers": [
+        "Toyota Hilux",
+        "Hilux"
+      ]
+    },
+    {
+      "id": "qa_027",
+      "title": "Martin_Luther",
+      "passage": "On 19 October 1512, he was awarded his Doctor of Theology and, on 21 October 1512, was received into the senate of the theological faculty of the University of Wittenberg, having been called to the position of Doctor in Bible. He spent the rest of his career in this position at the University of Wittenberg.",
+      "question": "Where did Luther spend his career?",
+      "answer": "University of Wittenberg",
+      "all_answers": [
+        "University of Wittenberg",
+        "University of Wittenberg."
+      ]
+    },
+    {
+      "id": "qa_028",
+      "title": "Martin_Luther",
+      "passage": "On 13 June 1525, the couple was engaged with Johannes Bugenhagen, Justus Jonas, Johannes Apel, Philipp Melanchthon and Lucas Cranach the Elder and his wife as witnesses. On the evening of the same day, the couple was married by Bugenhagen. The ceremonial walk to the church and the wedding banquet were left out, and were made up two weeks later on 27 June.",
+      "question": "Besides the walk to the church, what else was left out of the day's celebration?",
+      "answer": "wedding banquet",
+      "all_answers": [
+        "wedding banquet",
+        "banquet"
+      ]
+    },
+    {
+      "id": "qa_029",
+      "title": "Imperialism",
+      "passage": "Along with advancements in communication, Europe also continued to advance in military technology. European chemists made deadly explosives that could be used in combat, and with innovations in machinery they were able to manufacture improved firearms. By the 1880s, the machine gun had become an effective battlefield weapon. This technology gave European armies an advantage over their opponents, as armies in less-developed countries were still fighting with arrows, swords, and leather shields (e.g. the Zulus in Southern Africa during the Anglo-Zulu War of 1879).",
+      "question": "What weapons were the Zulus using during the Anglo-Zulu War of 1879?",
+      "answer": "arrows, swords, and leather shields",
+      "all_answers": [
+        "arrows, swords, and leather shields"
+      ]
+    },
+    {
+      "id": "qa_030",
+      "title": "Immune_system",
+      "passage": "Chemical barriers also protect against infection. The skin and respiratory tract secrete antimicrobial peptides such as the \u03b2-defensins. Enzymes such as lysozyme and phospholipase A2 in saliva, tears, and breast milk are also antibacterials. Vaginal secretions serve as a chemical barrier following menarche, when they become slightly acidic, while semen contains defensins and zinc to kill pathogens. In the stomach, gastric acid and proteases serve as powerful chemical defenses against ingested pathogens.",
+      "question": "Semen contains what in order to kill pathogens?",
+      "answer": "defensins and zinc",
+      "all_answers": [
+        "defensins and zinc",
+        "defensins"
+      ]
+    },
+    {
+      "id": "qa_031",
+      "title": "Civil_disobedience",
+      "passage": "In cases where the criminalized behavior is pure speech, civil disobedience can consist simply of engaging in the forbidden speech. An example would be WBAI's broadcasting the track \"Filthy Words\" from a George Carlin comedy album, which eventually led to the 1978 Supreme Court case of FCC v. Pacifica Foundation. Threatening government officials is another classic way of expressing defiance toward the government and unwillingness to stand for its policies. For example, Joseph Haas was arrested for allegedly sending an email to the Lebanon, New Hampshire city councilors stating, \"Wise up or die.\"",
+      "question": "How can you protest against the government in an individual way?",
+      "answer": "Threatening government officials",
+      "all_answers": [
+        "Threatening government officials",
+        "forbidden speech",
+        "engaging in the forbidden speech",
+        "speech"
+      ]
+    },
+    {
+      "id": "qa_032",
+      "title": "Teacher",
+      "passage": "Co-teaching has also become a new trend amongst educational institutions. Co-teaching is defined as two or more teachers working harmoniously to fulfill the needs of every student in the classroom. Co-teaching focuses the student on learning by providing a social networking support that allows them to reach their full cognitive potential. Co-teachers work in sync with one another to create a climate of learning.",
+      "question": "What type of support does co-teaching provide?",
+      "answer": "social networking support",
+      "all_answers": [
+        "social networking support",
+        "social networking"
+      ]
+    },
+    {
+      "id": "qa_033",
+      "title": "Immune_system",
+      "passage": "Leukocytes (white blood cells) act like independent, single-celled organisms and are the second arm of the innate immune system. The innate leukocytes include the phagocytes (macrophages, neutrophils, and dendritic cells), mast cells, eosinophils, basophils, and natural killer cells. These cells identify and eliminate pathogens, either by attacking larger pathogens through contact or by engulfing and then killing microorganisms. Innate cells are also important mediators in the activation of the adaptive immune system.",
+      "question": "Innate cells can act as mediators in the activation of what branch of the immune system?",
+      "answer": "adaptive immune system",
+      "all_answers": [
+        "adaptive immune system",
+        "adaptive",
+        "adaptive immune system."
+      ]
+    },
+    {
+      "id": "qa_034",
+      "title": "Southern_California",
+      "passage": "Six of the seven lines of the commuter rail system, Metrolink, run out of Downtown Los Angeles, connecting Los Angeles, Ventura, San Bernardino, Riverside, Orange, and San Diego counties with the other line connecting San Bernardino, Riverside, and Orange counties directly.",
+      "question": "How many lines run out of Downtown Los Angeles?",
+      "answer": "Six",
+      "all_answers": [
+        "Six"
+      ]
+    },
+    {
+      "id": "qa_035",
+      "title": "Super_Bowl_50",
+      "passage": "20th Century Fox, Lionsgate, Paramount Pictures, Universal Studios and Walt Disney Studios paid for movie trailers to be aired during the Super Bowl. Fox paid for Deadpool, X-Men: Apocalypse, Independence Day: Resurgence and Eddie the Eagle, Lionsgate paid for Gods of Egypt, Paramount paid for Teenage Mutant Ninja Turtles: Out of the Shadows and 10 Cloverfield Lane, Universal paid for The Secret Life of Pets and the debut trailer for Jason Bourne and Disney paid for Captain America: Civil War, The Jungle Book and Alice Through the Looking Glass.[citation needed]",
+      "question": "What Universal trailer debuted during the Super Bowl?",
+      "answer": "Jason Bourne",
+      "all_answers": [
+        "Jason Bourne"
+      ]
+    },
+    {
+      "id": "qa_036",
+      "title": "Apollo_program",
+      "passage": "Apollo ran from 1961 to 1972, and was supported by the two-man Gemini program which ran concurrently with it from 1962 to 1966. Gemini missions developed some of the space travel techniques that were necessary for the success of the Apollo missions. Apollo used Saturn family rockets as launch vehicles. Apollo/Saturn vehicles were also used for an Apollo Applications Program, which consisted of Skylab, a space station that supported three manned missions in 1973\u201374, and the Apollo\u2013Soyuz Test Project, a joint Earth orbit mission with the Soviet Union in 1975.",
+      "question": "Who did the U.S. collaborate with on an Earth orbit mission in 1975?",
+      "answer": "Soviet Union",
+      "all_answers": [
+        "Soviet Union",
+        "Apollo Applications Program"
+      ]
+    },
+    {
+      "id": "qa_037",
+      "title": "Force",
+      "passage": "A simple case of dynamic equilibrium occurs in constant velocity motion across a surface with kinetic friction. In such a situation, a force is applied in the direction of motion while the kinetic friction force exactly opposes the applied force. This results in zero net force, but since the object started with a non-zero velocity, it continues to move with a non-zero velocity. Aristotle misinterpreted this motion as being caused by the applied force. However, when kinetic friction is taken into consideration it is clear that there is no net force causing constant velocity motion.",
+      "question": "What occurs when traveling across a surface at a constant velocity with regard to friction?",
+      "answer": "dynamic equilibrium",
+      "all_answers": [
+        "dynamic equilibrium"
+      ]
+    },
+    {
+      "id": "qa_038",
+      "title": "Intergovernmental_Panel_on_Climate_Change",
+      "passage": "On 1 February 2007, the eve of the publication of IPCC's major report on climate, a study was published suggesting that temperatures and sea levels have been rising at or above the maximum rates proposed during the last IPCC report in 2001. The study compared IPCC 2001 projections on temperature and sea level change with observations. Over the six years studied, the actual temperature rise was near the top end of the range given by IPCC's 2001 projection, and the actual sea level rise was above the top of the range of the IPCC projection.",
+      "question": "When was a study published confirming the 2001 IPCC projections?",
+      "answer": "1 February 2007",
+      "all_answers": [
+        "1 February 2007"
+      ]
+    },
+    {
+      "id": "qa_039",
+      "title": "Martin_Luther",
+      "passage": "The enforcement of the ban on the 95 Theses fell to the secular authorities. On 18 April 1521, Luther appeared as ordered before the Diet of Worms. This was a general assembly of the estates of the Holy Roman Empire that took place in Worms, a town on the Rhine. It was conducted from 28 January to 25 May 1521, with Emperor Charles V presiding. Prince Frederick III, Elector of Saxony, obtained a safe conduct for Luther to and from the meeting.",
+      "question": "Of what was the Diet of Worms an assembly?",
+      "answer": "estates of the Holy Roman Empire",
+      "all_answers": [
+        "estates of the Holy Roman Empire",
+        "general assembly of the estates of the Holy Roman Empire"
+      ]
+    },
+    {
+      "id": "qa_040",
+      "title": "United_Methodist_Church",
+      "passage": "The United Methodist Church (UMC) is a mainline Protestant Methodist denomination. In the 19th century its main predecessor was a leader in Evangelicalism. Founded in 1968 by the union of the Methodist Church (USA) and the Evangelical United Brethren Church, the UMC traces its roots back to the revival movement of John and Charles Wesley in England as well as the Great Awakening in the United States. As such, the church's theological orientation is decidedly Wesleyan. It embraces both liturgical and evangelical elements.",
+      "question": "What is the church's theological orientation?",
+      "answer": "Wesleyan",
+      "all_answers": [
+        "Wesleyan",
+        "orientation is decidedly Wesleyan"
+      ]
+    },
+    {
+      "id": "qa_041",
+      "title": "Steam_engine",
+      "passage": "Steam engines can be said to have been the moving force behind the Industrial Revolution and saw widespread commercial use driving machinery in factories, mills and mines; powering pumping stations; and propelling transport appliances such as railway locomotives, ships, steamboats and road vehicles. Their use in agriculture led to an increase in the land available for cultivation. There have at one time or another been steam-powered farm tractors, motorcycles (without much success) and even automobiles as the Stanley Steamer.",
+      "question": "What is an example of a steam-powered automobile?",
+      "answer": "Stanley Steamer",
+      "all_answers": [
+        "Stanley Steamer"
+      ]
+    },
+    {
+      "id": "qa_042",
+      "title": "Warsaw",
+      "passage": "Legislative power in Warsaw is vested in a unicameral Warsaw City Council (Rada Miasta), which comprises 60 members. Council members are elected directly every four years. Like most legislative bodies, the City Council divides itself into committees which have the oversight of various functions of the city government. Bills passed by a simple majority are sent to the mayor (the President of Warsaw), who may sign them into law. If the mayor vetoes a bill, the Council has 30 days to override the veto by a two-thirds majority vote.",
+      "question": "How many members are on the Warsaw City Counil?",
+      "answer": "60",
+      "all_answers": [
+        "60"
+      ]
+    },
+    {
+      "id": "qa_043",
+      "title": "Force",
+      "passage": "The strong force only acts directly upon elementary particles. However, a residual of the force is observed between hadrons (the best known example being the force that acts between nucleons in atomic nuclei) as the nuclear force. Here the strong force acts indirectly, transmitted as gluons, which form part of the virtual pi and rho mesons, which classically transmit the nuclear force (see this topic for more). The failure of many searches for free quarks has shown that the elementary particles affected are not directly observable. This phenomenon is called color confinement.",
+      "question": "What is the term for the lack of obsevable free quarks?",
+      "answer": "color confinement",
+      "all_answers": [
+        "color confinement"
+      ]
+    },
+    {
+      "id": "qa_044",
+      "title": "Islamism",
+      "passage": "Islamist movements such as the Muslim Brotherhood, \"are well known for providing shelters, educational assistance, free or low cost medical clinics, housing assistance to students from out of town, student advisory groups, facilitation of inexpensive mass marriage ceremonies to avoid prohibitively costly dowry demands, legal assistance, sports facilities, and women's groups.\" All this compares very favourably against incompetent, inefficient, or neglectful governments whose commitment to social justice is limited to rhetoric.",
+      "question": "What are incompetent government's commitment to social justice limited to?",
+      "answer": "rhetoric",
+      "all_answers": [
+        "rhetoric"
+      ]
+    },
+    {
+      "id": "qa_045",
+      "title": "Martin_Luther",
+      "passage": "Luther's final journey, to Mansfeld, was taken because of his concern for his siblings' families continuing in their father Hans Luther's copper mining trade. Their livelihood was threatened by Count Albrecht of Mansfeld bringing the industry under his own control. The controversy that ensued involved all four Mansfeld counts: Albrecht, Philip, John George, and Gerhard. Luther journeyed to Mansfeld twice in late 1545 to participate in the negotiations for a settlement, and a third visit was needed in early 1546 for their completion.",
+      "question": "What was Luther involved in dealing with the minds in Mansfeld?",
+      "answer": "negotiations",
+      "all_answers": [
+        "negotiations",
+        "negotiations for a settlement",
+        "siblings' families continuing in their father Hans Luther's copper mining"
+      ]
+    },
+    {
+      "id": "qa_046",
+      "title": "Huguenot",
+      "passage": "Renewed religious warfare in the 1620s caused the political and military privileges of the Huguenots to be abolished following their defeat. They retained the religious provisions of the Edict of Nantes until the rule of Louis XIV, who progressively increased persecution of them until he issued the Edict of Fontainebleau (1685), which abolished all legal recognition of Protestantism in France, and forced the Huguenots to convert. While nearly three-quarters eventually were killed  or submitted, roughly 500,000 Huguenots had fled France by the early 18th century[citation needed].",
+      "question": "When was this edict declared?",
+      "answer": "1685",
+      "all_answers": [
+        "1685"
+      ]
+    },
+    {
+      "id": "qa_047",
+      "title": "1973_oil_crisis",
+      "passage": "The embargo had a negative influence on the US economy by causing immediate demands to address the threats to U.S. energy security. On an international level, the price increases changed competitive positions in many industries, such as automobiles. Macroeconomic problems consisted of both inflationary and deflationary impacts. The embargo left oil companies searching for new ways to increase oil supplies, even in rugged terrain such as the Arctic. Finding oil and developing new fields usually required five to ten years before significant production.",
+      "question": "How long does it take for new areas to have significant oil production?",
+      "answer": "five to ten years",
+      "all_answers": [
+        "five to ten years"
+      ]
+    },
+    {
+      "id": "qa_048",
+      "title": "Super_Bowl_50",
+      "passage": "In addition, there are $2 million worth of other ancillary events, including a week-long event at the Santa Clara Convention Center, a beer, wine and food festival at Bellomy Field at Santa Clara University, and a pep rally. A professional fundraiser will aid in finding business sponsors and individual donors, but still may need the city council to help fund the event. Additional funding will be provided by the city council, which has announced plans to set aside seed funding for the event.",
+      "question": "How long will the event at Santa Clara Convention Center last?",
+      "answer": "a week",
+      "all_answers": [
+        "a week",
+        "week"
+      ]
+    },
+    {
+      "id": "qa_049",
+      "title": "Computational_complexity_theory",
+      "passage": "If the input size is n, the time taken can be expressed as a function of n. Since the time taken on different inputs of the same size can be different, the worst-case time complexity T(n) is defined to be the maximum time taken over all inputs of size n. If T(n) is a polynomial in n, then the algorithm is said to be a polynomial time algorithm. Cobham's thesis says that a problem can be solved with a feasible amount of resources if it admits a polynomial time algorithm.",
+      "question": "What term corresponds to the maximum measurement of time across all functions of n?",
+      "answer": "worst-case time complexity",
+      "all_answers": [
+        "worst-case time complexity",
+        "the worst-case time complexity"
+      ]
+    },
+    {
+      "id": "qa_050",
+      "title": "Super_Bowl_50",
+      "passage": "QuickBooks sponsored a \"Small Business Big Game\" contest, in which Death Wish Coffee had a 30-second commercial aired free of charge courtesy of QuickBooks. Death Wish Coffee beat out nine other contenders from across the United States for the free advertisement.",
+      "question": "Which company had a commercial aired for free as a result of the Quickbooks contest?",
+      "answer": "Death Wish Coffee",
+      "all_answers": [
+        "Death Wish Coffee"
+      ]
+    },
+    {
+      "id": "qa_051",
+      "title": "Scottish_Parliament",
+      "passage": "Bills can be introduced to Parliament in a number of ways; the Scottish Government can introduce new laws or amendments to existing laws as a bill; a committee of the Parliament can present a bill in one of the areas under its remit; a member of the Scottish Parliament can introduce a bill as a private member; or a private bill can be submitted to Parliament by an outside proposer. Most draft laws are government bills introduced by ministers in the governing party. Bills pass through Parliament in a number of stages:",
+      "question": "Who may introduce new laws or amendments to laws already on the books as a bill?",
+      "answer": "the Scottish Government",
+      "all_answers": [
+        "the Scottish Government",
+        "Scottish Government"
+      ]
+    },
+    {
+      "id": "qa_052",
+      "title": "Immune_system",
+      "passage": "Overactive immune responses comprise the other end of immune dysfunction, particularly the autoimmune disorders. Here, the immune system fails to properly distinguish between self and non-self, and attacks part of the body. Under normal circumstances, many T cells and antibodies react with \"self\" peptides. One of the functions of specialized cells (located in the thymus and bone marrow) is to present young lymphocytes with self antigens produced throughout the body and to eliminate those cells that recognize self-antigens, preventing autoimmunity.",
+      "question": "Where are the specialized cells that eliminate cells that recognize self-antigens located?",
+      "answer": "thymus and bone marrow",
+      "all_answers": [
+        "thymus and bone marrow"
+      ]
+    },
+    {
+      "id": "qa_053",
+      "title": "Civil_disobedience",
+      "passage": "Civil disobedience is usually defined as pertaining to a citizen's relation to the state and its laws, as distinguished from a constitutional impasse in which two public agencies, especially two equally sovereign branches of government, conflict. For instance, if the head of government of a country were to refuse to enforce a decision of that country's highest court, it would not be civil disobedience, since the head of government would be acting in her or his capacity as public official rather than private citizen.",
+      "question": "If the head of government refuses to enforce a decision of the highest court what terminology could be used?",
+      "answer": "constitutional impasse",
+      "all_answers": [
+        "constitutional impasse",
+        "her or his capacity as public official",
+        "capacity as public official"
+      ]
+    },
+    {
+      "id": "qa_054",
+      "title": "Nikola_Tesla",
+      "passage": "Tesla noted the hazards of working with his circuit and single-node X-ray-producing devices. In his many notes on the early investigation of this phenomenon, he attributed the skin damage to various causes. He believed early on that damage to the skin was not caused by the Roentgen rays, but by the ozone generated in contact with the skin, and to a lesser extent, by nitrous acid. Tesla incorrectly believed that X-rays were longitudinal waves, such as those produced in waves in plasmas. These plasma waves can occur in force-free magnetic fields.",
+      "question": "Where are longitudinal waves found?",
+      "answer": "force-free magnetic fields",
+      "all_answers": [
+        "force-free magnetic fields",
+        "waves in plasmas",
+        "in force-free magnetic fields"
+      ]
+    },
+    {
+      "id": "qa_055",
+      "title": "Martin_Luther",
+      "passage": "In 1521 Luther dealt largely with prophecy, in which he broadened the foundations of the Reformation placing them on prophetic faith. His main interest was centered on the prophecy of the Little Horn in Daniel 8:9\u201312, 23\u201325. The antichrist of 2 Thessalonians 2 was identified as the power of the Papacy. So too was the Little Horn of Daniel 7, coming up among the divisions of Rome, explicitly applied.",
+      "question": "What did Luther identify the Papacy as?",
+      "answer": "antichrist",
+      "all_answers": [
+        "antichrist",
+        "antichrist of 2 Thessalonians 2",
+        "The antichrist of 2 Thessalonians 2"
+      ]
+    },
+    {
+      "id": "qa_056",
+      "title": "Packet_switching",
+      "passage": "DECnet is a suite of network protocols created by Digital Equipment Corporation, originally released in 1975 in order to connect two PDP-11 minicomputers. It evolved into one of the first peer-to-peer network architectures, thus transforming DEC into a networking powerhouse in the 1980s. Initially built with three layers, it later (1982) evolved into a seven-layer OSI-compliant networking protocol. The DECnet protocols were designed entirely by Digital Equipment Corporation. However, DECnet Phase II (and later) were open standards with published specifications, and several implementations were developed outside DEC, including one for Linux.",
+      "question": "DEC originally had 3 layers but evolved into how many layers",
+      "answer": "Initially built with three layers, it later (1982) evolved into a seven-layer OSI-compliant networking protocol",
+      "all_answers": [
+        "Initially built with three layers, it later (1982) evolved into a seven-layer OSI-compliant networking protocol",
+        "seven"
+      ]
+    },
+    {
+      "id": "qa_057",
+      "title": "Martin_Luther",
+      "passage": "The effect of Luther's intervention was immediate. After the sixth sermon, the Wittenberg jurist Jerome Schurf wrote to the elector: \"Oh, what joy has Dr. Martin's return spread among us! His words, through divine mercy, are bringing back every day misguided people into the way of the truth.\"",
+      "question": "Who wrote a resounding letter to the elector praising Luther?",
+      "answer": "Jerome Schurf",
+      "all_answers": [
+        "Jerome Schurf",
+        "Schurf"
+      ]
+    },
+    {
+      "id": "qa_058",
+      "title": "Black_Death",
+      "passage": "The results of the Haensch study have since been confirmed and amended. Based on genetic evidence derived from Black Death victims in the East Smithfield burial site in England, Schuenemann et al. concluded in 2011 \"that the Black Death in medieval Europe was caused by a variant of Y. pestis that may no longer exist.\" A study published in Nature in October 2011 sequenced the genome of Y. pestis from plague victims and indicated that the strain that caused the Black Death is ancestral to most modern strains of the disease.",
+      "question": "When was the study on sequenced Y genomes published?",
+      "answer": "October 2011",
+      "all_answers": [
+        "October 2011"
+      ]
+    },
+    {
+      "id": "qa_059",
+      "title": "Imperialism",
+      "passage": "The Royal Geographical Society of London and other geographical societies in Europe had great influence and were able to fund travelers who would come back with tales of their discoveries. These societies also served as a space for travellers to share these stories.Political geographers such as Friedrich Ratzel of Germany and Halford Mackinder of Britain also supported imperialism. Ratzel believed expansion was necessary for a state\u2019s survival while Mackinder supported Britain\u2019s imperial expansion; these two arguments dominated the discipline for decades.",
+      "question": "Where was Halford Mackinder born?",
+      "answer": "Britain",
+      "all_answers": [
+        "Britain"
+      ]
+    },
+    {
+      "id": "qa_060",
+      "title": "University_of_Chicago",
+      "passage": "In business, notable alumni include Microsoft CEO Satya Nadella, Oracle Corporation founder and the third richest man in America Larry Ellison, Goldman Sachs and MF Global CEO as well as former Governor of New Jersey Jon Corzine, McKinsey & Company founder and author of the first management accounting textbook James O. McKinsey, Arley D. Cathey, Bloomberg L.P. CEO Daniel Doctoroff, Credit Suisse CEO Brady Dougan, Morningstar, Inc. founder and CEO Joe Mansueto, Chicago Cubs owner and chairman Thomas S. Ricketts, and NBA commissioner Adam Silver.",
+      "question": "What Goldman Sachs CEO is also an alumni of the University of Chicago?",
+      "answer": "Jon Corzine",
+      "all_answers": [
+        "Jon Corzine"
+      ]
+    },
+    {
+      "id": "qa_061",
+      "title": "Southern_California",
+      "passage": "The San Bernardino-Riverside area maintains the business districts of Downtown San Bernardino, Hospitality Business/Financial Centre, University Town which are in San Bernardino and Downtown Riverside.",
+      "question": "Other than San Bernardino, what is the name of the other city that maintains the districts including University Town?",
+      "answer": "Riverside",
+      "all_answers": [
+        "Riverside",
+        "Downtown Riverside"
+      ]
+    },
+    {
+      "id": "qa_062",
+      "title": "Immune_system",
+      "passage": "Dendritic cells (DC) are phagocytes in tissues that are in contact with the external environment; therefore, they are located mainly in the skin, nose, lungs, stomach, and intestines. They are named for their resemblance to neuronal dendrites, as both have many spine-like projections, but dendritic cells are in no way connected to the nervous system. Dendritic cells serve as a link between the bodily tissues and the innate and adaptive immune systems, as they present antigens to T cells, one of the key cell types of the adaptive immune system.",
+      "question": "What are one of the key cell types of the adaptive immune system?",
+      "answer": "T cells",
+      "all_answers": [
+        "T cells"
+      ]
+    },
+    {
+      "id": "qa_063",
+      "title": "Economic_inequality",
+      "passage": "In recent years the characteristic that has strongly correlated with health in developed countries is income inequality. Creating an index of \"Health and Social Problems\" from nine factors, authors Richard Wilkinson and Kate Pickett found health and social problems \"more common in countries with bigger income inequalities\", and more common among states in the US with larger income inequalities. Other studies have confirmed this relationship. The UNICEF index of \"child well-being in rich countries\", studying 40 indicators in 22 countries, correlates with greater equality but not per capita income.",
+      "question": "What does child well-being in rich countries correlate most to?",
+      "answer": "greater equality",
+      "all_answers": [
+        "greater equality",
+        "greater equality but not per capita income"
+      ]
+    },
+    {
+      "id": "qa_064",
+      "title": "Martin_Luther",
+      "passage": "It was not until January 1518 that friends of Luther translated the 95 Theses from Latin into German and printed and widely copied them, making the controversy one of the first in history to be aided by the printing press. Within two weeks, copies of the theses had spread throughout Germany; within two months, they had spread throughout Europe.",
+      "question": "Who translated and printed Luther's 95 These?",
+      "answer": "friends of Luther",
+      "all_answers": [
+        "friends of Luther"
+      ]
+    },
+    {
+      "id": "qa_065",
+      "title": "Nikola_Tesla",
+      "passage": "Tesla also explained the principles of the rotating magnetic field in an induction motor by demonstrating how to make a copper egg stand on end using a device he constructed known as the Egg of Columbus.",
+      "question": "Who demonstrated the Egg of Columbus?",
+      "answer": "Tesla",
+      "all_answers": [
+        "Tesla"
+      ]
+    },
+    {
+      "id": "qa_066",
+      "title": "Martin_Luther",
+      "passage": "Luther sympathised with some of the peasants' grievances, as he showed in his response to the Twelve Articles in May 1525, but he reminded the aggrieved to obey the temporal authorities. During a tour of Thuringia, he became enraged at the widespread burning of convents, monasteries, bishops' palaces, and libraries. In Against the Murderous, Thieving Hordes of Peasants, written on his return to Wittenberg, he gave his interpretation of the Gospel teaching on wealth, condemned the violence as the devil's work, and called for the nobles to put down the rebels like mad dogs:",
+      "question": "What did Luther call the revolting peasants?",
+      "answer": "mad dogs",
+      "all_answers": [
+        "mad dogs",
+        "Murderous, Thieving Hordes"
+      ]
+    },
+    {
+      "id": "qa_067",
+      "title": "Nikola_Tesla",
+      "passage": "On 24 March 1879, Tesla was returned to Gospi\u0107 under police guard for not having a residence permit. On 17 April 1879, Milutin Tesla died at the age of 60 after contracting an unspecified illness (although some sources say that he died of a stroke). During that year, Tesla taught a large class of students in his old school, Higher Real Gymnasium, in Gospi\u0107.",
+      "question": "Milutin Tesla died at what age?",
+      "answer": "60",
+      "all_answers": [
+        "60"
+      ]
+    },
+    {
+      "id": "qa_068",
+      "title": "Nikola_Tesla",
+      "passage": "Tesla was 6 feet 2 inches (1.88 m) tall and weighed 142 pounds (64 kg), with almost no weight variance from 1888 to about 1926.:292 He was an elegant, stylish figure in New York City, meticulous in his grooming, clothing, and regimented in his daily activities.",
+      "question": "How tall was Tesla?",
+      "answer": "6 feet 2 inches",
+      "all_answers": [
+        "6 feet 2 inches",
+        "6 feet 2 inches (1.88 m)"
+      ]
+    },
+    {
+      "id": "qa_069",
+      "title": "Kenya",
+      "passage": "In December 2014, President Uhuru Kenyatta signed a Security Laws Amendment Bill, which supporters of the law suggested was necessary to guard against armed groups. Opposition politicians, human rights groups, and nine Western countries criticised the security bill, arguing that it infringed on democratic freedoms. The governments of the United States, Britain, Germany and France also collectively issued a press statement cautioning about the law's potential impact. Through the Jubillee Coalition, the Bill was later passed on 19 December in the National Assembly under acrimonious circumstances.",
+      "question": "Who warned of the potential impact?",
+      "answer": "of the United States, Britain, Germany and France",
+      "all_answers": [
+        "of the United States, Britain, Germany and France",
+        "governments",
+        "governments of the United States, Britain, Germany and France"
+      ]
+    },
+    {
+      "id": "qa_070",
+      "title": "Super_Bowl_50",
+      "passage": "In honor of the 50th Super Bowl, the pregame ceremony featured the on-field introduction of 39 of the 43 previous Super Bowl Most Valuable Players. Bart Starr (MVP of Super Bowls I and II) and Chuck Howley (MVP of Super Bowl V) appeared via video, while Peyton Manning (MVP of Super Bowl XLI and current Broncos quarterback) was shown in the locker room preparing for the game. No plans were announced regarding the recognition of Harvey Martin, co-MVP of Super Bowl XII, who died in 2001.",
+      "question": "What former MVP was shown in the locker room?",
+      "answer": "Peyton Manning",
+      "all_answers": [
+        "Peyton Manning",
+        "Manning"
+      ]
+    },
+    {
+      "id": "qa_071",
+      "title": "Huguenot",
+      "passage": "Approximately one million Protestants in modern France represent some 2% of its population. Most are concentrated in Alsace in northeast France and the C\u00e9vennes mountain region in the south, who still regard themselves as Huguenots to this day.[citation needed] A diaspora of French Australians still considers itself Huguenot, even after centuries of exile. Long integrated into Australian society, it is encouraged by the Huguenot Society of Australia to embrace and conserve its cultural heritage, aided by the Society's genealogical research services.",
+      "question": "What is the southern region where protestants are concentrated?",
+      "answer": "C\u00e9vennes",
+      "all_answers": [
+        "C\u00e9vennes",
+        "C\u00e9vennes mountain region"
+      ]
+    },
+    {
+      "id": "qa_072",
+      "title": "Nikola_Tesla",
+      "passage": "Nikola Tesla (Serbian Cyrillic: \u041d\u0438\u043a\u043e\u043b\u0430 \u0422\u0435\u0441\u043b\u0430; 10 July 1856 \u2013 7 January 1943) was a Serbian American inventor, electrical engineer, mechanical engineer, physicist, and futurist best known for his contributions to the design of the modern alternating current (AC) electricity supply system.",
+      "question": "In what year did Tesla die?",
+      "answer": "1943",
+      "all_answers": [
+        "1943"
+      ]
+    },
+    {
+      "id": "qa_073",
+      "title": "American_Broadcasting_Company",
+      "passage": "In 1970, the FCC voted to pass the Financial Interest and Syndication Rules, a set of regulations aimed at preventing the major networks from monopolizing the broadcast landscape by barring them from owning any of the prime time programming that they broadcast. In 1972, the new rules resulted in the company's decision to split ABC Films into two separate companies: the existing Worldvision Enterprises, which would produce and distribute programming for U.S. syndication, and ABC Circle Films as a production unit. Worldvision was sold to a consortium of ABC executives for nearly $10 million.",
+      "question": "What year did the Financial Interest and Syndication rules result in ABC's decision to split ABC Films into two companies?",
+      "answer": "1972",
+      "all_answers": [
+        "1972"
+      ]
+    },
+    {
+      "id": "qa_074",
+      "title": "Sky_(United_Kingdom)",
+      "passage": "BSkyB's direct-to-home satellite service became available in 10 million homes in 2010, Europe's first pay-TV platform in to achieve that milestone. Confirming it had reached its target, the broadcaster said its reach into 36% of households in the UK represented an audience of more than 25m people. The target was first announced in August 2004, since then an additional 2.4m customers had subscribed to BSkyB's direct-to-home service. Media commentators had debated whether the figure could be reached as the growth in subscriber numbers elsewhere in Europe flattened.",
+      "question": "What was happening to subscriber numbers in other areas of europe?",
+      "answer": "flattened",
+      "all_answers": [
+        "flattened"
+      ]
+    },
+    {
+      "id": "qa_075",
+      "title": "Packet_switching",
+      "passage": "Packet mode communication may be implemented with or without intermediate forwarding nodes (packet switches or routers). Packets are normally forwarded by intermediate network nodes asynchronously using first-in, first-out buffering, but may be forwarded according to some scheduling discipline for fair queuing, traffic shaping, or for differentiated or guaranteed quality of service, such as weighted fair queuing or leaky bucket. In case of a shared physical medium (such as radio or 10BASE5), the packets may be delivered according to a multiple access scheme.",
+      "question": "In cases with shared medium how is it delivered",
+      "answer": "the packets may be delivered according to a multiple access scheme",
+      "all_answers": [
+        "the packets may be delivered according to a multiple access scheme",
+        "according to a multiple access scheme",
+        "multiple access scheme"
+      ]
+    },
+    {
+      "id": "qa_076",
+      "title": "Warsaw",
+      "passage": "Nearby, in Ogr\u00f3d Saski (the Saxon Garden), the Summer Theatre was in operation from 1870 to 1939, and in the inter-war period, the theatre complex also included Momus, Warsaw's first literary cabaret, and Leon Schiller's musical theatre Melodram. The Wojciech Bogus\u0142awski Theatre (1922\u201326), was the best example of \"Polish monumental theatre\". From the mid-1930s, the Great Theatre building housed the Upati Institute of Dramatic Arts \u2013 the first state-run academy of dramatic art, with an acting department and a stage directing department.",
+      "question": "Where was the Summer Theatre located?",
+      "answer": "Saxon Garden",
+      "all_answers": [
+        "Saxon Garden",
+        "the Saxon Garden"
+      ]
+    },
+    {
+      "id": "qa_077",
+      "title": "Ctenophora",
+      "passage": "Ctenophores form an animal phylum that is more complex than sponges, about as complex as cnidarians (jellyfish, sea anemones, etc.), and less complex than bilaterians (which include almost all other animals). Unlike sponges, both ctenophores and cnidarians have: cells bound by inter-cell connections and carpet-like basement membranes; muscles; nervous systems; and some have sensory organs. Ctenophores are distinguished from all other animals by having colloblasts, which are sticky and adhere to prey, although a few ctenophore species lack them.",
+      "question": "Which two groups have cells bound by inter-cell connections and membranes, muscles, a nervous system and sensory organs?",
+      "answer": "ctenophores and cnidarians",
+      "all_answers": [
+        "ctenophores and cnidarians"
+      ]
+    },
+    {
+      "id": "qa_078",
+      "title": "Rhine",
+      "passage": "As northwest Europe slowly began to warm up from 22,000 years ago onward, frozen subsoil and expanded alpine glaciers began to thaw and fall-winter snow covers melted in spring. Much of the discharge was routed to the Rhine and its downstream extension. Rapid warming and changes of vegetation, to open forest, began about 13,000 BP. By 9000 BP, Europe was fully forested. With globally shrinking ice-cover, ocean water levels rose and the English Channel and North Sea re-inundated. Meltwater, adding to the ocean and land subsidence, drowned the former coasts of Europe transgressionally.",
+      "question": "When did Europe slowly begin to warm up from the last Ice Age?",
+      "answer": "22,000 years ago",
+      "all_answers": [
+        "22,000 years ago"
+      ]
+    },
+    {
+      "id": "qa_079",
+      "title": "Southern_California",
+      "passage": "Los Angeles (at 3.7 million people) and San Diego (at 1.3 million people), both in southern California, are the two largest cities in all of California (and two of the eight largest cities in the United States). In southern California there are also twelve cities with more than 200,000 residents and 34 cities over 100,000 in population. Many of southern California's most developed cities lie along or in close proximity to the coast, with the exception of San Bernardino and Riverside.",
+      "question": "What is the population of the second largest city in California?",
+      "answer": "1.3 million",
+      "all_answers": [
+        "1.3 million",
+        "San Diego"
+      ]
+    },
+    {
+      "id": "qa_080",
+      "title": "Normans",
+      "passage": "Bethencourt took the title of King of the Canary Islands, as vassal to Henry III of Castile. In 1418, Jean's nephew Maciot de Bethencourt sold the rights to the islands to Enrique P\u00e9rez de Guzm\u00e1n, 2nd Count de Niebla.",
+      "question": "Who bought the rights?",
+      "answer": "Enrique P\u00e9rez de Guzm\u00e1n",
+      "all_answers": [
+        "Enrique P\u00e9rez de Guzm\u00e1n"
+      ]
+    },
+    {
+      "id": "qa_081",
+      "title": "Nikola_Tesla",
+      "passage": "Tesla served as a vice president of the American Institute of Electrical Engineers, the forerunner (along with the Institute of Radio Engineers) of the modern-day IEEE, from 1892 to 1894.",
+      "question": "What organization did Tesla serve as vice president of?",
+      "answer": "American Institute of Electrical Engineers",
+      "all_answers": [
+        "American Institute of Electrical Engineers",
+        "the American Institute of Electrical Engineers"
+      ]
+    },
+    {
+      "id": "qa_082",
+      "title": "Southern_California",
+      "passage": "Southern California is home to Los Angeles International Airport, the second-busiest airport in the United States by passenger volume (see World's busiest airports by passenger traffic) and the third by international passenger volume (see Busiest airports in the United States by international passenger traffic); San Diego International Airport the busiest single runway airport in the world; Van Nuys Airport, the world's busiest general aviation airport; major commercial airports at Orange County, Bakersfield, Ontario, Burbank and Long Beach; and numerous smaller commercial and general aviation airports.",
+      "question": "What is the second busiest airport in the United States?",
+      "answer": "Los Angeles International Airport",
+      "all_answers": [
+        "Los Angeles International Airport"
+      ]
+    },
+    {
+      "id": "qa_083",
+      "title": "Islamism",
+      "passage": "Some elements of the Brotherhood, though perhaps against orders, did engage in violence against the government, and its founder Al-Banna was assassinated in 1949 in retaliation for the assassination of Egypt's premier Mahmud Fami Naqrashi three months earlier. The Brotherhood has suffered periodic repression in Egypt and has been banned several times, in 1948 and several years later following confrontations with Egyptian president Gamal Abdul Nasser, who jailed thousands of members for several years.",
+      "question": "Some elements of the Brotherhood directed what action against the government?",
+      "answer": "violence",
+      "all_answers": [
+        "violence"
+      ]
+    },
+    {
+      "id": "qa_084",
+      "title": "Intergovernmental_Panel_on_Climate_Change",
+      "passage": "This projection was not included in the final summary for policymakers. The IPCC has since acknowledged that the date is incorrect, while reaffirming that the conclusion in the final summary was robust. They expressed regret for \"the poor application of well-established IPCC procedures in this instance\". The date of 2035 has been correctly quoted by the IPCC from the WWF report, which has misquoted its own source, an ICSI report \"Variations of Snow and Ice in the past and at present on a Global and Regional Scale\".",
+      "question": "What was the source of the mistake?",
+      "answer": "the WWF report",
+      "all_answers": [
+        "the WWF report",
+        "the IPCC from the WWF report"
+      ]
+    },
+    {
+      "id": "qa_085",
+      "title": "Nikola_Tesla",
+      "passage": "Later in life, Tesla made claims concerning a \"teleforce\" weapon after studying the Van de Graaff generator. The press variably referred to it as a \"peace ray\" or death ray. Tesla described the weapon as capable of being used against ground-based infantry or for anti-aircraft purposes.",
+      "question": "What was he studying that gave him the teleforce weapon idea?",
+      "answer": "Van de Graaff generator",
+      "all_answers": [
+        "Van de Graaff generator",
+        "the Van de Graaff generator"
+      ]
+    },
+    {
+      "id": "qa_086",
+      "title": "Martin_Luther",
+      "passage": "Luther next set about reversing or modifying the new church practices. By working alongside the authorities to restore public order, he signalled his reinvention as a conservative force within the Reformation. After banishing the Zwickau prophets, he now faced a battle against not only the established Church but also the radical reformers who threatened the new order by fomenting social unrest and violence.",
+      "question": "What did the radical reformers cause in the new order?",
+      "answer": "unrest and violence.",
+      "all_answers": [
+        "unrest and violence.",
+        "social unrest and violence",
+        "social unrest"
+      ]
+    },
+    {
+      "id": "qa_087",
+      "title": "Computational_complexity_theory",
+      "passage": "Computational complexity theory is a branch of the theory of computation in theoretical computer science that focuses on classifying computational problems according to their inherent difficulty, and relating those classes to each other. A computational problem is understood to be a task that is in principle amenable to being solved by a computer, which is equivalent to stating that the problem may be solved by mechanical application of mathematical steps, such as an algorithm.",
+      "question": "By what main attribute are computational problems classified utilizing computational complexity theory?",
+      "answer": "inherent difficulty",
+      "all_answers": [
+        "inherent difficulty",
+        "their inherent difficulty"
+      ]
+    },
+    {
+      "id": "qa_088",
+      "title": "Victoria_and_Albert_Museum",
+      "passage": "Several French paintings entered the collection as part of the 260 paintings and miniatures (not all the works were French, for example Carlo Crivelli's Virgin and Child) that formed part of the Jones bequest of 1882 and as such are displayed in the galleries of continental art 1600\u20131800, including the portrait of Fran\u00e7ois, Duc d'Alen\u00e7on by Fran\u00e7ois Clouet, Gaspard Dughet and works by Fran\u00e7ois Boucher including his portrait of Madame de Pompadour dated 1758, Jean Fran\u00e7ois de Troy, Jean-Baptiste Pater and their contemporaries.",
+      "question": "What was one example of a non-French painting was included in the Jones bequest of 1882?",
+      "answer": "Carlo Crivelli's Virgin and Child",
+      "all_answers": [
+        "Carlo Crivelli's Virgin and Child",
+        "Carlo Crivelli's Virgin and Child)"
+      ]
+    },
+    {
+      "id": "qa_089",
+      "title": "Teacher",
+      "passage": "Whilst this is the consensus viewpoint amongst the majority of academics, some teachers and parents advocate a more assertive and confrontational style of discipline.[citation needed] Such individuals claim that many problems with modern schooling stem from the weakness in school discipline and if teachers exercised firm control over the classroom they would be able to teach more efficiently. This viewpoint is supported by the educational attainment of countries\u2014in East Asia for instance\u2014that combine strict discipline with high standards of education.[citation needed]",
+      "question": "What countries are used as an example of harsher discipline with successful education?",
+      "answer": "East Asia",
+      "all_answers": [
+        "East Asia",
+        "countries\u2014in East Asia"
+      ]
+    },
+    {
+      "id": "qa_090",
+      "title": "Intergovernmental_Panel_on_Climate_Change",
+      "passage": "Korean economist Hoesung Lee is the chair of the IPCC since October 8, 2015, following the election of the new IPCC Bureau. Before this election, the IPCC was led by his vice-Chair Ismail El Gizouli, who was designated acting Chair after the resignation of Rajendra K. Pachauri in February 2015. The previous chairs were Rajendra K. Pachauri, elected in May 2002; Robert Watson in 1997; and Bert Bolin in 1988. The chair is assisted by an elected bureau including vice-chairs, working group co-chairs, and a secretariat.",
+      "question": "Who is the vice-chair of the IPCC?",
+      "answer": "Ismail El Gizouli",
+      "all_answers": [
+        "Ismail El Gizouli"
+      ]
+    },
+    {
+      "id": "qa_091",
+      "title": "Nikola_Tesla",
+      "passage": "Many of Tesla's writings are freely available on the web, including the article \"The Problem of Increasing Human Energy,\" published in The Century Magazine in 1900, and the article \"Experiments With Alternate Currents Of High Potential And High Frequency,\" published in his book Inventions, Researches and Writings of Nikola Tesla.",
+      "question": "When was his article published in Century Magazine?",
+      "answer": "1900",
+      "all_answers": [
+        "1900"
+      ]
+    },
+    {
+      "id": "qa_092",
+      "title": "Teacher",
+      "passage": "In Tibetan Buddhism the teachers of Dharma in Tibet are most commonly called a Lama. A Lama who has through phowa and siddhi consciously determined to be reborn, often many times, in order to continue their Bodhisattva vow is called a Tulku.",
+      "question": "What has a Lama determined to do?",
+      "answer": "be reborn",
+      "all_answers": [
+        "be reborn",
+        "consciously determined to be reborn",
+        "to be reborn"
+      ]
+    },
+    {
+      "id": "qa_093",
+      "title": "Nikola_Tesla",
+      "passage": "Near the end of his life, Tesla walked to the park every day to feed the pigeons and even brought injured ones into his hotel room to nurse back to health. He said that he had been visited by a specific injured white pigeon daily. Tesla spent over $2,000, including building a device that comfortably supported her so her bones could heal, to fix her broken wing and leg. Tesla stated,",
+      "question": "Where did Tesla go to feed the pigeons daily?",
+      "answer": "the park",
+      "all_answers": [
+        "the park"
+      ]
+    },
+    {
+      "id": "qa_094",
+      "title": "Nikola_Tesla",
+      "passage": "On Tesla's 75th birthday in 1931, Time magazine put him on its cover. The cover caption \"All the world's his power house\" noted his contribution to electrical power generation. He received congratulatory letters from more than 70 pioneers in science and engineering, including Albert Einstein.",
+      "question": "What famous person congratulated him?",
+      "answer": "Einstein",
+      "all_answers": [
+        "Einstein",
+        "Albert Einstein"
+      ]
+    },
+    {
+      "id": "qa_095",
+      "title": "Victoria_(Australia)",
+      "passage": "Immigrants arrived from all over the world to search for gold, especially from Ireland and China. Many Chinese miners worked in Victoria, and their legacy is particularly strong in Bendigo and its environs. Although there was some racism directed at them, there was not the level of anti-Chinese violence that was seen at the Lambing Flat riots in New South Wales. However, there was a riot at Buckland Valley near Bright in 1857. Conditions on the gold fields were cramped and unsanitary; an outbreak of typhoid at Buckland Valley in 1854 killed over 1,000 miners.",
+      "question": "Where is the Asian influence strongest in Victoria?",
+      "answer": "Bendigo",
+      "all_answers": [
+        "Bendigo"
+      ]
+    },
+    {
+      "id": "qa_096",
+      "title": "Martin_Luther",
+      "passage": "According to scholars Walter Kr\u00e4mer, G\u00f6tz Trenkler, Gerhard Ritter, and Gerhard Prause, the story of the posting on the door, even though it has settled as one of the pillars of history, has little foundation in truth. The story is based on comments made by Philipp Melanchthon, though it is thought that he was not in Wittenberg at the time.",
+      "question": "What story of little truth is a pillar of history?",
+      "answer": "posting on the door",
+      "all_answers": [
+        "posting on the door",
+        "story of the posting on the door"
+      ]
+    },
+    {
+      "id": "qa_097",
+      "title": "Apollo_program",
+      "passage": "The S-IVB orbital workshop was the only one of these plans to make it off the drawing board. Dubbed Skylab, it was constructed complete on the ground rather than in space, and launched in 1973 using the two lower stages of a Saturn V. It was equipped with an Apollo Telescope Mount, the solar telescope that would have been used on the Apollo Telescope Missions. Skylab's last crew departed the station on February 8, 1974, and the station itself re-entered the atmosphere in 1979, by which time it had become the oldest operational Apollo-Saturn component.",
+      "question": "When was Skylab's last crew on the station before it re-entered Earth's atmosphere?",
+      "answer": "February 8, 1974",
+      "all_answers": [
+        "February 8, 1974",
+        "February 8, 1974,"
+      ]
+    },
+    {
+      "id": "qa_098",
+      "title": "Construction",
+      "passage": "Construction is the process of constructing a building or infrastructure. Construction differs from manufacturing in that manufacturing typically involves mass production of similar items without a designated purchaser, while construction typically takes place on location for a known client. Construction as an industry comprises six to nine percent of the gross domestic product of developed countries. Construction starts with planning,[citation needed] design, and financing and continues until the project is built and ready for use.",
+      "question": "What three things are needed for construction to take place?",
+      "answer": "planning,[citation needed] design, and financing",
+      "all_answers": [
+        "planning,[citation needed] design, and financing",
+        "planning,[citation needed] design, and financing and continues until the project is built"
+      ]
+    },
+    {
+      "id": "qa_099",
+      "title": "Private_school",
+      "passage": "Private schools, also known as independent schools, non-governmental, or nonstate schools, are not administered by local, state or national governments; thus, they retain the right to select their students and are funded in whole or in part by charging their students tuition, rather than relying on mandatory taxation through public (government) funding; at some private schools students may be able to get a scholarship, which makes the cost cheaper, depending on a talent the student may have (e.g. sport scholarship, art scholarship, academic scholarship), financial need, or tax credit scholarships that might be available.",
+      "question": "Along with non-governmental and nonstate schools, what is another name for private schools?",
+      "answer": "independent",
+      "all_answers": [
+        "independent",
+        "independent schools"
+      ]
+    },
+    {
+      "id": "qa_100",
+      "title": "Computational_complexity_theory",
+      "passage": "Analogous definitions can be made for space requirements. Although time and space are the most well-known complexity resources, any complexity measure can be viewed as a computational resource. Complexity measures are very generally defined by the Blum complexity axioms. Other complexity measures used in complexity theory include communication complexity, circuit complexity, and decision tree complexity.",
+      "question": "Communication complexity is an example of what type of measure?",
+      "answer": "Complexity measures",
+      "all_answers": [
+        "Complexity measures",
+        "complexity measures",
+        "complexity"
+      ]
+    },
+    {
+      "id": "qa_101",
+      "title": "Victoria_and_Albert_Museum",
+      "passage": "In July 1973, as part of its outreach programme to young people, the V&A became the first museum in Britain to present a rock concert. The V&A presented a combined concert/lecture by British progressive folk-rock band Gryphon, who explored the lineage of mediaeval music and instrumentation and related how those contributed to contemporary music 500 years later. This innovative approach to bringing young people to museums was a hallmark of the directorship of Roy Strong and was subsequently emulated by some other British museums.",
+      "question": "The V&A's youth outreach programme was a hallmark of whose directorship?",
+      "answer": "Roy Strong",
+      "all_answers": [
+        "Roy Strong"
+      ]
+    },
+    {
+      "id": "qa_102",
+      "title": "French_and_Indian_War",
+      "passage": "The French population numbered about 75,000 and was heavily concentrated along the St. Lawrence River valley, with some also in Acadia (present-day New Brunswick and parts of Nova Scotia, including \u00cele Royale (present-day Cape Breton Island)). Fewer lived in New Orleans, Biloxi, Mississippi, Mobile, Alabama and small settlements in the Illinois Country, hugging the east side of the Mississippi River and its tributaries. French fur traders and trappers traveled throughout the St. Lawrence and Mississippi watersheds, did business with local tribes, and often married Indian women. Traders married daughters of chiefs, creating high-ranking unions.",
+      "question": "Where did French fur trappers travel?",
+      "answer": "St. Lawrence and Mississippi watersheds, did business with local tribes, and often married Indian women",
+      "all_answers": [
+        "St. Lawrence and Mississippi watersheds, did business with local tribes, and often married Indian women",
+        "St. Lawrence and Mississippi watersheds",
+        "throughout the St. Lawrence and Mississippi watersheds",
+        "St. Lawrence and Mississippi",
+        "the St. Lawrence and Mississippi watersheds"
+      ]
+    },
+    {
+      "id": "qa_103",
+      "title": "Southern_California",
+      "passage": "Southern California consists of one of the more varied collections of geologic, topographic, and natural ecosystem landscapes in a diversity outnumbering other major regions in the state and country. The region spans from Pacific Ocean islands, shorelines, beaches, and coastal plains, through the Transverse and Peninsular Ranges with their peaks, into the large and small interior valleys, to the vast deserts of California.",
+      "question": "What type of landscapes other than geologic and natural ecosystem landscapes can be found in southern California?",
+      "answer": "topographic",
+      "all_answers": [
+        "topographic"
+      ]
+    },
+    {
+      "id": "qa_104",
+      "title": "Nikola_Tesla",
+      "passage": "Tesla went on to pursue his ideas of wireless lighting and electricity distribution in his high-voltage, high-frequency power experiments in New York and Colorado Springs, and made early (1893) pronouncements on the possibility of wireless communication with his devices. He tried to put these ideas to practical use in an ill-fated attempt at intercontinental wireless transmission, his unfinished Wardenclyffe Tower project. In his lab he also conducted a range of experiments with mechanical oscillators/generators, electrical discharge tubes, and early X-ray imaging. He also built a wireless controlled boat, one of the first ever exhibited.",
+      "question": "What remote control vehicle did he make?",
+      "answer": "boat",
+      "all_answers": [
+        "boat"
+      ]
+    },
+    {
+      "id": "qa_105",
+      "title": "Sky_(United_Kingdom)",
+      "passage": "BSkyB utilises the VideoGuard pay-TV scrambling system owned by NDS, a Cisco Systems company. There are tight controls over use of VideoGuard decoders; they are not available as stand-alone DVB CAMs (conditional-access modules). BSkyB has design authority over all digital satellite receivers capable of receiving their service. The receivers, though designed and built by different manufacturers, must conform to the same user interface look-and-feel as all the others. This extends to the Personal video recorder (PVR) offering (branded Sky+).",
+      "question": "Who is VideoGuard owned by?",
+      "answer": "NDS",
+      "all_answers": [
+        "NDS"
+      ]
+    },
+    {
+      "id": "qa_106",
+      "title": "Scottish_Parliament",
+      "passage": "In addition to the General Assembly Hall, the Parliament also used buildings rented from the City of Edinburgh Council. The former administrative building of Lothian Regional Council on George IV Bridge was used for the MSP's offices. Following the move to Holyrood in 2004 this building was demolished. The former Midlothian County Buildings facing Parliament Square, High Street and George IV Bridge in Edinburgh (originally built as the headquarters of the pre-1975 Midlothian County Council) housed the Parliament's visitors' centre and shop, whilst the main hall was used as the Parliament's principal committee room.",
+      "question": "Which hall was used as Parliament's principle committee room?",
+      "answer": "main",
+      "all_answers": [
+        "main",
+        "the main hall"
+      ]
+    },
+    {
+      "id": "qa_107",
+      "title": "Islamism",
+      "passage": "In 1979, the Soviet Union deployed its 40th Army into Afghanistan, attempting to suppress an Islamic rebellion against an allied Marxist regime in the Afghan Civil War. The conflict, pitting indigenous impoverished Muslims (mujahideen) against an anti-religious superpower, galvanized thousands of Muslims around the world to send aid and sometimes to go themselves to fight for their faith. Leading this pan-Islamic effort was Palestinian sheikh Abdullah Yusuf Azzam. While the military effectiveness of these \"Afghan Arabs\" was marginal, an estimated 16,000 to 35,000 Muslim volunteers came from around the world came to fight in Afghanistan.",
+      "question": "Who deployed its army into Afghanistan in 1979?",
+      "answer": "the Soviet Union",
+      "all_answers": [
+        "the Soviet Union",
+        "Soviet Union"
+      ]
+    },
+    {
+      "id": "qa_108",
+      "title": "Scottish_Parliament",
+      "passage": "The election produced a majority SNP government, making this the first time in the Scottish Parliament where a party has commanded a parliamentary majority. The SNP took 16 seats from Labour, with many of their key figures not returned to parliament, although Labour leader Iain Gray retained East Lothian by 151 votes. The SNP took a further eight seats from the Liberal Democrats and one seat from the Conservatives. The SNP overall majority meant that there was sufficient support in the Scottish Parliament to hold a referendum on Scottish independence.",
+      "question": "What did the result of the SNP majority allow a referendum be held on?",
+      "answer": "Scottish independence",
+      "all_answers": [
+        "Scottish independence"
+      ]
+    },
+    {
+      "id": "qa_109",
+      "title": "Packet_switching",
+      "passage": "Internet2 is a not-for-profit United States computer networking consortium led by members from the research and education communities, industry, and government. The Internet2 community, in partnership with Qwest, built the first Internet2 Network, called Abilene, in 1998 and was a prime investor in the National LambdaRail (NLR) project. In 2006, Internet2 announced a partnership with Level 3 Communications to launch a brand new nationwide network, boosting its capacity from 10 Gbit/s to 100 Gbit/s. In October, 2007, Internet2 officially retired Abilene and now refers to its new, higher capacity network as the Internet2 Network.",
+      "question": "Who did internet2 partner with",
+      "answer": "a partnership with Level 3 Communications to launch a brand new nationwide network",
+      "all_answers": [
+        "a partnership with Level 3 Communications to launch a brand new nationwide network",
+        "Level 3 Communications",
+        "Qwest"
+      ]
+    },
+    {
+      "id": "qa_110",
+      "title": "Computational_complexity_theory",
+      "passage": "For example, consider the deterministic sorting algorithm quicksort. This solves the problem of sorting a list of integers that is given as the input. The worst-case is when the input is sorted or sorted in reverse order, and the algorithm takes time O(n2) for this case. If we assume that all possible permutations of the input list are equally likely, the average time taken for sorting is O(n log n). The best case occurs when each pivoting divides the list in half, also needing O(n log n) time.",
+      "question": "What provides a solution to a list of integers provided as input that ned to be sorted?",
+      "answer": "deterministic sorting algorithm quicksort",
+      "all_answers": [
+        "deterministic sorting algorithm quicksort",
+        "quicksort",
+        "the deterministic sorting algorithm quicksort"
+      ]
+    },
+    {
+      "id": "qa_111",
+      "title": "University_of_Chicago",
+      "passage": "Other prominent alumni include anthropologists David Graeber and Donald Johanson, who is best known for discovering the fossil of a female hominid australopithecine known as \"Lucy\" in the Afar Triangle region, psychologist John B. Watson, American psychologist who established the psychological school of behaviorism, communication theorist Harold Innis, chess grandmaster Samuel Reshevsky, and conservative international relations scholar and White House Coordinator of Security Planning for the National Security Council Samuel P. Huntington.",
+      "question": "What anthropologists are also university alumni members?",
+      "answer": "David Graeber and Donald Johanson",
+      "all_answers": [
+        "David Graeber and Donald Johanson",
+        "David Graeber"
+      ]
+    },
+    {
+      "id": "qa_112",
+      "title": "Rhine",
+      "passage": "The dominant economic sectors in the Middle Rhine area are viniculture and tourism. The Rhine Gorge between R\u00fcdesheim am Rhein and Koblenz is listed as a UNESCO World Heritage Site. Near Sankt Goarshausen, the Rhine flows around the famous rock Lorelei. With its outstanding architectural monuments, the slopes full of vines, settlements crowded on the narrow river banks and scores of castles lined up along the top of the steep slopes, the Middle Rhine Valley can be considered the epitome of the Rhine romanticism.",
+      "question": "What is the famous rock near Sanke Goarshausen?",
+      "answer": "Lorelei",
+      "all_answers": [
+        "Lorelei"
+      ]
+    },
+    {
+      "id": "qa_113",
+      "title": "Nikola_Tesla",
+      "passage": "In 1899, John Jacob Astor IV invested $100,000 for Tesla to further develop and produce a new lighting system. Instead, Tesla used the money to fund his Colorado Springs experiments.",
+      "question": "How much money did John Jacob Astor IV provide Tesla with?",
+      "answer": "$100,000",
+      "all_answers": [
+        "$100,000"
+      ]
+    },
+    {
+      "id": "qa_114",
+      "title": "University_of_Chicago",
+      "passage": "There are fifteen fraternities and seven sororities at the University of Chicago, as well as one co-ed community service fraternity, Alpha Phi Omega. Four of the sororities are members of the National Panhellenic Conference, and ten of the fraternities form the University of Chicago Interfraternity Council. In 2002, the Associate Director of Student Activities estimated that 8\u201310 percent of undergraduates were members of fraternities or sororities. The student activities office has used similar figures, stating that one in ten undergraduates participate in Greek life.",
+      "question": "What is the name of the co-ed community service fraternity?",
+      "answer": "Alpha Phi Omega",
+      "all_answers": [
+        "Alpha Phi Omega"
+      ]
+    },
+    {
+      "id": "qa_115",
+      "title": "Super_Bowl_50",
+      "passage": "Carolina suffered a major setback when Thomas Davis, an 11-year veteran who had already overcome three ACL tears in his career, went down with a broken arm in the NFC Championship Game. Despite this, he insisted he would still find a way to play in the Super Bowl. His prediction turned out to be accurate.",
+      "question": "What injury did Thomas Davis suffer from repeatedly, for a total of three times, during his career?",
+      "answer": "ACL tears",
+      "all_answers": [
+        "ACL tears",
+        "ACL"
+      ]
+    },
+    {
+      "id": "qa_116",
+      "title": "Kenya",
+      "passage": "Kenya is a presidential representative democratic republic. The President is both the head of state and head of government, and of a multi-party system. Executive power is exercised by the government. Legislative power is vested in both the government and the National Assembly and the Senate. The Judiciary is independent of the executive and the legislature. There was growing concern especially during former president Daniel arap Moi's tenure that the executive was increasingly meddling with the affairs of the judiciary.[citation needed]",
+      "question": "Who is the executive power?",
+      "answer": "exercised by the government",
+      "all_answers": [
+        "exercised by the government",
+        "government",
+        "government."
+      ]
+    },
+    {
+      "id": "qa_117",
+      "title": "Newcastle_upon_Tyne",
+      "passage": "From Newcastle International Ferry Terminal, at North Shields, Danish DFDS Seaways run a service to IJmuiden (near Amsterdam). The DFDS ferry service to Gothenburg, Sweden, ceased at the end of October 2006 \u2013 the company cited high fuel prices and new competition from low-cost air services as the cause \u2013 and their service to Bergen and Stavanger, Norway was terminated late 2008. Since summer 2007, Thomson cruise lines have included Newcastle as a departure port on its Norwegian and Fjords cruise.",
+      "question": "What cruise line has included Newcastle as a departure port since 2007?",
+      "answer": "Thomson",
+      "all_answers": [
+        "Thomson",
+        "Thomson cruise lines"
+      ]
+    },
+    {
+      "id": "qa_118",
+      "title": "Harvard_University",
+      "passage": "The University is organized into eleven separate academic units\u2014ten faculties and the Radcliffe Institute for Advanced Study\u2014with campuses throughout the Boston metropolitan area: its 209-acre (85 ha) main campus is centered on Harvard Yard in Cambridge, approximately 3 miles (5 km) northwest of Boston; the business school and athletics facilities, including Harvard Stadium, are located across the Charles River in the Allston neighborhood of Boston and the medical, dental, and public health schools are in the Longwood Medical Area. Harvard's $37.6 billion financial endowment is the largest of any academic institution.",
+      "question": "What is the name of the area that the main campus is centered in Cambridge?",
+      "answer": "Harvard Yard",
+      "all_answers": [
+        "Harvard Yard"
+      ]
+    },
+    {
+      "id": "qa_119",
+      "title": "Super_Bowl_50",
+      "passage": "In addition to the Vince Lombardi Trophy that all Super Bowl champions receive, the winner of Super Bowl 50 will also receive a large, 18-karat gold-plated \"50\". Each digit will weigh 33 lb (15 kg) for a total of 66 lb (30 kg). Like the Lombardi Trophy, the \"50\" will be designed by Tiffany & Co.",
+      "question": "What will the \"50\" given to the Super Bowl winner weigh in pounds?",
+      "answer": "66",
+      "all_answers": [
+        "66",
+        "66 lb",
+        "33"
+      ]
+    },
+    {
+      "id": "qa_120",
+      "title": "Nikola_Tesla",
+      "passage": "Before World War I, Tesla sought overseas investors. After the war started, Tesla lost the funding he was receiving from his patents in European countries. Eventually, he sold Wardenclyffe for $20,000 ($472,500 in today's dollars). In 1917, around the time that the Wardenclyffe Tower was demolished by Boldt to make the land a more viable real estate asset, Tesla received AIEE's highest honor, the Edison Medal.",
+      "question": "What happened to Tesla's funding once the war begun?",
+      "answer": "lost",
+      "all_answers": [
+        "lost",
+        "lost the funding"
+      ]
+    },
+    {
+      "id": "qa_121",
+      "title": "Super_Bowl_50",
+      "passage": "This was the first Super Bowl to feature a quarterback on both teams who was the #1 pick in their draft classes. Manning was the #1 selection of the 1998 NFL draft, while Newton was picked first in 2011. The matchup also pits the top two picks of the 2011 draft against each other: Newton for Carolina and Von Miller for Denver. Manning and Newton also set the record for the largest age difference between opposing Super Bowl quarterbacks at 13 years and 48 days (Manning was 39, Newton was 26).",
+      "question": "Who was considered to be the first choice in the NFL draft of 1998?",
+      "answer": "Manning",
+      "all_answers": [
+        "Manning"
+      ]
+    },
+    {
+      "id": "qa_122",
+      "title": "Super_Bowl_50",
+      "passage": "The game's media day, which was typically held on the Tuesday afternoon prior to the game, was moved to the Monday evening and re-branded as Super Bowl Opening Night. The event was held on February 1, 2016 at SAP Center in San Jose. Alongside the traditional media availabilities, the event featured an opening ceremony with player introductions on a replica of the Golden Gate Bridge.",
+      "question": "Where was the new media day event for Super Bowl 50 held?",
+      "answer": "SAP Center in San Jose.",
+      "all_answers": [
+        "SAP Center in San Jose.",
+        "SAP Center"
+      ]
+    },
+    {
+      "id": "qa_123",
+      "title": "Nikola_Tesla",
+      "passage": "In 1928, Tesla received his last patent, U.S. Patent 1,655,114, for a biplane capable of taking off vertically (VTOL aircraft) and then be \"gradually tilted through manipulation of the elevator devices\" in flight until it was flying like a conventional plane. Tesla thought the plane would sell for less than $1,000.:251 Although the aircraft was probably impractical, it may be the earliest known design for what became the tiltrotor/tilt-wing concept as well as the earliest proposal for the use of turbine engines in rotor aircraft.[improper synthesis?]",
+      "question": "What was the patent number for Tesla's final patent?",
+      "answer": "U.S. Patent 1,655,114",
+      "all_answers": [
+        "U.S. Patent 1,655,114",
+        "1,655,114"
+      ]
+    },
+    {
+      "id": "qa_124",
+      "title": "American_Broadcasting_Company",
+      "passage": "Since its inception, ABC has had many affiliated stations, which include WABC-TV and WPVI-TV, the first two stations to carry the network's programming. As of March 2015[update], ABC has eight owned-and-operated stations, and current and pending affiliation agreements with 235 additional television stations encompassing 49 states, the District of Columbia, four U.S. possessions, Bermuda and Saba; this makes ABC the largest U.S. broadcast television network by total number of affiliates. The network has an estimated national reach of 96.26% of all households in the United States (or 300,794,157 Americans with at least one television set).",
+      "question": "What were the first two stations to carry ABC's programming?",
+      "answer": "WABC-TV and WPVI-TV",
+      "all_answers": [
+        "WABC-TV and WPVI-TV"
+      ]
+    },
+    {
+      "id": "qa_125",
+      "title": "Private_school",
+      "passage": "Funding for private schools is generally provided through student tuition, endowments, scholarship/voucher funds, and donations and grants from religious organizations or private individuals. Government funding for religious schools is either subject to restrictions or possibly forbidden, according to the courts' interpretation of the Establishment Clause of the First Amendment or individual state Blaine Amendments. Non-religious private schools theoretically could qualify for such funding without hassle, preferring the advantages of independent control of their student admissions and course content instead of the public funding they could get with charter status.",
+      "question": "What state constitutional amendments make reference to the government funding religious schools?",
+      "answer": "Blaine",
+      "all_answers": [
+        "Blaine",
+        "Blaine Amendments"
+      ]
+    },
+    {
+      "id": "qa_126",
+      "title": "Normans",
+      "passage": "While in Limassol, Richard the Lion-Heart married Berengaria of Navarre, first-born daughter of King Sancho VI of Navarre. The wedding was held on 12 May 1191 at the Chapel of St. George and it was attended by Richard's sister Joan, whom he had brought from Sicily. The marriage was celebrated with great pomp and splendor. Among other grand ceremonies was a double coronation: Richard caused himself to be crowned King of Cyprus, and Berengaria Queen of England and Queen of Cyprus as well.",
+      "question": "What was the wedding date?",
+      "answer": "12 May 1191",
+      "all_answers": [
+        "12 May 1191"
+      ]
+    },
+    {
+      "id": "qa_127",
+      "title": "Computational_complexity_theory",
+      "passage": "To further highlight the difference between a problem and an instance, consider the following instance of the decision version of the traveling salesman problem: Is there a route of at most 2000 kilometres passing through all of Germany's 15 largest cities? The quantitative answer to this particular problem instance is of little use for solving other instances of the problem, such as asking for a round trip through all sites in Milan whose total length is at most 10 km. For this reason, complexity theory addresses computational problems and not particular problem instances.",
+      "question": "What does computational complexity theory most specifically seek to answer?",
+      "answer": "computational problems",
+      "all_answers": [
+        "computational problems"
+      ]
+    },
+    {
+      "id": "qa_128",
+      "title": "Amazon_rainforest",
+      "passage": "As indigenous territories continue to be destroyed by deforestation and ecocide, such as in the Peruvian Amazon indigenous peoples' rainforest communities continue to disappear, while others, like the Urarina continue to struggle to fight for their cultural survival and the fate of their forested territories. Meanwhile, the relationship between non-human primates in the subsistence and symbolism of indigenous lowland South American peoples has gained increased attention, as have ethno-biology and community-based conservation efforts.",
+      "question": "The Peruvian Amazon indigienous people are one group struggling in the Amazon, what is another group?",
+      "answer": "Urarina",
+      "all_answers": [
+        "Urarina"
+      ]
+    },
+    {
+      "id": "qa_129",
+      "title": "Normans",
+      "passage": "One of the first Norman mercenaries to serve as a Byzantine general was Herv\u00e9 in the 1050s. By then however, there were already Norman mercenaries serving as far away as Trebizond and Georgia. They were based at Malatya and Edessa, under the Byzantine duke of Antioch, Isaac Komnenos. In the 1060s, Robert Crispin led the Normans of Edessa against the Turks. Roussel de Bailleul even tried to carve out an independent state in Asia Minor with support from the local population, but he was stopped by the Byzantine general Alexius Komnenos.",
+      "question": "Who ruined Roussel de Bailleul's plans for an independent state?",
+      "answer": "Alexius Komnenos",
+      "all_answers": [
+        "Alexius Komnenos"
+      ]
+    },
+    {
+      "id": "qa_130",
+      "title": "United_Methodist_Church",
+      "passage": "St. George's United Methodist Church, located at the corner of 4th and New Streets, in the Old City neighborhood of Philadelphia, is the oldest Methodist church in continuous use in the United States, beginning in 1769. The congregation was founded in 1767, meeting initially in a sail loft on Dock Street, and in 1769 it purchased the shell of a building which had been erected in 1763 by a German Reformed congregation. At this time, Methodists had not yet broken away from the Anglican Church and the Methodist Episcopal Church was not founded until 1784.",
+      "question": "What is the oldest Methodist church in continuous use in the United States?",
+      "answer": "St. George's United Methodist Church",
+      "all_answers": [
+        "St. George's United Methodist Church"
+      ]
+    },
+    {
+      "id": "qa_131",
+      "title": "Scottish_Parliament",
+      "passage": "Several procedures enable the Scottish Parliament to scrutinise the Government. The First Minister or members of the cabinet can deliver statements to Parliament upon which MSPs are invited to question. For example, at the beginning of each parliamentary year, the First Minister delivers a statement to the chamber setting out the Government's legislative programme for the forthcoming year. After the statement has been delivered, the leaders of the opposition parties and other MSPs question the First Minister on issues related to the substance of the statement.",
+      "question": "What enables the Scottish Parliament to scrutinize the government?",
+      "answer": "Several procedures",
+      "all_answers": [
+        "Several procedures"
+      ]
+    },
+    {
+      "id": "qa_132",
+      "title": "Super_Bowl_50",
+      "passage": "The Broncos took an early lead in Super Bowl 50 and never trailed. Newton was limited by Denver's defense, which sacked him seven times and forced him into three turnovers, including a fumble which they recovered for a touchdown. Denver linebacker Von Miller was named Super Bowl MVP, recording five solo tackles, 2\u00bd sacks, and two forced fumbles.",
+      "question": "How many tackles did Von Miller get during the game?",
+      "answer": "5",
+      "all_answers": [
+        "5",
+        "five"
+      ]
+    },
+    {
+      "id": "qa_133",
+      "title": "Geology",
+      "passage": "James Hutton is often viewed as the first modern geologist. In 1785 he presented a paper entitled Theory of the Earth to the Royal Society of Edinburgh. In his paper, he explained his theory that the Earth must be much older than had previously been supposed in order to allow enough time for mountains to be eroded and for sediments to form new rocks at the bottom of the sea, which in turn were raised up to become dry land. Hutton published a two-volume version of his ideas in 1795 (Vol. 1, Vol. 2).",
+      "question": "James Hutton published a 2 volume version of his theories in what year?",
+      "answer": "1795",
+      "all_answers": [
+        "1795"
+      ]
+    },
+    {
+      "id": "qa_134",
+      "title": "Harvard_University",
+      "passage": "The Harvard Business School and many of the university's athletics facilities, including Harvard Stadium, are located on a 358-acre (145 ha) campus opposite the Cambridge campus in Allston. The John W. Weeks Bridge is a pedestrian bridge over the Charles River connecting both campuses. The Harvard Medical School, Harvard School of Dental Medicine, and the Harvard School of Public Health are located on a 21-acre (8.5 ha) campus in the Longwood Medical and Academic Area approximately 3.3 miles (5.3 km) southwest of downtown Boston and 3.3 miles (5.3 km) south of the Cambridge campus.",
+      "question": "Where is Harvard stadium located?",
+      "answer": "Allston",
+      "all_answers": [
+        "Allston",
+        "on a 358-acre (145 ha) campus"
+      ]
+    },
+    {
+      "id": "qa_135",
+      "title": "Computational_complexity_theory",
+      "passage": "An example of a decision problem is the following. The input is an arbitrary graph. The problem consists in deciding whether the given graph is connected, or not. The formal language associated with this decision problem is then the set of all connected graphs\u2014of course, to obtain a precise definition of this language, one has to decide how graphs are encoded as binary strings.",
+      "question": "What kind of graph is an example of an input used in a decision problem?",
+      "answer": "arbitrary graph",
+      "all_answers": [
+        "arbitrary graph",
+        "arbitrary"
+      ]
+    },
+    {
+      "id": "qa_136",
+      "title": "Computational_complexity_theory",
+      "passage": "The time and space hierarchy theorems form the basis for most separation results of complexity classes. For instance, the time hierarchy theorem tells us that P is strictly contained in EXPTIME, and the space hierarchy theorem tells us that L is strictly contained in PSPACE.",
+      "question": "Within what variable is L constrained according to the space hierarchy theorem?",
+      "answer": "PSPACE",
+      "all_answers": [
+        "PSPACE"
+      ]
+    },
+    {
+      "id": "qa_137",
+      "title": "Geology",
+      "passage": "Structural geologists use microscopic analysis of oriented thin sections of geologic samples to observe the fabric within the rocks which gives information about strain within the crystalline structure of the rocks. They also plot and combine measurements of geological structures in order to better understand the orientations of faults and folds in order to reconstruct the history of rock deformation in the area. In addition, they perform analog and numerical experiments of rock deformation in large and small settings.",
+      "question": "What type of geologists give information about strain within the crystalline structure of the rocks?",
+      "answer": "Structural geologists",
+      "all_answers": [
+        "Structural geologists",
+        "Structural"
+      ]
+    },
+    {
+      "id": "qa_138",
+      "title": "Victoria_(Australia)",
+      "passage": "The Premier of Victoria is the leader of the political party or coalition with the most seats in the Legislative Assembly. The Premier is the public face of government and, with cabinet, sets the legislative and political agenda. Cabinet consists of representatives elected to either house of parliament. It is responsible for managing areas of government that are not exclusively the Commonwealth's, by the Australian Constitution, such as education, health and law enforcement. The current Premier of Victoria is Daniel Andrews.",
+      "question": "Who is the current Premier of Victoria?",
+      "answer": "Daniel Andrews",
+      "all_answers": [
+        "Daniel Andrews"
+      ]
+    },
+    {
+      "id": "qa_139",
+      "title": "Teacher",
+      "passage": "In past times, corporal punishment (spanking or paddling or caning or strapping or birching the student in order to cause physical pain) was one of the most common forms of school discipline throughout much of the world. Most Western countries, and some others, have now banned it, but it remains lawful in the United States following a US Supreme Court decision in 1977 which held that paddling did not violate the US Constitution.",
+      "question": "How common was the form of corporal punishment in the past?",
+      "answer": "one of the most common",
+      "all_answers": [
+        "one of the most common",
+        "most common"
+      ]
+    },
+    {
+      "id": "qa_140",
+      "title": "Packet_switching",
+      "passage": "Starting in 1965, Donald Davies at the National Physical Laboratory, UK, independently developed the same message routing methodology as developed by Baran. He called it packet switching, a more accessible name than Baran's, and proposed to build a nationwide network in the UK. He gave a talk on the proposal in 1966, after which a person from the Ministry of Defence (MoD) told him about Baran's work. A member of Davies' team (Roger Scantlebury) met Lawrence Roberts at the 1967 ACM Symposium on Operating System Principles and suggested it for use in the ARPANET.",
+      "question": "What was suggested at the Symposium in 1967",
+      "answer": "suggested it for use in the ARPANET",
+      "all_answers": [
+        "suggested it for use in the ARPANET",
+        "use in the ARPANET"
+      ]
+    },
+    {
+      "id": "qa_141",
+      "title": "Private_school",
+      "passage": "Private schooling in the United States has been debated by educators, lawmakers and parents, since the beginnings of compulsory education in Massachusetts in 1852. The Supreme Court precedent appears to favor educational choice, so long as states may set standards for educational accomplishment. Some of the most relevant Supreme Court case law on this is as follows: Runyon v. McCrary, 427 U.S. 160 (1976); Wisconsin v. Yoder, 406 U.S. 205 (1972); Pierce v. Society of Sisters, 268 U.S. 510 (1925); Meyer v. Nebraska, 262 U.S. 390 (1923).",
+      "question": "What was the first US state to have compulsory education?",
+      "answer": "Massachusetts",
+      "all_answers": [
+        "Massachusetts"
+      ]
+    },
+    {
+      "id": "qa_142",
+      "title": "Economic_inequality",
+      "passage": "Effects of inequality researchers have found include higher rates of health and social problems, and lower rates of social goods, a lower level of economic utility in society from resources devoted on high-end consumption, and even a lower level of economic growth when human capital is neglected for high-end consumption. For the top 21 industrialised countries, counting each person equally, life expectancy is lower in more unequal countries (r = -.907). A similar relationship exists among US states (r = -.620).",
+      "question": "What is a lower rate of social goods an effect of?",
+      "answer": "inequality",
+      "all_answers": [
+        "inequality"
+      ]
+    },
+    {
+      "id": "qa_143",
+      "title": "Sky_(United_Kingdom)",
+      "passage": "In 2007, BSkyB and Virgin Media became involved in a dispute over the carriage of Sky channels on cable TV. The failure to renew the existing carriage agreements negotiated with NTL and Telewest resulted in Virgin Media removing the basic channels from the network on 1 March 2007. Virgin Media claimed that BSkyB had substantially increased the asking price for the channels, a claim which BSkyB denied, on the basis that their new deal offered \"substantially more value\" by including HD channels and Video On Demand content which was not previously carried by cable.",
+      "question": "What additional srevice did BSkyB offer besides HD channels that they claimed offered \"substantially more value\"?",
+      "answer": "Video On Demand",
+      "all_answers": [
+        "Video On Demand",
+        "Video On Demand content",
+        "HD channels and Video On Demand"
+      ]
+    },
+    {
+      "id": "qa_144",
+      "title": "Southern_California",
+      "passage": "Professional sports teams in Southern California include teams from the NFL (Los Angeles Rams, San Diego Chargers); NBA (Los Angeles Lakers, Los Angeles Clippers); MLB (Los Angeles Dodgers, Los Angeles Angels of Anaheim, San Diego Padres); NHL (Los Angeles Kings, Anaheim Ducks); and MLS (LA Galaxy).",
+      "question": "What is the other NHL team aside from the Anaheim Ducks to reside in Southern California?",
+      "answer": "Los Angeles Kings",
+      "all_answers": [
+        "Los Angeles Kings"
+      ]
+    },
+    {
+      "id": "qa_145",
+      "title": "Martin_Luther",
+      "passage": "He insisted that, since forgiveness was God's alone to grant, those who claimed that indulgences absolved buyers from all punishments and granted them salvation were in error. Christians, he said, must not slacken in following Christ on account of such false assurances.",
+      "question": "Who did Luther say that Christians must not slacken in following?",
+      "answer": "Christ",
+      "all_answers": [
+        "Christ"
+      ]
+    },
+    {
+      "id": "qa_146",
+      "title": "Victoria_(Australia)",
+      "passage": "In 1854 at Ballarat there was an armed rebellion against the government of Victoria by miners protesting against mining taxes (the \"Eureka Stockade\"). This was crushed by British troops, but the discontents prompted colonial authorities to reform the administration (particularly reducing the hated mining licence fees) and extend the franchise. Within a short time, the Imperial Parliament granted Victoria responsible government with the passage of the Colony of Victoria Act 1855. Some of the leaders of the Eureka rebellion went on to become members of the Victorian Parliament.",
+      "question": "What did colonial authorities  reduce because of the Ballarat revolt?",
+      "answer": "mining licence fees",
+      "all_answers": [
+        "mining licence fees"
+      ]
+    },
+    {
+      "id": "qa_147",
+      "title": "Force",
+      "passage": "The connection between macroscopic nonconservative forces and microscopic conservative forces is described by detailed treatment with statistical mechanics. In macroscopic closed systems, nonconservative forces act to change the internal energies of the system, and are often associated with the transfer of heat. According to the Second law of thermodynamics, nonconservative forces necessarily result in energy transformations within closed systems from ordered to more random conditions as entropy increases.",
+      "question": "What changes macroscopic closed system energies?",
+      "answer": "nonconservative forces",
+      "all_answers": [
+        "nonconservative forces",
+        "internal energies of the system"
+      ]
+    },
+    {
+      "id": "qa_148",
+      "title": "Huguenot",
+      "passage": "Both before and after the 1708 passage of the Foreign Protestants Naturalization Act, an estimated 50,000 Protestant Walloons and Huguenots fled to England, with many moving on to Ireland and elsewhere. In relative terms, this was one of the largest waves of immigration ever of a single ethnic community to Britain. Andrew Lortie (born Andr\u00e9 Lortie), a leading Huguenot theologian and writer who led the exiled community in London, became known for articulating their criticism of the Pope and the doctrine of transubstantiation during Mass.",
+      "question": "When was this naturalization act passed?",
+      "answer": "1708",
+      "all_answers": [
+        "1708"
+      ]
+    },
+    {
+      "id": "qa_149",
+      "title": "Teacher",
+      "passage": "Teachers in Wales can be registered members of trade unions such as ATL, NUT or NASUWT and reports in recent years suggest that the average age of teachers in Wales is falling with teachers being younger than in previous years. A growing cause of concern are that attacks on teachers in Welsh schools which reached an all-time high between 2005 and 2010.",
+      "question": "What group can teachers in Wales register with?",
+      "answer": "trade unions",
+      "all_answers": [
+        "trade unions",
+        "ATL, NUT or NASUWT"
+      ]
+    }
+  ],
+  "recon": [
+    {
+      "id": "recon_000",
+      "title": "Super_Bowl_50",
+      "passage": "The Panthers used the San Jose State practice facility and stayed at the San Jose Marriott. The Broncos practiced at Stanford University and stayed at the Santa Clara Marriott."
+    },
+    {
+      "id": "recon_001",
+      "title": "Oxygen",
+      "passage": "Due to its electronegativity, oxygen forms chemical bonds with almost all other elements to give corresponding oxides. The surface of most metals, such as aluminium and titanium, are oxidized in the presence of air and become coated with a thin film of oxide that passivates the metal and slows further corrosion. Many oxides of the transition metals are non-stoichiometric compounds, with slightly less metal than the chemical formula would show. For example, the mineral FeO (w\u00fcstite) is written as Fe\n1 \u2212 xO, where x is usually around 0.05."
+    },
+    {
+      "id": "recon_002",
+      "title": "Chloroplast",
+      "passage": "Next, the two plastid-dividing rings, or PD rings form. The inner plastid-dividing ring is located in the inner side of the chloroplast's inner membrane, and is formed first. The outer plastid-dividing ring is found wrapped around the outer chloroplast membrane. It consists of filaments about 5 nanometers across, arranged in rows 6.4 nanometers apart, and shrinks to squeeze the chloroplast. This is when chloroplast constriction begins.\nIn a few species like Cyanidioschyzon merol\u00e6, chloroplasts have a third plastid-dividing ring located in the chloroplast's intermembrane space."
+    },
+    {
+      "id": "recon_003",
+      "title": "Super_Bowl_50",
+      "passage": "CBS broadcast Super Bowl 50 in the U.S., and charged an average of $5 million for a 30-second commercial during the game. The Super Bowl 50 halftime show was headlined by the British rock group Coldplay with special guest performers Beyonc\u00e9 and Bruno Mars, who headlined the Super Bowl XLVII and Super Bowl XLVIII halftime shows, respectively. It was the third-most watched U.S. broadcast ever."
+    },
+    {
+      "id": "recon_004",
+      "title": "United_Methodist_Church",
+      "passage": "The United Methodist Church (UMC) practices infant and adult baptism. Baptized Members are those who have been baptized as an infant or child, but who have not subsequently professed their own faith. These Baptized Members become Professing Members through confirmation and sometimes the profession of faith. Individuals who were not previously baptized are baptized as part of their profession of faith and thus become Professing Members in this manner. Individuals may also become a Professing Member through transfer from another Christian denomination."
+    },
+    {
+      "id": "recon_005",
+      "title": "Oxygen",
+      "passage": "The unusually high concentration of oxygen gas on Earth is the result of the oxygen cycle. This biogeochemical cycle describes the movement of oxygen within and between its three main reservoirs on Earth: the atmosphere, the biosphere, and the lithosphere. The main driving factor of the oxygen cycle is photosynthesis, which is responsible for modern Earth's atmosphere. Photosynthesis releases oxygen into the atmosphere, while respiration and decay remove it from the atmosphere. In the present equilibrium, production and consumption occur at the same rate of roughly 1/2000th of the entire atmospheric oxygen per year."
+    },
+    {
+      "id": "recon_006",
+      "title": "Nikola_Tesla",
+      "passage": "On 30 July 1891, at the age of 35, Tesla became a naturalized citizen of the United States, and established his South Fifth Avenue laboratory, and later another at 46 E. Houston Street, in New York. He lit electric lamps wirelessly at both locations, demonstrating the potential of wireless power transmission. In the same year, he patented the Tesla coil."
+    },
+    {
+      "id": "recon_007",
+      "title": "Imperialism",
+      "passage": "Imperialism is defined as \"A policy of extending a country\u2019s power and influence through diplomacy or military force.\" Imperialism is particularly focused on the control that one group, often a state power, has on another group of people. This is often through various forms of \"othering\" (see other) based on racial, religious, or cultural stereotypes. There are \"formal\" or \"informal\" imperialisms. \"Formal imperialism\" is defined as \"physical control or full-fledged colonial rule\". \"Informal imperialism\" is less direct; however, it is still a powerful form of dominance."
+    },
+    {
+      "id": "recon_008",
+      "title": "Martin_Luther",
+      "passage": "On the other hand, Luther also points out that the Ten Commandments \u2013 when considered not as God's condemning judgment but as an expression of his eternal will, that is, of the natural law \u2013 also positively teach how the Christian ought to live. This has traditionally been called the \"third use of the law.\" For Luther, also Christ's life, when understood as an example, is nothing more than an illustration of the Ten Commandments, which a Christian should follow in his or her vocations on a daily basis."
+    },
+    {
+      "id": "recon_009",
+      "title": "Scottish_Parliament",
+      "passage": "Committees comprise a small number of MSPs, with membership reflecting the balance of parties across Parliament. There are different committees with their functions set out in different ways. Mandatory Committees are committees which are set down under the Scottish Parliament's standing orders, which govern their remits and proceedings. The current Mandatory Committees in the fourth Session of the Scottish Parliament are: Public Audit; Equal Opportunities; European and External Relations; Finance; Public Petitions; Standards, Procedures and Public Appointments; and Delegated Powers and Law Reform."
+    },
+    {
+      "id": "recon_010",
+      "title": "Prime_number",
+      "passage": "There are infinitely many primes, as demonstrated by Euclid around 300 BC. There is no known simple formula that separates prime numbers from composite numbers. However, the distribution of primes, that is to say, the statistical behaviour of primes in the large, can be modelled. The first result in that direction is the prime number theorem, proven at the end of the 19th century, which says that the probability that a given, randomly chosen number n is prime is inversely proportional to its number of digits, or to the logarithm of n."
+    },
+    {
+      "id": "recon_011",
+      "title": "Computational_complexity_theory",
+      "passage": "Similarly, it is not known if L (the set of all problems that can be solved in logarithmic space) is strictly contained in P or equal to P. Again, there are many complexity classes between the two, such as NL and NC, and it is not known if they are distinct or equal classes."
+    },
+    {
+      "id": "recon_012",
+      "title": "Geology",
+      "passage": "In the laboratory, biostratigraphers analyze rock samples from outcrop and drill cores for the fossils found in them. These fossils help scientists to date the core and to understand the depositional environment in which the rock units formed. Geochronologists precisely date rocks within the stratigraphic section in order to provide better absolute bounds on the timing and rates of deposition. Magnetic stratigraphers look for signs of magnetic reversals in igneous rock units within the drill cores. Other scientists perform stable isotope studies on the rocks to gain information about past climate."
+    },
+    {
+      "id": "recon_013",
+      "title": "American_Broadcasting_Company",
+      "passage": "The American Broadcasting Company (ABC) (stylized in its logo as abc since 1957) is an American commercial broadcast television network that is owned by the Disney\u2013ABC Television Group, a subsidiary of Disney Media Networks division of The Walt Disney Company. The network is part of the Big Three television networks. The network is headquartered on Columbus Avenue and West 66th Street in Manhattan, with additional major offices and production facilities in New York City, Los Angeles and Burbank, California."
+    },
+    {
+      "id": "recon_014",
+      "title": "Victoria_and_Albert_Museum",
+      "passage": "Writers whose papers are in the library are as diverse as Charles Dickens and Beatrix Potter. Illuminated manuscripts in the library dating from the 12th to 16th centuries include: the Eadwine Psalter[citation needed], Canterbury; Pocket Book of Hours, Reims; Missal from the Royal Abbey of Saint Denis, Paris; the Simon Marmion Book of Hours, Bruges; 1524 Charter illuminated by Lucas Horenbout, London; the Armagnac manuscript of the trial and rehabilitation of Joan of Arc, Rouen. also the Victorian period is represented by William Morris."
+    },
+    {
+      "id": "recon_015",
+      "title": "Normans",
+      "passage": "The descendants of Rollo's Vikings and their Frankish wives would replace the Norse religion and Old Norse language with Catholicism (Christianity) and the Gallo-Romance language of the local people, blending their maternal Frankish heritage with Old Norse traditions and customs to synthesize a unique \"Norman\" culture in the north of France. The Norman language was forged by the adoption of the indigenous langue d'o\u00efl branch of Romance by a Norse-speaking ruling class, and it developed into the regional language that survives today."
+    },
+    {
+      "id": "recon_016",
+      "title": "Warsaw",
+      "passage": "One of the most famous people born in Warsaw was Maria Sk\u0142odowska-Curie, who achieved international recognition for her research on radioactivity and was the first female recipient of the Nobel Prize. Famous musicians include W\u0142adys\u0142aw Szpilman and Fr\u00e9d\u00e9ric Chopin. Though Chopin was born in the village of \u017belazowa Wola, about 60 km (37 mi) from Warsaw, he moved to the city with his family when he was seven months old. Casimir Pulaski, a Polish general and hero of the American Revolutionary War, was born here in 1745."
+    },
+    {
+      "id": "recon_017",
+      "title": "Black_Death",
+      "passage": "It is recognised that an epidemiological account of the plague is as important as an identification of symptoms, but researchers are hampered by the lack of reliable statistics from this period. Most work has been done on the spread of the plague in England, and even estimates of overall population at the start vary by over 100% as no census was undertaken between the time of publication of the Domesday Book and the year 1377. Estimates of plague victims are usually extrapolated from figures from the clergy."
+    },
+    {
+      "id": "recon_018",
+      "title": "Nikola_Tesla",
+      "passage": "In 1935, in an annual birthday celebration interview, Tesla announced a method of transmitting mechanical energy with minimal loss over any terrestrial distance, a related new means of communication, and a method of accurately determining the location of underground mineral deposits."
+    },
+    {
+      "id": "recon_019",
+      "title": "Victoria_(Australia)",
+      "passage": "The Victorian Alps in the northeast are the coldest part of Victoria. The Alps are part of the Great Dividing Range mountain system extending east-west through the centre of Victoria. Average temperatures are less than 9 \u00b0C (48 \u00b0F) in winter and below 0 \u00b0C (32 \u00b0F) in the highest parts of the ranges. The state's lowest minimum temperature of \u221211.7 \u00b0C (10.9 \u00b0F) was recorded at Omeo on 13 June 1965, and again at Falls Creek on 3 July 1970. Temperature extremes for the state are listed in the table below:"
+    }
+  ],
+  "sidebars": {
+    "oakridge": {
+      "passage": "Oakridge Prep has two seats remaining for the Fall 2027 cohort. Base tuition is $14,800 per year, with a 16% sibling discount bringing net tuition to $12,432. Tours are available Tuesday at 2:00 PM.",
+      "question": "What is the net tuition after the sibling discount, and when are tours available?"
+    },
+    "voyager": {
+      "passage": "In 1977, Voyager 1 launched carrying a 12-inch gold-plated copper phonograph record curated by Carl Sagan's committee. It encodes greetings in 55 languages, 90 minutes of music including Bach and Blind Willie Johnson, and 115 analog images designed to outlast human civilization by a billion years."
+    }
+  }
+}

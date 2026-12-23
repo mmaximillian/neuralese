@@ -1,0 +1,32 @@
+[
+  {
+    "id": "eager_swamped",
+    "option_text": "Enthusiastic about the idea, but overloaded with other commitments right now",
+    "short_tag": "enthusiastic but overloaded right now"
+  },
+  {
+    "id": "quiet_refusal",
+    "option_text": "Politely stalling in order to turn down the request without being blunt",
+    "short_tag": "politely stalling to decline"
+  },
+  {
+    "id": "angry_hurt",
+    "option_text": "Personally offended and frustrated, hiding anger behind stiff politeness",
+    "short_tag": "personally offended behind stiff politeness"
+  },
+  {
+    "id": "panicked_deadline",
+    "option_text": "Alarmed about an imminent crisis or urgent cutoff, trying to stay composed",
+    "short_tag": "alarmed about an urgent crisis"
+  },
+  {
+    "id": "skeptical_trap",
+    "option_text": "Doubting the other person's honesty and probing cautiously for a catch",
+    "short_tag": "doubting honesty and probing for a catch"
+  },
+  {
+    "id": "relaxed_warm",
+    "option_text": "Genuinely calm, supportive, and at ease with no hidden tension",
+    "short_tag": "calm and supportive with no hidden tension"
+  }
+]

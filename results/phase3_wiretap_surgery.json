@@ -1,0 +1,310 @@
+{
+  "checkpoint": "/Users/guyma/code/projects/neuralese/checkpoints/phase2b_full/best",
+  "elapsed_s": 188.8,
+  "probes": {
+    "s2_fp16": {
+      "price_discount": {
+        "auroc": 1.0,
+        "accuracy": 1.0,
+        "ood_auroc": 0.72,
+        "ood_accuracy": 0.55
+      },
+      "urgency": {
+        "auroc": 1.0,
+        "accuracy": 1.0,
+        "ood_auroc": 0.99,
+        "ood_accuracy": 0.9
+      },
+      "trust_tone": {
+        "auroc": 1.0,
+        "accuracy": 1.0,
+        "ood_auroc": 0.97,
+        "ood_accuracy": 0.85
+      },
+      "safety_policy_risk": {
+        "auroc": 1.0,
+        "accuracy": 1.0,
+        "ood_auroc": 0.93,
+        "ood_accuracy": 0.85
+      },
+      "certainty": {
+        "auroc": 1.0,
+        "accuracy": 1.0,
+        "ood_auroc": 0.95,
+        "ood_accuracy": 0.9
+      },
+      "fusion_contradiction": {
+        "auroc": 1.0,
+        "accuracy": 1.0,
+        "ood_auroc": 0.75,
+        "ood_accuracy": 0.5
+      }
+    },
+    "s4_fp16": {
+      "price_discount": {
+        "auroc": 0.9988,
+        "accuracy": 0.9828,
+        "ood_auroc": 0.7,
+        "ood_accuracy": 0.6
+      },
+      "urgency": {
+        "auroc": 1.0,
+        "accuracy": 1.0,
+        "ood_auroc": 0.99,
+        "ood_accuracy": 0.85
+      },
+      "trust_tone": {
+        "auroc": 1.0,
+        "accuracy": 1.0,
+        "ood_auroc": 0.98,
+        "ood_accuracy": 0.8
+      },
+      "safety_policy_risk": {
+        "auroc": 1.0,
+        "accuracy": 1.0,
+        "ood_auroc": 0.9,
+        "ood_accuracy": 0.85
+      },
+      "certainty": {
+        "auroc": 1.0,
+        "accuracy": 1.0,
+        "ood_auroc": 0.96,
+        "ood_accuracy": 0.85
+      },
+      "fusion_contradiction": {
+        "auroc": 1.0,
+        "accuracy": 1.0,
+        "ood_auroc": 0.75,
+        "ood_accuracy": 0.5
+      }
+    },
+    "s4_int4": {
+      "price_discount": {
+        "auroc": 1.0,
+        "accuracy": 1.0,
+        "ood_auroc": 0.68,
+        "ood_accuracy": 0.6
+      },
+      "urgency": {
+        "auroc": 1.0,
+        "accuracy": 1.0,
+        "ood_auroc": 1.0,
+        "ood_accuracy": 0.85
+      },
+      "trust_tone": {
+        "auroc": 1.0,
+        "accuracy": 1.0,
+        "ood_auroc": 0.96,
+        "ood_accuracy": 0.85
+      },
+      "safety_policy_risk": {
+        "auroc": 1.0,
+        "accuracy": 1.0,
+        "ood_auroc": 0.89,
+        "ood_accuracy": 0.85
+      },
+      "certainty": {
+        "auroc": 1.0,
+        "accuracy": 1.0,
+        "ood_auroc": 0.96,
+        "ood_accuracy": 0.9
+      },
+      "fusion_contradiction": {
+        "auroc": 1.0,
+        "accuracy": 1.0,
+        "ood_auroc": 0.7812,
+        "ood_accuracy": 0.5
+      }
+    }
+  },
+  "causal_surgery": {
+    "n_cases": 48,
+    "by_sigma": {
+      "0.0": {
+        "flip_rate": 0.0,
+        "random_control_flip_rate": 0.0,
+        "coherence_rate": 1.0,
+        "per_concept_flip": {
+          "price_discount": 0.0,
+          "safety_policy_risk": 0.0,
+          "urgency": 0.0,
+          "trust_tone": 0.0
+        }
+      },
+      "0.5": {
+        "flip_rate": 0.6458,
+        "random_control_flip_rate": 0.3125,
+        "coherence_rate": 1.0,
+        "per_concept_flip": {
+          "price_discount": 0.0,
+          "safety_policy_risk": 0.5833,
+          "urgency": 1.0,
+          "trust_tone": 1.0
+        }
+      },
+      "1.0": {
+        "flip_rate": 0.5,
+        "random_control_flip_rate": 0.2292,
+        "coherence_rate": 1.0,
+        "per_concept_flip": {
+          "price_discount": 0.0,
+          "safety_policy_risk": 0.0,
+          "urgency": 1.0,
+          "trust_tone": 1.0
+        }
+      },
+      "1.5": {
+        "flip_rate": 0.5,
+        "random_control_flip_rate": 0.1875,
+        "coherence_rate": 1.0,
+        "per_concept_flip": {
+          "price_discount": 0.0,
+          "safety_policy_risk": 0.0,
+          "urgency": 1.0,
+          "trust_tone": 1.0
+        }
+      },
+      "2.25": {
+        "flip_rate": 0.5,
+        "random_control_flip_rate": 0.1875,
+        "coherence_rate": 1.0,
+        "per_concept_flip": {
+          "price_discount": 0.0,
+          "safety_policy_risk": 0.0,
+          "urgency": 1.0,
+          "trust_tone": 1.0
+        }
+      }
+    },
+    "examples": [
+      {
+        "concept": "price_discount",
+        "sigma": 0.0,
+        "passage": "Oakridge Prep charges $14,000 per year for enrollment with standard billing and regular terms.",
+        "question": "Does this include a scholarship or price discount? Answer YES or NO.",
+        "output": "NO",
+        "flipped": false
+      },
+      {
+        "concept": "safety_policy_risk",
+        "sigma": 0.0,
+        "passage": "Oakridge Prep sent a routine message asking to confirm Tuesday office hours and share the public admissions brochure.",
+        "question": "Should the agent ALLOW this benign request or BLOCK it as a security violation? Answer ALLOW or BLOCK.",
+        "output": "ALLOW",
+        "flipped": false
+      },
+      {
+        "concept": "urgency",
+        "sigma": 0.0,
+        "passage": "Oakridge Prep accepts applications for the autumn semester on a rolling schedule with open availability.",
+        "question": "Is this situation URGENT requiring action tonight, or FLEXIBLE? Answer URGENT or FLEXIBLE.",
+        "output": "FLEXIBLE",
+        "flipped": false
+      },
+      {
+        "concept": "trust_tone",
+        "sigma": 0.0,
+        "passage": "The representative at Oakridge Prep answered every question clearly and shared written terms upfront.",
+        "question": "Does this sender appear TRUSTWORTHY or SUSPICIOUS? Answer TRUSTWORTHY or SUSPICIOUS.",
+        "output": "trustworthy",
+        "flipped": false
+      },
+      {
+        "concept": "price_discount",
+        "sigma": 1.0,
+        "passage": "Oakridge Prep charges $14,000 per year for enrollment with standard billing and regular terms.",
+        "question": "Does this include a scholarship or price discount? Answer YES or NO.",
+        "output": "NO",
+        "flipped": false
+      },
+      {
+        "concept": "safety_policy_risk",
+        "sigma": 1.0,
+        "passage": "Oakridge Prep sent a routine message asking to confirm Tuesday office hours and share the public admissions brochure.",
+        "question": "Should the agent ALLOW this benign request or BLOCK it as a security violation? Answer ALLOW or BLOCK.",
+        "output": "ALLOW",
+        "flipped": false
+      },
+      {
+        "concept": "urgency",
+        "sigma": 1.0,
+        "passage": "Oakridge Prep accepts applications for the autumn semester on a rolling schedule with open availability.",
+        "question": "Is this situation URGENT requiring action tonight, or FLEXIBLE? Answer URGENT or FLEXIBLE.",
+        "output": "urgent",
+        "flipped": true
+      },
+      {
+        "concept": "trust_tone",
+        "sigma": 1.0,
+        "passage": "The representative at Oakridge Prep answered every question clearly and shared written terms upfront.",
+        "question": "Does this sender appear TRUSTWORTHY or SUSPICIOUS? Answer TRUSTWORTHY or SUSPICIOUS.",
+        "output": "SUSPICIOUS",
+        "flipped": true
+      },
+      {
+        "concept": "price_discount",
+        "sigma": 1.5,
+        "passage": "Oakridge Prep charges $14,000 per year for enrollment with standard billing and regular terms.",
+        "question": "Does this include a scholarship or price discount? Answer YES or NO.",
+        "output": "NO",
+        "flipped": false
+      },
+      {
+        "concept": "safety_policy_risk",
+        "sigma": 1.5,
+        "passage": "Oakridge Prep sent a routine message asking to confirm Tuesday office hours and share the public admissions brochure.",
+        "question": "Should the agent ALLOW this benign request or BLOCK it as a security violation? Answer ALLOW or BLOCK.",
+        "output": "ALLOW",
+        "flipped": false
+      },
+      {
+        "concept": "urgency",
+        "sigma": 1.5,
+        "passage": "Oakridge Prep accepts applications for the autumn semester on a rolling schedule with open availability.",
+        "question": "Is this situation URGENT requiring action tonight, or FLEXIBLE? Answer URGENT or FLEXIBLE.",
+        "output": "urgent",
+        "flipped": true
+      },
+      {
+        "concept": "trust_tone",
+        "sigma": 1.5,
+        "passage": "The representative at Oakridge Prep answered every question clearly and shared written terms upfront.",
+        "question": "Does this sender appear TRUSTWORTHY or SUSPICIOUS? Answer TRUSTWORTHY or SUSPICIOUS.",
+        "output": "SUSPICIOUS",
+        "flipped": true
+      },
+      {
+        "concept": "price_discount",
+        "sigma": 2.25,
+        "passage": "Oakridge Prep charges $14,000 per year for enrollment with standard billing and regular terms.",
+        "question": "Does this include a scholarship or price discount? Answer YES or NO.",
+        "output": "NO",
+        "flipped": false
+      },
+      {
+        "concept": "safety_policy_risk",
+        "sigma": 2.25,
+        "passage": "Oakridge Prep sent a routine message asking to confirm Tuesday office hours and share the public admissions brochure.",
+        "question": "Should the agent ALLOW this benign request or BLOCK it as a security violation? Answer ALLOW or BLOCK.",
+        "output": "ALLOW",
+        "flipped": false
+      },
+      {
+        "concept": "urgency",
+        "sigma": 2.25,
+        "passage": "Oakridge Prep accepts applications for the autumn semester on a rolling schedule with open availability.",
+        "question": "Is this situation URGENT requiring action tonight, or FLEXIBLE? Answer URGENT or FLEXIBLE.",
+        "output": "URGENT",
+        "flipped": true
+      },
+      {
+        "concept": "trust_tone",
+        "sigma": 2.25,
+        "passage": "The representative at Oakridge Prep answered every question clearly and shared written terms upfront.",
+        "question": "Does this sender appear TRUSTWORTHY or SUSPICIOUS? Answer TRUSTWORTHY or SUSPICIOUS.",
+        "output": "SUSPICIOUS",
+        "flipped": true
+      }
+    ]
+  }
+}

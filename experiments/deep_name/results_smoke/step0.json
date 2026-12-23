@@ -1,0 +1,91 @@
+{
+ "donor": "Qwen/Qwen2.5-0.5B-Instruct",
+ "recipient": "Qwen/Qwen2.5-0.5B-Instruct",
+ "layers": [
+  6,
+  6
+ ],
+ "map": "rotation",
+ "n_test": 7,
+ "n_train": 31,
+ "recall": {
+  "donor": 0.1125,
+  "recip": 0.1125
+ },
+ "grid": {
+  "(6, 6)": 0.0,
+  "(6, 10)": 0.0,
+  "(10, 6)": 0.0,
+  "(10, 10)": 0.0
+ },
+ "maps_val": {
+  "((6, 6), 'rotation')": 0.0,
+  "((6, 6), 'rot256')": 0.0,
+  "((6, 6), 'ridge')": 0.0,
+  "((6, 6), 'ridge_scaled')": 0.0,
+  "((6, 10), 'rotation')": 0.0,
+  "((6, 10), 'rot256')": 0.0,
+  "((6, 10), 'ridge')": 0.0,
+  "((6, 10), 'ridge_scaled')": 0.0,
+  "((10, 6), 'rotation')": 0.0,
+  "((10, 6), 'rot256')": 0.0,
+  "((10, 6), 'ridge')": 0.0,
+  "((10, 6), 'ridge_scaled')": 0.0
+ },
+ "0a_real_subject": {
+  "map": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "self": [
+   42.9,
+   14.3,
+   85.7
+  ],
+  "random": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "shuffled": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "map_minus_random": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "PASS": false
+ },
+ "0b_placeholder": {
+  "map": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "self": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "random": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "shuffled": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "map_minus_random": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "PASS": false
+ }
+}

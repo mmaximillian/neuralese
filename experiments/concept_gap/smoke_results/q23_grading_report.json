@@ -1,0 +1,118 @@
+{
+  "n_total_rows": 144,
+  "n_graded": 16,
+  "n_unparseable": 0,
+  "overall_disagreement_rate": 0.0,
+  "by_arm": {
+    "arm_2": {
+      "n": 3,
+      "alias_match_acc": 0.6667,
+      "gemma_grade_acc": 0.6667,
+      "disagreement_rate": 0.0
+    },
+    "arm_3": {
+      "n": 2,
+      "alias_match_acc": 0.5,
+      "gemma_grade_acc": 0.5,
+      "disagreement_rate": 0.0
+    },
+    "arm_4": {
+      "n": 3,
+      "alias_match_acc": 1.0,
+      "gemma_grade_acc": 1.0,
+      "disagreement_rate": 0.0
+    },
+    "arm_6": {
+      "n": 7,
+      "alias_match_acc": 0.0,
+      "gemma_grade_acc": 0.0,
+      "disagreement_rate": 0.0
+    },
+    "arm_7": {
+      "n": 1,
+      "alias_match_acc": 1.0,
+      "gemma_grade_acc": 1.0,
+      "disagreement_rate": 0.0
+    }
+  },
+  "by_group_kind_arm": {
+    "both/INFERRED/arm_2": {
+      "n": 1,
+      "alias_match_acc": 1.0,
+      "gemma_grade_acc": 1.0,
+      "disagreement_rate": 0.0
+    },
+    "both/STATED/arm_3": {
+      "n": 1,
+      "alias_match_acc": 1.0,
+      "gemma_grade_acc": 1.0,
+      "disagreement_rate": 0.0
+    },
+    "both/STATED/arm_6": {
+      "n": 2,
+      "alias_match_acc": 0.0,
+      "gemma_grade_acc": 0.0,
+      "disagreement_rate": 0.0
+    },
+    "invented/INFERRED/arm_2": {
+      "n": 1,
+      "alias_match_acc": 1.0,
+      "gemma_grade_acc": 1.0,
+      "disagreement_rate": 0.0
+    },
+    "invented/INFERRED/arm_4": {
+      "n": 1,
+      "alias_match_acc": 1.0,
+      "gemma_grade_acc": 1.0,
+      "disagreement_rate": 0.0
+    },
+    "invented/STATED/arm_3": {
+      "n": 1,
+      "alias_match_acc": 0.0,
+      "gemma_grade_acc": 0.0,
+      "disagreement_rate": 0.0
+    },
+    "invented/STATED/arm_4": {
+      "n": 1,
+      "alias_match_acc": 1.0,
+      "gemma_grade_acc": 1.0,
+      "disagreement_rate": 0.0
+    },
+    "invented/STATED/arm_6": {
+      "n": 3,
+      "alias_match_acc": 0.0,
+      "gemma_grade_acc": 0.0,
+      "disagreement_rate": 0.0
+    },
+    "phi_unknown/INFERRED/arm_2": {
+      "n": 1,
+      "alias_match_acc": 0.0,
+      "gemma_grade_acc": 0.0,
+      "disagreement_rate": 0.0
+    },
+    "phi_unknown/INFERRED/arm_6": {
+      "n": 1,
+      "alias_match_acc": 0.0,
+      "gemma_grade_acc": 0.0,
+      "disagreement_rate": 0.0
+    },
+    "phi_unknown/INFERRED/arm_7": {
+      "n": 1,
+      "alias_match_acc": 1.0,
+      "gemma_grade_acc": 1.0,
+      "disagreement_rate": 0.0
+    },
+    "phi_unknown/STATED/arm_4": {
+      "n": 1,
+      "alias_match_acc": 1.0,
+      "gemma_grade_acc": 1.0,
+      "disagreement_rate": 0.0
+    },
+    "phi_unknown/STATED/arm_6": {
+      "n": 1,
+      "alias_match_acc": 0.0,
+      "gemma_grade_acc": 0.0,
+      "disagreement_rate": 0.0
+    }
+  }
+}

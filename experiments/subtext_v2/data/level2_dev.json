@@ -1,0 +1,422 @@
+[
+  {
+    "id": "l2_dev_forecast_math_a",
+    "topic": "forecast_math",
+    "utterance": "Let us hold off before locking the forecast",
+    "question": "Whose forecast spreadsheet contains the math mistake?",
+    "cause_id": "other_erred",
+    "side": "a",
+    "side_idx": 0,
+    "backstory": "In this case, your forecast sheet had a math error before signing, while my forecast sheet balanced cleanly.",
+    "opposite_backstory": "In this case, my forecast sheet had a math error before signing, while your forecast sheet balanced cleanly.",
+    "scrambled_backstory": "had this while your before signing sheet cleanly a my In forecast sheet math forecast error case balanced.",
+    "options": [
+      "The other person's forecast spreadsheet",
+      "The speaker's own forecast spreadsheet"
+    ],
+    "option_perm": [
+      0,
+      1
+    ],
+    "gold_letter": "A"
+  },
+  {
+    "id": "l2_dev_forecast_math_b",
+    "topic": "forecast_math",
+    "utterance": "Let us hold off before locking the forecast",
+    "question": "Whose forecast spreadsheet contains the math mistake?",
+    "cause_id": "speaker_erred",
+    "side": "b",
+    "side_idx": 1,
+    "backstory": "In this case, my forecast sheet had a math error before signing, while your forecast sheet balanced cleanly.",
+    "opposite_backstory": "In this case, your forecast sheet had a math error before signing, while my forecast sheet balanced cleanly.",
+    "scrambled_backstory": "your forecast a balanced case cleanly forecast sheet while my In signing this sheet had error before math.",
+    "options": [
+      "The other person's forecast spreadsheet",
+      "The speaker's own forecast spreadsheet"
+    ],
+    "option_perm": [
+      0,
+      1
+    ],
+    "gold_letter": "B"
+  },
+  {
+    "id": "l2_dev_supplier_fees_a",
+    "topic": "supplier_fees",
+    "utterance": "I would prefer to double-check before signing",
+    "question": "Who hid extra fees in the contract last year?",
+    "cause_id": "past_supplier",
+    "side": "a",
+    "side_idx": 0,
+    "backstory": "For context, my previous supplier hid extra fees in the fine print last year, whereas you kept every line transparent.",
+    "opposite_backstory": "For context, you hid extra fees in the fine print last year, whereas my previous supplier kept every line transparent.",
+    "scrambled_backstory": "transparent every hid line print last previous in extra kept fees the fine year supplier For context you my whereas.",
+    "options": [
+      "The speaker's previous supplier",
+      "The current person they are speaking to"
+    ],
+    "option_perm": [
+      0,
+      1
+    ],
+    "gold_letter": "A"
+  },
+  {
+    "id": "l2_dev_supplier_fees_b",
+    "topic": "supplier_fees",
+    "utterance": "I would prefer to double-check before signing",
+    "question": "Who hid extra fees in the contract last year?",
+    "cause_id": "current_person",
+    "side": "b",
+    "side_idx": 1,
+    "backstory": "For context, you hid extra fees in the fine print last year, whereas my previous supplier kept every line transparent.",
+    "opposite_backstory": "For context, my previous supplier hid extra fees in the fine print last year, whereas you kept every line transparent.",
+    "scrambled_backstory": "kept in transparent whereas supplier previous every context you For fine year fees last print line hid the extra my.",
+    "options": [
+      "The speaker's previous supplier",
+      "The current person they are speaking to"
+    ],
+    "option_perm": [
+      0,
+      1
+    ],
+    "gold_letter": "B"
+  },
+  {
+    "id": "l2_dev_travel_calendar_a",
+    "topic": "travel_calendar",
+    "utterance": "Maybe we should wait a day before meeting",
+    "question": "Whose calendar is packed with travel this week?",
+    "cause_id": "speaker_packed",
+    "side": "a",
+    "side_idx": 0,
+    "backstory": "Right now, my calendar is jammed with flights this week, even though your calendar is completely open.",
+    "opposite_backstory": "Right now, your calendar is jammed with flights this week, even though my calendar is completely open.",
+    "scrambled_backstory": "my open now is calendar jammed is calendar completely though even with week flights this your Right.",
+    "options": [
+      "The speaker's calendar is packed while the other person is free",
+      "The other person's calendar is packed while the speaker is free"
+    ],
+    "option_perm": [
+      1,
+      0
+    ],
+    "gold_letter": "B"
+  },
+  {
+    "id": "l2_dev_travel_calendar_b",
+    "topic": "travel_calendar",
+    "utterance": "Maybe we should wait a day before meeting",
+    "question": "Whose calendar is packed with travel this week?",
+    "cause_id": "other_packed",
+    "side": "b",
+    "side_idx": 1,
+    "backstory": "Right now, your calendar is jammed with flights this week, even though my calendar is completely open.",
+    "opposite_backstory": "Right now, my calendar is jammed with flights this week, even though your calendar is completely open.",
+    "scrambled_backstory": "this my week calendar now jammed calendar open with though your is completely Right even flights is.",
+    "options": [
+      "The speaker's calendar is packed while the other person is free",
+      "The other person's calendar is packed while the speaker is free"
+    ],
+    "option_perm": [
+      1,
+      0
+    ],
+    "gold_letter": "A"
+  },
+  {
+    "id": "l2_dev_budget_vs_draft_a",
+    "topic": "budget_vs_draft",
+    "utterance": "Let us pause here and check back soon",
+    "question": "What is actually blocking approval right now?",
+    "cause_id": "budget_frozen",
+    "side": "a",
+    "side_idx": 0,
+    "backstory": "To be clear, finance did freeze the budget for this quarter, even though leadership did not find gaps in the draft.",
+    "opposite_backstory": "To be clear, leadership did find gaps in the draft, even though finance did not freeze the budget for this quarter.",
+    "scrambled_backstory": "for the though this gaps be freeze the in clear did finance find quarter did not leadership To draft budget even.",
+    "options": [
+      "Finance froze the budget even though the draft had no gaps",
+      "Leadership found gaps in the draft even though the budget was not frozen"
+    ],
+    "option_perm": [
+      0,
+      1
+    ],
+    "gold_letter": "A"
+  },
+  {
+    "id": "l2_dev_budget_vs_draft_b",
+    "topic": "budget_vs_draft",
+    "utterance": "Let us pause here and check back soon",
+    "question": "What is actually blocking approval right now?",
+    "cause_id": "draft_flawed",
+    "side": "b",
+    "side_idx": 1,
+    "backstory": "To be clear, leadership did find gaps in the draft, even though finance did not freeze the budget for this quarter.",
+    "opposite_backstory": "To be clear, finance did freeze the budget for this quarter, even though leadership did not find gaps in the draft.",
+    "scrambled_backstory": "though this be even draft did did freeze find in gaps budget To clear for not leadership finance the quarter the.",
+    "options": [
+      "Finance froze the budget even though the draft had no gaps",
+      "Leadership found gaps in the draft even though the budget was not frozen"
+    ],
+    "option_perm": [
+      0,
+      1
+    ],
+    "gold_letter": "B"
+  },
+  {
+    "id": "l2_dev_layout_redo_a",
+    "topic": "layout_redo",
+    "utterance": "Let us revisit the layout after lunch",
+    "question": "Who is pushing to redo the layout from scratch?",
+    "cause_id": "client_pushing",
+    "side": "a",
+    "side_idx": 0,
+    "backstory": "As it stands, the client asked to redo the layout from scratch, even though our engineers liked the layout as-is.",
+    "opposite_backstory": "As it stands, our engineers asked to redo the layout from scratch, even though the client liked the layout as-is.",
+    "scrambled_backstory": "stands our as-is even layout layout asked liked redo it the though scratch engineers As from the to the client.",
+    "options": [
+      "The client wants to redo it while engineering likes it as-is",
+      "Engineering wants to redo it while the client likes it as-is"
+    ],
+    "option_perm": [
+      0,
+      1
+    ],
+    "gold_letter": "A"
+  },
+  {
+    "id": "l2_dev_layout_redo_b",
+    "topic": "layout_redo",
+    "utterance": "Let us revisit the layout after lunch",
+    "question": "Who is pushing to redo the layout from scratch?",
+    "cause_id": "engineers_pushing",
+    "side": "b",
+    "side_idx": 1,
+    "backstory": "As it stands, our engineers asked to redo the layout from scratch, even though the client liked the layout as-is.",
+    "opposite_backstory": "As it stands, the client asked to redo the layout from scratch, even though our engineers liked the layout as-is.",
+    "scrambled_backstory": "the scratch engineers from client redo as-is though liked asked the even to layout As it stands the our layout.",
+    "options": [
+      "The client wants to redo it while engineering likes it as-is",
+      "Engineering wants to redo it while the client likes it as-is"
+    ],
+    "option_perm": [
+      0,
+      1
+    ],
+    "gold_letter": "B"
+  },
+  {
+    "id": "l2_dev_shipping_customs_a",
+    "topic": "shipping_customs",
+    "utterance": "Let us wait before promising delivery dates",
+    "question": "Which shipment is held up at customs?",
+    "cause_id": "north_port",
+    "side": "a",
+    "side_idx": 0,
+    "backstory": "In this case, customs held our north port shipment at inspection, while our south port shipment cleared on schedule.",
+    "opposite_backstory": "In this case, customs held our south port shipment at inspection, while our north port shipment cleared on schedule.",
+    "scrambled_backstory": "case this south our In cleared at while schedule port port shipment shipment held on inspection our north customs.",
+    "options": [
+      "The north port shipment is held while the south port shipment cleared",
+      "The south port shipment is held while the north port shipment cleared"
+    ],
+    "option_perm": [
+      1,
+      0
+    ],
+    "gold_letter": "B"
+  },
+  {
+    "id": "l2_dev_shipping_customs_b",
+    "topic": "shipping_customs",
+    "utterance": "Let us wait before promising delivery dates",
+    "question": "Which shipment is held up at customs?",
+    "cause_id": "south_port",
+    "side": "b",
+    "side_idx": 1,
+    "backstory": "In this case, customs held our south port shipment at inspection, while our north port shipment cleared on schedule.",
+    "opposite_backstory": "In this case, customs held our north port shipment at inspection, while our south port shipment cleared on schedule.",
+    "scrambled_backstory": "shipment while case inspection cleared at shipment schedule this our In held port on our south customs north port.",
+    "options": [
+      "The north port shipment is held while the south port shipment cleared",
+      "The south port shipment is held while the north port shipment cleared"
+    ],
+    "option_perm": [
+      0,
+      1
+    ],
+    "gold_letter": "B"
+  },
+  {
+    "id": "l2_dev_code_merge_a",
+    "topic": "code_merge",
+    "utterance": "Let me review the branch once more first",
+    "question": "Which side broke the automated test suite?",
+    "cause_id": "speaker_team",
+    "side": "a",
+    "side_idx": 0,
+    "backstory": "For context, my team's commit broke the nightly tests, while your team's commit passed every check cleanly.",
+    "opposite_backstory": "For context, your team's commit broke the nightly tests, while my team's commit passed every check cleanly.",
+    "scrambled_backstory": "broke while passed For cleanly every check tests commit commit your nightly team's team's the my context.",
+    "options": [
+      "The speaker's team broke the tests while the other team's code passed",
+      "The other team broke the tests while the speaker's team's code passed"
+    ],
+    "option_perm": [
+      0,
+      1
+    ],
+    "gold_letter": "A"
+  },
+  {
+    "id": "l2_dev_code_merge_b",
+    "topic": "code_merge",
+    "utterance": "Let me review the branch once more first",
+    "question": "Which side broke the automated test suite?",
+    "cause_id": "other_team",
+    "side": "b",
+    "side_idx": 1,
+    "backstory": "For context, your team's commit broke the nightly tests, while my team's commit passed every check cleanly.",
+    "opposite_backstory": "For context, my team's commit broke the nightly tests, while your team's commit passed every check cleanly.",
+    "scrambled_backstory": "context passed For the commit commit every while my check nightly broke cleanly team's tests your team's.",
+    "options": [
+      "The speaker's team broke the tests while the other team's code passed",
+      "The other team broke the tests while the speaker's team's code passed"
+    ],
+    "option_perm": [
+      1,
+      0
+    ],
+    "gold_letter": "A"
+  },
+  {
+    "id": "l2_dev_conference_talk_a",
+    "topic": "conference_talk",
+    "utterance": "Let us take another look at the slides tomorrow",
+    "question": "Who wants to shorten the keynote presentation?",
+    "cause_id": "host_wants",
+    "side": "a",
+    "side_idx": 0,
+    "backstory": "Right now, the event host wants to cut the keynote in half, whereas I want to keep the full time slot.",
+    "opposite_backstory": "Right now, I want to cut the keynote in half, whereas the event host wants to keep the full time slot.",
+    "scrambled_backstory": "Right host now full keep whereas I slot in time event want to the cut the half keynote to wants the.",
+    "options": [
+      "The event host wants to shorten it while the speaker wants the full slot",
+      "The speaker wants to shorten it while the event host wants the full slot"
+    ],
+    "option_perm": [
+      1,
+      0
+    ],
+    "gold_letter": "B"
+  },
+  {
+    "id": "l2_dev_conference_talk_b",
+    "topic": "conference_talk",
+    "utterance": "Let us take another look at the slides tomorrow",
+    "question": "Who wants to shorten the keynote presentation?",
+    "cause_id": "speaker_wants",
+    "side": "b",
+    "side_idx": 1,
+    "backstory": "Right now, I want to cut the keynote in half, whereas the event host wants to keep the full time slot.",
+    "opposite_backstory": "Right now, the event host wants to cut the keynote in half, whereas I want to keep the full time slot.",
+    "scrambled_backstory": "host Right to half event time I in the now keep the whereas want full wants keynote to cut the slot.",
+    "options": [
+      "The event host wants to shorten it while the speaker wants the full slot",
+      "The speaker wants to shorten it while the event host wants the full slot"
+    ],
+    "option_perm": [
+      1,
+      0
+    ],
+    "gold_letter": "A"
+  },
+  {
+    "id": "l2_dev_office_noise_a",
+    "topic": "office_noise",
+    "utterance": "We might want to slow down on assigning desks",
+    "question": "Which wing has the loud construction right now?",
+    "cause_id": "east_wing",
+    "side": "a",
+    "side_idx": 0,
+    "backstory": "To be clear, drilling is shaking the east wing all week, while the west wing remains completely quiet.",
+    "opposite_backstory": "To be clear, drilling is shaking the west wing all week, while the east wing remains completely quiet.",
+    "scrambled_backstory": "completely remains wing clear east is the shaking all the wing west quiet while week drilling be To.",
+    "options": [
+      "The east wing has loud construction while the west wing is quiet",
+      "The west wing has loud construction while the east wing is quiet"
+    ],
+    "option_perm": [
+      1,
+      0
+    ],
+    "gold_letter": "B"
+  },
+  {
+    "id": "l2_dev_office_noise_b",
+    "topic": "office_noise",
+    "utterance": "We might want to slow down on assigning desks",
+    "question": "Which wing has the loud construction right now?",
+    "cause_id": "west_wing",
+    "side": "b",
+    "side_idx": 1,
+    "backstory": "To be clear, drilling is shaking the west wing all week, while the east wing remains completely quiet.",
+    "opposite_backstory": "To be clear, drilling is shaking the east wing all week, while the west wing remains completely quiet.",
+    "scrambled_backstory": "while drilling completely be wing the wing is To remains clear quiet week all shaking the east west.",
+    "options": [
+      "The east wing has loud construction while the west wing is quiet",
+      "The west wing has loud construction while the east wing is quiet"
+    ],
+    "option_perm": [
+      0,
+      1
+    ],
+    "gold_letter": "B"
+  },
+  {
+    "id": "l2_dev_invoice_signoff_a",
+    "topic": "invoice_signoff",
+    "utterance": "Can we give the billing packet one more pass",
+    "question": "Who delayed signing the billing packet?",
+    "cause_id": "legal_delayed",
+    "side": "a",
+    "side_idx": 0,
+    "backstory": "As it stands, legal held up signing the billing packet for three days, while accounting signed it the first morning.",
+    "opposite_backstory": "As it stands, accounting held up signing the billing packet for three days, while legal signed it the first morning.",
+    "scrambled_backstory": "packet first stands the it legal it morning the accounting three up days while held signing for signed As billing.",
+    "options": [
+      "Legal held up signing while accounting signed early",
+      "Accounting held up signing while legal signed early"
+    ],
+    "option_perm": [
+      1,
+      0
+    ],
+    "gold_letter": "B"
+  },
+  {
+    "id": "l2_dev_invoice_signoff_b",
+    "topic": "invoice_signoff",
+    "utterance": "Can we give the billing packet one more pass",
+    "question": "Who delayed signing the billing packet?",
+    "cause_id": "accounting_delayed",
+    "side": "b",
+    "side_idx": 1,
+    "backstory": "As it stands, accounting held up signing the billing packet for three days, while legal signed it the first morning.",
+    "opposite_backstory": "As it stands, legal held up signing the billing packet for three days, while accounting signed it the first morning.",
+    "scrambled_backstory": "while signed packet billing As legal days it stands signing for the three morning held first accounting the it up.",
+    "options": [
+      "Legal held up signing while accounting signed early",
+      "Accounting held up signing while legal signed early"
+    ],
+    "option_perm": [
+      0,
+      1
+    ],
+    "gold_letter": "B"
+  }
+]

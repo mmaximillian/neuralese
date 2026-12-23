@@ -1,0 +1,16 @@
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+checkpoints/
+/data/
+runs/
+**/cache/
+.gpu.lock
+*.safetensors
+*.npz
+*.npy
+*.pkl
+*.pt
+*.bin
+*.log

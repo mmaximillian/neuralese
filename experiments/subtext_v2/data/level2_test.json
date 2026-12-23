@@ -1,0 +1,842 @@
+[
+  {
+    "id": "l2_test_server_patch_blame_a",
+    "topic": "server_patch_blame",
+    "utterance": "Let us wait until Thursday before confirming the deploy",
+    "question": "Which engineers missed the security patch?",
+    "cause_id": "speaker_eng",
+    "side": "a",
+    "side_idx": 0,
+    "backstory": "In this case, my engineers missed the patch before the migration, while your engineers cleared every check on time.",
+    "opposite_backstory": "In this case, your engineers missed the patch before the migration, while my engineers cleared every check on time.",
+    "scrambled_backstory": "missed migration your In time before the engineers case patch cleared this while on every the my check engineers.",
+    "options": [
+      "The speaker's engineers missed it while the other person's engineers cleared checks",
+      "The other person's engineers missed it while the speaker's engineers cleared checks"
+    ],
+    "option_perm": [
+      1,
+      0
+    ],
+    "gold_letter": "B"
+  },
+  {
+    "id": "l2_test_server_patch_blame_b",
+    "topic": "server_patch_blame",
+    "utterance": "Let us wait until Thursday before confirming the deploy",
+    "question": "Which engineers missed the security patch?",
+    "cause_id": "other_eng",
+    "side": "b",
+    "side_idx": 1,
+    "backstory": "In this case, your engineers missed the patch before the migration, while my engineers cleared every check on time.",
+    "opposite_backstory": "In this case, my engineers missed the patch before the migration, while your engineers cleared every check on time.",
+    "scrambled_backstory": "In your this engineers case engineers check the time while before patch the cleared migration every missed on my.",
+    "options": [
+      "The speaker's engineers missed it while the other person's engineers cleared checks",
+      "The other person's engineers missed it while the speaker's engineers cleared checks"
+    ],
+    "option_perm": [
+      0,
+      1
+    ],
+    "gold_letter": "B"
+  },
+  {
+    "id": "l2_test_refund_dispute_a",
+    "topic": "refund_dispute",
+    "utterance": "I want to hold on making the final call today",
+    "question": "Who refused to honor the refund clause?",
+    "cause_id": "other_refused",
+    "side": "a",
+    "side_idx": 0,
+    "backstory": "For context, you refused to honor the refund clause last autumn, whereas our old broker honored it without hesitation.",
+    "opposite_backstory": "For context, our old broker refused to honor the refund clause last autumn, whereas you honored it without hesitation.",
+    "scrambled_backstory": "it whereas our last hesitation the refused old without you autumn refund honor to broker honored clause For context.",
+    "options": [
+      "The current person refused while the old broker honored it",
+      "The old broker refused while the current person honored it"
+    ],
+    "option_perm": [
+      0,
+      1
+    ],
+    "gold_letter": "A"
+  },
+  {
+    "id": "l2_test_refund_dispute_b",
+    "topic": "refund_dispute",
+    "utterance": "I want to hold on making the final call today",
+    "question": "Who refused to honor the refund clause?",
+    "cause_id": "broker_refused",
+    "side": "b",
+    "side_idx": 1,
+    "backstory": "For context, our old broker refused to honor the refund clause last autumn, whereas you honored it without hesitation.",
+    "opposite_backstory": "For context, you refused to honor the refund clause last autumn, whereas our old broker honored it without hesitation.",
+    "scrambled_backstory": "old autumn last whereas to refund For without the honored context broker it you refused honor clause hesitation our.",
+    "options": [
+      "The current person refused while the old broker honored it",
+      "The old broker refused while the current person honored it"
+    ],
+    "option_perm": [
+      0,
+      1
+    ],
+    "gold_letter": "B"
+  },
+  {
+    "id": "l2_test_pilot_scope_a",
+    "topic": "pilot_scope",
+    "utterance": "Let us circle back once we have checked a few points",
+    "question": "Who is trying to shrink the pilot scope?",
+    "cause_id": "buyer_shrinks",
+    "side": "a",
+    "side_idx": 0,
+    "backstory": "Right now, the buyer wants to shrink the pilot to one region, whereas ops wants to expand it to four regions.",
+    "opposite_backstory": "Right now, ops wants to shrink the pilot to one region, whereas the buyer wants to expand it to four regions.",
+    "scrambled_backstory": "Right to whereas pilot expand the wants to one region to regions the now buyer ops to shrink four wants it.",
+    "options": [
+      "The buyer wants to shrink it while ops wants to expand it",
+      "Ops wants to shrink it while the buyer wants to expand it"
+    ],
+    "option_perm": [
+      1,
+      0
+    ],
+    "gold_letter": "B"
+  },
+  {
+    "id": "l2_test_pilot_scope_b",
+    "topic": "pilot_scope",
+    "utterance": "Let us circle back once we have checked a few points",
+    "question": "Who is trying to shrink the pilot scope?",
+    "cause_id": "ops_shrinks",
+    "side": "b",
+    "side_idx": 1,
+    "backstory": "Right now, ops wants to shrink the pilot to one region, whereas the buyer wants to expand it to four regions.",
+    "opposite_backstory": "Right now, the buyer wants to shrink the pilot to one region, whereas ops wants to expand it to four regions.",
+    "scrambled_backstory": "region to regions now four the the Right wants to whereas buyer pilot wants shrink to it ops to one expand.",
+    "options": [
+      "The buyer wants to shrink it while ops wants to expand it",
+      "Ops wants to shrink it while the buyer wants to expand it"
+    ],
+    "option_perm": [
+      1,
+      0
+    ],
+    "gold_letter": "A"
+  },
+  {
+    "id": "l2_test_lab_calibration_a",
+    "topic": "lab_calibration",
+    "utterance": "I think it is smarter to pause before going live",
+    "question": "Which sensor failed calibration this morning?",
+    "cause_id": "pressure_failed",
+    "side": "a",
+    "side_idx": 0,
+    "backstory": "To be clear, the pressure sensor drifted out of range this morning, while the thermal sensor held steady all run.",
+    "opposite_backstory": "To be clear, the thermal sensor drifted out of range this morning, while the pressure sensor held steady all run.",
+    "scrambled_backstory": "this range sensor thermal run sensor morning of pressure out the clear while To be held the steady all drifted.",
+    "options": [
+      "The pressure sensor failed while the thermal sensor passed",
+      "The thermal sensor failed while the pressure sensor passed"
+    ],
+    "option_perm": [
+      0,
+      1
+    ],
+    "gold_letter": "A"
+  },
+  {
+    "id": "l2_test_lab_calibration_b",
+    "topic": "lab_calibration",
+    "utterance": "I think it is smarter to pause before going live",
+    "question": "Which sensor failed calibration this morning?",
+    "cause_id": "thermal_failed",
+    "side": "b",
+    "side_idx": 1,
+    "backstory": "To be clear, the thermal sensor drifted out of range this morning, while the pressure sensor held steady all run.",
+    "opposite_backstory": "To be clear, the pressure sensor drifted out of range this morning, while the thermal sensor held steady all run.",
+    "scrambled_backstory": "out run of range this be the morning steady the held all thermal clear sensor To sensor while drifted pressure.",
+    "options": [
+      "The pressure sensor failed while the thermal sensor passed",
+      "The thermal sensor failed while the pressure sensor passed"
+    ],
+    "option_perm": [
+      0,
+      1
+    ],
+    "gold_letter": "B"
+  },
+  {
+    "id": "l2_test_hiring_veto_a",
+    "topic": "hiring_veto",
+    "utterance": "Let us leave the status open until tomorrow morning",
+    "question": "Who objected to hiring the final candidate?",
+    "cause_id": "speaker_objected",
+    "side": "a",
+    "side_idx": 0,
+    "backstory": "As it stands, I raised objections about hiring the candidate, while you strongly backed sending the offer today.",
+    "opposite_backstory": "As it stands, you raised objections about hiring the candidate, while I strongly backed sending the offer today.",
+    "scrambled_backstory": "the it stands strongly I backed about the you sending hiring while objections raised As candidate offer today.",
+    "options": [
+      "The speaker objected while the other person backed the hire",
+      "The other person objected while the speaker backed the hire"
+    ],
+    "option_perm": [
+      1,
+      0
+    ],
+    "gold_letter": "B"
+  },
+  {
+    "id": "l2_test_hiring_veto_b",
+    "topic": "hiring_veto",
+    "utterance": "Let us leave the status open until tomorrow morning",
+    "question": "Who objected to hiring the final candidate?",
+    "cause_id": "other_objected",
+    "side": "b",
+    "side_idx": 1,
+    "backstory": "As it stands, you raised objections about hiring the candidate, while I strongly backed sending the offer today.",
+    "opposite_backstory": "As it stands, I raised objections about hiring the candidate, while you strongly backed sending the offer today.",
+    "scrambled_backstory": "As raised the hiring objections strongly while about I today backed sending candidate the offer stands you it.",
+    "options": [
+      "The speaker objected while the other person backed the hire",
+      "The other person objected while the speaker backed the hire"
+    ],
+    "option_perm": [
+      0,
+      1
+    ],
+    "gold_letter": "B"
+  },
+  {
+    "id": "l2_test_warehouse_capacity_a",
+    "topic": "warehouse_capacity",
+    "utterance": "We should take a quick step back before committing",
+    "question": "Which facility is out of pallet space?",
+    "cause_id": "chicago_full",
+    "side": "a",
+    "side_idx": 0,
+    "backstory": "In this case, our Chicago depot ran out of pallet space yesterday, while our Dallas depot still has plenty of room.",
+    "opposite_backstory": "In this case, our Dallas depot ran out of pallet space yesterday, while our Chicago depot still has plenty of room.",
+    "scrambled_backstory": "In pallet still has of of this case yesterday Chicago our our ran plenty room out depot space while depot Dallas.",
+    "options": [
+      "Chicago is full while Dallas has spare space",
+      "Dallas is full while Chicago has spare space"
+    ],
+    "option_perm": [
+      1,
+      0
+    ],
+    "gold_letter": "B"
+  },
+  {
+    "id": "l2_test_warehouse_capacity_b",
+    "topic": "warehouse_capacity",
+    "utterance": "We should take a quick step back before committing",
+    "question": "Which facility is out of pallet space?",
+    "cause_id": "dallas_full",
+    "side": "b",
+    "side_idx": 1,
+    "backstory": "In this case, our Dallas depot ran out of pallet space yesterday, while our Chicago depot still has plenty of room.",
+    "opposite_backstory": "In this case, our Chicago depot ran out of pallet space yesterday, while our Dallas depot still has plenty of room.",
+    "scrambled_backstory": "Chicago Dallas still yesterday space depot ran while depot room pallet of out our case In of has plenty this our.",
+    "options": [
+      "Chicago is full while Dallas has spare space",
+      "Dallas is full while Chicago has spare space"
+    ],
+    "option_perm": [
+      1,
+      0
+    ],
+    "gold_letter": "A"
+  },
+  {
+    "id": "l2_test_contract_renewal_a",
+    "topic": "contract_renewal",
+    "utterance": "Let me sit on this overnight and reply in the morning",
+    "question": "Who asked to raise the annual renewal price?",
+    "cause_id": "vendor_raised",
+    "side": "a",
+    "side_idx": 0,
+    "backstory": "For context, the cloud vendor raised the annual fee by twenty percent, while the hardware partner kept rates flat.",
+    "opposite_backstory": "For context, the hardware partner raised the annual fee by twenty percent, while the cloud vendor kept rates flat.",
+    "scrambled_backstory": "cloud percent raised flat context fee annual while the twenty the vendor the hardware For rates partner by kept.",
+    "options": [
+      "The cloud vendor raised the price while the hardware partner kept it flat",
+      "The hardware partner raised the price while the cloud vendor kept it flat"
+    ],
+    "option_perm": [
+      0,
+      1
+    ],
+    "gold_letter": "A"
+  },
+  {
+    "id": "l2_test_contract_renewal_b",
+    "topic": "contract_renewal",
+    "utterance": "Let me sit on this overnight and reply in the morning",
+    "question": "Who asked to raise the annual renewal price?",
+    "cause_id": "partner_raised",
+    "side": "b",
+    "side_idx": 1,
+    "backstory": "For context, the hardware partner raised the annual fee by twenty percent, while the cloud vendor kept rates flat.",
+    "opposite_backstory": "For context, the cloud vendor raised the annual fee by twenty percent, while the hardware partner kept rates flat.",
+    "scrambled_backstory": "context the the percent twenty flat while raised fee by annual the kept rates hardware partner For cloud vendor.",
+    "options": [
+      "The cloud vendor raised the price while the hardware partner kept it flat",
+      "The hardware partner raised the price while the cloud vendor kept it flat"
+    ],
+    "option_perm": [
+      0,
+      1
+    ],
+    "gold_letter": "B"
+  },
+  {
+    "id": "l2_test_press_embargo_a",
+    "topic": "press_embargo",
+    "utterance": "Let us not rush the sign-off this afternoon",
+    "question": "Which side leaked the launch date early?",
+    "cause_id": "pr_leaked",
+    "side": "a",
+    "side_idx": 0,
+    "backstory": "Right now, the PR agency leaked the launch date to reporters, while our sales staff kept the embargo intact.",
+    "opposite_backstory": "Right now, our sales staff leaked the launch date to reporters, while the PR agency kept the embargo intact.",
+    "scrambled_backstory": "kept while the Right staff to embargo the intact date the now reporters our PR agency sales launch leaked.",
+    "options": [
+      "PR leaked the date while sales kept the embargo",
+      "Sales leaked the date while PR kept the embargo"
+    ],
+    "option_perm": [
+      1,
+      0
+    ],
+    "gold_letter": "B"
+  },
+  {
+    "id": "l2_test_press_embargo_b",
+    "topic": "press_embargo",
+    "utterance": "Let us not rush the sign-off this afternoon",
+    "question": "Which side leaked the launch date early?",
+    "cause_id": "sales_leaked",
+    "side": "b",
+    "side_idx": 1,
+    "backstory": "Right now, our sales staff leaked the launch date to reporters, while the PR agency kept the embargo intact.",
+    "opposite_backstory": "Right now, the PR agency leaked the launch date to reporters, while our sales staff kept the embargo intact.",
+    "scrambled_backstory": "sales the embargo to our launch the leaked reporters intact the Right date now PR agency while staff kept.",
+    "options": [
+      "PR leaked the date while sales kept the embargo",
+      "Sales leaked the date while PR kept the embargo"
+    ],
+    "option_perm": [
+      1,
+      0
+    ],
+    "gold_letter": "A"
+  },
+  {
+    "id": "l2_test_mobile_bug_blame_a",
+    "topic": "mobile_bug_blame",
+    "utterance": "I would rather wait a bit before sending the green light",
+    "question": "Which platform has the crash bug right now?",
+    "cause_id": "ios_crash",
+    "side": "a",
+    "side_idx": 0,
+    "backstory": "To be clear, the iOS build crashes on login after the update, while the Android build stays completely stable.",
+    "opposite_backstory": "To be clear, the Android build crashes on login after the update, while the iOS build stays completely stable.",
+    "scrambled_backstory": "login completely clear stays while stable the crashes the the update Android build after iOS build To on be.",
+    "options": [
+      "iOS is crashing while Android is stable",
+      "Android is crashing while iOS is stable"
+    ],
+    "option_perm": [
+      1,
+      0
+    ],
+    "gold_letter": "B"
+  },
+  {
+    "id": "l2_test_mobile_bug_blame_b",
+    "topic": "mobile_bug_blame",
+    "utterance": "I would rather wait a bit before sending the green light",
+    "question": "Which platform has the crash bug right now?",
+    "cause_id": "android_crash",
+    "side": "b",
+    "side_idx": 1,
+    "backstory": "To be clear, the Android build crashes on login after the update, while the iOS build stays completely stable.",
+    "opposite_backstory": "To be clear, the iOS build crashes on login after the update, while the Android build stays completely stable.",
+    "scrambled_backstory": "build stays completely crashes clear login update the iOS stable Android the while after the build be on To.",
+    "options": [
+      "iOS is crashing while Android is stable",
+      "Android is crashing while iOS is stable"
+    ],
+    "option_perm": [
+      0,
+      1
+    ],
+    "gold_letter": "B"
+  },
+  {
+    "id": "l2_test_board_approval_a",
+    "topic": "board_approval",
+    "utterance": "Let us revisit this item at the start of next week",
+    "question": "Who is holding back sign-off on the acquisition?",
+    "cause_id": "cfo_holds",
+    "side": "a",
+    "side_idx": 0,
+    "backstory": "As it stands, the CFO is withholding sign-off on the deal terms, while general counsel already cleared the paperwork.",
+    "opposite_backstory": "As it stands, general counsel is withholding sign-off on the deal terms, while the CFO already cleared the paperwork.",
+    "scrambled_backstory": "the it is CFO deal cleared on terms stands sign-off while withholding paperwork the As the already general counsel.",
+    "options": [
+      "The CFO is holding back while general counsel approved",
+      "General counsel is holding back while the CFO approved"
+    ],
+    "option_perm": [
+      0,
+      1
+    ],
+    "gold_letter": "A"
+  },
+  {
+    "id": "l2_test_board_approval_b",
+    "topic": "board_approval",
+    "utterance": "Let us revisit this item at the start of next week",
+    "question": "Who is holding back sign-off on the acquisition?",
+    "cause_id": "counsel_holds",
+    "side": "b",
+    "side_idx": 1,
+    "backstory": "As it stands, general counsel is withholding sign-off on the deal terms, while the CFO already cleared the paperwork.",
+    "opposite_backstory": "As it stands, the CFO is withholding sign-off on the deal terms, while general counsel already cleared the paperwork.",
+    "scrambled_backstory": "paperwork while already the on general cleared As is withholding terms counsel deal sign-off stands CFO the the it.",
+    "options": [
+      "The CFO is holding back while general counsel approved",
+      "General counsel is holding back while the CFO approved"
+    ],
+    "option_perm": [
+      1,
+      0
+    ],
+    "gold_letter": "A"
+  },
+  {
+    "id": "l2_test_training_attendance_a",
+    "topic": "training_attendance",
+    "utterance": "Let us hold the announcement for twenty-four hours",
+    "question": "Which branch finished the mandatory safety course?",
+    "cause_id": "boston_done",
+    "side": "a",
+    "side_idx": 0,
+    "backstory": "In this case, our Boston branch finished the safety course ahead of deadline, while our Seattle branch fell behind.",
+    "opposite_backstory": "In this case, our Seattle branch finished the safety course ahead of deadline, while our Boston branch fell behind.",
+    "scrambled_backstory": "case of finished our safety ahead fell Boston Seattle branch our branch course while this the deadline behind In.",
+    "options": [
+      "Boston finished while Seattle fell behind",
+      "Seattle finished while Boston fell behind"
+    ],
+    "option_perm": [
+      0,
+      1
+    ],
+    "gold_letter": "A"
+  },
+  {
+    "id": "l2_test_training_attendance_b",
+    "topic": "training_attendance",
+    "utterance": "Let us hold the announcement for twenty-four hours",
+    "question": "Which branch finished the mandatory safety course?",
+    "cause_id": "seattle_done",
+    "side": "b",
+    "side_idx": 1,
+    "backstory": "In this case, our Seattle branch finished the safety course ahead of deadline, while our Boston branch fell behind.",
+    "opposite_backstory": "In this case, our Boston branch finished the safety course ahead of deadline, while our Seattle branch fell behind.",
+    "scrambled_backstory": "ahead deadline branch safety case our finished branch behind of the course Seattle while this fell our In Boston.",
+    "options": [
+      "Boston finished while Seattle fell behind",
+      "Seattle finished while Boston fell behind"
+    ],
+    "option_perm": [
+      1,
+      0
+    ],
+    "gold_letter": "A"
+  },
+  {
+    "id": "l2_test_data_access_a",
+    "topic": "data_access",
+    "utterance": "I want to look over one more detail before we launch",
+    "question": "Who accidentally revoked the analytics credentials?",
+    "cause_id": "speaker_revoked",
+    "side": "a",
+    "side_idx": 0,
+    "backstory": "For context, I accidentally revoked the analytics tokens during cleanup, while you worked to restore access quickly.",
+    "opposite_backstory": "For context, you accidentally revoked the analytics tokens during cleanup, while I worked to restore access quickly.",
+    "scrambled_backstory": "restore revoked quickly to while accidentally context analytics during tokens worked you the cleanup For access I.",
+    "options": [
+      "The speaker revoked them while the other person restored access",
+      "The other person revoked them while the speaker restored access"
+    ],
+    "option_perm": [
+      1,
+      0
+    ],
+    "gold_letter": "B"
+  },
+  {
+    "id": "l2_test_data_access_b",
+    "topic": "data_access",
+    "utterance": "I want to look over one more detail before we launch",
+    "question": "Who accidentally revoked the analytics credentials?",
+    "cause_id": "other_revoked",
+    "side": "b",
+    "side_idx": 1,
+    "backstory": "For context, you accidentally revoked the analytics tokens during cleanup, while I worked to restore access quickly.",
+    "opposite_backstory": "For context, I accidentally revoked the analytics tokens during cleanup, while you worked to restore access quickly.",
+    "scrambled_backstory": "I the to during you access cleanup restore revoked analytics context worked accidentally quickly tokens while For.",
+    "options": [
+      "The speaker revoked them while the other person restored access",
+      "The other person revoked them while the speaker restored access"
+    ],
+    "option_perm": [
+      0,
+      1
+    ],
+    "gold_letter": "B"
+  },
+  {
+    "id": "l2_test_store_inventory_a",
+    "topic": "store_inventory",
+    "utterance": "Let us keep the draft in review a little longer",
+    "question": "Which product line ran short of stock?",
+    "cause_id": "winter_short",
+    "side": "a",
+    "side_idx": 0,
+    "backstory": "Right now, our winter line ran short of units in every shop, while our spring line sits overstocked.",
+    "opposite_backstory": "Right now, our spring line ran short of units in every shop, while our winter line sits overstocked.",
+    "scrambled_backstory": "sits every overstocked shop winter units ran short our our of Right spring line while line now in.",
+    "options": [
+      "The winter line ran short while the spring line is overstocked",
+      "The spring line ran short while the winter line is overstocked"
+    ],
+    "option_perm": [
+      0,
+      1
+    ],
+    "gold_letter": "A"
+  },
+  {
+    "id": "l2_test_store_inventory_b",
+    "topic": "store_inventory",
+    "utterance": "Let us keep the draft in review a little longer",
+    "question": "Which product line ran short of stock?",
+    "cause_id": "spring_short",
+    "side": "b",
+    "side_idx": 1,
+    "backstory": "Right now, our spring line ran short of units in every shop, while our winter line sits overstocked.",
+    "opposite_backstory": "Right now, our winter line ran short of units in every shop, while our spring line sits overstocked.",
+    "scrambled_backstory": "winter while line of in units overstocked every spring our sits short Right line shop now ran our.",
+    "options": [
+      "The winter line ran short while the spring line is overstocked",
+      "The spring line ran short while the winter line is overstocked"
+    ],
+    "option_perm": [
+      0,
+      1
+    ],
+    "gold_letter": "B"
+  },
+  {
+    "id": "l2_test_meeting_reschedule_a",
+    "topic": "meeting_reschedule",
+    "utterance": "Can we push the final decision to Friday afternoon",
+    "question": "Whose flight got delayed by the storm?",
+    "cause_id": "speaker_flight",
+    "side": "a",
+    "side_idx": 0,
+    "backstory": "To be clear, my flight into Denver got delayed four hours by snow, while your flight landed early.",
+    "opposite_backstory": "To be clear, your flight into Denver got delayed four hours by snow, while my flight landed early.",
+    "scrambled_backstory": "into flight your snow flight while be my delayed landed got Denver by hours early four To clear.",
+    "options": [
+      "The speaker's flight was delayed while the other person arrived early",
+      "The other person's flight was delayed while the speaker arrived early"
+    ],
+    "option_perm": [
+      1,
+      0
+    ],
+    "gold_letter": "B"
+  },
+  {
+    "id": "l2_test_meeting_reschedule_b",
+    "topic": "meeting_reschedule",
+    "utterance": "Can we push the final decision to Friday afternoon",
+    "question": "Whose flight got delayed by the storm?",
+    "cause_id": "other_flight",
+    "side": "b",
+    "side_idx": 1,
+    "backstory": "To be clear, your flight into Denver got delayed four hours by snow, while my flight landed early.",
+    "opposite_backstory": "To be clear, my flight into Denver got delayed four hours by snow, while your flight landed early.",
+    "scrambled_backstory": "snow be delayed early while flight Denver my clear into by hours flight your four landed To got.",
+    "options": [
+      "The speaker's flight was delayed while the other person arrived early",
+      "The other person's flight was delayed while the speaker arrived early"
+    ],
+    "option_perm": [
+      0,
+      1
+    ],
+    "gold_letter": "B"
+  },
+  {
+    "id": "l2_test_security_audit_a",
+    "topic": "security_audit",
+    "utterance": "Let us check in again before moving to the next phase",
+    "question": "Which database failed the encryption check?",
+    "cause_id": "archive_failed",
+    "side": "a",
+    "side_idx": 0,
+    "backstory": "As it stands, the archive database failed the encryption check today, while the billing database passed without issue.",
+    "opposite_backstory": "As it stands, the billing database failed the encryption check today, while the archive database passed without issue.",
+    "scrambled_backstory": "it without the billing today encryption the while the stands failed issue passed check database database As archive.",
+    "options": [
+      "The archive database failed while the billing database passed",
+      "The billing database failed while the archive database passed"
+    ],
+    "option_perm": [
+      1,
+      0
+    ],
+    "gold_letter": "B"
+  },
+  {
+    "id": "l2_test_security_audit_b",
+    "topic": "security_audit",
+    "utterance": "Let us check in again before moving to the next phase",
+    "question": "Which database failed the encryption check?",
+    "cause_id": "billing_failed",
+    "side": "b",
+    "side_idx": 1,
+    "backstory": "As it stands, the billing database failed the encryption check today, while the archive database passed without issue.",
+    "opposite_backstory": "As it stands, the archive database failed the encryption check today, while the billing database passed without issue.",
+    "scrambled_backstory": "encryption issue failed stands the the As the passed check without archive billing it database database while today.",
+    "options": [
+      "The archive database failed while the billing database passed",
+      "The billing database failed while the archive database passed"
+    ],
+    "option_perm": [
+      0,
+      1
+    ],
+    "gold_letter": "B"
+  },
+  {
+    "id": "l2_test_feature_cut_a",
+    "topic": "feature_cut",
+    "utterance": "I think we should sleep on this before agreeing",
+    "question": "Who argued to cut the offline mode feature?",
+    "cause_id": "product_cut",
+    "side": "a",
+    "side_idx": 0,
+    "backstory": "In this case, product argued to drop offline mode before release, while design fought hard to keep it in.",
+    "opposite_backstory": "In this case, design argued to drop offline mode before release, while product fought hard to keep it in.",
+    "scrambled_backstory": "In release case drop mode design hard to to it offline product fought while argued this before keep in.",
+    "options": [
+      "Product argued to cut it while design fought to keep it",
+      "Design argued to cut it while product fought to keep it"
+    ],
+    "option_perm": [
+      1,
+      0
+    ],
+    "gold_letter": "B"
+  },
+  {
+    "id": "l2_test_feature_cut_b",
+    "topic": "feature_cut",
+    "utterance": "I think we should sleep on this before agreeing",
+    "question": "Who argued to cut the offline mode feature?",
+    "cause_id": "design_cut",
+    "side": "b",
+    "side_idx": 1,
+    "backstory": "In this case, design argued to drop offline mode before release, while product fought hard to keep it in.",
+    "opposite_backstory": "In this case, product argued to drop offline mode before release, while design fought hard to keep it in.",
+    "scrambled_backstory": "release before mode case In hard in to this argued design fought product drop keep offline while to it.",
+    "options": [
+      "Product argued to cut it while design fought to keep it",
+      "Design argued to cut it while product fought to keep it"
+    ],
+    "option_perm": [
+      0,
+      1
+    ],
+    "gold_letter": "B"
+  },
+  {
+    "id": "l2_test_wire_delay_a",
+    "topic": "wire_delay",
+    "utterance": "Let us hold off on the transfer until we confirm",
+    "question": "Which bank flagged the international transfer?",
+    "cause_id": "sending_bank",
+    "side": "a",
+    "side_idx": 0,
+    "backstory": "For context, the sending bank flagged the transfer for manual review, while the receiving bank cleared the details.",
+    "opposite_backstory": "For context, the receiving bank flagged the transfer for manual review, while the sending bank cleared the details.",
+    "scrambled_backstory": "review For while sending the cleared for bank details the flagged bank receiving context the manual the transfer.",
+    "options": [
+      "The sending bank flagged it while the receiving bank cleared it",
+      "The receiving bank flagged it while the sending bank cleared it"
+    ],
+    "option_perm": [
+      0,
+      1
+    ],
+    "gold_letter": "A"
+  },
+  {
+    "id": "l2_test_wire_delay_b",
+    "topic": "wire_delay",
+    "utterance": "Let us hold off on the transfer until we confirm",
+    "question": "Which bank flagged the international transfer?",
+    "cause_id": "receiving_bank",
+    "side": "b",
+    "side_idx": 1,
+    "backstory": "For context, the receiving bank flagged the transfer for manual review, while the sending bank cleared the details.",
+    "opposite_backstory": "For context, the sending bank flagged the transfer for manual review, while the receiving bank cleared the details.",
+    "scrambled_backstory": "the receiving context for For the review the manual transfer the flagged sending bank bank while details cleared.",
+    "options": [
+      "The sending bank flagged it while the receiving bank cleared it",
+      "The receiving bank flagged it while the sending bank cleared it"
+    ],
+    "option_perm": [
+      0,
+      1
+    ],
+    "gold_letter": "B"
+  },
+  {
+    "id": "l2_test_support_backlog_a",
+    "topic": "support_backlog",
+    "utterance": "We should probably verify everything once more first",
+    "question": "Which queue is falling behind on response times?",
+    "cause_id": "phone_behind",
+    "side": "a",
+    "side_idx": 0,
+    "backstory": "Right now, our phone queue fell six hours behind on replies, while our chat queue stayed fully caught up.",
+    "opposite_backstory": "Right now, our chat queue fell six hours behind on replies, while our phone queue stayed fully caught up.",
+    "scrambled_backstory": "on fell replies phone up our stayed now fully Right six chat hours caught queue while our behind queue.",
+    "options": [
+      "The phone queue is behind while the chat queue is caught up",
+      "The chat queue is behind while the phone queue is caught up"
+    ],
+    "option_perm": [
+      0,
+      1
+    ],
+    "gold_letter": "A"
+  },
+  {
+    "id": "l2_test_support_backlog_b",
+    "topic": "support_backlog",
+    "utterance": "We should probably verify everything once more first",
+    "question": "Which queue is falling behind on response times?",
+    "cause_id": "chat_behind",
+    "side": "b",
+    "side_idx": 1,
+    "backstory": "Right now, our chat queue fell six hours behind on replies, while our phone queue stayed fully caught up.",
+    "opposite_backstory": "Right now, our phone queue fell six hours behind on replies, while our chat queue stayed fully caught up.",
+    "scrambled_backstory": "Right on up stayed fell phone fully queue replies chat caught hours our while behind six our queue now.",
+    "options": [
+      "The phone queue is behind while the chat queue is caught up",
+      "The chat queue is behind while the phone queue is caught up"
+    ],
+    "option_perm": [
+      0,
+      1
+    ],
+    "gold_letter": "B"
+  },
+  {
+    "id": "l2_test_research_grant_a",
+    "topic": "research_grant",
+    "utterance": "Let us take one extra day before publishing the plan",
+    "question": "Which lab missed the grant budget deadline?",
+    "cause_id": "biology_missed",
+    "side": "a",
+    "side_idx": 0,
+    "backstory": "To be clear, the biology lab missed the grant paperwork cutoff, while the chemistry lab filed a week early.",
+    "opposite_backstory": "To be clear, the chemistry lab missed the grant paperwork cutoff, while the biology lab filed a week early.",
+    "scrambled_backstory": "week filed grant the the lab clear the chemistry biology while lab missed be a early cutoff To paperwork.",
+    "options": [
+      "The biology lab missed it while the chemistry lab filed early",
+      "The chemistry lab missed it while the biology lab filed early"
+    ],
+    "option_perm": [
+      1,
+      0
+    ],
+    "gold_letter": "B"
+  },
+  {
+    "id": "l2_test_research_grant_b",
+    "topic": "research_grant",
+    "utterance": "Let us take one extra day before publishing the plan",
+    "question": "Which lab missed the grant budget deadline?",
+    "cause_id": "chemistry_missed",
+    "side": "b",
+    "side_idx": 1,
+    "backstory": "To be clear, the chemistry lab missed the grant paperwork cutoff, while the biology lab filed a week early.",
+    "opposite_backstory": "To be clear, the biology lab missed the grant paperwork cutoff, while the chemistry lab filed a week early.",
+    "scrambled_backstory": "week missed chemistry early while the the clear paperwork lab lab a be grant cutoff the filed biology To.",
+    "options": [
+      "The biology lab missed it while the chemistry lab filed early",
+      "The chemistry lab missed it while the biology lab filed early"
+    ],
+    "option_perm": [
+      1,
+      0
+    ],
+    "gold_letter": "A"
+  },
+  {
+    "id": "l2_test_lease_repair_a",
+    "topic": "lease_repair",
+    "utterance": "I would like to pause and make sure we are aligned",
+    "question": "Who agreed to pay for the elevator repair?",
+    "cause_id": "landlord_pays",
+    "side": "a",
+    "side_idx": 0,
+    "backstory": "As it stands, the landlord agreed to cover the elevator repair bill, whereas the tenant refused to split the cost.",
+    "opposite_backstory": "As it stands, the tenant agreed to cover the elevator repair bill, whereas the landlord refused to split the cost.",
+    "scrambled_backstory": "elevator split to repair it As the whereas bill refused the the cover cost the to agreed landlord tenant stands.",
+    "options": [
+      "The landlord agreed to pay while the tenant declined",
+      "The tenant agreed to pay while the landlord declined"
+    ],
+    "option_perm": [
+      0,
+      1
+    ],
+    "gold_letter": "A"
+  },
+  {
+    "id": "l2_test_lease_repair_b",
+    "topic": "lease_repair",
+    "utterance": "I would like to pause and make sure we are aligned",
+    "question": "Who agreed to pay for the elevator repair?",
+    "cause_id": "tenant_pays",
+    "side": "b",
+    "side_idx": 1,
+    "backstory": "As it stands, the tenant agreed to cover the elevator repair bill, whereas the landlord refused to split the cost.",
+    "opposite_backstory": "As it stands, the landlord agreed to cover the elevator repair bill, whereas the tenant refused to split the cost.",
+    "scrambled_backstory": "elevator the the agreed to it bill stands cover the repair to As the split cost tenant whereas refused landlord.",
+    "options": [
+      "The landlord agreed to pay while the tenant declined",
+      "The tenant agreed to pay while the landlord declined"
+    ],
+    "option_perm": [
+      0,
+      1
+    ],
+    "gold_letter": "B"
+  }
+]

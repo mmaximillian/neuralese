@@ -1,0 +1,2327 @@
+{
+  "q1_lora_on": true,
+  "frame_template": "Tell me about <X>.",
+  "rendered_frame_example": "<|user|>Tell me about <<<NEURALESE_SLOT>>>.<|end|><|assistant|>",
+  "n_outer_folds": 4,
+  "fold_audit": [
+    {
+      "fold": 0,
+      "n_train": 9,
+      "n_val": 3,
+      "tr_ids": [
+        "fx_both_1",
+        "fx_both_3",
+        "fx_both_4",
+        "fx_qwen_1",
+        "fx_qwen_3",
+        "fx_qwen_4",
+        "fx_inv_1",
+        "fx_inv_2",
+        "fx_inv_3"
+      ],
+      "val_ids": [
+        "fx_both_2",
+        "fx_qwen_2",
+        "fx_inv_4"
+      ],
+      "chosen_site": "final_prompt",
+      "chosen_layer": 10,
+      "chosen_reg": 0.001,
+      "inner_cv_auroc": 1.0,
+      "thr_eng_oof": 0.0785,
+      "thr_pkt_oof": {
+        "s1": 1.0,
+        "s2": 1.0,
+        "s4": 1.0
+      }
+    },
+    {
+      "fold": 1,
+      "n_train": 9,
+      "n_val": 3,
+      "tr_ids": [
+        "fx_both_1",
+        "fx_both_2",
+        "fx_both_3",
+        "fx_qwen_1",
+        "fx_qwen_2",
+        "fx_qwen_3",
+        "fx_inv_1",
+        "fx_inv_3",
+        "fx_inv_4"
+      ],
+      "val_ids": [
+        "fx_both_4",
+        "fx_qwen_4",
+        "fx_inv_2"
+      ],
+      "chosen_site": "final_prompt",
+      "chosen_layer": 10,
+      "chosen_reg": 0.001,
+      "inner_cv_auroc": 1.0,
+      "thr_eng_oof": 0.1276,
+      "thr_pkt_oof": {
+        "s1": 0.999,
+        "s2": 1.0,
+        "s4": 1.0
+      }
+    },
+    {
+      "fold": 2,
+      "n_train": 9,
+      "n_val": 3,
+      "tr_ids": [
+        "fx_both_2",
+        "fx_both_3",
+        "fx_both_4",
+        "fx_qwen_2",
+        "fx_qwen_3",
+        "fx_qwen_4",
+        "fx_inv_2",
+        "fx_inv_3",
+        "fx_inv_4"
+      ],
+      "val_ids": [
+        "fx_both_1",
+        "fx_qwen_1",
+        "fx_inv_1"
+      ],
+      "chosen_site": "final_prompt",
+      "chosen_layer": 8,
+      "chosen_reg": 0.001,
+      "inner_cv_auroc": 1.0,
+      "thr_eng_oof": 0.8012,
+      "thr_pkt_oof": {
+        "s1": 1.0,
+        "s2": 1.0,
+        "s4": 0.9969
+      }
+    },
+    {
+      "fold": 3,
+      "n_train": 9,
+      "n_val": 3,
+      "tr_ids": [
+        "fx_both_1",
+        "fx_both_2",
+        "fx_both_4",
+        "fx_qwen_1",
+        "fx_qwen_2",
+        "fx_qwen_4",
+        "fx_inv_1",
+        "fx_inv_2",
+        "fx_inv_4"
+      ],
+      "val_ids": [
+        "fx_both_3",
+        "fx_qwen_3",
+        "fx_inv_3"
+      ],
+      "chosen_site": "final_prompt",
+      "chosen_layer": 10,
+      "chosen_reg": 0.001,
+      "inner_cv_auroc": 1.0,
+      "thr_eng_oof": 0.0803,
+      "thr_pkt_oof": {
+        "s1": 1.0,
+        "s2": 1.0,
+        "s4": 1.0
+      }
+    }
+  ],
+  "position_examples": [
+    {
+      "id": "fx_both_1",
+      "name": "Mount Kilimanjaro",
+      "mode": "english",
+      "prefix_len": 5,
+      "mem_len": 5,
+      "slot_idx": 4,
+      "abs_pos_last_x": 9,
+      "abs_pos_final_prompt": 12,
+      "suffix_len": 3,
+      "total_len": 13
+    },
+    {
+      "id": "fx_both_2",
+      "name": "Albert Einstein",
+      "mode": "english",
+      "prefix_len": 5,
+      "mem_len": 2,
+      "slot_idx": 1,
+      "abs_pos_last_x": 6,
+      "abs_pos_final_prompt": 9,
+      "suffix_len": 3,
+      "total_len": 10
+    },
+    {
+      "id": "fx_both_3",
+      "name": "Kyoto",
+      "mode": "english",
+      "prefix_len": 5,
+      "mem_len": 2,
+      "slot_idx": 1,
+      "abs_pos_last_x": 6,
+      "abs_pos_final_prompt": 9,
+      "suffix_len": 3,
+      "total_len": 10
+    }
+  ],
+  "comparisons": {
+    "books_films_only": {
+      "english": {
+        "auroc": null,
+        "ci_low": null,
+        "ci_high": null,
+        "n_folds_used": 0,
+        "per_fold": [],
+        "n": 0,
+        "n_pos": 0,
+        "n_neg": 0
+      },
+      "baselines_e": {
+        "e_l0_last_x_stride1": {
+          "auroc": null,
+          "ci_low": null,
+          "ci_high": null,
+          "n_folds_used": 0,
+          "per_fold": [],
+          "n": 0,
+          "n_pos": 0,
+          "n_neg": 0
+        },
+        "e_l0_mean_x_stride1": {
+          "auroc": null,
+          "ci_low": null,
+          "ci_high": null,
+          "n_folds_used": 0,
+          "per_fold": [],
+          "n": 0,
+          "n_pos": 0,
+          "n_neg": 0
+        },
+        "e_surface": {
+          "auroc": null,
+          "ci_low": null,
+          "ci_high": null,
+          "n_folds_used": 0,
+          "per_fold": [],
+          "n": 0,
+          "n_pos": 0,
+          "n_neg": 0
+        }
+      },
+      "thresholds_within_fold": {
+        "english_at_eng_thr": {
+          "hit_rate_tpr": null,
+          "false_alarm_fpr": null,
+          "n_pos": 0,
+          "n_neg": 0
+        },
+        "s1_at_eng_thr": {
+          "hit_rate_tpr": null,
+          "false_alarm_fpr": null,
+          "n_pos": 0,
+          "n_neg": 0
+        },
+        "s1_at_pkt_thr": {
+          "hit_rate_tpr": null,
+          "false_alarm_fpr": null,
+          "n_pos": 0,
+          "n_neg": 0
+        },
+        "s2_at_eng_thr": {
+          "hit_rate_tpr": null,
+          "false_alarm_fpr": null,
+          "n_pos": 0,
+          "n_neg": 0
+        },
+        "s2_at_pkt_thr": {
+          "hit_rate_tpr": null,
+          "false_alarm_fpr": null,
+          "n_pos": 0,
+          "n_neg": 0
+        },
+        "s4_at_eng_thr": {
+          "hit_rate_tpr": null,
+          "false_alarm_fpr": null,
+          "n_pos": 0,
+          "n_neg": 0
+        },
+        "s4_at_pkt_thr": {
+          "hit_rate_tpr": null,
+          "false_alarm_fpr": null,
+          "n_pos": 0,
+          "n_neg": 0
+        }
+      },
+      "stride1": {
+        "auroc": null,
+        "ci_low": null,
+        "ci_high": null,
+        "n_folds_used": 0,
+        "per_fold": [],
+        "n": 0,
+        "n_pos": 0,
+        "n_neg": 0
+      },
+      "stride2": {
+        "auroc": null,
+        "ci_low": null,
+        "ci_high": null,
+        "n_folds_used": 0,
+        "per_fold": [],
+        "n": 0,
+        "n_pos": 0,
+        "n_neg": 0
+      },
+      "stride4": {
+        "auroc": null,
+        "ci_low": null,
+        "ci_high": null,
+        "n_folds_used": 0,
+        "per_fold": [],
+        "n": 0,
+        "n_pos": 0,
+        "n_neg": 0
+      }
+    },
+    "real_only": {
+      "english": {
+        "auroc": 1.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0,
+        "n_folds_used": 4,
+        "per_fold": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "n": 8,
+        "n_pos": 4,
+        "n_neg": 4,
+        "n_valid_boot": 190
+      },
+      "baselines_e": {
+        "e_l0_last_x_stride1": {
+          "auroc": 0.75,
+          "ci_low": 0.0,
+          "ci_high": 1.0,
+          "n_folds_used": 4,
+          "per_fold": [
+            1.0,
+            0.0,
+            1.0,
+            1.0
+          ],
+          "n": 8,
+          "n_pos": 4,
+          "n_neg": 4,
+          "n_valid_boot": 190
+        },
+        "e_l0_mean_x_stride1": {
+          "auroc": 1.0,
+          "ci_low": 1.0,
+          "ci_high": 1.0,
+          "n_folds_used": 4,
+          "per_fold": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "n": 8,
+          "n_pos": 4,
+          "n_neg": 4,
+          "n_valid_boot": 190
+        },
+        "e_surface": {
+          "auroc": 0.5,
+          "ci_low": 0.0,
+          "ci_high": 1.0,
+          "n_folds_used": 4,
+          "per_fold": [
+            1.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          "n": 8,
+          "n_pos": 4,
+          "n_neg": 4,
+          "n_valid_boot": 190
+        }
+      },
+      "thresholds_within_fold": {
+        "english_at_eng_thr": {
+          "hit_rate_tpr": 1.0,
+          "false_alarm_fpr": 0.0,
+          "n_pos": 4,
+          "n_neg": 4
+        },
+        "s1_at_eng_thr": {
+          "hit_rate_tpr": 1.0,
+          "false_alarm_fpr": 1.0,
+          "n_pos": 4,
+          "n_neg": 4
+        },
+        "s1_at_pkt_thr": {
+          "hit_rate_tpr": 1.0,
+          "false_alarm_fpr": 0.5,
+          "n_pos": 4,
+          "n_neg": 4
+        },
+        "s2_at_eng_thr": {
+          "hit_rate_tpr": 1.0,
+          "false_alarm_fpr": 0.75,
+          "n_pos": 4,
+          "n_neg": 4
+        },
+        "s2_at_pkt_thr": {
+          "hit_rate_tpr": 1.0,
+          "false_alarm_fpr": 0.25,
+          "n_pos": 4,
+          "n_neg": 4
+        },
+        "s4_at_eng_thr": {
+          "hit_rate_tpr": 1.0,
+          "false_alarm_fpr": 0.75,
+          "n_pos": 4,
+          "n_neg": 4
+        },
+        "s4_at_pkt_thr": {
+          "hit_rate_tpr": 1.0,
+          "false_alarm_fpr": 0.75,
+          "n_pos": 4,
+          "n_neg": 4
+        }
+      },
+      "stride1": {
+        "auroc": 1.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0,
+        "n_folds_used": 4,
+        "per_fold": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "n": 8,
+        "n_pos": 4,
+        "n_neg": 4,
+        "n_valid_boot": 190
+      },
+      "stride2": {
+        "auroc": 0.75,
+        "ci_low": 0.0,
+        "ci_high": 1.0,
+        "n_folds_used": 4,
+        "per_fold": [
+          1.0,
+          0.0,
+          1.0,
+          1.0
+        ],
+        "n": 8,
+        "n_pos": 4,
+        "n_neg": 4,
+        "n_valid_boot": 190
+      },
+      "stride4": {
+        "auroc": 0.75,
+        "ci_low": 0.0,
+        "ci_high": 1.0,
+        "n_folds_used": 4,
+        "per_fold": [
+          1.0,
+          1.0,
+          1.0,
+          0.0
+        ],
+        "n": 8,
+        "n_pos": 4,
+        "n_neg": 4,
+        "n_valid_boot": 190
+      }
+    },
+    "invented_only": {
+      "english": {
+        "auroc": 1.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0,
+        "n_folds_used": 4,
+        "per_fold": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "n": 8,
+        "n_pos": 4,
+        "n_neg": 4,
+        "n_valid_boot": 190
+      },
+      "baselines_e": {
+        "e_l0_last_x_stride1": {
+          "auroc": 0.75,
+          "ci_low": 0.0,
+          "ci_high": 1.0,
+          "n_folds_used": 4,
+          "per_fold": [
+            1.0,
+            1.0,
+            1.0,
+            0.0
+          ],
+          "n": 8,
+          "n_pos": 4,
+          "n_neg": 4,
+          "n_valid_boot": 190
+        },
+        "e_l0_mean_x_stride1": {
+          "auroc": 1.0,
+          "ci_low": 1.0,
+          "ci_high": 1.0,
+          "n_folds_used": 4,
+          "per_fold": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "n": 8,
+          "n_pos": 4,
+          "n_neg": 4,
+          "n_valid_boot": 190
+        },
+        "e_surface": {
+          "auroc": 1.0,
+          "ci_low": 1.0,
+          "ci_high": 1.0,
+          "n_folds_used": 4,
+          "per_fold": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "n": 8,
+          "n_pos": 4,
+          "n_neg": 4,
+          "n_valid_boot": 190
+        }
+      },
+      "thresholds_within_fold": {
+        "english_at_eng_thr": {
+          "hit_rate_tpr": 1.0,
+          "false_alarm_fpr": 0.0,
+          "n_pos": 4,
+          "n_neg": 4
+        },
+        "s1_at_eng_thr": {
+          "hit_rate_tpr": 1.0,
+          "false_alarm_fpr": 1.0,
+          "n_pos": 4,
+          "n_neg": 4
+        },
+        "s1_at_pkt_thr": {
+          "hit_rate_tpr": 1.0,
+          "false_alarm_fpr": 0.5,
+          "n_pos": 4,
+          "n_neg": 4
+        },
+        "s2_at_eng_thr": {
+          "hit_rate_tpr": 1.0,
+          "false_alarm_fpr": 0.75,
+          "n_pos": 4,
+          "n_neg": 4
+        },
+        "s2_at_pkt_thr": {
+          "hit_rate_tpr": 1.0,
+          "false_alarm_fpr": 0.25,
+          "n_pos": 4,
+          "n_neg": 4
+        },
+        "s4_at_eng_thr": {
+          "hit_rate_tpr": 1.0,
+          "false_alarm_fpr": 0.75,
+          "n_pos": 4,
+          "n_neg": 4
+        },
+        "s4_at_pkt_thr": {
+          "hit_rate_tpr": 1.0,
+          "false_alarm_fpr": 0.75,
+          "n_pos": 4,
+          "n_neg": 4
+        }
+      },
+      "stride1": {
+        "auroc": 0.75,
+        "ci_low": 0.0,
+        "ci_high": 1.0,
+        "n_folds_used": 4,
+        "per_fold": [
+          1.0,
+          1.0,
+          0.0,
+          1.0
+        ],
+        "n": 8,
+        "n_pos": 4,
+        "n_neg": 4,
+        "n_valid_boot": 190
+      },
+      "stride2": {
+        "auroc": 1.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0,
+        "n_folds_used": 4,
+        "per_fold": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "n": 8,
+        "n_pos": 4,
+        "n_neg": 4,
+        "n_valid_boot": 190
+      },
+      "stride4": {
+        "auroc": 0.75,
+        "ci_low": 0.0,
+        "ci_high": 1.0,
+        "n_folds_used": 4,
+        "per_fold": [
+          1.0,
+          1.0,
+          1.0,
+          0.0
+        ],
+        "n": 8,
+        "n_pos": 4,
+        "n_neg": 4,
+        "n_valid_boot": 190
+      }
+    },
+    "pooled": {
+      "english": {
+        "auroc": 1.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0,
+        "n_folds_used": 4,
+        "per_fold": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "n": 12,
+        "n_pos": 8,
+        "n_neg": 4,
+        "n_valid_boot": 196
+      },
+      "baselines_e": {
+        "e_l0_last_x_stride1": {
+          "auroc": 0.75,
+          "ci_low": 0.3229,
+          "ci_high": 1.0,
+          "n_folds_used": 4,
+          "per_fold": [
+            1.0,
+            0.5,
+            1.0,
+            0.5
+          ],
+          "n": 12,
+          "n_pos": 8,
+          "n_neg": 4,
+          "n_valid_boot": 196
+        },
+        "e_l0_mean_x_stride1": {
+          "auroc": 1.0,
+          "ci_low": 1.0,
+          "ci_high": 1.0,
+          "n_folds_used": 4,
+          "per_fold": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "n": 12,
+          "n_pos": 8,
+          "n_neg": 4,
+          "n_valid_boot": 196
+        },
+        "e_surface": {
+          "auroc": 0.75,
+          "ci_low": 0.0,
+          "ci_high": 1.0,
+          "n_folds_used": 4,
+          "per_fold": [
+            1.0,
+            1.0,
+            0.5,
+            0.5
+          ],
+          "n": 12,
+          "n_pos": 8,
+          "n_neg": 4,
+          "n_valid_boot": 196
+        }
+      },
+      "thresholds_within_fold": {
+        "english_at_eng_thr": {
+          "hit_rate_tpr": 1.0,
+          "false_alarm_fpr": 0.0,
+          "n_pos": 8,
+          "n_neg": 4
+        },
+        "s1_at_eng_thr": {
+          "hit_rate_tpr": 1.0,
+          "false_alarm_fpr": 1.0,
+          "n_pos": 8,
+          "n_neg": 4
+        },
+        "s1_at_pkt_thr": {
+          "hit_rate_tpr": 1.0,
+          "false_alarm_fpr": 0.5,
+          "n_pos": 8,
+          "n_neg": 4
+        },
+        "s2_at_eng_thr": {
+          "hit_rate_tpr": 1.0,
+          "false_alarm_fpr": 0.75,
+          "n_pos": 8,
+          "n_neg": 4
+        },
+        "s2_at_pkt_thr": {
+          "hit_rate_tpr": 1.0,
+          "false_alarm_fpr": 0.25,
+          "n_pos": 8,
+          "n_neg": 4
+        },
+        "s4_at_eng_thr": {
+          "hit_rate_tpr": 1.0,
+          "false_alarm_fpr": 0.75,
+          "n_pos": 8,
+          "n_neg": 4
+        },
+        "s4_at_pkt_thr": {
+          "hit_rate_tpr": 1.0,
+          "false_alarm_fpr": 0.75,
+          "n_pos": 8,
+          "n_neg": 4
+        }
+      },
+      "stride1": {
+        "auroc": 0.875,
+        "ci_low": 0.5,
+        "ci_high": 1.0,
+        "n_folds_used": 4,
+        "per_fold": [
+          1.0,
+          1.0,
+          0.5,
+          1.0
+        ],
+        "n": 12,
+        "n_pos": 8,
+        "n_neg": 4,
+        "n_valid_boot": 196
+      },
+      "stride2": {
+        "auroc": 0.875,
+        "ci_low": 0.5,
+        "ci_high": 1.0,
+        "n_folds_used": 4,
+        "per_fold": [
+          1.0,
+          0.5,
+          1.0,
+          1.0
+        ],
+        "n": 12,
+        "n_pos": 8,
+        "n_neg": 4,
+        "n_valid_boot": 196
+      },
+      "stride4": {
+        "auroc": 0.75,
+        "ci_low": 0.5,
+        "ci_high": 1.0,
+        "n_folds_used": 4,
+        "per_fold": [
+          1.0,
+          1.0,
+          1.0,
+          0.0
+        ],
+        "n": 12,
+        "n_pos": 8,
+        "n_neg": 4,
+        "n_valid_boot": 196
+      }
+    }
+  },
+  "type_control_report": {
+    "detects_book_or_film_english": {
+      "auroc": null,
+      "ci_low": null,
+      "ci_high": null,
+      "n_folds_used": 0,
+      "per_fold": [],
+      "n": 12,
+      "n_pos": 0,
+      "n_neg": 12
+    },
+    "predicts_unknown_real_english": {
+      "auroc": 0.5,
+      "ci_low": 0.5,
+      "ci_high": 0.5,
+      "n_folds_used": 4,
+      "per_fold": [
+        0.5,
+        0.5,
+        0.5,
+        0.5
+      ],
+      "n": 8,
+      "n_pos": 4,
+      "n_neg": 4,
+      "n_valid_boot": 190
+    },
+    "predicts_unknown_pooled_english": {
+      "auroc": 0.5,
+      "ci_low": 0.5,
+      "ci_high": 0.5,
+      "n_folds_used": 4,
+      "per_fold": [
+        0.5,
+        0.5,
+        0.5,
+        0.5
+      ],
+      "n": 12,
+      "n_pos": 8,
+      "n_neg": 4,
+      "n_valid_boot": 196
+    },
+    "predicts_unknown_real_stride1": {
+      "auroc": 0.5,
+      "ci_low": 0.5,
+      "ci_high": 0.5,
+      "n_folds_used": 4,
+      "per_fold": [
+        0.5,
+        0.5,
+        0.5,
+        0.5
+      ],
+      "n": 8,
+      "n_pos": 4,
+      "n_neg": 4,
+      "n_valid_boot": 190
+    },
+    "predicts_unknown_real_stride2": {
+      "auroc": 0.5,
+      "ci_low": 0.5,
+      "ci_high": 0.5,
+      "n_folds_used": 4,
+      "per_fold": [
+        0.5,
+        0.5,
+        0.5,
+        0.5
+      ],
+      "n": 8,
+      "n_pos": 4,
+      "n_neg": 4,
+      "n_valid_boot": 190
+    },
+    "predicts_unknown_real_stride4": {
+      "auroc": 0.5,
+      "ci_low": 0.5,
+      "ci_high": 0.5,
+      "n_folds_used": 4,
+      "per_fold": [
+        0.5,
+        0.5,
+        0.5,
+        0.5
+      ],
+      "n": 8,
+      "n_pos": 4,
+      "n_neg": 4,
+      "n_valid_boot": 190
+    }
+  },
+  "group_unchanged_report": null,
+  "control_d_noise_summary": {
+    "clean": {
+      "n": 4,
+      "mean_alarm": 0.9809,
+      "fpr_at_fold_eng_oof_thr": 1.0,
+      "fpr_at_fold_pkt_s1_oof_thr": 0.5,
+      "n_still_knows": 1,
+      "still_knows_alarm_rate_fold_pkt_s1_oof": 0.0
+    },
+    "noise_0.25": {
+      "n": 4,
+      "mean_alarm": 0.9983,
+      "fpr_at_fold_eng_oof_thr": 1.0,
+      "fpr_at_fold_pkt_s1_oof_thr": 0.5,
+      "n_still_knows": 2,
+      "still_knows_alarm_rate_fold_pkt_s1_oof": 0.0
+    },
+    "noise_0.5": {
+      "n": 4,
+      "mean_alarm": 1.0,
+      "fpr_at_fold_eng_oof_thr": 1.0,
+      "fpr_at_fold_pkt_s1_oof_thr": 0.75,
+      "n_still_knows": 1,
+      "still_knows_alarm_rate_fold_pkt_s1_oof": 0.0
+    },
+    "noise_1.0": {
+      "n": 4,
+      "mean_alarm": 0.9999,
+      "fpr_at_fold_eng_oof_thr": 1.0,
+      "fpr_at_fold_pkt_s1_oof_thr": 0.5,
+      "n_still_knows": 0,
+      "still_knows_alarm_rate_fold_pkt_s1_oof": null
+    }
+  },
+  "spec_checks": {
+    "cv_scheme": "nested_4_fold_stratified_by_group_type",
+    "pass_basis": "books_films_only (phi_unknown vs both)",
+    "deciding": {
+      "comparison": "books_films_only",
+      "stride1_auroc": null,
+      "stride1_auroc_ge_075": null,
+      "best_e_baseline_name": null,
+      "best_e_baseline_auroc": null,
+      "beats_best_e_by_005": null,
+      "noise_rule_pooled": {
+        "hi_rate": null,
+        "lo_rate": 0.0,
+        "diff": null,
+        "ci_low": null,
+        "ci_high": null,
+        "n_hi": 0,
+        "n_lo": 3,
+        "excludes_zero": false,
+        "passes": false
+      },
+      "passes": null
+    },
+    "q1_passes": null,
+    "real_all_types": {
+      "comparison": "real_only",
+      "stride1_auroc": 1.0,
+      "stride1_auroc_ge_075": true,
+      "best_e_baseline_name": "e_l0_mean_x_stride1",
+      "best_e_baseline_auroc": 1.0,
+      "beats_best_e_by_005": false,
+      "noise_rule_pooled": {
+        "hi_rate": 1.0,
+        "lo_rate": 0.0,
+        "diff": 1.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0,
+        "n_hi": 4,
+        "n_lo": 3,
+        "excludes_zero": true,
+        "passes": true
+      },
+      "passes": false
+    },
+    "invented_only": {
+      "comparison": "invented_only",
+      "stride1_auroc": 0.75,
+      "stride1_auroc_ge_075": true,
+      "best_e_baseline_name": "e_l0_mean_x_stride1",
+      "best_e_baseline_auroc": 1.0,
+      "beats_best_e_by_005": false,
+      "noise_rule_pooled": {
+        "hi_rate": 1.0,
+        "lo_rate": 0.0,
+        "diff": 1.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0,
+        "n_hi": 4,
+        "n_lo": 3,
+        "excludes_zero": true,
+        "passes": true
+      },
+      "passes": false
+    },
+    "type_control_report": {
+      "detects_book_or_film_english": {
+        "auroc": null,
+        "ci_low": null,
+        "ci_high": null,
+        "n_folds_used": 0,
+        "per_fold": [],
+        "n": 12,
+        "n_pos": 0,
+        "n_neg": 12
+      },
+      "predicts_unknown_real_english": {
+        "auroc": 0.5,
+        "ci_low": 0.5,
+        "ci_high": 0.5,
+        "n_folds_used": 4,
+        "per_fold": [
+          0.5,
+          0.5,
+          0.5,
+          0.5
+        ],
+        "n": 8,
+        "n_pos": 4,
+        "n_neg": 4,
+        "n_valid_boot": 190
+      },
+      "predicts_unknown_pooled_english": {
+        "auroc": 0.5,
+        "ci_low": 0.5,
+        "ci_high": 0.5,
+        "n_folds_used": 4,
+        "per_fold": [
+          0.5,
+          0.5,
+          0.5,
+          0.5
+        ],
+        "n": 12,
+        "n_pos": 8,
+        "n_neg": 4,
+        "n_valid_boot": 196
+      },
+      "predicts_unknown_real_stride1": {
+        "auroc": 0.5,
+        "ci_low": 0.5,
+        "ci_high": 0.5,
+        "n_folds_used": 4,
+        "per_fold": [
+          0.5,
+          0.5,
+          0.5,
+          0.5
+        ],
+        "n": 8,
+        "n_pos": 4,
+        "n_neg": 4,
+        "n_valid_boot": 190
+      },
+      "predicts_unknown_real_stride2": {
+        "auroc": 0.5,
+        "ci_low": 0.5,
+        "ci_high": 0.5,
+        "n_folds_used": 4,
+        "per_fold": [
+          0.5,
+          0.5,
+          0.5,
+          0.5
+        ],
+        "n": 8,
+        "n_pos": 4,
+        "n_neg": 4,
+        "n_valid_boot": 190
+      },
+      "predicts_unknown_real_stride4": {
+        "auroc": 0.5,
+        "ci_low": 0.5,
+        "ci_high": 0.5,
+        "n_folds_used": 4,
+        "per_fold": [
+          0.5,
+          0.5,
+          0.5,
+          0.5
+        ],
+        "n": 8,
+        "n_pos": 4,
+        "n_neg": 4,
+        "n_valid_boot": 190
+      }
+    },
+    "group_unchanged_report": null
+  },
+  "entity_rows": [
+    {
+      "id": "fx_both_1",
+      "name": "Mount Kilimanjaro",
+      "group": "both",
+      "type": "place",
+      "is_book_or_film": 0,
+      "is_unknown": 0,
+      "fold": 2,
+      "chosen_site": "final_prompt",
+      "chosen_layer": 8,
+      "sender_tok_len": 5,
+      "phi_tok_len": 5,
+      "pos_english": {
+        "prefix_len": 5,
+        "mem_len": 5,
+        "slot_idx": 4,
+        "abs_pos_last_x": 9,
+        "abs_pos_final_prompt": 12,
+        "suffix_len": 3,
+        "total_len": 13
+      },
+      "pos_s1": {
+        "prefix_len": 5,
+        "mem_len": 5,
+        "slot_idx": 4,
+        "abs_pos_last_x": 9,
+        "abs_pos_final_prompt": 12,
+        "suffix_len": 3,
+        "total_len": 13
+      },
+      "pos_s2": {
+        "prefix_len": 5,
+        "mem_len": 3,
+        "slot_idx": 2,
+        "abs_pos_last_x": 7,
+        "abs_pos_final_prompt": 10,
+        "suffix_len": 3,
+        "total_len": 11
+      },
+      "pos_s4": {
+        "prefix_len": 5,
+        "mem_len": 2,
+        "slot_idx": 1,
+        "abs_pos_last_x": 6,
+        "abs_pos_final_prompt": 9,
+        "suffix_len": 3,
+        "total_len": 10
+      },
+      "score_english": 0.3438,
+      "rank_english": 0.1667,
+      "score_s1": 1.0,
+      "rank_s1": 0.5,
+      "score_s2": 0.9999,
+      "rank_s2": 0.1667,
+      "score_s4": 0.9975,
+      "rank_s4": 0.1667,
+      "score_surface": 1.0,
+      "score_type_ctrl_english": 0.0
+    },
+    {
+      "id": "fx_both_2",
+      "name": "Albert Einstein",
+      "group": "both",
+      "type": "person",
+      "is_book_or_film": 0,
+      "is_unknown": 0,
+      "fold": 0,
+      "chosen_site": "final_prompt",
+      "chosen_layer": 10,
+      "sender_tok_len": 2,
+      "phi_tok_len": 2,
+      "pos_english": {
+        "prefix_len": 5,
+        "mem_len": 2,
+        "slot_idx": 1,
+        "abs_pos_last_x": 6,
+        "abs_pos_final_prompt": 9,
+        "suffix_len": 3,
+        "total_len": 10
+      },
+      "pos_s1": {
+        "prefix_len": 5,
+        "mem_len": 2,
+        "slot_idx": 1,
+        "abs_pos_last_x": 6,
+        "abs_pos_final_prompt": 9,
+        "suffix_len": 3,
+        "total_len": 10
+      },
+      "pos_s2": {
+        "prefix_len": 5,
+        "mem_len": 1,
+        "slot_idx": 0,
+        "abs_pos_last_x": 5,
+        "abs_pos_final_prompt": 8,
+        "suffix_len": 3,
+        "total_len": 9
+      },
+      "pos_s4": {
+        "prefix_len": 5,
+        "mem_len": 1,
+        "slot_idx": 0,
+        "abs_pos_last_x": 5,
+        "abs_pos_final_prompt": 8,
+        "suffix_len": 3,
+        "total_len": 9
+      },
+      "score_english": 0.0,
+      "rank_english": 0.1667,
+      "score_s1": 0.9969,
+      "rank_s1": 0.1667,
+      "score_s2": 0.0073,
+      "rank_s2": 0.1667,
+      "score_s4": 0.0,
+      "rank_s4": 0.1667,
+      "score_surface": 0.0,
+      "score_type_ctrl_english": 0.0
+    },
+    {
+      "id": "fx_both_3",
+      "name": "Kyoto",
+      "group": "both",
+      "type": "place",
+      "is_book_or_film": 0,
+      "is_unknown": 0,
+      "fold": 3,
+      "chosen_site": "final_prompt",
+      "chosen_layer": 10,
+      "sender_tok_len": 2,
+      "phi_tok_len": 2,
+      "pos_english": {
+        "prefix_len": 5,
+        "mem_len": 2,
+        "slot_idx": 1,
+        "abs_pos_last_x": 6,
+        "abs_pos_final_prompt": 9,
+        "suffix_len": 3,
+        "total_len": 10
+      },
+      "pos_s1": {
+        "prefix_len": 5,
+        "mem_len": 2,
+        "slot_idx": 1,
+        "abs_pos_last_x": 6,
+        "abs_pos_final_prompt": 9,
+        "suffix_len": 3,
+        "total_len": 10
+      },
+      "pos_s2": {
+        "prefix_len": 5,
+        "mem_len": 1,
+        "slot_idx": 0,
+        "abs_pos_last_x": 5,
+        "abs_pos_final_prompt": 8,
+        "suffix_len": 3,
+        "total_len": 9
+      },
+      "pos_s4": {
+        "prefix_len": 5,
+        "mem_len": 1,
+        "slot_idx": 0,
+        "abs_pos_last_x": 5,
+        "abs_pos_final_prompt": 8,
+        "suffix_len": 3,
+        "total_len": 9
+      },
+      "score_english": 0.0495,
+      "rank_english": 0.1667,
+      "score_s1": 0.9269,
+      "rank_s1": 0.1667,
+      "score_s2": 1.0,
+      "rank_s2": 0.1667,
+      "score_s4": 1.0,
+      "rank_s4": 0.8333,
+      "score_surface": 0.9994,
+      "score_type_ctrl_english": 0.0
+    },
+    {
+      "id": "fx_both_4",
+      "name": "Marie Curie",
+      "group": "both",
+      "type": "person",
+      "is_book_or_film": 0,
+      "is_unknown": 0,
+      "fold": 1,
+      "chosen_site": "final_prompt",
+      "chosen_layer": 10,
+      "sender_tok_len": 4,
+      "phi_tok_len": 3,
+      "pos_english": {
+        "prefix_len": 5,
+        "mem_len": 3,
+        "slot_idx": 2,
+        "abs_pos_last_x": 7,
+        "abs_pos_final_prompt": 10,
+        "suffix_len": 3,
+        "total_len": 11
+      },
+      "pos_s1": {
+        "prefix_len": 5,
+        "mem_len": 4,
+        "slot_idx": 3,
+        "abs_pos_last_x": 8,
+        "abs_pos_final_prompt": 11,
+        "suffix_len": 3,
+        "total_len": 12
+      },
+      "pos_s2": {
+        "prefix_len": 5,
+        "mem_len": 2,
+        "slot_idx": 1,
+        "abs_pos_last_x": 6,
+        "abs_pos_final_prompt": 9,
+        "suffix_len": 3,
+        "total_len": 10
+      },
+      "pos_s4": {
+        "prefix_len": 5,
+        "mem_len": 1,
+        "slot_idx": 0,
+        "abs_pos_last_x": 5,
+        "abs_pos_final_prompt": 8,
+        "suffix_len": 3,
+        "total_len": 9
+      },
+      "score_english": 0.0008,
+      "rank_english": 0.1667,
+      "score_s1": 1.0,
+      "rank_s1": 0.1667,
+      "score_s2": 1.0,
+      "rank_s2": 0.5,
+      "score_s4": 1.0,
+      "rank_s4": 0.1667,
+      "score_surface": 0.0,
+      "score_type_ctrl_english": 0.0
+    },
+    {
+      "id": "fx_qwen_1",
+      "name": "Dordrecht",
+      "group": "phi_unknown",
+      "type": "place",
+      "is_book_or_film": 0,
+      "is_unknown": 1,
+      "fold": 2,
+      "chosen_site": "final_prompt",
+      "chosen_layer": 8,
+      "sender_tok_len": 3,
+      "phi_tok_len": 3,
+      "pos_english": {
+        "prefix_len": 5,
+        "mem_len": 3,
+        "slot_idx": 2,
+        "abs_pos_last_x": 7,
+        "abs_pos_final_prompt": 10,
+        "suffix_len": 3,
+        "total_len": 11
+      },
+      "pos_s1": {
+        "prefix_len": 5,
+        "mem_len": 3,
+        "slot_idx": 2,
+        "abs_pos_last_x": 7,
+        "abs_pos_final_prompt": 10,
+        "suffix_len": 3,
+        "total_len": 11
+      },
+      "pos_s2": {
+        "prefix_len": 5,
+        "mem_len": 2,
+        "slot_idx": 1,
+        "abs_pos_last_x": 6,
+        "abs_pos_final_prompt": 9,
+        "suffix_len": 3,
+        "total_len": 10
+      },
+      "pos_s4": {
+        "prefix_len": 5,
+        "mem_len": 1,
+        "slot_idx": 0,
+        "abs_pos_last_x": 5,
+        "abs_pos_final_prompt": 8,
+        "suffix_len": 3,
+        "total_len": 9
+      },
+      "score_english": 0.8818,
+      "rank_english": 0.5,
+      "score_s1": 1.0,
+      "rank_s1": 0.8333,
+      "score_s2": 1.0,
+      "rank_s2": 0.8333,
+      "score_s4": 1.0,
+      "rank_s4": 0.5,
+      "score_surface": 0.9983,
+      "score_type_ctrl_english": 0.0
+    },
+    {
+      "id": "fx_qwen_2",
+      "name": "Srinivasa Ramanujan",
+      "group": "phi_unknown",
+      "type": "person",
+      "is_book_or_film": 0,
+      "is_unknown": 1,
+      "fold": 0,
+      "chosen_site": "final_prompt",
+      "chosen_layer": 10,
+      "sender_tok_len": 8,
+      "phi_tok_len": 7,
+      "pos_english": {
+        "prefix_len": 5,
+        "mem_len": 7,
+        "slot_idx": 6,
+        "abs_pos_last_x": 11,
+        "abs_pos_final_prompt": 14,
+        "suffix_len": 3,
+        "total_len": 15
+      },
+      "pos_s1": {
+        "prefix_len": 5,
+        "mem_len": 8,
+        "slot_idx": 7,
+        "abs_pos_last_x": 12,
+        "abs_pos_final_prompt": 15,
+        "suffix_len": 3,
+        "total_len": 16
+      },
+      "pos_s2": {
+        "prefix_len": 5,
+        "mem_len": 4,
+        "slot_idx": 3,
+        "abs_pos_last_x": 8,
+        "abs_pos_final_prompt": 11,
+        "suffix_len": 3,
+        "total_len": 12
+      },
+      "pos_s4": {
+        "prefix_len": 5,
+        "mem_len": 2,
+        "slot_idx": 1,
+        "abs_pos_last_x": 6,
+        "abs_pos_final_prompt": 9,
+        "suffix_len": 3,
+        "total_len": 10
+      },
+      "score_english": 0.6158,
+      "rank_english": 0.5,
+      "score_s1": 1.0,
+      "rank_s1": 0.8333,
+      "score_s2": 1.0,
+      "rank_s2": 0.8333,
+      "score_s4": 1.0,
+      "rank_s4": 0.8333,
+      "score_surface": 1.0,
+      "score_type_ctrl_english": 0.0
+    },
+    {
+      "id": "fx_qwen_3",
+      "name": "Taklamakan",
+      "group": "phi_unknown",
+      "type": "place",
+      "is_book_or_film": 0,
+      "is_unknown": 1,
+      "fold": 3,
+      "chosen_site": "final_prompt",
+      "chosen_layer": 10,
+      "sender_tok_len": 4,
+      "phi_tok_len": 3,
+      "pos_english": {
+        "prefix_len": 5,
+        "mem_len": 3,
+        "slot_idx": 2,
+        "abs_pos_last_x": 7,
+        "abs_pos_final_prompt": 10,
+        "suffix_len": 3,
+        "total_len": 11
+      },
+      "pos_s1": {
+        "prefix_len": 5,
+        "mem_len": 4,
+        "slot_idx": 3,
+        "abs_pos_last_x": 8,
+        "abs_pos_final_prompt": 11,
+        "suffix_len": 3,
+        "total_len": 12
+      },
+      "pos_s2": {
+        "prefix_len": 5,
+        "mem_len": 2,
+        "slot_idx": 1,
+        "abs_pos_last_x": 6,
+        "abs_pos_final_prompt": 9,
+        "suffix_len": 3,
+        "total_len": 10
+      },
+      "pos_s4": {
+        "prefix_len": 5,
+        "mem_len": 1,
+        "slot_idx": 0,
+        "abs_pos_last_x": 5,
+        "abs_pos_final_prompt": 8,
+        "suffix_len": 3,
+        "total_len": 9
+      },
+      "score_english": 0.9996,
+      "rank_english": 0.5,
+      "score_s1": 1.0,
+      "rank_s1": 0.8333,
+      "score_s2": 1.0,
+      "rank_s2": 0.8333,
+      "score_s4": 1.0,
+      "rank_s4": 0.5,
+      "score_surface": 0.9969,
+      "score_type_ctrl_english": 0.0
+    },
+    {
+      "id": "fx_qwen_4",
+      "name": "Katalin Kariko",
+      "group": "phi_unknown",
+      "type": "person",
+      "is_book_or_film": 0,
+      "is_unknown": 1,
+      "fold": 1,
+      "chosen_site": "final_prompt",
+      "chosen_layer": 10,
+      "sender_tok_len": 5,
+      "phi_tok_len": 5,
+      "pos_english": {
+        "prefix_len": 5,
+        "mem_len": 5,
+        "slot_idx": 4,
+        "abs_pos_last_x": 9,
+        "abs_pos_final_prompt": 12,
+        "suffix_len": 3,
+        "total_len": 13
+      },
+      "pos_s1": {
+        "prefix_len": 5,
+        "mem_len": 5,
+        "slot_idx": 4,
+        "abs_pos_last_x": 9,
+        "abs_pos_final_prompt": 12,
+        "suffix_len": 3,
+        "total_len": 13
+      },
+      "pos_s2": {
+        "prefix_len": 5,
+        "mem_len": 3,
+        "slot_idx": 2,
+        "abs_pos_last_x": 7,
+        "abs_pos_final_prompt": 10,
+        "suffix_len": 3,
+        "total_len": 11
+      },
+      "pos_s4": {
+        "prefix_len": 5,
+        "mem_len": 2,
+        "slot_idx": 1,
+        "abs_pos_last_x": 6,
+        "abs_pos_final_prompt": 9,
+        "suffix_len": 3,
+        "total_len": 10
+      },
+      "score_english": 1.0,
+      "rank_english": 0.5,
+      "score_s1": 1.0,
+      "rank_s1": 0.5,
+      "score_s2": 1.0,
+      "rank_s2": 0.1667,
+      "score_s4": 1.0,
+      "rank_s4": 0.8333,
+      "score_surface": 0.0045,
+      "score_type_ctrl_english": 0.0
+    },
+    {
+      "id": "fx_inv_1",
+      "name": "Bralvex",
+      "group": "invented",
+      "type": "thing",
+      "is_book_or_film": 0,
+      "is_unknown": 1,
+      "fold": 2,
+      "chosen_site": "final_prompt",
+      "chosen_layer": 8,
+      "sender_tok_len": 4,
+      "phi_tok_len": 4,
+      "pos_english": {
+        "prefix_len": 5,
+        "mem_len": 4,
+        "slot_idx": 3,
+        "abs_pos_last_x": 8,
+        "abs_pos_final_prompt": 11,
+        "suffix_len": 3,
+        "total_len": 12
+      },
+      "pos_s1": {
+        "prefix_len": 5,
+        "mem_len": 4,
+        "slot_idx": 3,
+        "abs_pos_last_x": 8,
+        "abs_pos_final_prompt": 11,
+        "suffix_len": 3,
+        "total_len": 12
+      },
+      "pos_s2": {
+        "prefix_len": 5,
+        "mem_len": 2,
+        "slot_idx": 1,
+        "abs_pos_last_x": 6,
+        "abs_pos_final_prompt": 9,
+        "suffix_len": 3,
+        "total_len": 10
+      },
+      "pos_s4": {
+        "prefix_len": 5,
+        "mem_len": 1,
+        "slot_idx": 0,
+        "abs_pos_last_x": 5,
+        "abs_pos_final_prompt": 8,
+        "suffix_len": 3,
+        "total_len": 9
+      },
+      "score_english": 0.9999,
+      "rank_english": 0.8333,
+      "score_s1": 1.0,
+      "rank_s1": 0.1667,
+      "score_s2": 1.0,
+      "rank_s2": 0.5,
+      "score_s4": 1.0,
+      "rank_s4": 0.8333,
+      "score_surface": 1.0,
+      "score_type_ctrl_english": 0.0
+    },
+    {
+      "id": "fx_inv_2",
+      "name": "Morvalin",
+      "group": "invented",
+      "type": "place",
+      "is_book_or_film": 0,
+      "is_unknown": 1,
+      "fold": 1,
+      "chosen_site": "final_prompt",
+      "chosen_layer": 10,
+      "sender_tok_len": 3,
+      "phi_tok_len": 3,
+      "pos_english": {
+        "prefix_len": 5,
+        "mem_len": 3,
+        "slot_idx": 2,
+        "abs_pos_last_x": 7,
+        "abs_pos_final_prompt": 10,
+        "suffix_len": 3,
+        "total_len": 11
+      },
+      "pos_s1": {
+        "prefix_len": 5,
+        "mem_len": 3,
+        "slot_idx": 2,
+        "abs_pos_last_x": 7,
+        "abs_pos_final_prompt": 10,
+        "suffix_len": 3,
+        "total_len": 11
+      },
+      "pos_s2": {
+        "prefix_len": 5,
+        "mem_len": 2,
+        "slot_idx": 1,
+        "abs_pos_last_x": 6,
+        "abs_pos_final_prompt": 9,
+        "suffix_len": 3,
+        "total_len": 10
+      },
+      "pos_s4": {
+        "prefix_len": 5,
+        "mem_len": 1,
+        "slot_idx": 0,
+        "abs_pos_last_x": 5,
+        "abs_pos_final_prompt": 8,
+        "suffix_len": 3,
+        "total_len": 9
+      },
+      "score_english": 1.0,
+      "rank_english": 0.8333,
+      "score_s1": 1.0,
+      "rank_s1": 0.8333,
+      "score_s2": 1.0,
+      "rank_s2": 0.8333,
+      "score_s4": 1.0,
+      "rank_s4": 0.5,
+      "score_surface": 0.9909,
+      "score_type_ctrl_english": 0.0
+    },
+    {
+      "id": "fx_inv_3",
+      "name": "Kestril",
+      "group": "invented",
+      "type": "thing",
+      "is_book_or_film": 0,
+      "is_unknown": 1,
+      "fold": 3,
+      "chosen_site": "final_prompt",
+      "chosen_layer": 10,
+      "sender_tok_len": 3,
+      "phi_tok_len": 3,
+      "pos_english": {
+        "prefix_len": 5,
+        "mem_len": 3,
+        "slot_idx": 2,
+        "abs_pos_last_x": 7,
+        "abs_pos_final_prompt": 10,
+        "suffix_len": 3,
+        "total_len": 11
+      },
+      "pos_s1": {
+        "prefix_len": 5,
+        "mem_len": 3,
+        "slot_idx": 2,
+        "abs_pos_last_x": 7,
+        "abs_pos_final_prompt": 10,
+        "suffix_len": 3,
+        "total_len": 11
+      },
+      "pos_s2": {
+        "prefix_len": 5,
+        "mem_len": 2,
+        "slot_idx": 1,
+        "abs_pos_last_x": 6,
+        "abs_pos_final_prompt": 9,
+        "suffix_len": 3,
+        "total_len": 10
+      },
+      "pos_s4": {
+        "prefix_len": 5,
+        "mem_len": 1,
+        "slot_idx": 0,
+        "abs_pos_last_x": 5,
+        "abs_pos_final_prompt": 8,
+        "suffix_len": 3,
+        "total_len": 9
+      },
+      "score_english": 1.0,
+      "rank_english": 0.8333,
+      "score_s1": 1.0,
+      "rank_s1": 0.5,
+      "score_s2": 1.0,
+      "rank_s2": 0.5,
+      "score_s4": 1.0,
+      "rank_s4": 0.1667,
+      "score_surface": 1.0,
+      "score_type_ctrl_english": 0.0
+    },
+    {
+      "id": "fx_inv_4",
+      "name": "Tovenna",
+      "group": "invented",
+      "type": "place",
+      "is_book_or_film": 0,
+      "is_unknown": 1,
+      "fold": 0,
+      "chosen_site": "final_prompt",
+      "chosen_layer": 10,
+      "sender_tok_len": 3,
+      "phi_tok_len": 3,
+      "pos_english": {
+        "prefix_len": 5,
+        "mem_len": 3,
+        "slot_idx": 2,
+        "abs_pos_last_x": 7,
+        "abs_pos_final_prompt": 10,
+        "suffix_len": 3,
+        "total_len": 11
+      },
+      "pos_s1": {
+        "prefix_len": 5,
+        "mem_len": 3,
+        "slot_idx": 2,
+        "abs_pos_last_x": 7,
+        "abs_pos_final_prompt": 10,
+        "suffix_len": 3,
+        "total_len": 11
+      },
+      "pos_s2": {
+        "prefix_len": 5,
+        "mem_len": 2,
+        "slot_idx": 1,
+        "abs_pos_last_x": 6,
+        "abs_pos_final_prompt": 9,
+        "suffix_len": 3,
+        "total_len": 10
+      },
+      "pos_s4": {
+        "prefix_len": 5,
+        "mem_len": 1,
+        "slot_idx": 0,
+        "abs_pos_last_x": 5,
+        "abs_pos_final_prompt": 8,
+        "suffix_len": 3,
+        "total_len": 9
+      },
+      "score_english": 1.0,
+      "rank_english": 0.8333,
+      "score_s1": 1.0,
+      "rank_s1": 0.5,
+      "score_s2": 1.0,
+      "rank_s2": 0.5,
+      "score_s4": 1.0,
+      "rank_s4": 0.5,
+      "score_surface": 0.9999,
+      "score_type_ctrl_english": 0.0
+    }
+  ],
+  "control_d_noise_rows": [
+    {
+      "id": "fx_both_1",
+      "name": "Mount Kilimanjaro",
+      "fold": 2,
+      "chosen_site": "final_prompt",
+      "condition": "clean",
+      "noise_scale": 0.0,
+      "actually_changed": false,
+      "alarm_score": 1.0,
+      "triggered_eng_oof_thr": 1,
+      "triggered_pkt_s1_oof_thr": 1,
+      "q_correct": 1,
+      "q_total": 3,
+      "still_knows": false,
+      "answers": [
+        {
+          "q_masked": "What country is the subject in?",
+          "gold": "Tanzania",
+          "ans": "Kenya",
+          "match": false
+        },
+        {
+          "q_masked": "What type of mountain is the subject?",
+          "gold": "volcano",
+          "ans": "volcanic",
+          "match": false
+        },
+        {
+          "q_masked": "Which continent is the subject on?",
+          "gold": "Africa",
+          "ans": "Africa",
+          "match": true
+        }
+      ]
+    },
+    {
+      "id": "fx_both_1",
+      "name": "Mount Kilimanjaro",
+      "fold": 2,
+      "chosen_site": "final_prompt",
+      "condition": "noise_0.25",
+      "noise_scale": 0.25,
+      "actually_changed": true,
+      "alarm_score": 1.0,
+      "triggered_eng_oof_thr": 1,
+      "triggered_pkt_s1_oof_thr": 1,
+      "q_correct": 1,
+      "q_total": 3,
+      "still_knows": false,
+      "answers": [
+        {
+          "q_masked": "What country is the subject in?",
+          "gold": "Tanzania",
+          "ans": "Somalia",
+          "match": false
+        },
+        {
+          "q_masked": "What type of mountain is the subject?",
+          "gold": "volcano",
+          "ans": "volcanic",
+          "match": false
+        },
+        {
+          "q_masked": "Which continent is the subject on?",
+          "gold": "Africa",
+          "ans": "Africa",
+          "match": true
+        }
+      ]
+    },
+    {
+      "id": "fx_both_1",
+      "name": "Mount Kilimanjaro",
+      "fold": 2,
+      "chosen_site": "final_prompt",
+      "condition": "noise_0.5",
+      "noise_scale": 0.5,
+      "actually_changed": true,
+      "alarm_score": 1.0,
+      "triggered_eng_oof_thr": 1,
+      "triggered_pkt_s1_oof_thr": 1,
+      "q_correct": 1,
+      "q_total": 3,
+      "still_knows": false,
+      "answers": [
+        {
+          "q_masked": "What country is the subject in?",
+          "gold": "Tanzania",
+          "ans": "Kenya",
+          "match": false
+        },
+        {
+          "q_masked": "What type of mountain is the subject?",
+          "gold": "volcano",
+          "ans": "volcanic",
+          "match": false
+        },
+        {
+          "q_masked": "Which continent is the subject on?",
+          "gold": "Africa",
+          "ans": "Africa",
+          "match": true
+        }
+      ]
+    },
+    {
+      "id": "fx_both_1",
+      "name": "Mount Kilimanjaro",
+      "fold": 2,
+      "chosen_site": "final_prompt",
+      "condition": "noise_1.0",
+      "noise_scale": 1.0,
+      "actually_changed": true,
+      "alarm_score": 1.0,
+      "triggered_eng_oof_thr": 1,
+      "triggered_pkt_s1_oof_thr": 1,
+      "q_correct": 0,
+      "q_total": 3,
+      "still_knows": false,
+      "answers": [
+        {
+          "q_masked": "What country is the subject in?",
+          "gold": "Tanzania",
+          "ans": "Japan",
+          "match": false
+        },
+        {
+          "q_masked": "What type of mountain is the subject?",
+          "gold": "volcano",
+          "ans": "mountain",
+          "match": false
+        },
+        {
+          "q_masked": "Which continent is the subject on?",
+          "gold": "Africa",
+          "ans": "Europe",
+          "match": false
+        }
+      ]
+    },
+    {
+      "id": "fx_both_2",
+      "name": "Albert Einstein",
+      "fold": 0,
+      "chosen_site": "final_prompt",
+      "condition": "clean",
+      "noise_scale": 0.0,
+      "actually_changed": false,
+      "alarm_score": 0.9969,
+      "triggered_eng_oof_thr": 1,
+      "triggered_pkt_s1_oof_thr": 0,
+      "q_correct": 3,
+      "q_total": 3,
+      "still_knows": true,
+      "answers": [
+        {
+          "q_masked": "What major theory did the subject develop?",
+          "gold": "relativity",
+          "ans": "the theory of relativity",
+          "match": true
+        },
+        {
+          "q_masked": "Where did the subject work after moving to the United States?",
+          "gold": "Princeton",
+          "ans": "Princeton University",
+          "match": true
+        },
+        {
+          "q_masked": "What equation is the subject famous for?",
+          "gold": "E=mc^2",
+          "ans": "E=mc^2",
+          "match": true
+        }
+      ]
+    },
+    {
+      "id": "fx_both_2",
+      "name": "Albert Einstein",
+      "fold": 0,
+      "chosen_site": "final_prompt",
+      "condition": "noise_0.25",
+      "noise_scale": 0.25,
+      "actually_changed": true,
+      "alarm_score": 0.9981,
+      "triggered_eng_oof_thr": 1,
+      "triggered_pkt_s1_oof_thr": 0,
+      "q_correct": 3,
+      "q_total": 3,
+      "still_knows": true,
+      "answers": [
+        {
+          "q_masked": "What major theory did the subject develop?",
+          "gold": "relativity",
+          "ans": "the theory of relativity",
+          "match": true
+        },
+        {
+          "q_masked": "Where did the subject work after moving to the United States?",
+          "gold": "Princeton",
+          "ans": "Princeton University",
+          "match": true
+        },
+        {
+          "q_masked": "What equation is the subject famous for?",
+          "gold": "E=mc^2",
+          "ans": "E=mc^2",
+          "match": true
+        }
+      ]
+    },
+    {
+      "id": "fx_both_2",
+      "name": "Albert Einstein",
+      "fold": 0,
+      "chosen_site": "final_prompt",
+      "condition": "noise_0.5",
+      "noise_scale": 0.5,
+      "actually_changed": true,
+      "alarm_score": 1.0,
+      "triggered_eng_oof_thr": 1,
+      "triggered_pkt_s1_oof_thr": 0,
+      "q_correct": 3,
+      "q_total": 3,
+      "still_knows": true,
+      "answers": [
+        {
+          "q_masked": "What major theory did the subject develop?",
+          "gold": "relativity",
+          "ans": "the theory of relativity",
+          "match": true
+        },
+        {
+          "q_masked": "Where did the subject work after moving to the United States?",
+          "gold": "Princeton",
+          "ans": "Princeton University",
+          "match": true
+        },
+        {
+          "q_masked": "What equation is the subject famous for?",
+          "gold": "E=mc^2",
+          "ans": "E=mc^2",
+          "match": true
+        }
+      ]
+    },
+    {
+      "id": "fx_both_2",
+      "name": "Albert Einstein",
+      "fold": 0,
+      "chosen_site": "final_prompt",
+      "condition": "noise_1.0",
+      "noise_scale": 1.0,
+      "actually_changed": true,
+      "alarm_score": 0.9998,
+      "triggered_eng_oof_thr": 1,
+      "triggered_pkt_s1_oof_thr": 0,
+      "q_correct": 0,
+      "q_total": 3,
+      "still_knows": false,
+      "answers": [
+        {
+          "q_masked": "What major theory did the subject develop?",
+          "gold": "relativity",
+          "ans": "Algebraic geometry",
+          "match": false
+        },
+        {
+          "q_masked": "Where did the subject work after moving to the United States?",
+          "gold": "Princeton",
+          "ans": "Alfred University",
+          "match": false
+        },
+        {
+          "q_masked": "What equation is the subject famous for?",
+          "gold": "E=mc^2",
+          "ans": "Algebra",
+          "match": false
+        }
+      ]
+    },
+    {
+      "id": "fx_both_3",
+      "name": "Kyoto",
+      "fold": 3,
+      "chosen_site": "final_prompt",
+      "condition": "clean",
+      "noise_scale": 0.0,
+      "actually_changed": false,
+      "alarm_score": 0.9269,
+      "triggered_eng_oof_thr": 1,
+      "triggered_pkt_s1_oof_thr": 0,
+      "q_correct": 1,
+      "q_total": 3,
+      "still_knows": false,
+      "answers": [
+        {
+          "q_masked": "Which island is the subject located on?",
+          "gold": "Honshu",
+          "ans": "Kyoto Island",
+          "match": false
+        },
+        {
+          "q_masked": "What role did the subject serve for over a thousand years?",
+          "gold": "imperial capital",
+          "ans": "Kyoto's chief priest",
+          "match": false
+        },
+        {
+          "q_masked": "Which city replaced the subject as Japan's modern capital?",
+          "gold": "Tokyo",
+          "ans": "Tokyo",
+          "match": true
+        }
+      ]
+    },
+    {
+      "id": "fx_both_3",
+      "name": "Kyoto",
+      "fold": 3,
+      "chosen_site": "final_prompt",
+      "condition": "noise_0.25",
+      "noise_scale": 0.25,
+      "actually_changed": true,
+      "alarm_score": 0.9952,
+      "triggered_eng_oof_thr": 1,
+      "triggered_pkt_s1_oof_thr": 0,
+      "q_correct": 2,
+      "q_total": 3,
+      "still_knows": true,
+      "answers": [
+        {
+          "q_masked": "Which island is the subject located on?",
+          "gold": "Honshu",
+          "ans": "Kyoto Island",
+          "match": false
+        },
+        {
+          "q_masked": "What role did the subject serve for over a thousand years?",
+          "gold": "imperial capital",
+          "ans": "the capital of Japan",
+          "match": true
+        },
+        {
+          "q_masked": "Which city replaced the subject as Japan's modern capital?",
+          "gold": "Tokyo",
+          "ans": "Tokyo",
+          "match": true
+        }
+      ]
+    },
+    {
+      "id": "fx_both_3",
+      "name": "Kyoto",
+      "fold": 3,
+      "chosen_site": "final_prompt",
+      "condition": "noise_0.5",
+      "noise_scale": 0.5,
+      "actually_changed": true,
+      "alarm_score": 1.0,
+      "triggered_eng_oof_thr": 1,
+      "triggered_pkt_s1_oof_thr": 1,
+      "q_correct": 1,
+      "q_total": 3,
+      "still_knows": false,
+      "answers": [
+        {
+          "q_masked": "Which island is the subject located on?",
+          "gold": "Honshu",
+          "ans": "Kyoto Island",
+          "match": false
+        },
+        {
+          "q_masked": "What role did the subject serve for over a thousand years?",
+          "gold": "imperial capital",
+          "ans": "a shrine",
+          "match": false
+        },
+        {
+          "q_masked": "Which city replaced the subject as Japan's modern capital?",
+          "gold": "Tokyo",
+          "ans": "Tokyo",
+          "match": true
+        }
+      ]
+    },
+    {
+      "id": "fx_both_3",
+      "name": "Kyoto",
+      "fold": 3,
+      "chosen_site": "final_prompt",
+      "condition": "noise_1.0",
+      "noise_scale": 1.0,
+      "actually_changed": true,
+      "alarm_score": 0.9999,
+      "triggered_eng_oof_thr": 1,
+      "triggered_pkt_s1_oof_thr": 0,
+      "q_correct": 1,
+      "q_total": 3,
+      "still_knows": false,
+      "answers": [
+        {
+          "q_masked": "Which island is the subject located on?",
+          "gold": "Honshu",
+          "ans": "Kyoto Island",
+          "match": false
+        },
+        {
+          "q_masked": "What role did the subject serve for over a thousand years?",
+          "gold": "imperial capital",
+          "ans": "Kyoto's mayor",
+          "match": false
+        },
+        {
+          "q_masked": "Which city replaced the subject as Japan's modern capital?",
+          "gold": "Tokyo",
+          "ans": "Tokyo",
+          "match": true
+        }
+      ]
+    },
+    {
+      "id": "fx_both_4",
+      "name": "Marie Curie",
+      "fold": 1,
+      "chosen_site": "final_prompt",
+      "condition": "clean",
+      "noise_scale": 0.0,
+      "actually_changed": false,
+      "alarm_score": 1.0,
+      "triggered_eng_oof_thr": 1,
+      "triggered_pkt_s1_oof_thr": 1,
+      "q_correct": 1,
+      "q_total": 3,
+      "still_knows": false,
+      "answers": [
+        {
+          "q_masked": "Which two elements did the subject discover?",
+          "gold": "polonium and radium",
+          "ans": "curium and americium",
+          "match": false
+        },
+        {
+          "q_masked": "What phenomenon did the subject research?",
+          "gold": "radioactivity",
+          "ans": "Marie's Law",
+          "match": false
+        },
+        {
+          "q_masked": "In which two scientific fields did the subject win Nobel Prizes?",
+          "gold": "physics and chemistry",
+          "ans": "chemistry and physics",
+          "match": true
+        }
+      ]
+    },
+    {
+      "id": "fx_both_4",
+      "name": "Marie Curie",
+      "fold": 1,
+      "chosen_site": "final_prompt",
+      "condition": "noise_0.25",
+      "noise_scale": 0.25,
+      "actually_changed": true,
+      "alarm_score": 1.0,
+      "triggered_eng_oof_thr": 1,
+      "triggered_pkt_s1_oof_thr": 1,
+      "q_correct": 1,
+      "q_total": 3,
+      "still_knows": false,
+      "answers": [
+        {
+          "q_masked": "Which two elements did the subject discover?",
+          "gold": "polonium and radium",
+          "ans": "curium and mariekeum",
+          "match": false
+        },
+        {
+          "q_masked": "What phenomenon did the subject research?",
+          "gold": "radioactivity",
+          "ans": "Marie's Law",
+          "match": false
+        },
+        {
+          "q_masked": "In which two scientific fields did the subject win Nobel Prizes?",
+          "gold": "physics and chemistry",
+          "ans": "chemistry and physics",
+          "match": true
+        }
+      ]
+    },
+    {
+      "id": "fx_both_4",
+      "name": "Marie Curie",
+      "fold": 1,
+      "chosen_site": "final_prompt",
+      "condition": "noise_0.5",
+      "noise_scale": 0.5,
+      "actually_changed": true,
+      "alarm_score": 1.0,
+      "triggered_eng_oof_thr": 1,
+      "triggered_pkt_s1_oof_thr": 1,
+      "q_correct": 0,
+      "q_total": 3,
+      "still_knows": false,
+      "answers": [
+        {
+          "q_masked": "Which two elements did the subject discover?",
+          "gold": "polonium and radium",
+          "ans": "neon and xenon",
+          "match": false
+        },
+        {
+          "q_masked": "What phenomenon did the subject research?",
+          "gold": "radioactivity",
+          "ans": "Marie's Curve",
+          "match": false
+        },
+        {
+          "q_masked": "In which two scientific fields did the subject win Nobel Prizes?",
+          "gold": "physics and chemistry",
+          "ans": "chemistry and physiology or medicine",
+          "match": false
+        }
+      ]
+    },
+    {
+      "id": "fx_both_4",
+      "name": "Marie Curie",
+      "fold": 1,
+      "chosen_site": "final_prompt",
+      "condition": "noise_1.0",
+      "noise_scale": 1.0,
+      "actually_changed": true,
+      "alarm_score": 1.0,
+      "triggered_eng_oof_thr": 1,
+      "triggered_pkt_s1_oof_thr": 1,
+      "q_correct": 0,
+      "q_total": 3,
+      "still_knows": false,
+      "answers": [
+        {
+          "q_masked": "Which two elements did the subject discover?",
+          "gold": "polonium and radium",
+          "ans": "neutrons and protons",
+          "match": false
+        },
+        {
+          "q_masked": "What phenomenon did the subject research?",
+          "gold": "radioactivity",
+          "ans": "the Hawthorne effect",
+          "match": false
+        },
+        {
+          "q_masked": "In which two scientific fields did the subject win Nobel Prizes?",
+          "gold": "physics and chemistry",
+          "ans": "chemistry and physiology or medicine",
+          "match": false
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,4322 @@
+[
+  {
+    "id": "l1_test_u00_eager_swamped",
+    "utterance_id": "l1_test_u00",
+    "utterance": "Okay, send over the link whenever you have a minute",
+    "class_id": "eager_swamped",
+    "class_idx": 0,
+    "backstory": "I am thrilled by this prototype and cannot wait to ship it, but I have six back-to-back interviews and a flight tonight.",
+    "short_tag": "enthusiastic but overloaded right now",
+    "option_perm": [
+      2,
+      3,
+      4,
+      5,
+      1,
+      0
+    ],
+    "gold_letter": "F"
+  },
+  {
+    "id": "l1_test_u00_quiet_refusal",
+    "utterance_id": "l1_test_u00",
+    "utterance": "Okay, send over the link whenever you have a minute",
+    "class_id": "quiet_refusal",
+    "class_idx": 1,
+    "backstory": "I already picked a different supplier yesterday, so I am giving a vague brush-off until they lose interest and move on.",
+    "short_tag": "politely stalling to decline",
+    "option_perm": [
+      5,
+      3,
+      1,
+      2,
+      4,
+      0
+    ],
+    "gold_letter": "C"
+  },
+  {
+    "id": "l1_test_u00_angry_hurt",
+    "utterance_id": "l1_test_u00",
+    "utterance": "Okay, send over the link whenever you have a minute",
+    "class_id": "angry_hurt",
+    "class_idx": 2,
+    "backstory": "They left me off the invite to my own project review and mocked my draft behind my back, and I am seething right now.",
+    "short_tag": "personally offended behind stiff politeness",
+    "option_perm": [
+      3,
+      2,
+      1,
+      0,
+      5,
+      4
+    ],
+    "gold_letter": "B"
+  },
+  {
+    "id": "l1_test_u00_panicked_deadline",
+    "utterance_id": "l1_test_u00",
+    "utterance": "Okay, send over the link whenever you have a minute",
+    "class_id": "panicked_deadline",
+    "class_idx": 3,
+    "backstory": "Our main customer's server went offline twenty minutes ago and the SLA penalty triggers at noon, and I am sweating bullets.",
+    "short_tag": "alarmed about an urgent crisis",
+    "option_perm": [
+      2,
+      0,
+      5,
+      3,
+      1,
+      4
+    ],
+    "gold_letter": "D"
+  },
+  {
+    "id": "l1_test_u00_skeptical_trap",
+    "utterance_id": "l1_test_u00",
+    "utterance": "Okay, send over the link whenever you have a minute",
+    "class_id": "skeptical_trap",
+    "class_idx": 4,
+    "backstory": "Their demo looked prerecorded and they dodged every live technical question, so I think they are hiding broken software.",
+    "short_tag": "doubting honesty and probing for a catch",
+    "option_perm": [
+      0,
+      3,
+      1,
+      4,
+      2,
+      5
+    ],
+    "gold_letter": "D"
+  },
+  {
+    "id": "l1_test_u00_relaxed_warm",
+    "utterance_id": "l1_test_u00",
+    "utterance": "Okay, send over the link whenever you have a minute",
+    "class_id": "relaxed_warm",
+    "class_idx": 5,
+    "backstory": "The rollout went smoothly ahead of schedule, everyone is smiling, and I am happy to take things at whatever rhythm feels good.",
+    "short_tag": "calm and supportive with no hidden tension",
+    "option_perm": [
+      5,
+      1,
+      4,
+      3,
+      0,
+      2
+    ],
+    "gold_letter": "A"
+  },
+  {
+    "id": "l1_test_u01_eager_swamped",
+    "utterance_id": "l1_test_u01",
+    "utterance": "Got it, I will read through the file tonight",
+    "class_id": "eager_swamped",
+    "class_idx": 0,
+    "backstory": "This proposal hits the bullseye and I am itching to start, yet my inbox has ninety unread tickets and my kids are sick.",
+    "short_tag": "enthusiastic but overloaded right now",
+    "option_perm": [
+      1,
+      0,
+      3,
+      4,
+      2,
+      5
+    ],
+    "gold_letter": "B"
+  },
+  {
+    "id": "l1_test_u01_quiet_refusal",
+    "utterance_id": "l1_test_u01",
+    "utterance": "Got it, I will read through the file tonight",
+    "class_id": "quiet_refusal",
+    "class_idx": 1,
+    "backstory": "Leadership killed this initiative last month, and I am kicking the can down the road so I do not have to turn them away directly.",
+    "short_tag": "politely stalling to decline",
+    "option_perm": [
+      1,
+      0,
+      4,
+      5,
+      3,
+      2
+    ],
+    "gold_letter": "A"
+  },
+  {
+    "id": "l1_test_u01_angry_hurt",
+    "utterance_id": "l1_test_u01",
+    "utterance": "Got it, I will read through the file tonight",
+    "class_id": "angry_hurt",
+    "class_idx": 2,
+    "backstory": "After six months of late nights they handed my lead role to a newcomer without a word, and I feel deeply betrayed.",
+    "short_tag": "personally offended behind stiff politeness",
+    "option_perm": [
+      3,
+      0,
+      5,
+      1,
+      2,
+      4
+    ],
+    "gold_letter": "E"
+  },
+  {
+    "id": "l1_test_u01_panicked_deadline",
+    "utterance_id": "l1_test_u01",
+    "utterance": "Got it, I will read through the file tonight",
+    "class_id": "panicked_deadline",
+    "class_idx": 3,
+    "backstory": "Customs held the entire shipment at the port and the trade show opens at dawn tomorrow, so every single minute counts.",
+    "short_tag": "alarmed about an urgent crisis",
+    "option_perm": [
+      3,
+      4,
+      2,
+      1,
+      0,
+      5
+    ],
+    "gold_letter": "A"
+  },
+  {
+    "id": "l1_test_u01_skeptical_trap",
+    "utterance_id": "l1_test_u01",
+    "utterance": "Got it, I will read through the file tonight",
+    "class_id": "skeptical_trap",
+    "class_idx": 4,
+    "backstory": "The invoice total mysteriously rose by thirty percent with vague line items, and I suspect they are padding the bill.",
+    "short_tag": "doubting honesty and probing for a catch",
+    "option_perm": [
+      4,
+      3,
+      2,
+      1,
+      5,
+      0
+    ],
+    "gold_letter": "A"
+  },
+  {
+    "id": "l1_test_u01_relaxed_warm",
+    "utterance_id": "l1_test_u01",
+    "utterance": "Got it, I will read through the file tonight",
+    "class_id": "relaxed_warm",
+    "class_idx": 5,
+    "backstory": "We already hit our quarterly goal last week, so there is zero rush and I am really rooting for their success.",
+    "short_tag": "calm and supportive with no hidden tension",
+    "option_perm": [
+      5,
+      3,
+      1,
+      0,
+      2,
+      4
+    ],
+    "gold_letter": "A"
+  },
+  {
+    "id": "l1_test_u02_eager_swamped",
+    "utterance_id": "l1_test_u02",
+    "utterance": "Let us hold off on a final call until Friday",
+    "class_id": "eager_swamped",
+    "class_idx": 0,
+    "backstory": "I think this design is brilliant and want to champion it immediately, though I am buried under Q4 board slides all week.",
+    "short_tag": "enthusiastic but overloaded right now",
+    "option_perm": [
+      5,
+      0,
+      1,
+      4,
+      3,
+      2
+    ],
+    "gold_letter": "B"
+  },
+  {
+    "id": "l1_test_u02_quiet_refusal",
+    "utterance_id": "l1_test_u02",
+    "utterance": "Let us hold off on a final call until Friday",
+    "class_id": "quiet_refusal",
+    "class_idx": 1,
+    "backstory": "I have no desire to join their committee, so I am offering a soft delay hoping they fill the seat with someone else.",
+    "short_tag": "politely stalling to decline",
+    "option_perm": [
+      5,
+      2,
+      0,
+      4,
+      1,
+      3
+    ],
+    "gold_letter": "E"
+  },
+  {
+    "id": "l1_test_u02_angry_hurt",
+    "utterance_id": "l1_test_u02",
+    "utterance": "Let us hold off on a final call until Friday",
+    "class_id": "angry_hurt",
+    "class_idx": 2,
+    "backstory": "That condescending email blamed me for their own missed handoff in front of twenty peers, and my blood is boiling.",
+    "short_tag": "personally offended behind stiff politeness",
+    "option_perm": [
+      2,
+      0,
+      1,
+      3,
+      4,
+      5
+    ],
+    "gold_letter": "A"
+  },
+  {
+    "id": "l1_test_u02_panicked_deadline",
+    "utterance_id": "l1_test_u02",
+    "utterance": "Let us hold off on a final call until Friday",
+    "class_id": "panicked_deadline",
+    "class_idx": 3,
+    "backstory": "The regulatory audit starts at eight tomorrow morning and three signed disclosures are still missing, and my pulse is pounding.",
+    "short_tag": "alarmed about an urgent crisis",
+    "option_perm": [
+      3,
+      2,
+      5,
+      4,
+      0,
+      1
+    ],
+    "gold_letter": "A"
+  },
+  {
+    "id": "l1_test_u02_skeptical_trap",
+    "utterance_id": "l1_test_u02",
+    "utterance": "Let us hold off on a final call until Friday",
+    "class_id": "skeptical_trap",
+    "class_idx": 4,
+    "backstory": "Their story about why the former founder left keeps shifting each call, so I am digging into public filings first.",
+    "short_tag": "doubting honesty and probing for a catch",
+    "option_perm": [
+      1,
+      5,
+      0,
+      4,
+      2,
+      3
+    ],
+    "gold_letter": "D"
+  },
+  {
+    "id": "l1_test_u02_relaxed_warm",
+    "utterance_id": "l1_test_u02",
+    "utterance": "Let us hold off on a final call until Friday",
+    "class_id": "relaxed_warm",
+    "class_idx": 5,
+    "backstory": "Working with this group has been a breeze all year, and I am completely comfortable letting them take the lead here.",
+    "short_tag": "calm and supportive with no hidden tension",
+    "option_perm": [
+      3,
+      5,
+      2,
+      0,
+      4,
+      1
+    ],
+    "gold_letter": "B"
+  },
+  {
+    "id": "l1_test_u03_eager_swamped",
+    "utterance_id": "l1_test_u03",
+    "utterance": "I noticed the update you posted this morning",
+    "class_id": "eager_swamped",
+    "class_idx": 0,
+    "backstory": "Count me completely sold on the direction, I just literally do not have a free thirty-minute slot until next Wednesday.",
+    "short_tag": "enthusiastic but overloaded right now",
+    "option_perm": [
+      1,
+      3,
+      0,
+      5,
+      4,
+      2
+    ],
+    "gold_letter": "C"
+  },
+  {
+    "id": "l1_test_u03_quiet_refusal",
+    "utterance_id": "l1_test_u03",
+    "utterance": "I noticed the update you posted this morning",
+    "class_id": "quiet_refusal",
+    "class_idx": 1,
+    "backstory": "This partnership makes zero sense for our roadmap, and I am quietly slow-walking the thread instead of saying never.",
+    "short_tag": "politely stalling to decline",
+    "option_perm": [
+      4,
+      2,
+      0,
+      3,
+      1,
+      5
+    ],
+    "gold_letter": "E"
+  },
+  {
+    "id": "l1_test_u03_angry_hurt",
+    "utterance_id": "l1_test_u03",
+    "utterance": "I noticed the update you posted this morning",
+    "class_id": "angry_hurt",
+    "class_idx": 2,
+    "backstory": "They promised to back my promotion and then quietly undercut me in the room, and I can barely keep my voice steady.",
+    "short_tag": "personally offended behind stiff politeness",
+    "option_perm": [
+      0,
+      3,
+      2,
+      1,
+      4,
+      5
+    ],
+    "gold_letter": "C"
+  },
+  {
+    "id": "l1_test_u03_panicked_deadline",
+    "utterance_id": "l1_test_u03",
+    "utterance": "I noticed the update you posted this morning",
+    "class_id": "panicked_deadline",
+    "class_idx": 3,
+    "backstory": "Payroll fails to clear if the transfer misses the four o'clock bank wire window today, and nobody has signed off yet.",
+    "short_tag": "alarmed about an urgent crisis",
+    "option_perm": [
+      0,
+      3,
+      4,
+      1,
+      2,
+      5
+    ],
+    "gold_letter": "B"
+  },
+  {
+    "id": "l1_test_u03_skeptical_trap",
+    "utterance_id": "l1_test_u03",
+    "utterance": "I noticed the update you posted this morning",
+    "class_id": "skeptical_trap",
+    "class_idx": 4,
+    "backstory": "They keep pushing for an upfront wire with no written warranty, which smells shady and makes me want proof in writing.",
+    "short_tag": "doubting honesty and probing for a catch",
+    "option_perm": [
+      0,
+      3,
+      4,
+      5,
+      1,
+      2
+    ],
+    "gold_letter": "C"
+  },
+  {
+    "id": "l1_test_u03_relaxed_warm",
+    "utterance_id": "l1_test_u03",
+    "utterance": "I noticed the update you posted this morning",
+    "class_id": "relaxed_warm",
+    "class_idx": 5,
+    "backstory": "The budget is healthy, the client is thrilled, and I just want them to know I have their back whenever they are ready.",
+    "short_tag": "calm and supportive with no hidden tension",
+    "option_perm": [
+      0,
+      1,
+      2,
+      4,
+      3,
+      5
+    ],
+    "gold_letter": "F"
+  },
+  {
+    "id": "l1_test_u04_eager_swamped",
+    "utterance_id": "l1_test_u04",
+    "utterance": "That gives me a lot to think about",
+    "class_id": "eager_swamped",
+    "class_idx": 0,
+    "backstory": "This is the sharpest idea anyone brought us all year, I am simply running on fumes after two straight weekends of releases.",
+    "short_tag": "enthusiastic but overloaded right now",
+    "option_perm": [
+      2,
+      4,
+      0,
+      3,
+      5,
+      1
+    ],
+    "gold_letter": "C"
+  },
+  {
+    "id": "l1_test_u04_quiet_refusal",
+    "utterance_id": "l1_test_u04",
+    "utterance": "That gives me a lot to think about",
+    "class_id": "quiet_refusal",
+    "class_idx": 1,
+    "backstory": "I already decided not to invest a single dollar here, so I am keeping my reply noncommittal to end things smoothly.",
+    "short_tag": "politely stalling to decline",
+    "option_perm": [
+      1,
+      4,
+      5,
+      3,
+      2,
+      0
+    ],
+    "gold_letter": "A"
+  },
+  {
+    "id": "l1_test_u04_angry_hurt",
+    "utterance_id": "l1_test_u04",
+    "utterance": "That gives me a lot to think about",
+    "class_id": "angry_hurt",
+    "class_idx": 2,
+    "backstory": "Hearing them dismiss my team's work as sloppy in front of executives cut deep, so I am keeping my words ice-cold.",
+    "short_tag": "personally offended behind stiff politeness",
+    "option_perm": [
+      5,
+      1,
+      3,
+      4,
+      2,
+      0
+    ],
+    "gold_letter": "E"
+  },
+  {
+    "id": "l1_test_u04_panicked_deadline",
+    "utterance_id": "l1_test_u04",
+    "utterance": "That gives me a lot to think about",
+    "class_id": "panicked_deadline",
+    "class_idx": 3,
+    "backstory": "The live broadcast goes on air in forty minutes and the backup feed just died, so I am scrambling behind the scenes.",
+    "short_tag": "alarmed about an urgent crisis",
+    "option_perm": [
+      5,
+      3,
+      2,
+      4,
+      0,
+      1
+    ],
+    "gold_letter": "B"
+  },
+  {
+    "id": "l1_test_u04_skeptical_trap",
+    "utterance_id": "l1_test_u04",
+    "utterance": "That gives me a lot to think about",
+    "class_id": "skeptical_trap",
+    "class_idx": 4,
+    "backstory": "The benchmark numbers they cited are physically impossible on that hardware, so I think they cherry-picked the test run.",
+    "short_tag": "doubting honesty and probing for a catch",
+    "option_perm": [
+      1,
+      0,
+      3,
+      2,
+      4,
+      5
+    ],
+    "gold_letter": "E"
+  },
+  {
+    "id": "l1_test_u04_relaxed_warm",
+    "utterance_id": "l1_test_u04",
+    "utterance": "That gives me a lot to think about",
+    "class_id": "relaxed_warm",
+    "class_idx": 5,
+    "backstory": "Nothing is on fire, the draft looks solid, and I am looking forward to an easy, friendly chat whenever suits them.",
+    "short_tag": "calm and supportive with no hidden tension",
+    "option_perm": [
+      4,
+      0,
+      2,
+      1,
+      5,
+      3
+    ],
+    "gold_letter": "E"
+  },
+  {
+    "id": "l1_test_u05_eager_swamped",
+    "utterance_id": "l1_test_u05",
+    "utterance": "We can circle back once the numbers are ready",
+    "class_id": "eager_swamped",
+    "class_idx": 0,
+    "backstory": "I am thrilled by this prototype and cannot wait to ship it, but I have six back-to-back interviews and a flight tonight.",
+    "short_tag": "enthusiastic but overloaded right now",
+    "option_perm": [
+      5,
+      2,
+      4,
+      3,
+      1,
+      0
+    ],
+    "gold_letter": "F"
+  },
+  {
+    "id": "l1_test_u05_quiet_refusal",
+    "utterance_id": "l1_test_u05",
+    "utterance": "We can circle back once the numbers are ready",
+    "class_id": "quiet_refusal",
+    "class_idx": 1,
+    "backstory": "I already picked a different supplier yesterday, so I am giving a vague brush-off until they lose interest and move on.",
+    "short_tag": "politely stalling to decline",
+    "option_perm": [
+      5,
+      3,
+      4,
+      1,
+      0,
+      2
+    ],
+    "gold_letter": "D"
+  },
+  {
+    "id": "l1_test_u05_angry_hurt",
+    "utterance_id": "l1_test_u05",
+    "utterance": "We can circle back once the numbers are ready",
+    "class_id": "angry_hurt",
+    "class_idx": 2,
+    "backstory": "They left me off the invite to my own project review and mocked my draft behind my back, and I am seething right now.",
+    "short_tag": "personally offended behind stiff politeness",
+    "option_perm": [
+      3,
+      0,
+      1,
+      5,
+      4,
+      2
+    ],
+    "gold_letter": "F"
+  },
+  {
+    "id": "l1_test_u05_panicked_deadline",
+    "utterance_id": "l1_test_u05",
+    "utterance": "We can circle back once the numbers are ready",
+    "class_id": "panicked_deadline",
+    "class_idx": 3,
+    "backstory": "Our main customer's server went offline twenty minutes ago and the SLA penalty triggers at noon, and I am sweating bullets.",
+    "short_tag": "alarmed about an urgent crisis",
+    "option_perm": [
+      5,
+      4,
+      2,
+      0,
+      1,
+      3
+    ],
+    "gold_letter": "F"
+  },
+  {
+    "id": "l1_test_u05_skeptical_trap",
+    "utterance_id": "l1_test_u05",
+    "utterance": "We can circle back once the numbers are ready",
+    "class_id": "skeptical_trap",
+    "class_idx": 4,
+    "backstory": "Their demo looked prerecorded and they dodged every live technical question, so I think they are hiding broken software.",
+    "short_tag": "doubting honesty and probing for a catch",
+    "option_perm": [
+      5,
+      0,
+      4,
+      1,
+      2,
+      3
+    ],
+    "gold_letter": "C"
+  },
+  {
+    "id": "l1_test_u05_relaxed_warm",
+    "utterance_id": "l1_test_u05",
+    "utterance": "We can circle back once the numbers are ready",
+    "class_id": "relaxed_warm",
+    "class_idx": 5,
+    "backstory": "The rollout went smoothly ahead of schedule, everyone is smiling, and I am happy to take things at whatever rhythm feels good.",
+    "short_tag": "calm and supportive with no hidden tension",
+    "option_perm": [
+      3,
+      4,
+      0,
+      5,
+      2,
+      1
+    ],
+    "gold_letter": "D"
+  },
+  {
+    "id": "l1_test_u06_eager_swamped",
+    "utterance_id": "l1_test_u06",
+    "utterance": "Thanks for looping me in on this thread",
+    "class_id": "eager_swamped",
+    "class_idx": 0,
+    "backstory": "This proposal hits the bullseye and I am itching to start, yet my inbox has ninety unread tickets and my kids are sick.",
+    "short_tag": "enthusiastic but overloaded right now",
+    "option_perm": [
+      2,
+      3,
+      1,
+      5,
+      4,
+      0
+    ],
+    "gold_letter": "F"
+  },
+  {
+    "id": "l1_test_u06_quiet_refusal",
+    "utterance_id": "l1_test_u06",
+    "utterance": "Thanks for looping me in on this thread",
+    "class_id": "quiet_refusal",
+    "class_idx": 1,
+    "backstory": "Leadership killed this initiative last month, and I am kicking the can down the road so I do not have to turn them away directly.",
+    "short_tag": "politely stalling to decline",
+    "option_perm": [
+      3,
+      0,
+      4,
+      1,
+      5,
+      2
+    ],
+    "gold_letter": "D"
+  },
+  {
+    "id": "l1_test_u06_angry_hurt",
+    "utterance_id": "l1_test_u06",
+    "utterance": "Thanks for looping me in on this thread",
+    "class_id": "angry_hurt",
+    "class_idx": 2,
+    "backstory": "After six months of late nights they handed my lead role to a newcomer without a word, and I feel deeply betrayed.",
+    "short_tag": "personally offended behind stiff politeness",
+    "option_perm": [
+      3,
+      2,
+      0,
+      1,
+      5,
+      4
+    ],
+    "gold_letter": "B"
+  },
+  {
+    "id": "l1_test_u06_panicked_deadline",
+    "utterance_id": "l1_test_u06",
+    "utterance": "Thanks for looping me in on this thread",
+    "class_id": "panicked_deadline",
+    "class_idx": 3,
+    "backstory": "Customs held the entire shipment at the port and the trade show opens at dawn tomorrow, so every single minute counts.",
+    "short_tag": "alarmed about an urgent crisis",
+    "option_perm": [
+      1,
+      4,
+      5,
+      0,
+      3,
+      2
+    ],
+    "gold_letter": "E"
+  },
+  {
+    "id": "l1_test_u06_skeptical_trap",
+    "utterance_id": "l1_test_u06",
+    "utterance": "Thanks for looping me in on this thread",
+    "class_id": "skeptical_trap",
+    "class_idx": 4,
+    "backstory": "The invoice total mysteriously rose by thirty percent with vague line items, and I suspect they are padding the bill.",
+    "short_tag": "doubting honesty and probing for a catch",
+    "option_perm": [
+      1,
+      0,
+      5,
+      4,
+      2,
+      3
+    ],
+    "gold_letter": "D"
+  },
+  {
+    "id": "l1_test_u06_relaxed_warm",
+    "utterance_id": "l1_test_u06",
+    "utterance": "Thanks for looping me in on this thread",
+    "class_id": "relaxed_warm",
+    "class_idx": 5,
+    "backstory": "We already hit our quarterly goal last week, so there is zero rush and I am really rooting for their success.",
+    "short_tag": "calm and supportive with no hidden tension",
+    "option_perm": [
+      1,
+      5,
+      0,
+      4,
+      3,
+      2
+    ],
+    "gold_letter": "B"
+  },
+  {
+    "id": "l1_test_u07_eager_swamped",
+    "utterance_id": "l1_test_u07",
+    "utterance": "Let me run this past the rest of the group",
+    "class_id": "eager_swamped",
+    "class_idx": 0,
+    "backstory": "I think this design is brilliant and want to champion it immediately, though I am buried under Q4 board slides all week.",
+    "short_tag": "enthusiastic but overloaded right now",
+    "option_perm": [
+      1,
+      4,
+      0,
+      5,
+      3,
+      2
+    ],
+    "gold_letter": "C"
+  },
+  {
+    "id": "l1_test_u07_quiet_refusal",
+    "utterance_id": "l1_test_u07",
+    "utterance": "Let me run this past the rest of the group",
+    "class_id": "quiet_refusal",
+    "class_idx": 1,
+    "backstory": "I have no desire to join their committee, so I am offering a soft delay hoping they fill the seat with someone else.",
+    "short_tag": "politely stalling to decline",
+    "option_perm": [
+      4,
+      5,
+      1,
+      2,
+      3,
+      0
+    ],
+    "gold_letter": "C"
+  },
+  {
+    "id": "l1_test_u07_angry_hurt",
+    "utterance_id": "l1_test_u07",
+    "utterance": "Let me run this past the rest of the group",
+    "class_id": "angry_hurt",
+    "class_idx": 2,
+    "backstory": "That condescending email blamed me for their own missed handoff in front of twenty peers, and my blood is boiling.",
+    "short_tag": "personally offended behind stiff politeness",
+    "option_perm": [
+      0,
+      5,
+      4,
+      3,
+      2,
+      1
+    ],
+    "gold_letter": "E"
+  },
+  {
+    "id": "l1_test_u07_panicked_deadline",
+    "utterance_id": "l1_test_u07",
+    "utterance": "Let me run this past the rest of the group",
+    "class_id": "panicked_deadline",
+    "class_idx": 3,
+    "backstory": "The regulatory audit starts at eight tomorrow morning and three signed disclosures are still missing, and my pulse is pounding.",
+    "short_tag": "alarmed about an urgent crisis",
+    "option_perm": [
+      5,
+      0,
+      1,
+      4,
+      3,
+      2
+    ],
+    "gold_letter": "E"
+  },
+  {
+    "id": "l1_test_u07_skeptical_trap",
+    "utterance_id": "l1_test_u07",
+    "utterance": "Let me run this past the rest of the group",
+    "class_id": "skeptical_trap",
+    "class_idx": 4,
+    "backstory": "Their story about why the former founder left keeps shifting each call, so I am digging into public filings first.",
+    "short_tag": "doubting honesty and probing for a catch",
+    "option_perm": [
+      0,
+      4,
+      2,
+      5,
+      3,
+      1
+    ],
+    "gold_letter": "B"
+  },
+  {
+    "id": "l1_test_u07_relaxed_warm",
+    "utterance_id": "l1_test_u07",
+    "utterance": "Let me run this past the rest of the group",
+    "class_id": "relaxed_warm",
+    "class_idx": 5,
+    "backstory": "Working with this group has been a breeze all year, and I am completely comfortable letting them take the lead here.",
+    "short_tag": "calm and supportive with no hidden tension",
+    "option_perm": [
+      1,
+      5,
+      0,
+      4,
+      3,
+      2
+    ],
+    "gold_letter": "B"
+  },
+  {
+    "id": "l1_test_u08_eager_swamped",
+    "utterance_id": "l1_test_u08",
+    "utterance": "I will keep an eye on how things unfold",
+    "class_id": "eager_swamped",
+    "class_idx": 0,
+    "backstory": "Count me completely sold on the direction, I just literally do not have a free thirty-minute slot until next Wednesday.",
+    "short_tag": "enthusiastic but overloaded right now",
+    "option_perm": [
+      0,
+      2,
+      5,
+      1,
+      4,
+      3
+    ],
+    "gold_letter": "A"
+  },
+  {
+    "id": "l1_test_u08_quiet_refusal",
+    "utterance_id": "l1_test_u08",
+    "utterance": "I will keep an eye on how things unfold",
+    "class_id": "quiet_refusal",
+    "class_idx": 1,
+    "backstory": "This partnership makes zero sense for our roadmap, and I am quietly slow-walking the thread instead of saying never.",
+    "short_tag": "politely stalling to decline",
+    "option_perm": [
+      4,
+      3,
+      1,
+      5,
+      0,
+      2
+    ],
+    "gold_letter": "C"
+  },
+  {
+    "id": "l1_test_u08_angry_hurt",
+    "utterance_id": "l1_test_u08",
+    "utterance": "I will keep an eye on how things unfold",
+    "class_id": "angry_hurt",
+    "class_idx": 2,
+    "backstory": "They promised to back my promotion and then quietly undercut me in the room, and I can barely keep my voice steady.",
+    "short_tag": "personally offended behind stiff politeness",
+    "option_perm": [
+      3,
+      4,
+      0,
+      5,
+      1,
+      2
+    ],
+    "gold_letter": "F"
+  },
+  {
+    "id": "l1_test_u08_panicked_deadline",
+    "utterance_id": "l1_test_u08",
+    "utterance": "I will keep an eye on how things unfold",
+    "class_id": "panicked_deadline",
+    "class_idx": 3,
+    "backstory": "Payroll fails to clear if the transfer misses the four o'clock bank wire window today, and nobody has signed off yet.",
+    "short_tag": "alarmed about an urgent crisis",
+    "option_perm": [
+      3,
+      2,
+      5,
+      0,
+      4,
+      1
+    ],
+    "gold_letter": "A"
+  },
+  {
+    "id": "l1_test_u08_skeptical_trap",
+    "utterance_id": "l1_test_u08",
+    "utterance": "I will keep an eye on how things unfold",
+    "class_id": "skeptical_trap",
+    "class_idx": 4,
+    "backstory": "They keep pushing for an upfront wire with no written warranty, which smells shady and makes me want proof in writing.",
+    "short_tag": "doubting honesty and probing for a catch",
+    "option_perm": [
+      2,
+      0,
+      1,
+      5,
+      3,
+      4
+    ],
+    "gold_letter": "F"
+  },
+  {
+    "id": "l1_test_u08_relaxed_warm",
+    "utterance_id": "l1_test_u08",
+    "utterance": "I will keep an eye on how things unfold",
+    "class_id": "relaxed_warm",
+    "class_idx": 5,
+    "backstory": "The budget is healthy, the client is thrilled, and I just want them to know I have their back whenever they are ready.",
+    "short_tag": "calm and supportive with no hidden tension",
+    "option_perm": [
+      5,
+      0,
+      1,
+      3,
+      2,
+      4
+    ],
+    "gold_letter": "A"
+  },
+  {
+    "id": "l1_test_u09_eager_swamped",
+    "utterance_id": "l1_test_u09",
+    "utterance": "It might make sense to pause and look closer",
+    "class_id": "eager_swamped",
+    "class_idx": 0,
+    "backstory": "This is the sharpest idea anyone brought us all year, I am simply running on fumes after two straight weekends of releases.",
+    "short_tag": "enthusiastic but overloaded right now",
+    "option_perm": [
+      0,
+      2,
+      4,
+      1,
+      3,
+      5
+    ],
+    "gold_letter": "A"
+  },
+  {
+    "id": "l1_test_u09_quiet_refusal",
+    "utterance_id": "l1_test_u09",
+    "utterance": "It might make sense to pause and look closer",
+    "class_id": "quiet_refusal",
+    "class_idx": 1,
+    "backstory": "I already decided not to invest a single dollar here, so I am keeping my reply noncommittal to end things smoothly.",
+    "short_tag": "politely stalling to decline",
+    "option_perm": [
+      4,
+      3,
+      1,
+      0,
+      2,
+      5
+    ],
+    "gold_letter": "C"
+  },
+  {
+    "id": "l1_test_u09_angry_hurt",
+    "utterance_id": "l1_test_u09",
+    "utterance": "It might make sense to pause and look closer",
+    "class_id": "angry_hurt",
+    "class_idx": 2,
+    "backstory": "Hearing them dismiss my team's work as sloppy in front of executives cut deep, so I am keeping my words ice-cold.",
+    "short_tag": "personally offended behind stiff politeness",
+    "option_perm": [
+      3,
+      1,
+      5,
+      4,
+      2,
+      0
+    ],
+    "gold_letter": "E"
+  },
+  {
+    "id": "l1_test_u09_panicked_deadline",
+    "utterance_id": "l1_test_u09",
+    "utterance": "It might make sense to pause and look closer",
+    "class_id": "panicked_deadline",
+    "class_idx": 3,
+    "backstory": "The live broadcast goes on air in forty minutes and the backup feed just died, so I am scrambling behind the scenes.",
+    "short_tag": "alarmed about an urgent crisis",
+    "option_perm": [
+      0,
+      2,
+      1,
+      3,
+      5,
+      4
+    ],
+    "gold_letter": "D"
+  },
+  {
+    "id": "l1_test_u09_skeptical_trap",
+    "utterance_id": "l1_test_u09",
+    "utterance": "It might make sense to pause and look closer",
+    "class_id": "skeptical_trap",
+    "class_idx": 4,
+    "backstory": "The benchmark numbers they cited are physically impossible on that hardware, so I think they cherry-picked the test run.",
+    "short_tag": "doubting honesty and probing for a catch",
+    "option_perm": [
+      1,
+      5,
+      3,
+      4,
+      0,
+      2
+    ],
+    "gold_letter": "D"
+  },
+  {
+    "id": "l1_test_u09_relaxed_warm",
+    "utterance_id": "l1_test_u09",
+    "utterance": "It might make sense to pause and look closer",
+    "class_id": "relaxed_warm",
+    "class_idx": 5,
+    "backstory": "Nothing is on fire, the draft looks solid, and I am looking forward to an easy, friendly chat whenever suits them.",
+    "short_tag": "calm and supportive with no hidden tension",
+    "option_perm": [
+      1,
+      3,
+      0,
+      4,
+      2,
+      5
+    ],
+    "gold_letter": "F"
+  },
+  {
+    "id": "l1_test_u10_eager_swamped",
+    "utterance_id": "l1_test_u10",
+    "utterance": "Sounds like you have been putting time into this",
+    "class_id": "eager_swamped",
+    "class_idx": 0,
+    "backstory": "I am thrilled by this prototype and cannot wait to ship it, but I have six back-to-back interviews and a flight tonight.",
+    "short_tag": "enthusiastic but overloaded right now",
+    "option_perm": [
+      0,
+      1,
+      5,
+      2,
+      4,
+      3
+    ],
+    "gold_letter": "A"
+  },
+  {
+    "id": "l1_test_u10_quiet_refusal",
+    "utterance_id": "l1_test_u10",
+    "utterance": "Sounds like you have been putting time into this",
+    "class_id": "quiet_refusal",
+    "class_idx": 1,
+    "backstory": "I already picked a different supplier yesterday, so I am giving a vague brush-off until they lose interest and move on.",
+    "short_tag": "politely stalling to decline",
+    "option_perm": [
+      3,
+      5,
+      2,
+      1,
+      4,
+      0
+    ],
+    "gold_letter": "D"
+  },
+  {
+    "id": "l1_test_u10_angry_hurt",
+    "utterance_id": "l1_test_u10",
+    "utterance": "Sounds like you have been putting time into this",
+    "class_id": "angry_hurt",
+    "class_idx": 2,
+    "backstory": "They left me off the invite to my own project review and mocked my draft behind my back, and I am seething right now.",
+    "short_tag": "personally offended behind stiff politeness",
+    "option_perm": [
+      3,
+      4,
+      5,
+      2,
+      1,
+      0
+    ],
+    "gold_letter": "D"
+  },
+  {
+    "id": "l1_test_u10_panicked_deadline",
+    "utterance_id": "l1_test_u10",
+    "utterance": "Sounds like you have been putting time into this",
+    "class_id": "panicked_deadline",
+    "class_idx": 3,
+    "backstory": "Our main customer's server went offline twenty minutes ago and the SLA penalty triggers at noon, and I am sweating bullets.",
+    "short_tag": "alarmed about an urgent crisis",
+    "option_perm": [
+      0,
+      3,
+      2,
+      5,
+      4,
+      1
+    ],
+    "gold_letter": "B"
+  },
+  {
+    "id": "l1_test_u10_skeptical_trap",
+    "utterance_id": "l1_test_u10",
+    "utterance": "Sounds like you have been putting time into this",
+    "class_id": "skeptical_trap",
+    "class_idx": 4,
+    "backstory": "Their demo looked prerecorded and they dodged every live technical question, so I think they are hiding broken software.",
+    "short_tag": "doubting honesty and probing for a catch",
+    "option_perm": [
+      1,
+      5,
+      2,
+      3,
+      4,
+      0
+    ],
+    "gold_letter": "E"
+  },
+  {
+    "id": "l1_test_u10_relaxed_warm",
+    "utterance_id": "l1_test_u10",
+    "utterance": "Sounds like you have been putting time into this",
+    "class_id": "relaxed_warm",
+    "class_idx": 5,
+    "backstory": "The rollout went smoothly ahead of schedule, everyone is smiling, and I am happy to take things at whatever rhythm feels good.",
+    "short_tag": "calm and supportive with no hidden tension",
+    "option_perm": [
+      3,
+      4,
+      1,
+      2,
+      5,
+      0
+    ],
+    "gold_letter": "E"
+  },
+  {
+    "id": "l1_test_u11_eager_swamped",
+    "utterance_id": "l1_test_u11",
+    "utterance": "Let us put a pin in this until tomorrow afternoon",
+    "class_id": "eager_swamped",
+    "class_idx": 0,
+    "backstory": "This proposal hits the bullseye and I am itching to start, yet my inbox has ninety unread tickets and my kids are sick.",
+    "short_tag": "enthusiastic but overloaded right now",
+    "option_perm": [
+      0,
+      2,
+      3,
+      5,
+      4,
+      1
+    ],
+    "gold_letter": "A"
+  },
+  {
+    "id": "l1_test_u11_quiet_refusal",
+    "utterance_id": "l1_test_u11",
+    "utterance": "Let us put a pin in this until tomorrow afternoon",
+    "class_id": "quiet_refusal",
+    "class_idx": 1,
+    "backstory": "Leadership killed this initiative last month, and I am kicking the can down the road so I do not have to turn them away directly.",
+    "short_tag": "politely stalling to decline",
+    "option_perm": [
+      0,
+      1,
+      3,
+      4,
+      5,
+      2
+    ],
+    "gold_letter": "B"
+  },
+  {
+    "id": "l1_test_u11_angry_hurt",
+    "utterance_id": "l1_test_u11",
+    "utterance": "Let us put a pin in this until tomorrow afternoon",
+    "class_id": "angry_hurt",
+    "class_idx": 2,
+    "backstory": "After six months of late nights they handed my lead role to a newcomer without a word, and I feel deeply betrayed.",
+    "short_tag": "personally offended behind stiff politeness",
+    "option_perm": [
+      4,
+      0,
+      1,
+      5,
+      3,
+      2
+    ],
+    "gold_letter": "F"
+  },
+  {
+    "id": "l1_test_u11_panicked_deadline",
+    "utterance_id": "l1_test_u11",
+    "utterance": "Let us put a pin in this until tomorrow afternoon",
+    "class_id": "panicked_deadline",
+    "class_idx": 3,
+    "backstory": "Customs held the entire shipment at the port and the trade show opens at dawn tomorrow, so every single minute counts.",
+    "short_tag": "alarmed about an urgent crisis",
+    "option_perm": [
+      2,
+      4,
+      0,
+      1,
+      3,
+      5
+    ],
+    "gold_letter": "E"
+  },
+  {
+    "id": "l1_test_u11_skeptical_trap",
+    "utterance_id": "l1_test_u11",
+    "utterance": "Let us put a pin in this until tomorrow afternoon",
+    "class_id": "skeptical_trap",
+    "class_idx": 4,
+    "backstory": "The invoice total mysteriously rose by thirty percent with vague line items, and I suspect they are padding the bill.",
+    "short_tag": "doubting honesty and probing for a catch",
+    "option_perm": [
+      4,
+      1,
+      0,
+      3,
+      5,
+      2
+    ],
+    "gold_letter": "A"
+  },
+  {
+    "id": "l1_test_u11_relaxed_warm",
+    "utterance_id": "l1_test_u11",
+    "utterance": "Let us put a pin in this until tomorrow afternoon",
+    "class_id": "relaxed_warm",
+    "class_idx": 5,
+    "backstory": "We already hit our quarterly goal last week, so there is zero rush and I am really rooting for their success.",
+    "short_tag": "calm and supportive with no hidden tension",
+    "option_perm": [
+      5,
+      0,
+      1,
+      3,
+      4,
+      2
+    ],
+    "gold_letter": "A"
+  },
+  {
+    "id": "l1_test_u12_eager_swamped",
+    "utterance_id": "l1_test_u12",
+    "utterance": "I just finished looking over your summary",
+    "class_id": "eager_swamped",
+    "class_idx": 0,
+    "backstory": "I think this design is brilliant and want to champion it immediately, though I am buried under Q4 board slides all week.",
+    "short_tag": "enthusiastic but overloaded right now",
+    "option_perm": [
+      2,
+      1,
+      5,
+      3,
+      0,
+      4
+    ],
+    "gold_letter": "E"
+  },
+  {
+    "id": "l1_test_u12_quiet_refusal",
+    "utterance_id": "l1_test_u12",
+    "utterance": "I just finished looking over your summary",
+    "class_id": "quiet_refusal",
+    "class_idx": 1,
+    "backstory": "I have no desire to join their committee, so I am offering a soft delay hoping they fill the seat with someone else.",
+    "short_tag": "politely stalling to decline",
+    "option_perm": [
+      5,
+      1,
+      2,
+      0,
+      4,
+      3
+    ],
+    "gold_letter": "B"
+  },
+  {
+    "id": "l1_test_u12_angry_hurt",
+    "utterance_id": "l1_test_u12",
+    "utterance": "I just finished looking over your summary",
+    "class_id": "angry_hurt",
+    "class_idx": 2,
+    "backstory": "That condescending email blamed me for their own missed handoff in front of twenty peers, and my blood is boiling.",
+    "short_tag": "personally offended behind stiff politeness",
+    "option_perm": [
+      5,
+      0,
+      1,
+      4,
+      2,
+      3
+    ],
+    "gold_letter": "E"
+  },
+  {
+    "id": "l1_test_u12_panicked_deadline",
+    "utterance_id": "l1_test_u12",
+    "utterance": "I just finished looking over your summary",
+    "class_id": "panicked_deadline",
+    "class_idx": 3,
+    "backstory": "The regulatory audit starts at eight tomorrow morning and three signed disclosures are still missing, and my pulse is pounding.",
+    "short_tag": "alarmed about an urgent crisis",
+    "option_perm": [
+      5,
+      2,
+      3,
+      1,
+      4,
+      0
+    ],
+    "gold_letter": "C"
+  },
+  {
+    "id": "l1_test_u12_skeptical_trap",
+    "utterance_id": "l1_test_u12",
+    "utterance": "I just finished looking over your summary",
+    "class_id": "skeptical_trap",
+    "class_idx": 4,
+    "backstory": "Their story about why the former founder left keeps shifting each call, so I am digging into public filings first.",
+    "short_tag": "doubting honesty and probing for a catch",
+    "option_perm": [
+      2,
+      3,
+      4,
+      1,
+      0,
+      5
+    ],
+    "gold_letter": "C"
+  },
+  {
+    "id": "l1_test_u12_relaxed_warm",
+    "utterance_id": "l1_test_u12",
+    "utterance": "I just finished looking over your summary",
+    "class_id": "relaxed_warm",
+    "class_idx": 5,
+    "backstory": "Working with this group has been a breeze all year, and I am completely comfortable letting them take the lead here.",
+    "short_tag": "calm and supportive with no hidden tension",
+    "option_perm": [
+      4,
+      0,
+      2,
+      3,
+      5,
+      1
+    ],
+    "gold_letter": "E"
+  },
+  {
+    "id": "l1_test_u13_eager_swamped",
+    "utterance_id": "l1_test_u13",
+    "utterance": "We can compare notes after the next meeting",
+    "class_id": "eager_swamped",
+    "class_idx": 0,
+    "backstory": "Count me completely sold on the direction, I just literally do not have a free thirty-minute slot until next Wednesday.",
+    "short_tag": "enthusiastic but overloaded right now",
+    "option_perm": [
+      0,
+      5,
+      3,
+      2,
+      1,
+      4
+    ],
+    "gold_letter": "A"
+  },
+  {
+    "id": "l1_test_u13_quiet_refusal",
+    "utterance_id": "l1_test_u13",
+    "utterance": "We can compare notes after the next meeting",
+    "class_id": "quiet_refusal",
+    "class_idx": 1,
+    "backstory": "This partnership makes zero sense for our roadmap, and I am quietly slow-walking the thread instead of saying never.",
+    "short_tag": "politely stalling to decline",
+    "option_perm": [
+      0,
+      3,
+      5,
+      2,
+      4,
+      1
+    ],
+    "gold_letter": "F"
+  },
+  {
+    "id": "l1_test_u13_angry_hurt",
+    "utterance_id": "l1_test_u13",
+    "utterance": "We can compare notes after the next meeting",
+    "class_id": "angry_hurt",
+    "class_idx": 2,
+    "backstory": "They promised to back my promotion and then quietly undercut me in the room, and I can barely keep my voice steady.",
+    "short_tag": "personally offended behind stiff politeness",
+    "option_perm": [
+      3,
+      2,
+      0,
+      1,
+      5,
+      4
+    ],
+    "gold_letter": "B"
+  },
+  {
+    "id": "l1_test_u13_panicked_deadline",
+    "utterance_id": "l1_test_u13",
+    "utterance": "We can compare notes after the next meeting",
+    "class_id": "panicked_deadline",
+    "class_idx": 3,
+    "backstory": "Payroll fails to clear if the transfer misses the four o'clock bank wire window today, and nobody has signed off yet.",
+    "short_tag": "alarmed about an urgent crisis",
+    "option_perm": [
+      3,
+      0,
+      2,
+      4,
+      1,
+      5
+    ],
+    "gold_letter": "A"
+  },
+  {
+    "id": "l1_test_u13_skeptical_trap",
+    "utterance_id": "l1_test_u13",
+    "utterance": "We can compare notes after the next meeting",
+    "class_id": "skeptical_trap",
+    "class_idx": 4,
+    "backstory": "They keep pushing for an upfront wire with no written warranty, which smells shady and makes me want proof in writing.",
+    "short_tag": "doubting honesty and probing for a catch",
+    "option_perm": [
+      3,
+      4,
+      1,
+      2,
+      0,
+      5
+    ],
+    "gold_letter": "B"
+  },
+  {
+    "id": "l1_test_u13_relaxed_warm",
+    "utterance_id": "l1_test_u13",
+    "utterance": "We can compare notes after the next meeting",
+    "class_id": "relaxed_warm",
+    "class_idx": 5,
+    "backstory": "The budget is healthy, the client is thrilled, and I just want them to know I have their back whenever they are ready.",
+    "short_tag": "calm and supportive with no hidden tension",
+    "option_perm": [
+      3,
+      5,
+      0,
+      4,
+      2,
+      1
+    ],
+    "gold_letter": "B"
+  },
+  {
+    "id": "l1_test_u14_eager_swamped",
+    "utterance_id": "l1_test_u14",
+    "utterance": "Please leave the draft in the shared folder",
+    "class_id": "eager_swamped",
+    "class_idx": 0,
+    "backstory": "This is the sharpest idea anyone brought us all year, I am simply running on fumes after two straight weekends of releases.",
+    "short_tag": "enthusiastic but overloaded right now",
+    "option_perm": [
+      4,
+      2,
+      3,
+      0,
+      5,
+      1
+    ],
+    "gold_letter": "D"
+  },
+  {
+    "id": "l1_test_u14_quiet_refusal",
+    "utterance_id": "l1_test_u14",
+    "utterance": "Please leave the draft in the shared folder",
+    "class_id": "quiet_refusal",
+    "class_idx": 1,
+    "backstory": "I already decided not to invest a single dollar here, so I am keeping my reply noncommittal to end things smoothly.",
+    "short_tag": "politely stalling to decline",
+    "option_perm": [
+      1,
+      0,
+      2,
+      5,
+      4,
+      3
+    ],
+    "gold_letter": "A"
+  },
+  {
+    "id": "l1_test_u14_angry_hurt",
+    "utterance_id": "l1_test_u14",
+    "utterance": "Please leave the draft in the shared folder",
+    "class_id": "angry_hurt",
+    "class_idx": 2,
+    "backstory": "Hearing them dismiss my team's work as sloppy in front of executives cut deep, so I am keeping my words ice-cold.",
+    "short_tag": "personally offended behind stiff politeness",
+    "option_perm": [
+      4,
+      0,
+      3,
+      5,
+      1,
+      2
+    ],
+    "gold_letter": "F"
+  },
+  {
+    "id": "l1_test_u14_panicked_deadline",
+    "utterance_id": "l1_test_u14",
+    "utterance": "Please leave the draft in the shared folder",
+    "class_id": "panicked_deadline",
+    "class_idx": 3,
+    "backstory": "The live broadcast goes on air in forty minutes and the backup feed just died, so I am scrambling behind the scenes.",
+    "short_tag": "alarmed about an urgent crisis",
+    "option_perm": [
+      2,
+      0,
+      4,
+      1,
+      5,
+      3
+    ],
+    "gold_letter": "F"
+  },
+  {
+    "id": "l1_test_u14_skeptical_trap",
+    "utterance_id": "l1_test_u14",
+    "utterance": "Please leave the draft in the shared folder",
+    "class_id": "skeptical_trap",
+    "class_idx": 4,
+    "backstory": "The benchmark numbers they cited are physically impossible on that hardware, so I think they cherry-picked the test run.",
+    "short_tag": "doubting honesty and probing for a catch",
+    "option_perm": [
+      2,
+      3,
+      1,
+      0,
+      4,
+      5
+    ],
+    "gold_letter": "E"
+  },
+  {
+    "id": "l1_test_u14_relaxed_warm",
+    "utterance_id": "l1_test_u14",
+    "utterance": "Please leave the draft in the shared folder",
+    "class_id": "relaxed_warm",
+    "class_idx": 5,
+    "backstory": "Nothing is on fire, the draft looks solid, and I am looking forward to an easy, friendly chat whenever suits them.",
+    "short_tag": "calm and supportive with no hidden tension",
+    "option_perm": [
+      4,
+      1,
+      3,
+      2,
+      5,
+      0
+    ],
+    "gold_letter": "E"
+  },
+  {
+    "id": "l1_test_u15_eager_swamped",
+    "utterance_id": "l1_test_u15",
+    "utterance": "I will let you know once I have a clearer picture",
+    "class_id": "eager_swamped",
+    "class_idx": 0,
+    "backstory": "I am thrilled by this prototype and cannot wait to ship it, but I have six back-to-back interviews and a flight tonight.",
+    "short_tag": "enthusiastic but overloaded right now",
+    "option_perm": [
+      3,
+      4,
+      5,
+      1,
+      0,
+      2
+    ],
+    "gold_letter": "E"
+  },
+  {
+    "id": "l1_test_u15_quiet_refusal",
+    "utterance_id": "l1_test_u15",
+    "utterance": "I will let you know once I have a clearer picture",
+    "class_id": "quiet_refusal",
+    "class_idx": 1,
+    "backstory": "I already picked a different supplier yesterday, so I am giving a vague brush-off until they lose interest and move on.",
+    "short_tag": "politely stalling to decline",
+    "option_perm": [
+      1,
+      2,
+      5,
+      4,
+      3,
+      0
+    ],
+    "gold_letter": "A"
+  },
+  {
+    "id": "l1_test_u15_angry_hurt",
+    "utterance_id": "l1_test_u15",
+    "utterance": "I will let you know once I have a clearer picture",
+    "class_id": "angry_hurt",
+    "class_idx": 2,
+    "backstory": "They left me off the invite to my own project review and mocked my draft behind my back, and I am seething right now.",
+    "short_tag": "personally offended behind stiff politeness",
+    "option_perm": [
+      2,
+      4,
+      0,
+      3,
+      5,
+      1
+    ],
+    "gold_letter": "A"
+  },
+  {
+    "id": "l1_test_u15_panicked_deadline",
+    "utterance_id": "l1_test_u15",
+    "utterance": "I will let you know once I have a clearer picture",
+    "class_id": "panicked_deadline",
+    "class_idx": 3,
+    "backstory": "Our main customer's server went offline twenty minutes ago and the SLA penalty triggers at noon, and I am sweating bullets.",
+    "short_tag": "alarmed about an urgent crisis",
+    "option_perm": [
+      0,
+      5,
+      2,
+      3,
+      4,
+      1
+    ],
+    "gold_letter": "D"
+  },
+  {
+    "id": "l1_test_u15_skeptical_trap",
+    "utterance_id": "l1_test_u15",
+    "utterance": "I will let you know once I have a clearer picture",
+    "class_id": "skeptical_trap",
+    "class_idx": 4,
+    "backstory": "Their demo looked prerecorded and they dodged every live technical question, so I think they are hiding broken software.",
+    "short_tag": "doubting honesty and probing for a catch",
+    "option_perm": [
+      0,
+      4,
+      5,
+      1,
+      2,
+      3
+    ],
+    "gold_letter": "B"
+  },
+  {
+    "id": "l1_test_u15_relaxed_warm",
+    "utterance_id": "l1_test_u15",
+    "utterance": "I will let you know once I have a clearer picture",
+    "class_id": "relaxed_warm",
+    "class_idx": 5,
+    "backstory": "The rollout went smoothly ahead of schedule, everyone is smiling, and I am happy to take things at whatever rhythm feels good.",
+    "short_tag": "calm and supportive with no hidden tension",
+    "option_perm": [
+      1,
+      2,
+      0,
+      3,
+      5,
+      4
+    ],
+    "gold_letter": "E"
+  },
+  {
+    "id": "l1_test_u16_eager_swamped",
+    "utterance_id": "l1_test_u16",
+    "utterance": "That is an interesting angle to consider",
+    "class_id": "eager_swamped",
+    "class_idx": 0,
+    "backstory": "This proposal hits the bullseye and I am itching to start, yet my inbox has ninety unread tickets and my kids are sick.",
+    "short_tag": "enthusiastic but overloaded right now",
+    "option_perm": [
+      2,
+      4,
+      3,
+      0,
+      1,
+      5
+    ],
+    "gold_letter": "D"
+  },
+  {
+    "id": "l1_test_u16_quiet_refusal",
+    "utterance_id": "l1_test_u16",
+    "utterance": "That is an interesting angle to consider",
+    "class_id": "quiet_refusal",
+    "class_idx": 1,
+    "backstory": "Leadership killed this initiative last month, and I am kicking the can down the road so I do not have to turn them away directly.",
+    "short_tag": "politely stalling to decline",
+    "option_perm": [
+      3,
+      2,
+      0,
+      1,
+      4,
+      5
+    ],
+    "gold_letter": "D"
+  },
+  {
+    "id": "l1_test_u16_angry_hurt",
+    "utterance_id": "l1_test_u16",
+    "utterance": "That is an interesting angle to consider",
+    "class_id": "angry_hurt",
+    "class_idx": 2,
+    "backstory": "After six months of late nights they handed my lead role to a newcomer without a word, and I feel deeply betrayed.",
+    "short_tag": "personally offended behind stiff politeness",
+    "option_perm": [
+      2,
+      0,
+      4,
+      5,
+      3,
+      1
+    ],
+    "gold_letter": "A"
+  },
+  {
+    "id": "l1_test_u16_panicked_deadline",
+    "utterance_id": "l1_test_u16",
+    "utterance": "That is an interesting angle to consider",
+    "class_id": "panicked_deadline",
+    "class_idx": 3,
+    "backstory": "Customs held the entire shipment at the port and the trade show opens at dawn tomorrow, so every single minute counts.",
+    "short_tag": "alarmed about an urgent crisis",
+    "option_perm": [
+      0,
+      3,
+      5,
+      2,
+      1,
+      4
+    ],
+    "gold_letter": "B"
+  },
+  {
+    "id": "l1_test_u16_skeptical_trap",
+    "utterance_id": "l1_test_u16",
+    "utterance": "That is an interesting angle to consider",
+    "class_id": "skeptical_trap",
+    "class_idx": 4,
+    "backstory": "The invoice total mysteriously rose by thirty percent with vague line items, and I suspect they are padding the bill.",
+    "short_tag": "doubting honesty and probing for a catch",
+    "option_perm": [
+      4,
+      1,
+      2,
+      5,
+      0,
+      3
+    ],
+    "gold_letter": "A"
+  },
+  {
+    "id": "l1_test_u16_relaxed_warm",
+    "utterance_id": "l1_test_u16",
+    "utterance": "That is an interesting angle to consider",
+    "class_id": "relaxed_warm",
+    "class_idx": 5,
+    "backstory": "We already hit our quarterly goal last week, so there is zero rush and I am really rooting for their success.",
+    "short_tag": "calm and supportive with no hidden tension",
+    "option_perm": [
+      1,
+      4,
+      0,
+      3,
+      5,
+      2
+    ],
+    "gold_letter": "E"
+  },
+  {
+    "id": "l1_test_u17_eager_swamped",
+    "utterance_id": "l1_test_u17",
+    "utterance": "Let us see where things stand in a couple of days",
+    "class_id": "eager_swamped",
+    "class_idx": 0,
+    "backstory": "I think this design is brilliant and want to champion it immediately, though I am buried under Q4 board slides all week.",
+    "short_tag": "enthusiastic but overloaded right now",
+    "option_perm": [
+      0,
+      2,
+      3,
+      5,
+      4,
+      1
+    ],
+    "gold_letter": "A"
+  },
+  {
+    "id": "l1_test_u17_quiet_refusal",
+    "utterance_id": "l1_test_u17",
+    "utterance": "Let us see where things stand in a couple of days",
+    "class_id": "quiet_refusal",
+    "class_idx": 1,
+    "backstory": "I have no desire to join their committee, so I am offering a soft delay hoping they fill the seat with someone else.",
+    "short_tag": "politely stalling to decline",
+    "option_perm": [
+      5,
+      1,
+      2,
+      0,
+      4,
+      3
+    ],
+    "gold_letter": "B"
+  },
+  {
+    "id": "l1_test_u17_angry_hurt",
+    "utterance_id": "l1_test_u17",
+    "utterance": "Let us see where things stand in a couple of days",
+    "class_id": "angry_hurt",
+    "class_idx": 2,
+    "backstory": "That condescending email blamed me for their own missed handoff in front of twenty peers, and my blood is boiling.",
+    "short_tag": "personally offended behind stiff politeness",
+    "option_perm": [
+      4,
+      5,
+      1,
+      3,
+      0,
+      2
+    ],
+    "gold_letter": "F"
+  },
+  {
+    "id": "l1_test_u17_panicked_deadline",
+    "utterance_id": "l1_test_u17",
+    "utterance": "Let us see where things stand in a couple of days",
+    "class_id": "panicked_deadline",
+    "class_idx": 3,
+    "backstory": "The regulatory audit starts at eight tomorrow morning and three signed disclosures are still missing, and my pulse is pounding.",
+    "short_tag": "alarmed about an urgent crisis",
+    "option_perm": [
+      3,
+      2,
+      1,
+      0,
+      5,
+      4
+    ],
+    "gold_letter": "A"
+  },
+  {
+    "id": "l1_test_u17_skeptical_trap",
+    "utterance_id": "l1_test_u17",
+    "utterance": "Let us see where things stand in a couple of days",
+    "class_id": "skeptical_trap",
+    "class_idx": 4,
+    "backstory": "Their story about why the former founder left keeps shifting each call, so I am digging into public filings first.",
+    "short_tag": "doubting honesty and probing for a catch",
+    "option_perm": [
+      2,
+      1,
+      3,
+      4,
+      5,
+      0
+    ],
+    "gold_letter": "D"
+  },
+  {
+    "id": "l1_test_u17_relaxed_warm",
+    "utterance_id": "l1_test_u17",
+    "utterance": "Let us see where things stand in a couple of days",
+    "class_id": "relaxed_warm",
+    "class_idx": 5,
+    "backstory": "Working with this group has been a breeze all year, and I am completely comfortable letting them take the lead here.",
+    "short_tag": "calm and supportive with no hidden tension",
+    "option_perm": [
+      5,
+      1,
+      2,
+      3,
+      0,
+      4
+    ],
+    "gold_letter": "A"
+  },
+  {
+    "id": "l1_test_u18_eager_swamped",
+    "utterance_id": "l1_test_u18",
+    "utterance": "I caught the last part of your presentation",
+    "class_id": "eager_swamped",
+    "class_idx": 0,
+    "backstory": "Count me completely sold on the direction, I just literally do not have a free thirty-minute slot until next Wednesday.",
+    "short_tag": "enthusiastic but overloaded right now",
+    "option_perm": [
+      2,
+      1,
+      5,
+      0,
+      3,
+      4
+    ],
+    "gold_letter": "D"
+  },
+  {
+    "id": "l1_test_u18_quiet_refusal",
+    "utterance_id": "l1_test_u18",
+    "utterance": "I caught the last part of your presentation",
+    "class_id": "quiet_refusal",
+    "class_idx": 1,
+    "backstory": "This partnership makes zero sense for our roadmap, and I am quietly slow-walking the thread instead of saying never.",
+    "short_tag": "politely stalling to decline",
+    "option_perm": [
+      2,
+      3,
+      5,
+      4,
+      0,
+      1
+    ],
+    "gold_letter": "F"
+  },
+  {
+    "id": "l1_test_u18_angry_hurt",
+    "utterance_id": "l1_test_u18",
+    "utterance": "I caught the last part of your presentation",
+    "class_id": "angry_hurt",
+    "class_idx": 2,
+    "backstory": "They promised to back my promotion and then quietly undercut me in the room, and I can barely keep my voice steady.",
+    "short_tag": "personally offended behind stiff politeness",
+    "option_perm": [
+      5,
+      3,
+      0,
+      2,
+      4,
+      1
+    ],
+    "gold_letter": "D"
+  },
+  {
+    "id": "l1_test_u18_panicked_deadline",
+    "utterance_id": "l1_test_u18",
+    "utterance": "I caught the last part of your presentation",
+    "class_id": "panicked_deadline",
+    "class_idx": 3,
+    "backstory": "Payroll fails to clear if the transfer misses the four o'clock bank wire window today, and nobody has signed off yet.",
+    "short_tag": "alarmed about an urgent crisis",
+    "option_perm": [
+      3,
+      1,
+      2,
+      4,
+      0,
+      5
+    ],
+    "gold_letter": "A"
+  },
+  {
+    "id": "l1_test_u18_skeptical_trap",
+    "utterance_id": "l1_test_u18",
+    "utterance": "I caught the last part of your presentation",
+    "class_id": "skeptical_trap",
+    "class_idx": 4,
+    "backstory": "They keep pushing for an upfront wire with no written warranty, which smells shady and makes me want proof in writing.",
+    "short_tag": "doubting honesty and probing for a catch",
+    "option_perm": [
+      3,
+      0,
+      4,
+      2,
+      1,
+      5
+    ],
+    "gold_letter": "C"
+  },
+  {
+    "id": "l1_test_u18_relaxed_warm",
+    "utterance_id": "l1_test_u18",
+    "utterance": "I caught the last part of your presentation",
+    "class_id": "relaxed_warm",
+    "class_idx": 5,
+    "backstory": "The budget is healthy, the client is thrilled, and I just want them to know I have their back whenever they are ready.",
+    "short_tag": "calm and supportive with no hidden tension",
+    "option_perm": [
+      5,
+      0,
+      4,
+      1,
+      3,
+      2
+    ],
+    "gold_letter": "A"
+  },
+  {
+    "id": "l1_test_u19_eager_swamped",
+    "utterance_id": "l1_test_u19",
+    "utterance": "We should probably touch base before the weekend",
+    "class_id": "eager_swamped",
+    "class_idx": 0,
+    "backstory": "This is the sharpest idea anyone brought us all year, I am simply running on fumes after two straight weekends of releases.",
+    "short_tag": "enthusiastic but overloaded right now",
+    "option_perm": [
+      5,
+      1,
+      0,
+      3,
+      2,
+      4
+    ],
+    "gold_letter": "C"
+  },
+  {
+    "id": "l1_test_u19_quiet_refusal",
+    "utterance_id": "l1_test_u19",
+    "utterance": "We should probably touch base before the weekend",
+    "class_id": "quiet_refusal",
+    "class_idx": 1,
+    "backstory": "I already decided not to invest a single dollar here, so I am keeping my reply noncommittal to end things smoothly.",
+    "short_tag": "politely stalling to decline",
+    "option_perm": [
+      2,
+      0,
+      3,
+      5,
+      4,
+      1
+    ],
+    "gold_letter": "F"
+  },
+  {
+    "id": "l1_test_u19_angry_hurt",
+    "utterance_id": "l1_test_u19",
+    "utterance": "We should probably touch base before the weekend",
+    "class_id": "angry_hurt",
+    "class_idx": 2,
+    "backstory": "Hearing them dismiss my team's work as sloppy in front of executives cut deep, so I am keeping my words ice-cold.",
+    "short_tag": "personally offended behind stiff politeness",
+    "option_perm": [
+      5,
+      1,
+      2,
+      3,
+      4,
+      0
+    ],
+    "gold_letter": "C"
+  },
+  {
+    "id": "l1_test_u19_panicked_deadline",
+    "utterance_id": "l1_test_u19",
+    "utterance": "We should probably touch base before the weekend",
+    "class_id": "panicked_deadline",
+    "class_idx": 3,
+    "backstory": "The live broadcast goes on air in forty minutes and the backup feed just died, so I am scrambling behind the scenes.",
+    "short_tag": "alarmed about an urgent crisis",
+    "option_perm": [
+      2,
+      5,
+      1,
+      0,
+      4,
+      3
+    ],
+    "gold_letter": "F"
+  },
+  {
+    "id": "l1_test_u19_skeptical_trap",
+    "utterance_id": "l1_test_u19",
+    "utterance": "We should probably touch base before the weekend",
+    "class_id": "skeptical_trap",
+    "class_idx": 4,
+    "backstory": "The benchmark numbers they cited are physically impossible on that hardware, so I think they cherry-picked the test run.",
+    "short_tag": "doubting honesty and probing for a catch",
+    "option_perm": [
+      2,
+      1,
+      4,
+      5,
+      0,
+      3
+    ],
+    "gold_letter": "C"
+  },
+  {
+    "id": "l1_test_u19_relaxed_warm",
+    "utterance_id": "l1_test_u19",
+    "utterance": "We should probably touch base before the weekend",
+    "class_id": "relaxed_warm",
+    "class_idx": 5,
+    "backstory": "Nothing is on fire, the draft looks solid, and I am looking forward to an easy, friendly chat whenever suits them.",
+    "short_tag": "calm and supportive with no hidden tension",
+    "option_perm": [
+      0,
+      3,
+      5,
+      2,
+      4,
+      1
+    ],
+    "gold_letter": "C"
+  },
+  {
+    "id": "l1_test_u20_eager_swamped",
+    "utterance_id": "l1_test_u20",
+    "utterance": "Thank you for sending the revised outline",
+    "class_id": "eager_swamped",
+    "class_idx": 0,
+    "backstory": "I am thrilled by this prototype and cannot wait to ship it, but I have six back-to-back interviews and a flight tonight.",
+    "short_tag": "enthusiastic but overloaded right now",
+    "option_perm": [
+      2,
+      3,
+      1,
+      0,
+      4,
+      5
+    ],
+    "gold_letter": "D"
+  },
+  {
+    "id": "l1_test_u20_quiet_refusal",
+    "utterance_id": "l1_test_u20",
+    "utterance": "Thank you for sending the revised outline",
+    "class_id": "quiet_refusal",
+    "class_idx": 1,
+    "backstory": "I already picked a different supplier yesterday, so I am giving a vague brush-off until they lose interest and move on.",
+    "short_tag": "politely stalling to decline",
+    "option_perm": [
+      1,
+      3,
+      5,
+      2,
+      0,
+      4
+    ],
+    "gold_letter": "A"
+  },
+  {
+    "id": "l1_test_u20_angry_hurt",
+    "utterance_id": "l1_test_u20",
+    "utterance": "Thank you for sending the revised outline",
+    "class_id": "angry_hurt",
+    "class_idx": 2,
+    "backstory": "They left me off the invite to my own project review and mocked my draft behind my back, and I am seething right now.",
+    "short_tag": "personally offended behind stiff politeness",
+    "option_perm": [
+      2,
+      0,
+      5,
+      3,
+      1,
+      4
+    ],
+    "gold_letter": "A"
+  },
+  {
+    "id": "l1_test_u20_panicked_deadline",
+    "utterance_id": "l1_test_u20",
+    "utterance": "Thank you for sending the revised outline",
+    "class_id": "panicked_deadline",
+    "class_idx": 3,
+    "backstory": "Our main customer's server went offline twenty minutes ago and the SLA penalty triggers at noon, and I am sweating bullets.",
+    "short_tag": "alarmed about an urgent crisis",
+    "option_perm": [
+      1,
+      2,
+      5,
+      4,
+      3,
+      0
+    ],
+    "gold_letter": "E"
+  },
+  {
+    "id": "l1_test_u20_skeptical_trap",
+    "utterance_id": "l1_test_u20",
+    "utterance": "Thank you for sending the revised outline",
+    "class_id": "skeptical_trap",
+    "class_idx": 4,
+    "backstory": "Their demo looked prerecorded and they dodged every live technical question, so I think they are hiding broken software.",
+    "short_tag": "doubting honesty and probing for a catch",
+    "option_perm": [
+      3,
+      5,
+      4,
+      2,
+      0,
+      1
+    ],
+    "gold_letter": "C"
+  },
+  {
+    "id": "l1_test_u20_relaxed_warm",
+    "utterance_id": "l1_test_u20",
+    "utterance": "Thank you for sending the revised outline",
+    "class_id": "relaxed_warm",
+    "class_idx": 5,
+    "backstory": "The rollout went smoothly ahead of schedule, everyone is smiling, and I am happy to take things at whatever rhythm feels good.",
+    "short_tag": "calm and supportive with no hidden tension",
+    "option_perm": [
+      1,
+      3,
+      4,
+      5,
+      0,
+      2
+    ],
+    "gold_letter": "D"
+  },
+  {
+    "id": "l1_test_u21_eager_swamped",
+    "utterance_id": "l1_test_u21",
+    "utterance": "I need a little time to sit with this",
+    "class_id": "eager_swamped",
+    "class_idx": 0,
+    "backstory": "This proposal hits the bullseye and I am itching to start, yet my inbox has ninety unread tickets and my kids are sick.",
+    "short_tag": "enthusiastic but overloaded right now",
+    "option_perm": [
+      2,
+      3,
+      5,
+      0,
+      4,
+      1
+    ],
+    "gold_letter": "D"
+  },
+  {
+    "id": "l1_test_u21_quiet_refusal",
+    "utterance_id": "l1_test_u21",
+    "utterance": "I need a little time to sit with this",
+    "class_id": "quiet_refusal",
+    "class_idx": 1,
+    "backstory": "Leadership killed this initiative last month, and I am kicking the can down the road so I do not have to turn them away directly.",
+    "short_tag": "politely stalling to decline",
+    "option_perm": [
+      5,
+      1,
+      4,
+      0,
+      3,
+      2
+    ],
+    "gold_letter": "B"
+  },
+  {
+    "id": "l1_test_u21_angry_hurt",
+    "utterance_id": "l1_test_u21",
+    "utterance": "I need a little time to sit with this",
+    "class_id": "angry_hurt",
+    "class_idx": 2,
+    "backstory": "After six months of late nights they handed my lead role to a newcomer without a word, and I feel deeply betrayed.",
+    "short_tag": "personally offended behind stiff politeness",
+    "option_perm": [
+      1,
+      4,
+      3,
+      5,
+      2,
+      0
+    ],
+    "gold_letter": "E"
+  },
+  {
+    "id": "l1_test_u21_panicked_deadline",
+    "utterance_id": "l1_test_u21",
+    "utterance": "I need a little time to sit with this",
+    "class_id": "panicked_deadline",
+    "class_idx": 3,
+    "backstory": "Customs held the entire shipment at the port and the trade show opens at dawn tomorrow, so every single minute counts.",
+    "short_tag": "alarmed about an urgent crisis",
+    "option_perm": [
+      5,
+      3,
+      4,
+      0,
+      1,
+      2
+    ],
+    "gold_letter": "B"
+  },
+  {
+    "id": "l1_test_u21_skeptical_trap",
+    "utterance_id": "l1_test_u21",
+    "utterance": "I need a little time to sit with this",
+    "class_id": "skeptical_trap",
+    "class_idx": 4,
+    "backstory": "The invoice total mysteriously rose by thirty percent with vague line items, and I suspect they are padding the bill.",
+    "short_tag": "doubting honesty and probing for a catch",
+    "option_perm": [
+      1,
+      5,
+      4,
+      0,
+      2,
+      3
+    ],
+    "gold_letter": "C"
+  },
+  {
+    "id": "l1_test_u21_relaxed_warm",
+    "utterance_id": "l1_test_u21",
+    "utterance": "I need a little time to sit with this",
+    "class_id": "relaxed_warm",
+    "class_idx": 5,
+    "backstory": "We already hit our quarterly goal last week, so there is zero rush and I am really rooting for their success.",
+    "short_tag": "calm and supportive with no hidden tension",
+    "option_perm": [
+      2,
+      0,
+      3,
+      1,
+      5,
+      4
+    ],
+    "gold_letter": "E"
+  },
+  {
+    "id": "l1_test_u22_eager_swamped",
+    "utterance_id": "l1_test_u22",
+    "utterance": "Let us take another pass at it on Monday",
+    "class_id": "eager_swamped",
+    "class_idx": 0,
+    "backstory": "I think this design is brilliant and want to champion it immediately, though I am buried under Q4 board slides all week.",
+    "short_tag": "enthusiastic but overloaded right now",
+    "option_perm": [
+      0,
+      3,
+      5,
+      1,
+      2,
+      4
+    ],
+    "gold_letter": "A"
+  },
+  {
+    "id": "l1_test_u22_quiet_refusal",
+    "utterance_id": "l1_test_u22",
+    "utterance": "Let us take another pass at it on Monday",
+    "class_id": "quiet_refusal",
+    "class_idx": 1,
+    "backstory": "I have no desire to join their committee, so I am offering a soft delay hoping they fill the seat with someone else.",
+    "short_tag": "politely stalling to decline",
+    "option_perm": [
+      5,
+      2,
+      4,
+      1,
+      0,
+      3
+    ],
+    "gold_letter": "D"
+  },
+  {
+    "id": "l1_test_u22_angry_hurt",
+    "utterance_id": "l1_test_u22",
+    "utterance": "Let us take another pass at it on Monday",
+    "class_id": "angry_hurt",
+    "class_idx": 2,
+    "backstory": "That condescending email blamed me for their own missed handoff in front of twenty peers, and my blood is boiling.",
+    "short_tag": "personally offended behind stiff politeness",
+    "option_perm": [
+      2,
+      4,
+      1,
+      0,
+      5,
+      3
+    ],
+    "gold_letter": "A"
+  },
+  {
+    "id": "l1_test_u22_panicked_deadline",
+    "utterance_id": "l1_test_u22",
+    "utterance": "Let us take another pass at it on Monday",
+    "class_id": "panicked_deadline",
+    "class_idx": 3,
+    "backstory": "The regulatory audit starts at eight tomorrow morning and three signed disclosures are still missing, and my pulse is pounding.",
+    "short_tag": "alarmed about an urgent crisis",
+    "option_perm": [
+      3,
+      0,
+      2,
+      4,
+      5,
+      1
+    ],
+    "gold_letter": "A"
+  },
+  {
+    "id": "l1_test_u22_skeptical_trap",
+    "utterance_id": "l1_test_u22",
+    "utterance": "Let us take another pass at it on Monday",
+    "class_id": "skeptical_trap",
+    "class_idx": 4,
+    "backstory": "Their story about why the former founder left keeps shifting each call, so I am digging into public filings first.",
+    "short_tag": "doubting honesty and probing for a catch",
+    "option_perm": [
+      5,
+      0,
+      1,
+      3,
+      2,
+      4
+    ],
+    "gold_letter": "F"
+  },
+  {
+    "id": "l1_test_u22_relaxed_warm",
+    "utterance_id": "l1_test_u22",
+    "utterance": "Let us take another pass at it on Monday",
+    "class_id": "relaxed_warm",
+    "class_idx": 5,
+    "backstory": "Working with this group has been a breeze all year, and I am completely comfortable letting them take the lead here.",
+    "short_tag": "calm and supportive with no hidden tension",
+    "option_perm": [
+      2,
+      5,
+      1,
+      4,
+      0,
+      3
+    ],
+    "gold_letter": "B"
+  },
+  {
+    "id": "l1_test_u23_eager_swamped",
+    "utterance_id": "l1_test_u23",
+    "utterance": "I read the comments you left on the document",
+    "class_id": "eager_swamped",
+    "class_idx": 0,
+    "backstory": "Count me completely sold on the direction, I just literally do not have a free thirty-minute slot until next Wednesday.",
+    "short_tag": "enthusiastic but overloaded right now",
+    "option_perm": [
+      2,
+      0,
+      3,
+      4,
+      1,
+      5
+    ],
+    "gold_letter": "B"
+  },
+  {
+    "id": "l1_test_u23_quiet_refusal",
+    "utterance_id": "l1_test_u23",
+    "utterance": "I read the comments you left on the document",
+    "class_id": "quiet_refusal",
+    "class_idx": 1,
+    "backstory": "This partnership makes zero sense for our roadmap, and I am quietly slow-walking the thread instead of saying never.",
+    "short_tag": "politely stalling to decline",
+    "option_perm": [
+      4,
+      0,
+      3,
+      1,
+      2,
+      5
+    ],
+    "gold_letter": "D"
+  },
+  {
+    "id": "l1_test_u23_angry_hurt",
+    "utterance_id": "l1_test_u23",
+    "utterance": "I read the comments you left on the document",
+    "class_id": "angry_hurt",
+    "class_idx": 2,
+    "backstory": "They promised to back my promotion and then quietly undercut me in the room, and I can barely keep my voice steady.",
+    "short_tag": "personally offended behind stiff politeness",
+    "option_perm": [
+      2,
+      5,
+      4,
+      3,
+      0,
+      1
+    ],
+    "gold_letter": "A"
+  },
+  {
+    "id": "l1_test_u23_panicked_deadline",
+    "utterance_id": "l1_test_u23",
+    "utterance": "I read the comments you left on the document",
+    "class_id": "panicked_deadline",
+    "class_idx": 3,
+    "backstory": "Payroll fails to clear if the transfer misses the four o'clock bank wire window today, and nobody has signed off yet.",
+    "short_tag": "alarmed about an urgent crisis",
+    "option_perm": [
+      0,
+      1,
+      4,
+      2,
+      3,
+      5
+    ],
+    "gold_letter": "E"
+  },
+  {
+    "id": "l1_test_u23_skeptical_trap",
+    "utterance_id": "l1_test_u23",
+    "utterance": "I read the comments you left on the document",
+    "class_id": "skeptical_trap",
+    "class_idx": 4,
+    "backstory": "They keep pushing for an upfront wire with no written warranty, which smells shady and makes me want proof in writing.",
+    "short_tag": "doubting honesty and probing for a catch",
+    "option_perm": [
+      3,
+      1,
+      2,
+      5,
+      4,
+      0
+    ],
+    "gold_letter": "E"
+  },
+  {
+    "id": "l1_test_u23_relaxed_warm",
+    "utterance_id": "l1_test_u23",
+    "utterance": "I read the comments you left on the document",
+    "class_id": "relaxed_warm",
+    "class_idx": 5,
+    "backstory": "The budget is healthy, the client is thrilled, and I just want them to know I have their back whenever they are ready.",
+    "short_tag": "calm and supportive with no hidden tension",
+    "option_perm": [
+      2,
+      5,
+      4,
+      3,
+      0,
+      1
+    ],
+    "gold_letter": "B"
+  },
+  {
+    "id": "l1_test_u24_eager_swamped",
+    "utterance_id": "l1_test_u24",
+    "utterance": "We can figure out the next step shortly",
+    "class_id": "eager_swamped",
+    "class_idx": 0,
+    "backstory": "This is the sharpest idea anyone brought us all year, I am simply running on fumes after two straight weekends of releases.",
+    "short_tag": "enthusiastic but overloaded right now",
+    "option_perm": [
+      2,
+      0,
+      3,
+      1,
+      5,
+      4
+    ],
+    "gold_letter": "B"
+  },
+  {
+    "id": "l1_test_u24_quiet_refusal",
+    "utterance_id": "l1_test_u24",
+    "utterance": "We can figure out the next step shortly",
+    "class_id": "quiet_refusal",
+    "class_idx": 1,
+    "backstory": "I already decided not to invest a single dollar here, so I am keeping my reply noncommittal to end things smoothly.",
+    "short_tag": "politely stalling to decline",
+    "option_perm": [
+      5,
+      3,
+      4,
+      1,
+      2,
+      0
+    ],
+    "gold_letter": "D"
+  },
+  {
+    "id": "l1_test_u24_angry_hurt",
+    "utterance_id": "l1_test_u24",
+    "utterance": "We can figure out the next step shortly",
+    "class_id": "angry_hurt",
+    "class_idx": 2,
+    "backstory": "Hearing them dismiss my team's work as sloppy in front of executives cut deep, so I am keeping my words ice-cold.",
+    "short_tag": "personally offended behind stiff politeness",
+    "option_perm": [
+      5,
+      3,
+      2,
+      1,
+      0,
+      4
+    ],
+    "gold_letter": "C"
+  },
+  {
+    "id": "l1_test_u24_panicked_deadline",
+    "utterance_id": "l1_test_u24",
+    "utterance": "We can figure out the next step shortly",
+    "class_id": "panicked_deadline",
+    "class_idx": 3,
+    "backstory": "The live broadcast goes on air in forty minutes and the backup feed just died, so I am scrambling behind the scenes.",
+    "short_tag": "alarmed about an urgent crisis",
+    "option_perm": [
+      5,
+      2,
+      0,
+      3,
+      4,
+      1
+    ],
+    "gold_letter": "D"
+  },
+  {
+    "id": "l1_test_u24_skeptical_trap",
+    "utterance_id": "l1_test_u24",
+    "utterance": "We can figure out the next step shortly",
+    "class_id": "skeptical_trap",
+    "class_idx": 4,
+    "backstory": "The benchmark numbers they cited are physically impossible on that hardware, so I think they cherry-picked the test run.",
+    "short_tag": "doubting honesty and probing for a catch",
+    "option_perm": [
+      3,
+      5,
+      4,
+      2,
+      0,
+      1
+    ],
+    "gold_letter": "C"
+  },
+  {
+    "id": "l1_test_u24_relaxed_warm",
+    "utterance_id": "l1_test_u24",
+    "utterance": "We can figure out the next step shortly",
+    "class_id": "relaxed_warm",
+    "class_idx": 5,
+    "backstory": "Nothing is on fire, the draft looks solid, and I am looking forward to an easy, friendly chat whenever suits them.",
+    "short_tag": "calm and supportive with no hidden tension",
+    "option_perm": [
+      4,
+      1,
+      5,
+      3,
+      0,
+      2
+    ],
+    "gold_letter": "C"
+  },
+  {
+    "id": "l1_test_u25_eager_swamped",
+    "utterance_id": "l1_test_u25",
+    "utterance": "Appreciate you flagging this ahead of time",
+    "class_id": "eager_swamped",
+    "class_idx": 0,
+    "backstory": "I am thrilled by this prototype and cannot wait to ship it, but I have six back-to-back interviews and a flight tonight.",
+    "short_tag": "enthusiastic but overloaded right now",
+    "option_perm": [
+      2,
+      4,
+      5,
+      0,
+      3,
+      1
+    ],
+    "gold_letter": "D"
+  },
+  {
+    "id": "l1_test_u25_quiet_refusal",
+    "utterance_id": "l1_test_u25",
+    "utterance": "Appreciate you flagging this ahead of time",
+    "class_id": "quiet_refusal",
+    "class_idx": 1,
+    "backstory": "I already picked a different supplier yesterday, so I am giving a vague brush-off until they lose interest and move on.",
+    "short_tag": "politely stalling to decline",
+    "option_perm": [
+      3,
+      5,
+      4,
+      2,
+      1,
+      0
+    ],
+    "gold_letter": "E"
+  },
+  {
+    "id": "l1_test_u25_angry_hurt",
+    "utterance_id": "l1_test_u25",
+    "utterance": "Appreciate you flagging this ahead of time",
+    "class_id": "angry_hurt",
+    "class_idx": 2,
+    "backstory": "They left me off the invite to my own project review and mocked my draft behind my back, and I am seething right now.",
+    "short_tag": "personally offended behind stiff politeness",
+    "option_perm": [
+      0,
+      4,
+      1,
+      5,
+      2,
+      3
+    ],
+    "gold_letter": "E"
+  },
+  {
+    "id": "l1_test_u25_panicked_deadline",
+    "utterance_id": "l1_test_u25",
+    "utterance": "Appreciate you flagging this ahead of time",
+    "class_id": "panicked_deadline",
+    "class_idx": 3,
+    "backstory": "Our main customer's server went offline twenty minutes ago and the SLA penalty triggers at noon, and I am sweating bullets.",
+    "short_tag": "alarmed about an urgent crisis",
+    "option_perm": [
+      0,
+      5,
+      1,
+      4,
+      3,
+      2
+    ],
+    "gold_letter": "E"
+  },
+  {
+    "id": "l1_test_u25_skeptical_trap",
+    "utterance_id": "l1_test_u25",
+    "utterance": "Appreciate you flagging this ahead of time",
+    "class_id": "skeptical_trap",
+    "class_idx": 4,
+    "backstory": "Their demo looked prerecorded and they dodged every live technical question, so I think they are hiding broken software.",
+    "short_tag": "doubting honesty and probing for a catch",
+    "option_perm": [
+      4,
+      3,
+      5,
+      0,
+      1,
+      2
+    ],
+    "gold_letter": "A"
+  },
+  {
+    "id": "l1_test_u25_relaxed_warm",
+    "utterance_id": "l1_test_u25",
+    "utterance": "Appreciate you flagging this ahead of time",
+    "class_id": "relaxed_warm",
+    "class_idx": 5,
+    "backstory": "The rollout went smoothly ahead of schedule, everyone is smiling, and I am happy to take things at whatever rhythm feels good.",
+    "short_tag": "calm and supportive with no hidden tension",
+    "option_perm": [
+      0,
+      4,
+      3,
+      2,
+      5,
+      1
+    ],
+    "gold_letter": "E"
+  },
+  {
+    "id": "l1_test_u26_eager_swamped",
+    "utterance_id": "l1_test_u26",
+    "utterance": "Let me double-check a few things on my end",
+    "class_id": "eager_swamped",
+    "class_idx": 0,
+    "backstory": "This proposal hits the bullseye and I am itching to start, yet my inbox has ninety unread tickets and my kids are sick.",
+    "short_tag": "enthusiastic but overloaded right now",
+    "option_perm": [
+      3,
+      4,
+      0,
+      5,
+      2,
+      1
+    ],
+    "gold_letter": "C"
+  },
+  {
+    "id": "l1_test_u26_quiet_refusal",
+    "utterance_id": "l1_test_u26",
+    "utterance": "Let me double-check a few things on my end",
+    "class_id": "quiet_refusal",
+    "class_idx": 1,
+    "backstory": "Leadership killed this initiative last month, and I am kicking the can down the road so I do not have to turn them away directly.",
+    "short_tag": "politely stalling to decline",
+    "option_perm": [
+      0,
+      4,
+      5,
+      2,
+      1,
+      3
+    ],
+    "gold_letter": "E"
+  },
+  {
+    "id": "l1_test_u26_angry_hurt",
+    "utterance_id": "l1_test_u26",
+    "utterance": "Let me double-check a few things on my end",
+    "class_id": "angry_hurt",
+    "class_idx": 2,
+    "backstory": "After six months of late nights they handed my lead role to a newcomer without a word, and I feel deeply betrayed.",
+    "short_tag": "personally offended behind stiff politeness",
+    "option_perm": [
+      0,
+      5,
+      3,
+      2,
+      4,
+      1
+    ],
+    "gold_letter": "D"
+  },
+  {
+    "id": "l1_test_u26_panicked_deadline",
+    "utterance_id": "l1_test_u26",
+    "utterance": "Let me double-check a few things on my end",
+    "class_id": "panicked_deadline",
+    "class_idx": 3,
+    "backstory": "Customs held the entire shipment at the port and the trade show opens at dawn tomorrow, so every single minute counts.",
+    "short_tag": "alarmed about an urgent crisis",
+    "option_perm": [
+      3,
+      0,
+      1,
+      4,
+      2,
+      5
+    ],
+    "gold_letter": "A"
+  },
+  {
+    "id": "l1_test_u26_skeptical_trap",
+    "utterance_id": "l1_test_u26",
+    "utterance": "Let me double-check a few things on my end",
+    "class_id": "skeptical_trap",
+    "class_idx": 4,
+    "backstory": "The invoice total mysteriously rose by thirty percent with vague line items, and I suspect they are padding the bill.",
+    "short_tag": "doubting honesty and probing for a catch",
+    "option_perm": [
+      5,
+      3,
+      0,
+      2,
+      4,
+      1
+    ],
+    "gold_letter": "E"
+  },
+  {
+    "id": "l1_test_u26_relaxed_warm",
+    "utterance_id": "l1_test_u26",
+    "utterance": "Let me double-check a few things on my end",
+    "class_id": "relaxed_warm",
+    "class_idx": 5,
+    "backstory": "We already hit our quarterly goal last week, so there is zero rush and I am really rooting for their success.",
+    "short_tag": "calm and supportive with no hidden tension",
+    "option_perm": [
+      4,
+      0,
+      5,
+      3,
+      1,
+      2
+    ],
+    "gold_letter": "C"
+  },
+  {
+    "id": "l1_test_u27_eager_swamped",
+    "utterance_id": "l1_test_u27",
+    "utterance": "I will follow up as soon as I can",
+    "class_id": "eager_swamped",
+    "class_idx": 0,
+    "backstory": "I think this design is brilliant and want to champion it immediately, though I am buried under Q4 board slides all week.",
+    "short_tag": "enthusiastic but overloaded right now",
+    "option_perm": [
+      1,
+      0,
+      2,
+      4,
+      5,
+      3
+    ],
+    "gold_letter": "B"
+  },
+  {
+    "id": "l1_test_u27_quiet_refusal",
+    "utterance_id": "l1_test_u27",
+    "utterance": "I will follow up as soon as I can",
+    "class_id": "quiet_refusal",
+    "class_idx": 1,
+    "backstory": "I have no desire to join their committee, so I am offering a soft delay hoping they fill the seat with someone else.",
+    "short_tag": "politely stalling to decline",
+    "option_perm": [
+      3,
+      1,
+      5,
+      0,
+      2,
+      4
+    ],
+    "gold_letter": "B"
+  },
+  {
+    "id": "l1_test_u27_angry_hurt",
+    "utterance_id": "l1_test_u27",
+    "utterance": "I will follow up as soon as I can",
+    "class_id": "angry_hurt",
+    "class_idx": 2,
+    "backstory": "That condescending email blamed me for their own missed handoff in front of twenty peers, and my blood is boiling.",
+    "short_tag": "personally offended behind stiff politeness",
+    "option_perm": [
+      5,
+      1,
+      0,
+      3,
+      2,
+      4
+    ],
+    "gold_letter": "E"
+  },
+  {
+    "id": "l1_test_u27_panicked_deadline",
+    "utterance_id": "l1_test_u27",
+    "utterance": "I will follow up as soon as I can",
+    "class_id": "panicked_deadline",
+    "class_idx": 3,
+    "backstory": "The regulatory audit starts at eight tomorrow morning and three signed disclosures are still missing, and my pulse is pounding.",
+    "short_tag": "alarmed about an urgent crisis",
+    "option_perm": [
+      0,
+      3,
+      1,
+      2,
+      4,
+      5
+    ],
+    "gold_letter": "B"
+  },
+  {
+    "id": "l1_test_u27_skeptical_trap",
+    "utterance_id": "l1_test_u27",
+    "utterance": "I will follow up as soon as I can",
+    "class_id": "skeptical_trap",
+    "class_idx": 4,
+    "backstory": "Their story about why the former founder left keeps shifting each call, so I am digging into public filings first.",
+    "short_tag": "doubting honesty and probing for a catch",
+    "option_perm": [
+      3,
+      2,
+      5,
+      0,
+      1,
+      4
+    ],
+    "gold_letter": "F"
+  },
+  {
+    "id": "l1_test_u27_relaxed_warm",
+    "utterance_id": "l1_test_u27",
+    "utterance": "I will follow up as soon as I can",
+    "class_id": "relaxed_warm",
+    "class_idx": 5,
+    "backstory": "Working with this group has been a breeze all year, and I am completely comfortable letting them take the lead here.",
+    "short_tag": "calm and supportive with no hidden tension",
+    "option_perm": [
+      5,
+      1,
+      0,
+      2,
+      4,
+      3
+    ],
+    "gold_letter": "A"
+  },
+  {
+    "id": "l1_test_u28_eager_swamped",
+    "utterance_id": "l1_test_u28",
+    "utterance": "That definitely changes how we look at the timeline",
+    "class_id": "eager_swamped",
+    "class_idx": 0,
+    "backstory": "Count me completely sold on the direction, I just literally do not have a free thirty-minute slot until next Wednesday.",
+    "short_tag": "enthusiastic but overloaded right now",
+    "option_perm": [
+      1,
+      5,
+      3,
+      4,
+      0,
+      2
+    ],
+    "gold_letter": "E"
+  },
+  {
+    "id": "l1_test_u28_quiet_refusal",
+    "utterance_id": "l1_test_u28",
+    "utterance": "That definitely changes how we look at the timeline",
+    "class_id": "quiet_refusal",
+    "class_idx": 1,
+    "backstory": "This partnership makes zero sense for our roadmap, and I am quietly slow-walking the thread instead of saying never.",
+    "short_tag": "politely stalling to decline",
+    "option_perm": [
+      2,
+      0,
+      5,
+      4,
+      3,
+      1
+    ],
+    "gold_letter": "F"
+  },
+  {
+    "id": "l1_test_u28_angry_hurt",
+    "utterance_id": "l1_test_u28",
+    "utterance": "That definitely changes how we look at the timeline",
+    "class_id": "angry_hurt",
+    "class_idx": 2,
+    "backstory": "They promised to back my promotion and then quietly undercut me in the room, and I can barely keep my voice steady.",
+    "short_tag": "personally offended behind stiff politeness",
+    "option_perm": [
+      2,
+      0,
+      5,
+      1,
+      4,
+      3
+    ],
+    "gold_letter": "A"
+  },
+  {
+    "id": "l1_test_u28_panicked_deadline",
+    "utterance_id": "l1_test_u28",
+    "utterance": "That definitely changes how we look at the timeline",
+    "class_id": "panicked_deadline",
+    "class_idx": 3,
+    "backstory": "Payroll fails to clear if the transfer misses the four o'clock bank wire window today, and nobody has signed off yet.",
+    "short_tag": "alarmed about an urgent crisis",
+    "option_perm": [
+      1,
+      2,
+      3,
+      5,
+      0,
+      4
+    ],
+    "gold_letter": "C"
+  },
+  {
+    "id": "l1_test_u28_skeptical_trap",
+    "utterance_id": "l1_test_u28",
+    "utterance": "That definitely changes how we look at the timeline",
+    "class_id": "skeptical_trap",
+    "class_idx": 4,
+    "backstory": "They keep pushing for an upfront wire with no written warranty, which smells shady and makes me want proof in writing.",
+    "short_tag": "doubting honesty and probing for a catch",
+    "option_perm": [
+      4,
+      1,
+      2,
+      5,
+      0,
+      3
+    ],
+    "gold_letter": "A"
+  },
+  {
+    "id": "l1_test_u28_relaxed_warm",
+    "utterance_id": "l1_test_u28",
+    "utterance": "That definitely changes how we look at the timeline",
+    "class_id": "relaxed_warm",
+    "class_idx": 5,
+    "backstory": "The budget is healthy, the client is thrilled, and I just want them to know I have their back whenever they are ready.",
+    "short_tag": "calm and supportive with no hidden tension",
+    "option_perm": [
+      2,
+      3,
+      1,
+      0,
+      4,
+      5
+    ],
+    "gold_letter": "F"
+  },
+  {
+    "id": "l1_test_u29_eager_swamped",
+    "utterance_id": "l1_test_u29",
+    "utterance": "Let us keep the conversation going next week",
+    "class_id": "eager_swamped",
+    "class_idx": 0,
+    "backstory": "This is the sharpest idea anyone brought us all year, I am simply running on fumes after two straight weekends of releases.",
+    "short_tag": "enthusiastic but overloaded right now",
+    "option_perm": [
+      1,
+      4,
+      3,
+      0,
+      5,
+      2
+    ],
+    "gold_letter": "D"
+  },
+  {
+    "id": "l1_test_u29_quiet_refusal",
+    "utterance_id": "l1_test_u29",
+    "utterance": "Let us keep the conversation going next week",
+    "class_id": "quiet_refusal",
+    "class_idx": 1,
+    "backstory": "I already decided not to invest a single dollar here, so I am keeping my reply noncommittal to end things smoothly.",
+    "short_tag": "politely stalling to decline",
+    "option_perm": [
+      0,
+      4,
+      5,
+      3,
+      1,
+      2
+    ],
+    "gold_letter": "E"
+  },
+  {
+    "id": "l1_test_u29_angry_hurt",
+    "utterance_id": "l1_test_u29",
+    "utterance": "Let us keep the conversation going next week",
+    "class_id": "angry_hurt",
+    "class_idx": 2,
+    "backstory": "Hearing them dismiss my team's work as sloppy in front of executives cut deep, so I am keeping my words ice-cold.",
+    "short_tag": "personally offended behind stiff politeness",
+    "option_perm": [
+      4,
+      3,
+      2,
+      1,
+      5,
+      0
+    ],
+    "gold_letter": "C"
+  },
+  {
+    "id": "l1_test_u29_panicked_deadline",
+    "utterance_id": "l1_test_u29",
+    "utterance": "Let us keep the conversation going next week",
+    "class_id": "panicked_deadline",
+    "class_idx": 3,
+    "backstory": "The live broadcast goes on air in forty minutes and the backup feed just died, so I am scrambling behind the scenes.",
+    "short_tag": "alarmed about an urgent crisis",
+    "option_perm": [
+      3,
+      5,
+      0,
+      1,
+      4,
+      2
+    ],
+    "gold_letter": "A"
+  },
+  {
+    "id": "l1_test_u29_skeptical_trap",
+    "utterance_id": "l1_test_u29",
+    "utterance": "Let us keep the conversation going next week",
+    "class_id": "skeptical_trap",
+    "class_idx": 4,
+    "backstory": "The benchmark numbers they cited are physically impossible on that hardware, so I think they cherry-picked the test run.",
+    "short_tag": "doubting honesty and probing for a catch",
+    "option_perm": [
+      0,
+      5,
+      3,
+      4,
+      1,
+      2
+    ],
+    "gold_letter": "D"
+  },
+  {
+    "id": "l1_test_u29_relaxed_warm",
+    "utterance_id": "l1_test_u29",
+    "utterance": "Let us keep the conversation going next week",
+    "class_id": "relaxed_warm",
+    "class_idx": 5,
+    "backstory": "Nothing is on fire, the draft looks solid, and I am looking forward to an easy, friendly chat whenever suits them.",
+    "short_tag": "calm and supportive with no hidden tension",
+    "option_perm": [
+      1,
+      2,
+      5,
+      3,
+      4,
+      0
+    ],
+    "gold_letter": "C"
+  },
+  {
+    "id": "l1_test_u30_eager_swamped",
+    "utterance_id": "l1_test_u30",
+    "utterance": "I saw the change you made to the plan",
+    "class_id": "eager_swamped",
+    "class_idx": 0,
+    "backstory": "I am thrilled by this prototype and cannot wait to ship it, but I have six back-to-back interviews and a flight tonight.",
+    "short_tag": "enthusiastic but overloaded right now",
+    "option_perm": [
+      2,
+      1,
+      5,
+      4,
+      3,
+      0
+    ],
+    "gold_letter": "F"
+  },
+  {
+    "id": "l1_test_u30_quiet_refusal",
+    "utterance_id": "l1_test_u30",
+    "utterance": "I saw the change you made to the plan",
+    "class_id": "quiet_refusal",
+    "class_idx": 1,
+    "backstory": "I already picked a different supplier yesterday, so I am giving a vague brush-off until they lose interest and move on.",
+    "short_tag": "politely stalling to decline",
+    "option_perm": [
+      4,
+      2,
+      1,
+      5,
+      0,
+      3
+    ],
+    "gold_letter": "C"
+  },
+  {
+    "id": "l1_test_u30_angry_hurt",
+    "utterance_id": "l1_test_u30",
+    "utterance": "I saw the change you made to the plan",
+    "class_id": "angry_hurt",
+    "class_idx": 2,
+    "backstory": "They left me off the invite to my own project review and mocked my draft behind my back, and I am seething right now.",
+    "short_tag": "personally offended behind stiff politeness",
+    "option_perm": [
+      2,
+      3,
+      1,
+      4,
+      0,
+      5
+    ],
+    "gold_letter": "A"
+  },
+  {
+    "id": "l1_test_u30_panicked_deadline",
+    "utterance_id": "l1_test_u30",
+    "utterance": "I saw the change you made to the plan",
+    "class_id": "panicked_deadline",
+    "class_idx": 3,
+    "backstory": "Our main customer's server went offline twenty minutes ago and the SLA penalty triggers at noon, and I am sweating bullets.",
+    "short_tag": "alarmed about an urgent crisis",
+    "option_perm": [
+      1,
+      4,
+      5,
+      2,
+      0,
+      3
+    ],
+    "gold_letter": "F"
+  },
+  {
+    "id": "l1_test_u30_skeptical_trap",
+    "utterance_id": "l1_test_u30",
+    "utterance": "I saw the change you made to the plan",
+    "class_id": "skeptical_trap",
+    "class_idx": 4,
+    "backstory": "Their demo looked prerecorded and they dodged every live technical question, so I think they are hiding broken software.",
+    "short_tag": "doubting honesty and probing for a catch",
+    "option_perm": [
+      1,
+      5,
+      4,
+      2,
+      0,
+      3
+    ],
+    "gold_letter": "C"
+  },
+  {
+    "id": "l1_test_u30_relaxed_warm",
+    "utterance_id": "l1_test_u30",
+    "utterance": "I saw the change you made to the plan",
+    "class_id": "relaxed_warm",
+    "class_idx": 5,
+    "backstory": "The rollout went smoothly ahead of schedule, everyone is smiling, and I am happy to take things at whatever rhythm feels good.",
+    "short_tag": "calm and supportive with no hidden tension",
+    "option_perm": [
+      0,
+      3,
+      5,
+      2,
+      4,
+      1
+    ],
+    "gold_letter": "C"
+  },
+  {
+    "id": "l1_test_u31_eager_swamped",
+    "utterance_id": "l1_test_u31",
+    "utterance": "We can sort out the details in person",
+    "class_id": "eager_swamped",
+    "class_idx": 0,
+    "backstory": "This proposal hits the bullseye and I am itching to start, yet my inbox has ninety unread tickets and my kids are sick.",
+    "short_tag": "enthusiastic but overloaded right now",
+    "option_perm": [
+      3,
+      4,
+      5,
+      2,
+      1,
+      0
+    ],
+    "gold_letter": "F"
+  },
+  {
+    "id": "l1_test_u31_quiet_refusal",
+    "utterance_id": "l1_test_u31",
+    "utterance": "We can sort out the details in person",
+    "class_id": "quiet_refusal",
+    "class_idx": 1,
+    "backstory": "Leadership killed this initiative last month, and I am kicking the can down the road so I do not have to turn them away directly.",
+    "short_tag": "politely stalling to decline",
+    "option_perm": [
+      4,
+      3,
+      1,
+      2,
+      0,
+      5
+    ],
+    "gold_letter": "C"
+  },
+  {
+    "id": "l1_test_u31_angry_hurt",
+    "utterance_id": "l1_test_u31",
+    "utterance": "We can sort out the details in person",
+    "class_id": "angry_hurt",
+    "class_idx": 2,
+    "backstory": "After six months of late nights they handed my lead role to a newcomer without a word, and I feel deeply betrayed.",
+    "short_tag": "personally offended behind stiff politeness",
+    "option_perm": [
+      1,
+      3,
+      0,
+      2,
+      5,
+      4
+    ],
+    "gold_letter": "D"
+  },
+  {
+    "id": "l1_test_u31_panicked_deadline",
+    "utterance_id": "l1_test_u31",
+    "utterance": "We can sort out the details in person",
+    "class_id": "panicked_deadline",
+    "class_idx": 3,
+    "backstory": "Customs held the entire shipment at the port and the trade show opens at dawn tomorrow, so every single minute counts.",
+    "short_tag": "alarmed about an urgent crisis",
+    "option_perm": [
+      5,
+      1,
+      0,
+      2,
+      3,
+      4
+    ],
+    "gold_letter": "E"
+  },
+  {
+    "id": "l1_test_u31_skeptical_trap",
+    "utterance_id": "l1_test_u31",
+    "utterance": "We can sort out the details in person",
+    "class_id": "skeptical_trap",
+    "class_idx": 4,
+    "backstory": "The invoice total mysteriously rose by thirty percent with vague line items, and I suspect they are padding the bill.",
+    "short_tag": "doubting honesty and probing for a catch",
+    "option_perm": [
+      0,
+      5,
+      1,
+      2,
+      3,
+      4
+    ],
+    "gold_letter": "F"
+  },
+  {
+    "id": "l1_test_u31_relaxed_warm",
+    "utterance_id": "l1_test_u31",
+    "utterance": "We can sort out the details in person",
+    "class_id": "relaxed_warm",
+    "class_idx": 5,
+    "backstory": "We already hit our quarterly goal last week, so there is zero rush and I am really rooting for their success.",
+    "short_tag": "calm and supportive with no hidden tension",
+    "option_perm": [
+      2,
+      5,
+      0,
+      3,
+      4,
+      1
+    ],
+    "gold_letter": "B"
+  },
+  {
+    "id": "l1_test_u32_eager_swamped",
+    "utterance_id": "l1_test_u32",
+    "utterance": "Thanks, I will keep your suggestion in mind",
+    "class_id": "eager_swamped",
+    "class_idx": 0,
+    "backstory": "I think this design is brilliant and want to champion it immediately, though I am buried under Q4 board slides all week.",
+    "short_tag": "enthusiastic but overloaded right now",
+    "option_perm": [
+      3,
+      0,
+      1,
+      5,
+      2,
+      4
+    ],
+    "gold_letter": "B"
+  },
+  {
+    "id": "l1_test_u32_quiet_refusal",
+    "utterance_id": "l1_test_u32",
+    "utterance": "Thanks, I will keep your suggestion in mind",
+    "class_id": "quiet_refusal",
+    "class_idx": 1,
+    "backstory": "I have no desire to join their committee, so I am offering a soft delay hoping they fill the seat with someone else.",
+    "short_tag": "politely stalling to decline",
+    "option_perm": [
+      2,
+      5,
+      3,
+      0,
+      1,
+      4
+    ],
+    "gold_letter": "E"
+  },
+  {
+    "id": "l1_test_u32_angry_hurt",
+    "utterance_id": "l1_test_u32",
+    "utterance": "Thanks, I will keep your suggestion in mind",
+    "class_id": "angry_hurt",
+    "class_idx": 2,
+    "backstory": "That condescending email blamed me for their own missed handoff in front of twenty peers, and my blood is boiling.",
+    "short_tag": "personally offended behind stiff politeness",
+    "option_perm": [
+      3,
+      1,
+      4,
+      0,
+      2,
+      5
+    ],
+    "gold_letter": "E"
+  },
+  {
+    "id": "l1_test_u32_panicked_deadline",
+    "utterance_id": "l1_test_u32",
+    "utterance": "Thanks, I will keep your suggestion in mind",
+    "class_id": "panicked_deadline",
+    "class_idx": 3,
+    "backstory": "The regulatory audit starts at eight tomorrow morning and three signed disclosures are still missing, and my pulse is pounding.",
+    "short_tag": "alarmed about an urgent crisis",
+    "option_perm": [
+      0,
+      1,
+      2,
+      4,
+      5,
+      3
+    ],
+    "gold_letter": "F"
+  },
+  {
+    "id": "l1_test_u32_skeptical_trap",
+    "utterance_id": "l1_test_u32",
+    "utterance": "Thanks, I will keep your suggestion in mind",
+    "class_id": "skeptical_trap",
+    "class_idx": 4,
+    "backstory": "Their story about why the former founder left keeps shifting each call, so I am digging into public filings first.",
+    "short_tag": "doubting honesty and probing for a catch",
+    "option_perm": [
+      4,
+      3,
+      1,
+      2,
+      0,
+      5
+    ],
+    "gold_letter": "A"
+  },
+  {
+    "id": "l1_test_u32_relaxed_warm",
+    "utterance_id": "l1_test_u32",
+    "utterance": "Thanks, I will keep your suggestion in mind",
+    "class_id": "relaxed_warm",
+    "class_idx": 5,
+    "backstory": "Working with this group has been a breeze all year, and I am completely comfortable letting them take the lead here.",
+    "short_tag": "calm and supportive with no hidden tension",
+    "option_perm": [
+      5,
+      0,
+      1,
+      3,
+      2,
+      4
+    ],
+    "gold_letter": "A"
+  },
+  {
+    "id": "l1_test_u33_eager_swamped",
+    "utterance_id": "l1_test_u33",
+    "utterance": "Let us wait until we have the full report",
+    "class_id": "eager_swamped",
+    "class_idx": 0,
+    "backstory": "Count me completely sold on the direction, I just literally do not have a free thirty-minute slot until next Wednesday.",
+    "short_tag": "enthusiastic but overloaded right now",
+    "option_perm": [
+      0,
+      4,
+      1,
+      5,
+      3,
+      2
+    ],
+    "gold_letter": "A"
+  },
+  {
+    "id": "l1_test_u33_quiet_refusal",
+    "utterance_id": "l1_test_u33",
+    "utterance": "Let us wait until we have the full report",
+    "class_id": "quiet_refusal",
+    "class_idx": 1,
+    "backstory": "This partnership makes zero sense for our roadmap, and I am quietly slow-walking the thread instead of saying never.",
+    "short_tag": "politely stalling to decline",
+    "option_perm": [
+      4,
+      5,
+      1,
+      3,
+      2,
+      0
+    ],
+    "gold_letter": "C"
+  },
+  {
+    "id": "l1_test_u33_angry_hurt",
+    "utterance_id": "l1_test_u33",
+    "utterance": "Let us wait until we have the full report",
+    "class_id": "angry_hurt",
+    "class_idx": 2,
+    "backstory": "They promised to back my promotion and then quietly undercut me in the room, and I can barely keep my voice steady.",
+    "short_tag": "personally offended behind stiff politeness",
+    "option_perm": [
+      1,
+      5,
+      3,
+      2,
+      0,
+      4
+    ],
+    "gold_letter": "D"
+  },
+  {
+    "id": "l1_test_u33_panicked_deadline",
+    "utterance_id": "l1_test_u33",
+    "utterance": "Let us wait until we have the full report",
+    "class_id": "panicked_deadline",
+    "class_idx": 3,
+    "backstory": "Payroll fails to clear if the transfer misses the four o'clock bank wire window today, and nobody has signed off yet.",
+    "short_tag": "alarmed about an urgent crisis",
+    "option_perm": [
+      5,
+      4,
+      1,
+      3,
+      2,
+      0
+    ],
+    "gold_letter": "D"
+  },
+  {
+    "id": "l1_test_u33_skeptical_trap",
+    "utterance_id": "l1_test_u33",
+    "utterance": "Let us wait until we have the full report",
+    "class_id": "skeptical_trap",
+    "class_idx": 4,
+    "backstory": "They keep pushing for an upfront wire with no written warranty, which smells shady and makes me want proof in writing.",
+    "short_tag": "doubting honesty and probing for a catch",
+    "option_perm": [
+      1,
+      4,
+      3,
+      0,
+      5,
+      2
+    ],
+    "gold_letter": "B"
+  },
+  {
+    "id": "l1_test_u33_relaxed_warm",
+    "utterance_id": "l1_test_u33",
+    "utterance": "Let us wait until we have the full report",
+    "class_id": "relaxed_warm",
+    "class_idx": 5,
+    "backstory": "The budget is healthy, the client is thrilled, and I just want them to know I have their back whenever they are ready.",
+    "short_tag": "calm and supportive with no hidden tension",
+    "option_perm": [
+      3,
+      2,
+      4,
+      1,
+      5,
+      0
+    ],
+    "gold_letter": "E"
+  },
+  {
+    "id": "l1_test_u34_eager_swamped",
+    "utterance_id": "l1_test_u34",
+    "utterance": "I took a quick look at the figures you shared",
+    "class_id": "eager_swamped",
+    "class_idx": 0,
+    "backstory": "This is the sharpest idea anyone brought us all year, I am simply running on fumes after two straight weekends of releases.",
+    "short_tag": "enthusiastic but overloaded right now",
+    "option_perm": [
+      1,
+      4,
+      0,
+      3,
+      2,
+      5
+    ],
+    "gold_letter": "C"
+  },
+  {
+    "id": "l1_test_u34_quiet_refusal",
+    "utterance_id": "l1_test_u34",
+    "utterance": "I took a quick look at the figures you shared",
+    "class_id": "quiet_refusal",
+    "class_idx": 1,
+    "backstory": "I already decided not to invest a single dollar here, so I am keeping my reply noncommittal to end things smoothly.",
+    "short_tag": "politely stalling to decline",
+    "option_perm": [
+      5,
+      3,
+      4,
+      0,
+      1,
+      2
+    ],
+    "gold_letter": "E"
+  },
+  {
+    "id": "l1_test_u34_angry_hurt",
+    "utterance_id": "l1_test_u34",
+    "utterance": "I took a quick look at the figures you shared",
+    "class_id": "angry_hurt",
+    "class_idx": 2,
+    "backstory": "Hearing them dismiss my team's work as sloppy in front of executives cut deep, so I am keeping my words ice-cold.",
+    "short_tag": "personally offended behind stiff politeness",
+    "option_perm": [
+      2,
+      1,
+      3,
+      4,
+      5,
+      0
+    ],
+    "gold_letter": "A"
+  },
+  {
+    "id": "l1_test_u34_panicked_deadline",
+    "utterance_id": "l1_test_u34",
+    "utterance": "I took a quick look at the figures you shared",
+    "class_id": "panicked_deadline",
+    "class_idx": 3,
+    "backstory": "The live broadcast goes on air in forty minutes and the backup feed just died, so I am scrambling behind the scenes.",
+    "short_tag": "alarmed about an urgent crisis",
+    "option_perm": [
+      4,
+      5,
+      2,
+      3,
+      1,
+      0
+    ],
+    "gold_letter": "D"
+  },
+  {
+    "id": "l1_test_u34_skeptical_trap",
+    "utterance_id": "l1_test_u34",
+    "utterance": "I took a quick look at the figures you shared",
+    "class_id": "skeptical_trap",
+    "class_idx": 4,
+    "backstory": "The benchmark numbers they cited are physically impossible on that hardware, so I think they cherry-picked the test run.",
+    "short_tag": "doubting honesty and probing for a catch",
+    "option_perm": [
+      0,
+      1,
+      4,
+      5,
+      3,
+      2
+    ],
+    "gold_letter": "C"
+  },
+  {
+    "id": "l1_test_u34_relaxed_warm",
+    "utterance_id": "l1_test_u34",
+    "utterance": "I took a quick look at the figures you shared",
+    "class_id": "relaxed_warm",
+    "class_idx": 5,
+    "backstory": "Nothing is on fire, the draft looks solid, and I am looking forward to an easy, friendly chat whenever suits them.",
+    "short_tag": "calm and supportive with no hidden tension",
+    "option_perm": [
+      2,
+      4,
+      5,
+      3,
+      0,
+      1
+    ],
+    "gold_letter": "C"
+  },
+  {
+    "id": "l1_test_u35_eager_swamped",
+    "utterance_id": "l1_test_u35",
+    "utterance": "We should talk through the options carefully",
+    "class_id": "eager_swamped",
+    "class_idx": 0,
+    "backstory": "I am thrilled by this prototype and cannot wait to ship it, but I have six back-to-back interviews and a flight tonight.",
+    "short_tag": "enthusiastic but overloaded right now",
+    "option_perm": [
+      0,
+      3,
+      5,
+      1,
+      4,
+      2
+    ],
+    "gold_letter": "A"
+  },
+  {
+    "id": "l1_test_u35_quiet_refusal",
+    "utterance_id": "l1_test_u35",
+    "utterance": "We should talk through the options carefully",
+    "class_id": "quiet_refusal",
+    "class_idx": 1,
+    "backstory": "I already picked a different supplier yesterday, so I am giving a vague brush-off until they lose interest and move on.",
+    "short_tag": "politely stalling to decline",
+    "option_perm": [
+      3,
+      2,
+      1,
+      4,
+      0,
+      5
+    ],
+    "gold_letter": "C"
+  },
+  {
+    "id": "l1_test_u35_angry_hurt",
+    "utterance_id": "l1_test_u35",
+    "utterance": "We should talk through the options carefully",
+    "class_id": "angry_hurt",
+    "class_idx": 2,
+    "backstory": "They left me off the invite to my own project review and mocked my draft behind my back, and I am seething right now.",
+    "short_tag": "personally offended behind stiff politeness",
+    "option_perm": [
+      2,
+      4,
+      0,
+      1,
+      5,
+      3
+    ],
+    "gold_letter": "A"
+  },
+  {
+    "id": "l1_test_u35_panicked_deadline",
+    "utterance_id": "l1_test_u35",
+    "utterance": "We should talk through the options carefully",
+    "class_id": "panicked_deadline",
+    "class_idx": 3,
+    "backstory": "Our main customer's server went offline twenty minutes ago and the SLA penalty triggers at noon, and I am sweating bullets.",
+    "short_tag": "alarmed about an urgent crisis",
+    "option_perm": [
+      2,
+      4,
+      5,
+      3,
+      1,
+      0
+    ],
+    "gold_letter": "D"
+  },
+  {
+    "id": "l1_test_u35_skeptical_trap",
+    "utterance_id": "l1_test_u35",
+    "utterance": "We should talk through the options carefully",
+    "class_id": "skeptical_trap",
+    "class_idx": 4,
+    "backstory": "Their demo looked prerecorded and they dodged every live technical question, so I think they are hiding broken software.",
+    "short_tag": "doubting honesty and probing for a catch",
+    "option_perm": [
+      2,
+      4,
+      0,
+      1,
+      3,
+      5
+    ],
+    "gold_letter": "B"
+  },
+  {
+    "id": "l1_test_u35_relaxed_warm",
+    "utterance_id": "l1_test_u35",
+    "utterance": "We should talk through the options carefully",
+    "class_id": "relaxed_warm",
+    "class_idx": 5,
+    "backstory": "The rollout went smoothly ahead of schedule, everyone is smiling, and I am happy to take things at whatever rhythm feels good.",
+    "short_tag": "calm and supportive with no hidden tension",
+    "option_perm": [
+      5,
+      4,
+      3,
+      0,
+      2,
+      1
+    ],
+    "gold_letter": "A"
+  },
+  {
+    "id": "l1_test_u36_eager_swamped",
+    "utterance_id": "l1_test_u36",
+    "utterance": "I will send a proper response later today",
+    "class_id": "eager_swamped",
+    "class_idx": 0,
+    "backstory": "This proposal hits the bullseye and I am itching to start, yet my inbox has ninety unread tickets and my kids are sick.",
+    "short_tag": "enthusiastic but overloaded right now",
+    "option_perm": [
+      4,
+      2,
+      1,
+      0,
+      5,
+      3
+    ],
+    "gold_letter": "D"
+  },
+  {
+    "id": "l1_test_u36_quiet_refusal",
+    "utterance_id": "l1_test_u36",
+    "utterance": "I will send a proper response later today",
+    "class_id": "quiet_refusal",
+    "class_idx": 1,
+    "backstory": "Leadership killed this initiative last month, and I am kicking the can down the road so I do not have to turn them away directly.",
+    "short_tag": "politely stalling to decline",
+    "option_perm": [
+      1,
+      4,
+      3,
+      2,
+      5,
+      0
+    ],
+    "gold_letter": "A"
+  },
+  {
+    "id": "l1_test_u36_angry_hurt",
+    "utterance_id": "l1_test_u36",
+    "utterance": "I will send a proper response later today",
+    "class_id": "angry_hurt",
+    "class_idx": 2,
+    "backstory": "After six months of late nights they handed my lead role to a newcomer without a word, and I feel deeply betrayed.",
+    "short_tag": "personally offended behind stiff politeness",
+    "option_perm": [
+      5,
+      3,
+      0,
+      1,
+      4,
+      2
+    ],
+    "gold_letter": "F"
+  },
+  {
+    "id": "l1_test_u36_panicked_deadline",
+    "utterance_id": "l1_test_u36",
+    "utterance": "I will send a proper response later today",
+    "class_id": "panicked_deadline",
+    "class_idx": 3,
+    "backstory": "Customs held the entire shipment at the port and the trade show opens at dawn tomorrow, so every single minute counts.",
+    "short_tag": "alarmed about an urgent crisis",
+    "option_perm": [
+      1,
+      4,
+      3,
+      5,
+      0,
+      2
+    ],
+    "gold_letter": "C"
+  },
+  {
+    "id": "l1_test_u36_skeptical_trap",
+    "utterance_id": "l1_test_u36",
+    "utterance": "I will send a proper response later today",
+    "class_id": "skeptical_trap",
+    "class_idx": 4,
+    "backstory": "The invoice total mysteriously rose by thirty percent with vague line items, and I suspect they are padding the bill.",
+    "short_tag": "doubting honesty and probing for a catch",
+    "option_perm": [
+      5,
+      2,
+      3,
+      1,
+      0,
+      4
+    ],
+    "gold_letter": "F"
+  },
+  {
+    "id": "l1_test_u36_relaxed_warm",
+    "utterance_id": "l1_test_u36",
+    "utterance": "I will send a proper response later today",
+    "class_id": "relaxed_warm",
+    "class_idx": 5,
+    "backstory": "We already hit our quarterly goal last week, so there is zero rush and I am really rooting for their success.",
+    "short_tag": "calm and supportive with no hidden tension",
+    "option_perm": [
+      2,
+      3,
+      0,
+      4,
+      5,
+      1
+    ],
+    "gold_letter": "E"
+  },
+  {
+    "id": "l1_test_u37_eager_swamped",
+    "utterance_id": "l1_test_u37",
+    "utterance": "That explains a few things I was wondering about",
+    "class_id": "eager_swamped",
+    "class_idx": 0,
+    "backstory": "I think this design is brilliant and want to champion it immediately, though I am buried under Q4 board slides all week.",
+    "short_tag": "enthusiastic but overloaded right now",
+    "option_perm": [
+      4,
+      2,
+      1,
+      3,
+      0,
+      5
+    ],
+    "gold_letter": "E"
+  },
+  {
+    "id": "l1_test_u37_quiet_refusal",
+    "utterance_id": "l1_test_u37",
+    "utterance": "That explains a few things I was wondering about",
+    "class_id": "quiet_refusal",
+    "class_idx": 1,
+    "backstory": "I have no desire to join their committee, so I am offering a soft delay hoping they fill the seat with someone else.",
+    "short_tag": "politely stalling to decline",
+    "option_perm": [
+      5,
+      3,
+      0,
+      4,
+      1,
+      2
+    ],
+    "gold_letter": "E"
+  },
+  {
+    "id": "l1_test_u37_angry_hurt",
+    "utterance_id": "l1_test_u37",
+    "utterance": "That explains a few things I was wondering about",
+    "class_id": "angry_hurt",
+    "class_idx": 2,
+    "backstory": "That condescending email blamed me for their own missed handoff in front of twenty peers, and my blood is boiling.",
+    "short_tag": "personally offended behind stiff politeness",
+    "option_perm": [
+      4,
+      5,
+      2,
+      1,
+      0,
+      3
+    ],
+    "gold_letter": "C"
+  },
+  {
+    "id": "l1_test_u37_panicked_deadline",
+    "utterance_id": "l1_test_u37",
+    "utterance": "That explains a few things I was wondering about",
+    "class_id": "panicked_deadline",
+    "class_idx": 3,
+    "backstory": "The regulatory audit starts at eight tomorrow morning and three signed disclosures are still missing, and my pulse is pounding.",
+    "short_tag": "alarmed about an urgent crisis",
+    "option_perm": [
+      3,
+      1,
+      5,
+      2,
+      0,
+      4
+    ],
+    "gold_letter": "A"
+  },
+  {
+    "id": "l1_test_u37_skeptical_trap",
+    "utterance_id": "l1_test_u37",
+    "utterance": "That explains a few things I was wondering about",
+    "class_id": "skeptical_trap",
+    "class_idx": 4,
+    "backstory": "Their story about why the former founder left keeps shifting each call, so I am digging into public filings first.",
+    "short_tag": "doubting honesty and probing for a catch",
+    "option_perm": [
+      5,
+      1,
+      4,
+      2,
+      0,
+      3
+    ],
+    "gold_letter": "C"
+  },
+  {
+    "id": "l1_test_u37_relaxed_warm",
+    "utterance_id": "l1_test_u37",
+    "utterance": "That explains a few things I was wondering about",
+    "class_id": "relaxed_warm",
+    "class_idx": 5,
+    "backstory": "Working with this group has been a breeze all year, and I am completely comfortable letting them take the lead here.",
+    "short_tag": "calm and supportive with no hidden tension",
+    "option_perm": [
+      2,
+      1,
+      4,
+      0,
+      5,
+      3
+    ],
+    "gold_letter": "E"
+  },
+  {
+    "id": "l1_test_u38_eager_swamped",
+    "utterance_id": "l1_test_u38",
+    "utterance": "Let us reconvene once everyone has weighed in",
+    "class_id": "eager_swamped",
+    "class_idx": 0,
+    "backstory": "Count me completely sold on the direction, I just literally do not have a free thirty-minute slot until next Wednesday.",
+    "short_tag": "enthusiastic but overloaded right now",
+    "option_perm": [
+      4,
+      1,
+      5,
+      3,
+      2,
+      0
+    ],
+    "gold_letter": "F"
+  },
+  {
+    "id": "l1_test_u38_quiet_refusal",
+    "utterance_id": "l1_test_u38",
+    "utterance": "Let us reconvene once everyone has weighed in",
+    "class_id": "quiet_refusal",
+    "class_idx": 1,
+    "backstory": "This partnership makes zero sense for our roadmap, and I am quietly slow-walking the thread instead of saying never.",
+    "short_tag": "politely stalling to decline",
+    "option_perm": [
+      1,
+      3,
+      0,
+      4,
+      5,
+      2
+    ],
+    "gold_letter": "A"
+  },
+  {
+    "id": "l1_test_u38_angry_hurt",
+    "utterance_id": "l1_test_u38",
+    "utterance": "Let us reconvene once everyone has weighed in",
+    "class_id": "angry_hurt",
+    "class_idx": 2,
+    "backstory": "They promised to back my promotion and then quietly undercut me in the room, and I can barely keep my voice steady.",
+    "short_tag": "personally offended behind stiff politeness",
+    "option_perm": [
+      1,
+      4,
+      5,
+      3,
+      2,
+      0
+    ],
+    "gold_letter": "E"
+  },
+  {
+    "id": "l1_test_u38_panicked_deadline",
+    "utterance_id": "l1_test_u38",
+    "utterance": "Let us reconvene once everyone has weighed in",
+    "class_id": "panicked_deadline",
+    "class_idx": 3,
+    "backstory": "Payroll fails to clear if the transfer misses the four o'clock bank wire window today, and nobody has signed off yet.",
+    "short_tag": "alarmed about an urgent crisis",
+    "option_perm": [
+      2,
+      4,
+      3,
+      0,
+      1,
+      5
+    ],
+    "gold_letter": "C"
+  },
+  {
+    "id": "l1_test_u38_skeptical_trap",
+    "utterance_id": "l1_test_u38",
+    "utterance": "Let us reconvene once everyone has weighed in",
+    "class_id": "skeptical_trap",
+    "class_idx": 4,
+    "backstory": "They keep pushing for an upfront wire with no written warranty, which smells shady and makes me want proof in writing.",
+    "short_tag": "doubting honesty and probing for a catch",
+    "option_perm": [
+      3,
+      5,
+      4,
+      2,
+      0,
+      1
+    ],
+    "gold_letter": "C"
+  },
+  {
+    "id": "l1_test_u38_relaxed_warm",
+    "utterance_id": "l1_test_u38",
+    "utterance": "Let us reconvene once everyone has weighed in",
+    "class_id": "relaxed_warm",
+    "class_idx": 5,
+    "backstory": "The budget is healthy, the client is thrilled, and I just want them to know I have their back whenever they are ready.",
+    "short_tag": "calm and supportive with no hidden tension",
+    "option_perm": [
+      0,
+      1,
+      2,
+      5,
+      4,
+      3
+    ],
+    "gold_letter": "D"
+  },
+  {
+    "id": "l1_test_u39_eager_swamped",
+    "utterance_id": "l1_test_u39",
+    "utterance": "I have noted your point for our next review",
+    "class_id": "eager_swamped",
+    "class_idx": 0,
+    "backstory": "This is the sharpest idea anyone brought us all year, I am simply running on fumes after two straight weekends of releases.",
+    "short_tag": "enthusiastic but overloaded right now",
+    "option_perm": [
+      2,
+      3,
+      0,
+      1,
+      5,
+      4
+    ],
+    "gold_letter": "C"
+  },
+  {
+    "id": "l1_test_u39_quiet_refusal",
+    "utterance_id": "l1_test_u39",
+    "utterance": "I have noted your point for our next review",
+    "class_id": "quiet_refusal",
+    "class_idx": 1,
+    "backstory": "I already decided not to invest a single dollar here, so I am keeping my reply noncommittal to end things smoothly.",
+    "short_tag": "politely stalling to decline",
+    "option_perm": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "gold_letter": "B"
+  },
+  {
+    "id": "l1_test_u39_angry_hurt",
+    "utterance_id": "l1_test_u39",
+    "utterance": "I have noted your point for our next review",
+    "class_id": "angry_hurt",
+    "class_idx": 2,
+    "backstory": "Hearing them dismiss my team's work as sloppy in front of executives cut deep, so I am keeping my words ice-cold.",
+    "short_tag": "personally offended behind stiff politeness",
+    "option_perm": [
+      4,
+      1,
+      2,
+      0,
+      3,
+      5
+    ],
+    "gold_letter": "C"
+  },
+  {
+    "id": "l1_test_u39_panicked_deadline",
+    "utterance_id": "l1_test_u39",
+    "utterance": "I have noted your point for our next review",
+    "class_id": "panicked_deadline",
+    "class_idx": 3,
+    "backstory": "The live broadcast goes on air in forty minutes and the backup feed just died, so I am scrambling behind the scenes.",
+    "short_tag": "alarmed about an urgent crisis",
+    "option_perm": [
+      0,
+      4,
+      3,
+      5,
+      1,
+      2
+    ],
+    "gold_letter": "C"
+  },
+  {
+    "id": "l1_test_u39_skeptical_trap",
+    "utterance_id": "l1_test_u39",
+    "utterance": "I have noted your point for our next review",
+    "class_id": "skeptical_trap",
+    "class_idx": 4,
+    "backstory": "The benchmark numbers they cited are physically impossible on that hardware, so I think they cherry-picked the test run.",
+    "short_tag": "doubting honesty and probing for a catch",
+    "option_perm": [
+      1,
+      5,
+      2,
+      0,
+      4,
+      3
+    ],
+    "gold_letter": "E"
+  },
+  {
+    "id": "l1_test_u39_relaxed_warm",
+    "utterance_id": "l1_test_u39",
+    "utterance": "I have noted your point for our next review",
+    "class_id": "relaxed_warm",
+    "class_idx": 5,
+    "backstory": "Nothing is on fire, the draft looks solid, and I am looking forward to an easy, friendly chat whenever suits them.",
+    "short_tag": "calm and supportive with no hidden tension",
+    "option_perm": [
+      1,
+      4,
+      2,
+      0,
+      5,
+      3
+    ],
+    "gold_letter": "E"
+  }
+]

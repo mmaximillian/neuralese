@@ -1,0 +1,311 @@
+{
+  "elapsed_s": 481.1,
+  "l1_baselines": {
+    "0_no_swap": {
+      "mean": 0.15,
+      "lo": 0.0833,
+      "hi": 0.2
+    },
+    "short_english_tag": {
+      "mean": 0.9667,
+      "lo": 0.9167,
+      "hi": 1.0
+    },
+    "english_oracle": {
+      "mean": 0.95,
+      "lo": 0.9,
+      "hi": 1.0
+    }
+  },
+  "l1_sweep": {
+    "6": {
+      "k1": {
+        "mean": 0.1667,
+        "lo": 0.1,
+        "hi": 0.2333
+      },
+      "all_U": {
+        "mean": 0.1833,
+        "lo": 0.1333,
+        "hi": 0.2333
+      },
+      "mean_state_k1": {
+        "mean": 0.2,
+        "lo": 0.1167,
+        "hi": 0.2667
+      },
+      "mean_state_all_U": {
+        "mean": 0.15,
+        "lo": 0.0833,
+        "hi": 0.2167
+      }
+    },
+    "10": {
+      "k1": {
+        "mean": 0.1667,
+        "lo": 0.1,
+        "hi": 0.2333
+      },
+      "all_U": {
+        "mean": 0.1667,
+        "lo": 0.0667,
+        "hi": 0.25
+      },
+      "mean_state_k1": {
+        "mean": 0.15,
+        "lo": 0.0833,
+        "hi": 0.2167
+      },
+      "mean_state_all_U": {
+        "mean": 0.15,
+        "lo": 0.0833,
+        "hi": 0.2167
+      }
+    },
+    "14": {
+      "k1": {
+        "mean": 0.15,
+        "lo": 0.0833,
+        "hi": 0.2
+      },
+      "all_U": {
+        "mean": 0.1667,
+        "lo": 0.1,
+        "hi": 0.2333
+      },
+      "mean_state_k1": {
+        "mean": 0.15,
+        "lo": 0.0833,
+        "hi": 0.2
+      },
+      "mean_state_all_U": {
+        "mean": 0.1333,
+        "lo": 0.0667,
+        "hi": 0.2
+      }
+    },
+    "18": {
+      "k1": {
+        "mean": 0.15,
+        "lo": 0.0833,
+        "hi": 0.2
+      },
+      "all_U": {
+        "mean": 0.15,
+        "lo": 0.0833,
+        "hi": 0.2
+      },
+      "mean_state_k1": {
+        "mean": 0.1667,
+        "lo": 0.1,
+        "hi": 0.2333
+      },
+      "mean_state_all_U": {
+        "mean": 0.1333,
+        "lo": 0.0667,
+        "hi": 0.2
+      }
+    },
+    "22": {
+      "k1": {
+        "mean": 0.15,
+        "lo": 0.0833,
+        "hi": 0.2
+      },
+      "all_U": {
+        "mean": 0.15,
+        "lo": 0.0833,
+        "hi": 0.2
+      },
+      "mean_state_k1": {
+        "mean": 0.1667,
+        "lo": 0.1,
+        "hi": 0.2333
+      },
+      "mean_state_all_U": {
+        "mean": 0.15,
+        "lo": 0.0833,
+        "hi": 0.2
+      }
+    },
+    "26": {
+      "k1": {
+        "mean": 0.1667,
+        "lo": 0.1,
+        "hi": 0.2333
+      },
+      "all_U": {
+        "mean": 0.15,
+        "lo": 0.0833,
+        "hi": 0.2
+      },
+      "mean_state_k1": {
+        "mean": 0.15,
+        "lo": 0.0833,
+        "hi": 0.2
+      },
+      "mean_state_all_U": {
+        "mean": 0.15,
+        "lo": 0.0833,
+        "hi": 0.2
+      }
+    }
+  },
+  "l2_baselines": {
+    "0_no_swap": {
+      "mean": 0.4,
+      "lo": 0.2,
+      "hi": 0.6
+    },
+    "english_oracle": {
+      "mean": 0.85,
+      "lo": 0.7,
+      "hi": 1.0
+    }
+  },
+  "l2_sweep": {
+    "6": {
+      "k1": {
+        "mean": 0.5,
+        "lo": 0.3,
+        "hi": 0.7
+      },
+      "all_U": {
+        "mean": 0.45,
+        "lo": 0.3,
+        "hi": 0.6
+      },
+      "mean_state_k1": {
+        "mean": 0.5,
+        "lo": 0.3,
+        "hi": 0.7
+      },
+      "mean_state_all_U": {
+        "mean": 0.45,
+        "lo": 0.3,
+        "hi": 0.6
+      }
+    },
+    "10": {
+      "k1": {
+        "mean": 0.4,
+        "lo": 0.25,
+        "hi": 0.5
+      },
+      "all_U": {
+        "mean": 0.5,
+        "lo": 0.3,
+        "hi": 0.7
+      },
+      "mean_state_k1": {
+        "mean": 0.4,
+        "lo": 0.25,
+        "hi": 0.5
+      },
+      "mean_state_all_U": {
+        "mean": 0.4,
+        "lo": 0.2,
+        "hi": 0.6
+      }
+    },
+    "14": {
+      "k1": {
+        "mean": 0.4,
+        "lo": 0.2,
+        "hi": 0.6
+      },
+      "all_U": {
+        "mean": 0.4,
+        "lo": 0.2,
+        "hi": 0.6
+      },
+      "mean_state_k1": {
+        "mean": 0.45,
+        "lo": 0.3,
+        "hi": 0.6
+      },
+      "mean_state_all_U": {
+        "mean": 0.45,
+        "lo": 0.3,
+        "hi": 0.6
+      }
+    },
+    "18": {
+      "k1": {
+        "mean": 0.4,
+        "lo": 0.2,
+        "hi": 0.6
+      },
+      "all_U": {
+        "mean": 0.5,
+        "lo": 0.3,
+        "hi": 0.7
+      },
+      "mean_state_k1": {
+        "mean": 0.45,
+        "lo": 0.25,
+        "hi": 0.65
+      },
+      "mean_state_all_U": {
+        "mean": 0.45,
+        "lo": 0.25,
+        "hi": 0.65
+      }
+    },
+    "22": {
+      "k1": {
+        "mean": 0.4,
+        "lo": 0.2,
+        "hi": 0.6
+      },
+      "all_U": {
+        "mean": 0.45,
+        "lo": 0.25,
+        "hi": 0.65
+      },
+      "mean_state_k1": {
+        "mean": 0.45,
+        "lo": 0.25,
+        "hi": 0.65
+      },
+      "mean_state_all_U": {
+        "mean": 0.45,
+        "lo": 0.25,
+        "hi": 0.65
+      }
+    },
+    "26": {
+      "k1": {
+        "mean": 0.4,
+        "lo": 0.2,
+        "hi": 0.6
+      },
+      "all_U": {
+        "mean": 0.45,
+        "lo": 0.25,
+        "hi": 0.65
+      },
+      "mean_state_k1": {
+        "mean": 0.5,
+        "lo": 0.3,
+        "hi": 0.7
+      },
+      "mean_state_all_U": {
+        "mean": 0.4,
+        "lo": 0.2,
+        "hi": 0.6
+      }
+    }
+  },
+  "gate": {
+    "best_k1_layer": 6,
+    "best_k1_acc": 0.1667,
+    "k1_lift": -0.0333,
+    "k1_passed": false,
+    "best_all_U_layer": 6,
+    "best_all_U_acc": 0.1833,
+    "all_U_lift": 0.0333,
+    "all_U_passed": false,
+    "proceed": false
+  }
+}

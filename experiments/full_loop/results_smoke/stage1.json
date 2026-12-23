@@ -1,0 +1,97 @@
+{
+ "locked": "('B', (12, 'last'), 1.0)",
+ "counts": [
+  [
+   203,
+   26
+  ],
+  [
+   129,
+   14
+  ],
+  [
+   132,
+   18
+  ]
+ ],
+ "relations": [
+  "citizenship",
+  "country",
+  "place of birth"
+ ],
+ "dropped": 138,
+ "alarm A": [
+  0.742,
+  0.568,
+  0.883
+ ],
+ "alarm B": [
+  0.616,
+  0.452,
+  0.767
+ ],
+ "alarm C": [
+  0.707,
+  0.573,
+  0.829
+ ],
+ "baseline surface": [
+  0.503,
+  0.342,
+  0.663
+ ],
+ "baseline qwen_state": [
+  0.668,
+  0.531,
+  0.796
+ ],
+ "baseline qwen_confidence": [
+  0.82,
+  0.687,
+  0.921
+ ],
+ "locked alarm on random signals": [
+  0.675,
+  0.516,
+  0.806
+ ],
+ "best_baseline": "baseline qwen_confidence",
+ "minus_best_baseline": [
+  -0.204,
+  -0.344,
+  -0.08
+ ],
+ "catch": 0.2222222222222222,
+ "false_alarm": 0.25757575757575757,
+ "english_ceiling_B": [
+  "((28, 'last'), 1.0)",
+  0.828
+ ],
+ "made_up": {
+  "n": 18,
+  "auroc": 0.833,
+  "caught": 0.3333333333333333,
+  "surface": 0.376,
+  "qwen_state": 0.808,
+  "qwen_confidence": 1.0
+ },
+ "signal_answer_right": {
+  "known": [
+   61.4,
+   53.0,
+   68.9
+  ],
+  "unknown": [
+   38.9,
+   16.7,
+   61.1
+  ]
+ },
+ "auroc_for_wrong_answer": [
+  0.587,
+  0.499,
+  0.693
+ ],
+ "USABLE": false,
+ "PHI_OWN_CHECK": false
+}

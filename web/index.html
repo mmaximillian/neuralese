@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Glass-Box Neuralese — Live MLX Lab (Qwen3-4B → Phi-4-mini)</title>
+<style>
+  :root {
+    --bg: #070a10;
+    --panel: #0f1420;
+    --panel2: #151d2e;
+    --border: rgba(255,255,255,0.08);
+    --text: #e6edf7;
+    --muted: #8b98b0;
+    --cyan: #38bdf8;
+    --violet: #a78bfa;
+    --emerald: #10b981;
+    --amber: #f59e0b;
+    --rose: #f43f5e;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: radial-gradient(1000px 480px at 50% -10%, rgba(56,189,248,0.08), transparent 60%), var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", sans-serif;
+    padding: 20px 24px 60px;
+    line-height: 1.48;
+  }
+  .mono { font-family: ui-monospace, "SF Mono", "JetBrains Mono", monospace; }
+  .wrap { max-width: 1280px; margin: 0 auto; }
+
+  .topbar {
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px;
+    padding-bottom: 14px; border-bottom: 1px solid var(--border); margin-bottom: 18px;
+  }
+  h1 { font-size: 22px; font-weight: 750; letter-spacing: -0.01em; }
+  .sub { font-size: 12.5px; color: var(--muted); margin-top: 2px; }
+  .live-pill {
+    display: inline-flex; align-items: center; gap: 7px;
+    font-size: 11px; padding: 5px 11px; border-radius: 999px;
+    background: rgba(16,185,129,0.12); border: 1px solid rgba(16,185,129,0.4); color: var(--emerald);
+  }
+  .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--emerald); box-shadow: 0 0 8px var(--emerald); }
+
+  .nav { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+  .tab {
+    background: var(--panel); border: 1px solid var(--border); color: var(--muted);
+    padding: 10px 16px; border-radius: 10px; cursor: pointer; font-size: 13px; font-weight: 600;
+    transition: all 0.14s;
+  }
+  .tab:hover { border-color: rgba(56,189,248,0.4); color: var(--text); }
+  .tab.active { background: rgba(56,189,248,0.14); border-color: var(--cyan); color: #fff; }
+
+  .hidden { display: none !important; }
+
+  .grid-2 { display: grid; grid-template-columns: 1.05fr 1fr; gap: 16px; align-items: start; }
+  .grid-3 { display: grid; grid-template-columns: 1fr 1.1fr 1fr; gap: 14px; align-items: start; }
+  @media (max-width: 960px) { .grid-2, .grid-3 { grid-template-columns: 1fr; } }
+
+  .card {
+    background: var(--panel); border: 1px solid var(--border); border-radius: 13px; padding: 16px 18px;
+    display: flex; flex-direction: column; gap: 12px;
+  }
+  .card-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+  .card-title { font-size: 12.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: #cbd5e1; }
+
+  textarea, input[type="text"] {
+    width: 100%; background: rgba(0,0,0,0.35); border: 1px solid var(--border); border-radius: 9px;
+    color: var(--text); padding: 10px 12px; font-family: inherit; font-size: 13.5px; resize: vertical;
+  }
+  textarea:focus, input[type="text"]:focus { outline: none; border-color: var(--cyan); }
+
+  .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .btn {
+    background: linear-gradient(135deg, #0ea5e9, #6366f1);
+    color: #fff; border: none; border-radius: 9px; padding: 10px 18px;
+    font-size: 13px; font-weight: 650; cursor: pointer; transition: opacity 0.14s;
+  }
+  .btn:hover { opacity: 0.92; }
+  .btn:disabled { opacity: 0.45; cursor: wait; }
+  .btn-ghost {
+    background: var(--panel2); border: 1px solid var(--border); color: #cbd5e1;
+    border-radius: 8px; padding: 6px 11px; font-size: 12px; cursor: pointer;
+  }
+  .btn-ghost:hover { border-color: var(--cyan); color: #fff; }
+  .btn-ghost.active { background: rgba(56,189,248,0.16); border-color: var(--cyan); color: #fff; }
+
+  .telemetry {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 14px;
+  }
+  @media (max-width: 780px) { .telemetry { grid-template-columns: repeat(2, 1fr); } }
+  .stat { background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 10px 13px; }
+  .stat-k { font-size: 10.5px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
+  .stat-v { font-size: 19px; font-weight: 700; margin-top: 2px; }
+
+  .out-box {
+    background: rgba(167,139,250,0.07); border: 1px solid rgba(167,139,250,0.32);
+    border-radius: 10px; padding: 14px; font-size: 14px; min-height: 92px; color: #f8fafc;
+    white-space: pre-wrap;
+  }
+  .oracle-box {
+    background: rgba(245,158,11,0.06); border: 1px dashed rgba(245,158,11,0.35);
+    border-radius: 10px; padding: 12px; font-size: 13px; color: #fde68a; white-space: pre-wrap;
+  }
+
+  /* Pulse strip */
+  .pulse-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(86px, 1fr)); gap: 7px;
+    max-height: 220px; overflow-y: auto; padding-right: 4px;
+  }
+  .pulse {
+    background: var(--panel2); border: 1px solid var(--border); border-radius: 8px;
+    padding: 6px 7px; cursor: pointer; text-align: left; color: var(--text);
+  }
+  .pulse:hover { border-color: rgba(56,189,248,0.5); }
+  .pulse.active { border-color: var(--cyan); background: rgba(56,189,248,0.14); }
+  .pulse-top { font-size: 10px; color: var(--muted); display: flex; justify-content: space-between; margin-bottom: 4px; }
+  .pulse-tok { font-size: 10.5px; color: var(--cyan); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-bottom: 4px; }
+  .spark { display: flex; align-items: flex-end; gap: 1.5px; height: 20px; }
+  .spark div { flex: 1; background: var(--cyan); border-radius: 1px; opacity: 0.85; }
+
+  .feat-row { display: grid; grid-template-columns: 140px 1fr 48px; align-items: center; gap: 10px; font-size: 12.5px; }
+  .feat-track { height: 8px; background: rgba(255,255,255,0.07); border-radius: 99px; overflow: hidden; }
+  .feat-fill { height: 100%; border-radius: 99px; background: linear-gradient(90deg, var(--cyan), var(--violet)); }
+
+  .slider-card {
+    background: var(--panel2); border: 1px solid var(--border); border-radius: 10px; padding: 11px 13px;
+  }
+  input[type="range"] { width: 100%; accent-color: var(--cyan); cursor: pointer; }
+  .clash-bars { display: flex; gap: 3px; height: 42px; align-items: flex-end; }
+  .clash-bars div { flex: 1; border-radius: 2px; background: var(--violet); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <div>
+      <h1>Glass-Box Neuralese · Live MLX Lab</h1>
+      <div class="sub mono" id="modelSubtitle">Loading Qwen3-4B → Phi-4-mini metadata…</div>
+    </div>
+    <span class="live-pill mono"><span class="dot"></span>LIVE LOCAL MLX · 0 FAKE DATA</span>
+  </div>
+
+  <div class="nav">
+    <button class="tab active" data-tab="dial">1. Platonic Dial &amp; Live Wiretap</button>
+    <button class="tab" data-tab="surgery">2. Mid-Flight Concept Surgery</button>
+    <button class="tab" data-tab="blender">3. Multi-Mind Thought Blender (α + β / SLERP / β − α)</button>
+  </div>
+
+  <!-- TAB 1: PLATONIC DIAL + LIVE WIRETAP -->
+  <section id="tab-dial">
+    <div class="telemetry mono">
+      <div class="stat"><div class="stat-k">Wire Payload</div><div class="stat-v" style="color:var(--cyan)" id="mVecs">—</div></div>
+      <div class="stat"><div class="stat-k">Compression</div><div class="stat-v" style="color:var(--emerald)" id="mRatio">—</div></div>
+      <div class="stat"><div class="stat-k">Wire Size</div><div class="stat-v" style="color:var(--violet)" id="mBytes">—</div></div>
+      <div class="stat"><div class="stat-k">Encode / Decode</div><div class="stat-v" style="color:var(--amber)" id="mLat">—</div></div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-head">
+          <span class="card-title">Sender · Qwen3-4B (100% Frozen)</span>
+          <div class="row">
+            <button class="btn-ghost" onclick="loadPreset('oakridge')">Oakridge Prep</button>
+            <button class="btn-ghost" onclick="loadPreset('voyager')">Voyager 1</button>
+          </div>
+        </div>
+        <textarea id="tPassage" rows="5"></textarea>
+
+        <div class="row" style="justify-content:space-between;">
+          <div class="row">
+            <span class="mono" style="font-size:11.5px;color:var(--muted);">Task:</span>
+            <button class="btn-ghost active" id="modeQA" onclick="setMode('qa')">Blind Q&amp;A</button>
+            <button class="btn-ghost" id="modeRecon" onclick="setMode('recon')">Reconstruct</button>
+          </div>
+          <label class="mono" style="font-size:11.5px;color:var(--amber);display:flex;align-items:center;gap:6px;cursor:pointer;">
+            <input type="checkbox" id="chkOracle" /> Compare raw English Oracle
+          </label>
+        </div>
+
+        <input type="text" id="tQuestion" placeholder="Question for Phi-4-mini (never sees the passage text!)" />
+
+        <div class="slider-card">
+          <div class="row mono" style="justify-content:space-between;font-size:12px;margin-bottom:6px;">
+            <span>Compression Stride (Platonic Dial)</span>
+            <strong style="color:var(--cyan)" id="strideLbl">stride = 2 (2× compression)</strong>
+          </div>
+          <input type="range" id="slStride" min="0" max="3" step="1" value="1" />
+          <div class="row mono" style="justify-content:space-between;font-size:10.5px;color:var(--muted);margin-top:4px;">
+            <span>1× (Lossless Rosetta)</span><span>2×</span><span>4× (Platonic Gist)</span><span>8× (Zero-Shot)</span>
+          </div>
+        </div>
+
+        <div class="row" style="justify-content:space-between;">
+          <div class="row">
+            <span class="mono" style="font-size:11.5px;color:var(--muted);">Wire Precision:</span>
+            <button class="btn-ghost active" data-q="null" onclick="setQuant(null, this)">FP16</button>
+            <button class="btn-ghost" data-q="8" onclick="setQuant(8, this)">INT8</button>
+            <button class="btn-ghost" data-q="4" onclick="setQuant(4, this)">INT4</button>
+          </div>
+          <button class="btn" id="btnTransmit" onclick="runTransmit()">⚡ Transmit Neuralese</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <span class="card-title">Receiver · Phi-4-mini (0 English Passage Tokens)</span>
+          <span class="mono" style="font-size:11px;color:var(--emerald);">Inputs: Neuralese Wire Only</span>
+        </div>
+        <div class="out-box" id="tOutput">Click "Transmit Neuralese" to run live Qwen3-4B → Phi-4-mini MLX inference.</div>
+        <div class="oracle-box hidden" id="tOracle"></div>
+
+        <div class="card-head" style="margin-top:4px;">
+          <span class="card-title">Live Zero-Shot Glass-Box Wiretap · Click Any Vector</span>
+          <span class="mono" style="font-size:11px;color:var(--cyan);" id="wtTitle">p₁</span>
+        </div>
+        <div class="pulse-grid" id="pulseGrid"></div>
+        <div id="wtDetails" style="display:flex;flex-direction:column;gap:7px;margin-top:4px;"></div>
+      </div>
+    </div>
+
+    <!-- Measured Rate-Distortion Curve from rate_distortion.json -->
+    <div class="card" style="margin-top:16px;" id="rdCard">
+      <div class="card-head">
+        <span class="card-title">Measured Phase 2A Held-Out SQuAD Rate-Distortion Curve (This Exact Checkpoint)</span>
+        <span class="mono" style="font-size:11px;color:var(--muted);">checkpoints/phase2_path_a_plus/rate_distortion.json</span>
+      </div>
+      <div id="rdTable" class="mono" style="font-size:12.5px;display:grid;grid-template-columns:repeat(4,1fr);gap:10px;"></div>
+    </div>
+  </section>
+
+  <!-- TAB 2: MID-FLIGHT CONCEPT SURGERY -->
+  <section id="tab-surgery" class="hidden">
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-head">
+          <span class="card-title">Mid-Flight Concept Surgery Console</span>
+          <span class="mono" style="font-size:11px;color:var(--rose);">Live Steering: P' = P + σ · (e⁺ − e⁻)</span>
+        </div>
+        <textarea id="sPassage" rows="4"></textarea>
+        <input type="text" id="sQuestion" />
+
+        <div class="slider-card">
+          <div class="row" style="margin-bottom:8px;">
+            <input type="text" id="stPos1" value="free scholarship" style="flex:1" placeholder="+ Concept" />
+            <span class="mono" style="color:var(--muted)">minus</span>
+            <input type="text" id="stNeg1" value="expensive tuition" style="flex:1" placeholder="− Concept" />
+          </div>
+          <div class="row mono" style="justify-content:space-between;font-size:12px;">
+            <span>Steering Strength σ₁</span><strong style="color:var(--rose)" id="stVal1">0.0 σ</strong>
+          </div>
+          <input type="range" id="stSl1" min="-2.5" max="2.5" step="0.1" value="0" style="accent-color:var(--rose)" />
+        </div>
+
+        <div class="slider-card">
+          <div class="row" style="margin-bottom:8px;">
+            <input type="text" id="stPos2" value="Friday morning" style="flex:1" placeholder="+ Concept" />
+            <span class="mono" style="color:var(--muted)">minus</span>
+            <input type="text" id="stNeg2" value="Tuesday afternoon" style="flex:1" placeholder="− Concept" />
+          </div>
+          <div class="row mono" style="justify-content:space-between;font-size:12px;">
+            <span>Steering Strength σ₂</span><strong style="color:var(--rose)" id="stVal2">0.0 σ</strong>
+          </div>
+          <input type="range" id="stSl2" min="-2.5" max="2.5" step="0.1" value="0" style="accent-color:var(--rose)" />
+        </div>
+
+        <div class="row" style="justify-content:space-between;">
+          <button class="btn-ghost" onclick="resetSurgery()">↺ Reset σ = 0</button>
+          <button class="btn" id="btnSurgery" onclick="runSurgery()">⚡ Inject &amp; Decode Live</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <span class="card-title">Phi-4-mini Output After Mid-Flight Surgery</span>
+          <span class="mono" style="font-size:11px;color:var(--rose);" id="sMeta">Prompt untouched · Only wire vectors modified</span>
+        </div>
+        <div class="out-box" id="sOutput">Drag σ₁ or σ₂ and click "Inject &amp; Decode Live" to steer the raw neuralese packet mid-flight.</div>
+        <div class="card-title" style="margin-top:6px;">Perturbed Wiretap (Top-3 Concepts per Slot)</div>
+        <div class="pulse-grid" id="sPulseGrid"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 3: THOUGHT BLENDER -->
+  <section id="tab-blender" class="hidden">
+    <div class="grid-3">
+      <div class="card">
+        <div class="card-head"><span class="card-title" style="color:var(--cyan)">Isolated Mind A (Packet α)</span></div>
+        <textarea id="bPassA" rows="5">I saw a dark red Honda Accord with license plate 7KTR-419 pull up near Pier 4 at 9:15 PM. A tall man in a green jacket loaded a silver briefcase into the trunk and drove south.</textarea>
+        <div class="card-head"><span class="card-title" style="color:var(--amber)">Isolated Mind B (Packet β)</span></div>
+        <textarea id="bPassB" rows="5">Dashcam footage logged the red Honda Accord (7KTR-419) crossing the North Bay Bridge tollbooth 12 miles north at 9:18 PM. The solo driver wore a green jacket and paid cash in lane 3.</textarea>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <span class="card-title" style="color:var(--violet)">Latent Space Algebra Engine</span>
+          <span class="mono" style="font-size:11px;color:var(--muted)" id="bCos">cos(α, β) = —</span>
+        </div>
+        <div class="row">
+          <button class="btn-ghost active" data-bmode="superpose" onclick="setBlendMode('superpose', this)">α + β (Superpose)</button>
+          <button class="btn-ghost" data-bmode="slerp" onclick="setBlendMode('slerp', this)">SLERP (Morph)</button>
+          <button class="btn-ghost" data-bmode="delta" onclick="setBlendMode('delta', this)">β − α (Delta)</button>
+        </div>
+        <div class="slider-card" id="bSlerpWrap" style="opacity:0.45;">
+          <div class="row mono" style="justify-content:space-between;font-size:12px;">
+            <span style="color:var(--cyan)">100% α</span>
+            <strong id="bTLbl">t = 0.50</strong>
+            <span style="color:var(--amber)">100% β</span>
+          </div>
+          <input type="range" id="bSlT" min="0" max="1" step="0.05" value="0.5" disabled />
+        </div>
+        <div class="slider-card">
+          <div class="row mono" style="justify-content:space-between;font-size:12px;">
+            <span>Fixed Fused Budget (k slots)</span><strong id="bKLbl">k = 24</strong>
+          </div>
+          <input type="range" id="bSlK" min="8" max="48" step="4" value="24" />
+        </div>
+        <input type="text" id="bQuestion" value="What vehicle and driver were reported, and is there any timeline contradiction?" />
+        <button class="btn" id="btnBlend" onclick="runBlend()">⚡ Fuse Vectors &amp; Decode (Zero Text Concat)</button>
+
+        <div class="card-title" style="margin-top:6px;">Real 32-Bin Subspace Difference |α − β|</div>
+        <div class="clash-bars" id="bClash"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <span class="card-title" style="color:var(--violet)">Mind C · Blind Phi-4-mini Synthesizer</span>
+        </div>
+        <div class="mono" style="font-size:11.5px;color:var(--violet);background:rgba(167,139,250,0.1);padding:8px 10px;border-radius:8px;" id="bEq">
+          z = normalize(α + β) → Phi-4-mini
+        </div>
+        <div class="out-box" id="bOutput" style="min-height:170px;">Click "Fuse Vectors &amp; Decode" to run real vector arithmetic across Mind A and Mind B.</div>
+        <div class="mono" style="font-size:11.5px;color:var(--muted);" id="bMeta"></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<script>
+const STRIDE_MAP = [1, 2, 4, 8];
+let curMode = 'qa';
+let curQuant = null;
+let curBlendMode = 'superpose';
+let lastPulses = [];
+let presets = {};
+
+// Tab switching
+document.querySelectorAll('.tab').forEach(btn => {
+  btn.onclick = () => {
+    document.querySelectorAll('.tab').forEach(x => x.classList.remove('active'));
+    btn.classList.add('active');
+    ['dial', 'surgery', 'blender'].forEach(id => {
+      document.getElementById('tab-' + id).classList.toggle('hidden', id !== btn.dataset.tab);
+    });
+  };
+});
+
+async function init() {
+  const res = await fetch('/api/info');
+  const info = await res.json();
+  presets = info.presets;
+  document.getElementById('modelSubtitle').textContent =
+    `${info.sender_id} (frozen) → StridedRosetta (${(info.bridge_params/1e6).toFixed(1)}M) → ${info.receiver_id} (lora=${info.receiver_lora_layers}) · loaded in ${info.load_seconds}s`;
+  loadPreset('oakridge');
+  document.getElementById('sPassage').value = presets.oakridge.passage;
+  document.getElementById('sQuestion').value = presets.oakridge.question;
+
+  if (info.rate_distortion && info.rate_distortion.length) {
+    const el = document.getElementById('rdTable');
+    el.innerHTML = info.rate_distortion.map(r => `
+      <div style="background:var(--panel2);border:1px solid var(--border);border-radius:9px;padding:10px 12px;">
+        <div style="color:var(--cyan);font-weight:700;margin-bottom:4px;">stride = ${r.eval_stride} (${r.eval_stride}×)</div>
+        <div>Q&amp;A F1: <strong style="color:var(--emerald)">${(r.val_qa_f1*100).toFixed(1)}%</strong></div>
+        <div>Contains: <strong>${(r.val_qa_contains*100).toFixed(1)}%</strong></div>
+        <div>ROUGE-L: <strong style="color:var(--amber)">${r.val_recon_rouge_l.toFixed(3)}</strong></div>
+      </div>
+    `).join('');
+  }
+}
+
+function loadPreset(key) {
+  if (!presets[key]) return;
+  document.getElementById('tPassage').value = presets[key].passage;
+  document.getElementById('tQuestion').value = presets[key].question;
+}
+
+function setMode(m) {
+  curMode = m;
+  document.getElementById('modeQA').classList.toggle('active', m === 'qa');
+  document.getElementById('modeRecon').classList.toggle('active', m === 'recon');
+  document.getElementById('tQuestion').disabled = (m === 'recon');
+}
+
+function setQuant(q, el) {
+  curQuant = q;
+  el.parentElement.querySelectorAll('.btn-ghost').forEach(b => b.classList.remove('active'));
+  el.classList.add('active');
+}
+
+document.getElementById('slStride').oninput = e => {
+  const s = STRIDE_MAP[parseInt(e.target.value, 10)];
+  document.getElementById('strideLbl').textContent = `stride = ${s} (${s}× compression)`;
+};
+
+function renderPulses(gridId, pulses, onSelect) {
+  const grid = document.getElementById(gridId);
+  grid.innerHTML = '';
+  pulses.forEach((p, i) => {
+    const btn = document.createElement('button');
+    btn.className = 'pulse' + (i === 0 ? ' active' : '');
+    const topTok = (p.concepts[0]?.token || '').trim() || '·';
+    btn.innerHTML = `
+      <div class="pulse-top mono"><span>p${p.index}</span><span>‖${p.l2_norm}‖</span></div>
+      <div class="pulse-tok mono">${topTok.replace(/</g,'&lt;')}</div>
+      <div class="spark">${p.spark.map(h => `<div style="height:${h}%"></div>`).join('')}</div>
+    `;
+    btn.onclick = () => {
+      grid.querySelectorAll('.pulse').forEach(x => x.classList.remove('active'));
+      btn.classList.add('active');
+      if (onSelect) onSelect(p);
+    };
+    grid.appendChild(btn);
+  });
+  if (pulses.length && onSelect) onSelect(pulses[0]);
+}
+
+function showWiretapDetail(p) {
+  document.getElementById('wtTitle').textContent = `Pulse p${p.index} (‖p‖ = ${p.l2_norm})`;
+  document.getElementById('wtDetails').innerHTML = p.concepts.map(c => {
+    const pct = Math.max(5, Math.min(100, Math.round(Math.max(0, c.score) * 100)));
+    return `
+      <div class="feat-row mono">
+        <span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${JSON.stringify(c.token)}</span>
+        <div class="feat-track"><div class="feat-fill" style="width:${pct}%"></div></div>
+        <span style="color:var(--cyan);text-align:right;">${c.score.toFixed(3)}</span>
+      </div>
+    `;
+  }).join('');
+}
+
+async function runTransmit() {
+  const btn = document.getElementById('btnTransmit');
+  btn.disabled = true; btn.textContent = 'Running MLX…';
+  try {
+    const stride = STRIDE_MAP[parseInt(document.getElementById('slStride').value, 10)];
+    const res = await fetch('/api/transmit', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({
+        passage: document.getElementById('tPassage').value,
+        mode: curMode,
+        question: document.getElementById('tQuestion').value,
+        stride,
+        quant_bits: curQuant,
+        compare_english: document.getElementById('chkOracle').checked,
+      }),
+    });
+    const d = await res.json();
+    document.getElementById('mVecs').textContent = `${d.n_wire_vectors} vecs (from ${d.n_input_tokens} tok)`;
+    document.getElementById('mRatio').textContent = `${d.compression_ratio}× (${d.quant_bits}-bit)`;
+    document.getElementById('mBytes').textContent = `${(d.payload_bytes/1024).toFixed(1)} KB`;
+    document.getElementById('mLat').textContent = `${d.encode_ms} / ${d.decode_ms} ms`;
+    document.getElementById('tOutput').textContent = d.output || '(empty)';
+
+    const oBox = document.getElementById('tOracle');
+    if (d.english_oracle !== null) {
+      oBox.classList.remove('hidden');
+      oBox.textContent = `Raw English Oracle (${d.oracle_ms} ms): ${d.english_oracle}`;
+    } else {
+      oBox.classList.add('hidden');
+    }
+
+    lastPulses = d.pulses;
+    renderPulses('pulseGrid', d.pulses, showWiretapDetail);
+  } finally {
+    btn.disabled = false; btn.textContent = '⚡ Transmit Neuralese';
+  }
+}
+
+// Tab 2: Concept Surgery
+['1', '2'].forEach(id => {
+  document.getElementById('stSl' + id).oninput = e => {
+    const v = parseFloat(e.target.value);
+    document.getElementById('stVal' + id).textContent = `${v >= 0 ? '+' : ''}${v.toFixed(1)} σ`;
+  };
+});
+function resetSurgery() {
+  document.getElementById('stSl1').value = 0; document.getElementById('stVal1').textContent = '0.0 σ';
+  document.getElementById('stSl2').value = 0; document.getElementById('stVal2').textContent = '0.0 σ';
+}
+async function runSurgery() {
+  const btn = document.getElementById('btnSurgery');
+  btn.disabled = true; btn.textContent = 'Steering Wire…';
+  try {
+    const ops = [
+      { pos_word: document.getElementById('stPos1').value, neg_word: document.getElementById('stNeg1').value, strength: parseFloat(document.getElementById('stSl1').value) },
+      { pos_word: document.getElementById('stPos2').value, neg_word: document.getElementById('stNeg2').value, strength: parseFloat(document.getElementById('stSl2').value) },
+    ];
+    const res = await fetch('/api/transmit', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({
+        passage: document.getElementById('sPassage').value,
+        mode: 'qa',
+        question: document.getElementById('sQuestion').value,
+        stride: 2,
+        steer_ops: ops,
+      }),
+    });
+    const d = await res.json();
+    document.getElementById('sOutput').textContent = d.output || '(empty)';
+    document.getElementById('sMeta').textContent = `|Δσ| = ${d.steer_magnitude} · ${d.n_wire_vectors} vecs · ${d.encode_ms + d.decode_ms} ms`;
+    renderPulses('sPulseGrid', d.pulses, null);
+  } finally {
+    btn.disabled = false; btn.textContent = '⚡ Inject & Decode Live';
+  }
+}
+
+// Tab 3: Thought Blender
+function setBlendMode(m, el) {
+  curBlendMode = m;
+  el.parentElement.querySelectorAll('.btn-ghost').forEach(b => b.classList.remove('active'));
+  el.classList.add('active');
+  const wrap = document.getElementById('bSlerpWrap');
+  const sl = document.getElementById('bSlT');
+  wrap.style.opacity = m === 'slerp' ? '1' : '0.45';
+  sl.disabled = m !== 'slerp';
+}
+document.getElementById('bSlT').oninput = e => {
+  document.getElementById('bTLbl').textContent = `t = ${parseFloat(e.target.value).toFixed(2)}`;
+};
+document.getElementById('bSlK').oninput = e => {
+  document.getElementById('bKLbl').textContent = `k = ${e.target.value}`;
+};
+async function runBlend() {
+  const btn = document.getElementById('btnBlend');
+  btn.disabled = true; btn.textContent = 'Fusing Minds…';
+  try {
+    const res = await fetch('/api/blend', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({
+        passage_a: document.getElementById('bPassA').value,
+        passage_b: document.getElementById('bPassB').value,
+        mode: curBlendMode,
+        t: parseFloat(document.getElementById('bSlT').value),
+        k: parseInt(document.getElementById('bSlK').value, 10),
+        question: document.getElementById('bQuestion').value,
+      }),
+    });
+    const d = await res.json();
+    document.getElementById('bCos').textContent = `cos(α, β) = ${d.cos_ab.toFixed(3)}`;
+    document.getElementById('bEq').textContent = `${d.equation} → Phi-4-mini`;
+    document.getElementById('bOutput').textContent = d.output || '(empty)';
+    document.getElementById('bMeta').textContent = `${d.n_wire_vectors} fused vecs (${(d.payload_bytes/1024).toFixed(1)} KB) · ${d.encode_ms} ms enc / ${d.decode_ms} ms dec`;
+    document.getElementById('bClash').innerHTML = d.clash_spectrum
+      .map(h => `<div style="height:${h}%;background:${h > 78 ? 'var(--rose)' : 'var(--violet)'}"></div>`)
+      .join('');
+  } finally {
+    btn.disabled = false; btn.textContent = '⚡ Fuse Vectors & Decode (Zero Text Concat)';
+  }
+}
+
+init();
+</script>
+</body>
+</html>

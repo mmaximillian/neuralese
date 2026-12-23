@@ -1,0 +1,3068 @@
+{
+  "fwd_ckpt": "checkpoints/phase3_cycle_fwd/best",
+  "rev_ckpt": "checkpoints/phase3_cycle_rev/best",
+  "n_hops": 10,
+  "n_passages": 8,
+  "elapsed_s": 353.1,
+  "summary": {
+    "english": [
+      {
+        "hop": 0,
+        "rouge_l": 1.0,
+        "fact_retention": 1.0,
+        "cos_to_origin": 1.0
+      },
+      {
+        "hop": 1,
+        "rouge_l": 0.9939,
+        "fact_retention": 1.0,
+        "cos_to_origin": 0.9999
+      },
+      {
+        "hop": 2,
+        "rouge_l": 0.8217,
+        "fact_retention": 0.8562,
+        "cos_to_origin": 0.9911
+      },
+      {
+        "hop": 3,
+        "rouge_l": 0.8217,
+        "fact_retention": 0.8562,
+        "cos_to_origin": 0.9911
+      },
+      {
+        "hop": 4,
+        "rouge_l": 0.8217,
+        "fact_retention": 0.8562,
+        "cos_to_origin": 0.9911
+      },
+      {
+        "hop": 5,
+        "rouge_l": 0.8217,
+        "fact_retention": 0.8562,
+        "cos_to_origin": 0.9911
+      },
+      {
+        "hop": 6,
+        "rouge_l": 0.8217,
+        "fact_retention": 0.8562,
+        "cos_to_origin": 0.9911
+      },
+      {
+        "hop": 7,
+        "rouge_l": 0.8217,
+        "fact_retention": 0.8562,
+        "cos_to_origin": 0.9911
+      },
+      {
+        "hop": 8,
+        "rouge_l": 0.8217,
+        "fact_retention": 0.8562,
+        "cos_to_origin": 0.9911
+      },
+      {
+        "hop": 9,
+        "rouge_l": 0.8217,
+        "fact_retention": 0.8562,
+        "cos_to_origin": 0.9911
+      },
+      {
+        "hop": 10,
+        "rouge_l": 0.8217,
+        "fact_retention": 0.8562,
+        "cos_to_origin": 0.9911
+      }
+    ],
+    "neuralese_s1": [
+      {
+        "hop": 0,
+        "rouge_l": 0.9513,
+        "fact_retention": 0.8589,
+        "cos_to_origin": 0.999
+      },
+      {
+        "hop": 1,
+        "rouge_l": 0.9756,
+        "fact_retention": 0.8723,
+        "cos_to_origin": 0.9995
+      },
+      {
+        "hop": 2,
+        "rouge_l": 0.9349,
+        "fact_retention": 0.7429,
+        "cos_to_origin": 0.9991
+      },
+      {
+        "hop": 3,
+        "rouge_l": 0.9101,
+        "fact_retention": 0.6554,
+        "cos_to_origin": 0.998
+      },
+      {
+        "hop": 4,
+        "rouge_l": 0.8971,
+        "fact_retention": 0.6241,
+        "cos_to_origin": 0.9963
+      },
+      {
+        "hop": 5,
+        "rouge_l": 0.891,
+        "fact_retention": 0.6304,
+        "cos_to_origin": 0.9966
+      },
+      {
+        "hop": 6,
+        "rouge_l": 0.8438,
+        "fact_retention": 0.5813,
+        "cos_to_origin": 0.9934
+      },
+      {
+        "hop": 7,
+        "rouge_l": 0.8625,
+        "fact_retention": 0.6179,
+        "cos_to_origin": 0.9961
+      },
+      {
+        "hop": 8,
+        "rouge_l": 0.7826,
+        "fact_retention": 0.6147,
+        "cos_to_origin": 0.9897
+      },
+      {
+        "hop": 9,
+        "rouge_l": 0.8235,
+        "fact_retention": 0.6241,
+        "cos_to_origin": 0.9903
+      },
+      {
+        "hop": 10,
+        "rouge_l": 0.7192,
+        "fact_retention": 0.6,
+        "cos_to_origin": 0.9854
+      }
+    ],
+    "neuralese_s2": [
+      {
+        "hop": 0,
+        "rouge_l": 0.7632,
+        "fact_retention": 0.629,
+        "cos_to_origin": 0.9876
+      },
+      {
+        "hop": 1,
+        "rouge_l": 0.6208,
+        "fact_retention": 0.5571,
+        "cos_to_origin": 0.9754
+      },
+      {
+        "hop": 2,
+        "rouge_l": 0.7332,
+        "fact_retention": 0.6268,
+        "cos_to_origin": 0.9885
+      },
+      {
+        "hop": 3,
+        "rouge_l": 0.5911,
+        "fact_retention": 0.533,
+        "cos_to_origin": 0.9701
+      },
+      {
+        "hop": 4,
+        "rouge_l": 0.7377,
+        "fact_retention": 0.5509,
+        "cos_to_origin": 0.9874
+      },
+      {
+        "hop": 5,
+        "rouge_l": 0.5902,
+        "fact_retention": 0.5259,
+        "cos_to_origin": 0.9729
+      },
+      {
+        "hop": 6,
+        "rouge_l": 0.7091,
+        "fact_retention": 0.5687,
+        "cos_to_origin": 0.9858
+      },
+      {
+        "hop": 7,
+        "rouge_l": 0.529,
+        "fact_retention": 0.5237,
+        "cos_to_origin": 0.9645
+      },
+      {
+        "hop": 8,
+        "rouge_l": 0.6505,
+        "fact_retention": 0.5656,
+        "cos_to_origin": 0.9813
+      },
+      {
+        "hop": 9,
+        "rouge_l": 0.5543,
+        "fact_retention": 0.5009,
+        "cos_to_origin": 0.9632
+      },
+      {
+        "hop": 10,
+        "rouge_l": 0.6654,
+        "fact_retention": 0.5719,
+        "cos_to_origin": 0.9826
+      }
+    ]
+  },
+  "passages": [
+    {
+      "id": "voyager_1",
+      "title": "Voyager 1 Golden Record",
+      "passage": "In 1977, Voyager 1 launched carrying a 12-inch gold-plated copper phonograph record curated by Carl Sagan's committee. It encodes greetings in 55 languages, 90 minutes of music including Bach and Blind Willie Johnson, and 115 analog images designed to outlast human civilization by a billion years.",
+      "facts": [
+        "1977",
+        "voyager",
+        "12",
+        "gold",
+        "carl sagan",
+        "55",
+        "90",
+        "bach",
+        "115",
+        "billion"
+      ],
+      "n_vecs_s1": 73,
+      "n_vecs_s2": 37,
+      "tracks": {
+        "english": [
+          {
+            "hop": 0,
+            "speaker": "Origin",
+            "rouge_l": 1.0,
+            "fact_retention": 1.0,
+            "cos_to_origin": 1.0,
+            "pca_x": 0.0,
+            "pca_y": 0.0,
+            "text": "In 1977, Voyager 1 launched carrying a 12-inch gold-plated copper phonograph record curated by Carl Sagan's committee. It encodes greetings in 55 languages, 90 minutes of music including Bach and Blind Willie Johnson, and 115 analog images designed to outlast human civilization by a billion years."
+          },
+          {
+            "hop": 1,
+            "speaker": "Phi-4",
+            "rouge_l": 1.0,
+            "fact_retention": 1.0,
+            "cos_to_origin": 1.0,
+            "pca_x": 0.0,
+            "pca_y": 0.0,
+            "text": "In 1977, Voyager 1 launched carrying a 12-inch gold-plated copper phonograph record curated by Carl Sagan's committee. It encodes greetings in 55 languages, 90 minutes of music including Bach and Blind Willie Johnson, and 115 analog images designed to outlast human civilization by a billion years."
+          },
+          {
+            "hop": 2,
+            "speaker": "Qwen3",
+            "rouge_l": 0.9787,
+            "fact_retention": 1.0,
+            "cos_to_origin": 0.9984,
+            "pca_x": 0.0012,
+            "pca_y": 0.0128,
+            "text": "In 1977, Voyager 1 launched with a 12-inch gold-plated copper phonograph record curated by Carl Sagan's committee. It encodes greetings in 55 languages, 90 minutes of music including Bach and Blind Willie Johnson, and 115 analog images designed to outlast human civilization by a billion years."
+          },
+          {
+            "hop": 3,
+            "speaker": "Phi-4",
+            "rouge_l": 0.9787,
+            "fact_retention": 1.0,
+            "cos_to_origin": 0.9984,
+            "pca_x": 0.0012,
+            "pca_y": 0.0128,
+            "text": "In 1977, Voyager 1 launched with a 12-inch gold-plated copper phonograph record curated by Carl Sagan's committee. It encodes greetings in 55 languages, 90 minutes of music including Bach and Blind Willie Johnson, and 115 analog images designed to outlast human civilization by a billion years."
+          },
+          {
+            "hop": 4,
+            "speaker": "Qwen3",
+            "rouge_l": 0.9787,
+            "fact_retention": 1.0,
+            "cos_to_origin": 0.9984,
+            "pca_x": 0.0012,
+            "pca_y": 0.0128,
+            "text": "In 1977, Voyager 1 launched with a 12-inch gold-plated copper phonograph record curated by Carl Sagan's committee. It encodes greetings in 55 languages, 90 minutes of music including Bach and Blind Willie Johnson, and 115 analog images designed to outlast human civilization by a billion years."
+          },
+          {
+            "hop": 5,
+            "speaker": "Phi-4",
+            "rouge_l": 0.9787,
+            "fact_retention": 1.0,
+            "cos_to_origin": 0.9984,
+            "pca_x": 0.0012,
+            "pca_y": 0.0128,
+            "text": "In 1977, Voyager 1 launched with a 12-inch gold-plated copper phonograph record curated by Carl Sagan's committee. It encodes greetings in 55 languages, 90 minutes of music including Bach and Blind Willie Johnson, and 115 analog images designed to outlast human civilization by a billion years."
+          },
+          {
+            "hop": 6,
+            "speaker": "Qwen3",
+            "rouge_l": 0.9787,
+            "fact_retention": 1.0,
+            "cos_to_origin": 0.9984,
+            "pca_x": 0.0012,
+            "pca_y": 0.0128,
+            "text": "In 1977, Voyager 1 launched with a 12-inch gold-plated copper phonograph record curated by Carl Sagan's committee. It encodes greetings in 55 languages, 90 minutes of music including Bach and Blind Willie Johnson, and 115 analog images designed to outlast human civilization by a billion years."
+          },
+          {
+            "hop": 7,
+            "speaker": "Phi-4",
+            "rouge_l": 0.9787,
+            "fact_retention": 1.0,
+            "cos_to_origin": 0.9984,
+            "pca_x": 0.0012,
+            "pca_y": 0.0128,
+            "text": "In 1977, Voyager 1 launched with a 12-inch gold-plated copper phonograph record curated by Carl Sagan's committee. It encodes greetings in 55 languages, 90 minutes of music including Bach and Blind Willie Johnson, and 115 analog images designed to outlast human civilization by a billion years."
+          },
+          {
+            "hop": 8,
+            "speaker": "Qwen3",
+            "rouge_l": 0.9787,
+            "fact_retention": 1.0,
+            "cos_to_origin": 0.9984,
+            "pca_x": 0.0012,
+            "pca_y": 0.0128,
+            "text": "In 1977, Voyager 1 launched with a 12-inch gold-plated copper phonograph record curated by Carl Sagan's committee. It encodes greetings in 55 languages, 90 minutes of music including Bach and Blind Willie Johnson, and 115 analog images designed to outlast human civilization by a billion years."
+          },
+          {
+            "hop": 9,
+            "speaker": "Phi-4",
+            "rouge_l": 0.9787,
+            "fact_retention": 1.0,
+            "cos_to_origin": 0.9984,
+            "pca_x": 0.0012,
+            "pca_y": 0.0128,
+            "text": "In 1977, Voyager 1 launched with a 12-inch gold-plated copper phonograph record curated by Carl Sagan's committee. It encodes greetings in 55 languages, 90 minutes of music including Bach and Blind Willie Johnson, and 115 analog images designed to outlast human civilization by a billion years."
+          },
+          {
+            "hop": 10,
+            "speaker": "Qwen3",
+            "rouge_l": 0.9787,
+            "fact_retention": 1.0,
+            "cos_to_origin": 0.9984,
+            "pca_x": 0.0012,
+            "pca_y": 0.0128,
+            "text": "In 1977, Voyager 1 launched with a 12-inch gold-plated copper phonograph record curated by Carl Sagan's committee. It encodes greetings in 55 languages, 90 minutes of music including Bach and Blind Willie Johnson, and 115 analog images designed to outlast human civilization by a billion years."
+          }
+        ],
+        "neuralese_s1": [
+          {
+            "hop": 0,
+            "speaker": "Origin",
+            "rouge_l": 0.9574,
+            "fact_retention": 0.8,
+            "cos_to_origin": 0.9998,
+            "pca_x": 0.0044,
+            "pca_y": 0.0016,
+            "text": "In 1977, Voyager 1 launched carrying a 12-inch gold-plated copper phonograph record curated by Carl Sagan's committee. It encodes greetings in 50 languages, 90 minutes of music including Bach and Blind Willie Johnson, and 150 analog images designed to outlast human civilization by a billion years."
+          },
+          {
+            "hop": 1,
+            "speaker": "Phi-4",
+            "rouge_l": 1.0,
+            "fact_retention": 1.0,
+            "cos_to_origin": 1.0,
+            "pca_x": 0.0,
+            "pca_y": 0.0,
+            "text": "In 1977, Voyager 1 launched carrying a 12-inch gold-plated copper phonograph record curated by Carl Sagan's committee. It encodes greetings in 55 languages, 90 minutes of music including Bach and Blind Willie Johnson, and 115 analog images designed to outlast human civilization by a billion years."
+          },
+          {
+            "hop": 2,
+            "speaker": "Qwen3",
+            "rouge_l": 0.9149,
+            "fact_retention": 0.8,
+            "cos_to_origin": 0.9991,
+            "pca_x": 0.0164,
+            "pca_y": 0.0049,
+            "text": "In 1977, Voyager 1 launched carrying a 12-inch gold-plated copper phonograph record curated by the committee of Carl Sagan. It encodes greetings in 50 languages, 90 minutes of music including Bach and Blind Willie Johnson, and 150 analog images designed to outlast human civilization by a billion years."
+          },
+          {
+            "hop": 3,
+            "speaker": "Phi-4",
+            "rouge_l": 1.0,
+            "fact_retention": 1.0,
+            "cos_to_origin": 1.0,
+            "pca_x": 0.0,
+            "pca_y": 0.0,
+            "text": "In 1977, Voyager 1 launched carrying a 12-inch gold-plated copper phonograph record curated by Carl Sagan's committee. It encodes greetings in 55 languages, 90 minutes of music including Bach and Blind Willie Johnson, and 115 analog images designed to outlast human civilization by a billion years."
+          },
+          {
+            "hop": 4,
+            "speaker": "Qwen3",
+            "rouge_l": 0.9149,
+            "fact_retention": 0.8,
+            "cos_to_origin": 0.9986,
+            "pca_x": 0.0239,
+            "pca_y": 0.01,
+            "text": "In 1977, Voyager 1 launched carrying a 12-inch gold-plated copper phonograph record curated by the committee of Carl Sagan. It encodes greetings in 50 languages, 90 minutes of music including Bach and Blind Willie Johnson, and 150 analog images designed to outlast the human civilization by a billion years."
+          },
+          {
+            "hop": 5,
+            "speaker": "Phi-4",
+            "rouge_l": 0.9462,
+            "fact_retention": 0.8,
+            "cos_to_origin": 0.9966,
+            "pca_x": 0.0449,
+            "pca_y": -0.0106,
+            "text": "In 1977, Voyager 1 launched carrying the 11-inch gold-plated copper phonograph record curated by Carl Sagan's committee. It encodes greetings in 55 languages, 115 minutes of music including Bach, Blind Willie Johnson, and 115 analog images designed to outlast human civilization by the billion years."
+          },
+          {
+            "hop": 6,
+            "speaker": "Qwen3",
+            "rouge_l": 0.8936,
+            "fact_retention": 0.8,
+            "cos_to_origin": 0.9952,
+            "pca_x": 0.0499,
+            "pca_y": 0.0364,
+            "text": "In 1977, Voyager 1 was launched carrying a gold-plated copper phonograph record curated by the committee of Carl Sagan. It encodes greetings in 55 languages, and 90 minutes of music including Bach and Blind Willie Johnson, and 150 analog images designed to outlast the human civilization by a billion years."
+          },
+          {
+            "hop": 7,
+            "speaker": "Phi-4",
+            "rouge_l": 0.9362,
+            "fact_retention": 0.7,
+            "cos_to_origin": 0.9982,
+            "pca_x": 0.0195,
+            "pca_y": -0.009,
+            "text": "In 1973, Voyager 1 launched carrying the 115-inch gold-plated copper phonograph record curated by Carl Sagan's committee. It encodes greetings in 55 languages, 115 minutes of music including Bach and Blind Willie Johnson, and 115 analog images designed to outlast human civilization by a billion years."
+          },
+          {
+            "hop": 8,
+            "speaker": "Qwen3",
+            "rouge_l": 0.7525,
+            "fact_retention": 0.8,
+            "cos_to_origin": 0.9878,
+            "pca_x": 0.0908,
+            "pca_y": 0.0283,
+            "text": "In 1977, Voyager 1 was launched carrying a gold-plated copper phonograph record, curated by the committee of Carl Sagan. It encodes greetings in 55 languages, and 90 minutes of music, including Bach and \"Blowin' in the Wind\" by John Lennon, and 150 analog images designed to be played out to the last human civilization by the billion years."
+          },
+          {
+            "hop": 9,
+            "speaker": "Phi-4",
+            "rouge_l": 0.7347,
+            "fact_retention": 0.5,
+            "cos_to_origin": 0.9791,
+            "pca_x": 0.0367,
+            "pca_y": -0.0913,
+            "text": "The Voyager Golden Record is a 12-inch (30 cm) gold-plated copper phonograph record curated by the committee of Carl S. S. It encodes greetings in 55 languages, 118 minutes of music including Bach's \"Blind Man's Blind Willie Johnson\" and 111 analog images designed to outlast human civilization by a million years."
+          },
+          {
+            "hop": 10,
+            "speaker": "Qwen3",
+            "rouge_l": 0.7636,
+            "fact_retention": 0.7,
+            "cos_to_origin": 0.9851,
+            "pca_x": 0.0903,
+            "pca_y": 0.0587,
+            "text": "In 1977, the Voyager 1 was launched carrying a gold-plated copper phonograph record with a curated selection of music by Carl Sagan's committee. It encodes greetings in 55 languages, including the Russian, German, and French languages, and 150 minutes of music including Bach and Blind Willie Johnson, and 152 analog images designed to be played out to the rest of the human civilization by the billion-year years."
+          }
+        ],
+        "neuralese_s2": [
+          {
+            "hop": 0,
+            "speaker": "Origin",
+            "rouge_l": 0.7423,
+            "fact_retention": 0.7,
+            "cos_to_origin": 0.9921,
+            "pca_x": 0.0605,
+            "pca_y": -0.0105,
+            "text": "In 1977, Voyager 1 carried a 2-inch gold-plated copper record curated by the Carl Sagan Committee. It encodes greetings in 55 languages and 9 minutes of music by Bach, Blind Willie Johnson, and 1,100 analog images designed to represent out of this world human civilization by billions of years."
+          },
+          {
+            "hop": 1,
+            "speaker": "Phi-4",
+            "rouge_l": 0.6304,
+            "fact_retention": 0.5,
+            "cos_to_origin": 0.9845,
+            "pca_x": 0.0951,
+            "pca_y": -0.096,
+            "text": "In 1977 Voyager 1 was carrying a 2 gold-plated copper record curated by the Carl Sagan committee, which encodes greetings in 5 languages, 53 minutes of music including Bach's \"Blind Man's Bluff\" and 11 analog images of human life over the past 100,000 years."
+          },
+          {
+            "hop": 2,
+            "speaker": "Qwen3",
+            "rouge_l": 0.7292,
+            "fact_retention": 0.7,
+            "cos_to_origin": 0.9919,
+            "pca_x": 0.0633,
+            "pca_y": -0.0202,
+            "text": "In 1977, Voyager 1 carried a 1.5-inch gold-plated copper record curated by the Carl Sagan Committee. It encodes greetings in 55 languages and 10 minutes of music by Bach, Blind Willie Johnson, and 1,200 analog images designed to represent out of this world human civilization by the billions."
+          },
+          {
+            "hop": 3,
+            "speaker": "Phi-4",
+            "rouge_l": 0.6863,
+            "fact_retention": 0.7,
+            "cos_to_origin": 0.9698,
+            "pca_x": 0.1868,
+            "pca_y": -0.1228,
+            "text": "In 1977 Voyager 1 carrying the 20 gold-plated copper record curated by the Carl Sagan committee, encodes greetings in 55 languages, 11 minutes of music, including Bach's \"Blind Man's Bluff\" and Blind Willie Johnson's \"Dark Was the Night, Cold Was the Ground\", 12 analog images designed to represent the human civilization over the past 10,000 years."
+          },
+          {
+            "hop": 4,
+            "speaker": "Qwen3",
+            "rouge_l": 0.7525,
+            "fact_retention": 0.7,
+            "cos_to_origin": 0.99,
+            "pca_x": 0.0748,
+            "pca_y": 0.0037,
+            "text": "In 1977, Voyager 1 launched a 1.5-inch gold-plated copper phonograph record curated by Carl Sagan and the committee of the Planetary Society. It encodes greetings in 55 languages, 10 minutes of music by Bach, Blind Willie Johnson, and 150 analog images designed to represent out of this world the human civilization by the billions of years."
+          },
+          {
+            "hop": 5,
+            "speaker": "Phi-4",
+            "rouge_l": 0.6263,
+            "fact_retention": 0.5,
+            "cos_to_origin": 0.9849,
+            "pca_x": 0.1063,
+            "pca_y": -0.095,
+            "text": "In 1971, Voyager 1 was carrying the 195 gold-plated copper phonograph record curated by the Carl Sagan committee, which encodes greetings in 56 languages, 11 minutes of music, including Bach's \"Blind Man's Bluff\" and Blind Willie Johnson's \"1912\", 12 analog images of human life, and 120 years of human civilization."
+          },
+          {
+            "hop": 6,
+            "speaker": "Qwen3",
+            "rouge_l": 0.7917,
+            "fact_retention": 0.7,
+            "cos_to_origin": 0.9888,
+            "pca_x": 0.1054,
+            "pca_y": 0.0561,
+            "text": "In 1977, the Voyager 1 was launched carrying a 1.5-inch gold-plated copper phonograph record curated by Carl Sagan and the committee. The greetings in 15 languages, 90 minutes of music by Bach, Blind Willie Johnson, and 150 analog images were designed to be outlast the human civilization by billions of years."
+          },
+          {
+            "hop": 7,
+            "speaker": "Phi-4",
+            "rouge_l": 0.5657,
+            "fact_retention": 0.5,
+            "cos_to_origin": 0.974,
+            "pca_x": 0.1656,
+            "pca_y": -0.0694,
+            "text": "In 1969, Voyager 1 was carrying the 1959 gold-plated copper phonograph record curated by the Carl Sagan committee. The record contains 115 minutes of music, including Bach's \"B Minor Mass\" and Blind Willie Johnson's \"Dark Was the Night, Dark Was the Day\". The record also has 118 analog images of the human civilization, the last 100 years."
+          },
+          {
+            "hop": 8,
+            "speaker": "Qwen3",
+            "rouge_l": 0.7255,
+            "fact_retention": 0.8,
+            "cos_to_origin": 0.9837,
+            "pca_x": 0.1085,
+            "pca_y": 0.0649,
+            "text": "In 1977, the Voyager 1 and 2 were launched carrying a 1.5-inch gold-plated copper phonograph record, curated by Carl Sagan and the committee of the Planetary Society. The greetings in 55 languages, and 90 minutes of music by Bach, Blind Willie Johnson, and 150 analog images were designed to be left out of the human civilization by the billions."
+          },
+          {
+            "hop": 9,
+            "speaker": "Phi-4",
+            "rouge_l": 0.5,
+            "fact_retention": 0.3,
+            "cos_to_origin": 0.9215,
+            "pca_x": 0.3668,
+            "pca_y": 0.0806,
+            "text": "An 11-year-old boy named Voyager was carrying the 1971 gold-plated copper phonograph record curated by the Caralaganan committee. The Encoded 1971 languages were 7 minutes of music, Bach's \"Blind Willie Johnson\" and \"Willie Johnson\" 1922 analogues, designed to last the last 100 years of human civilization."
+          },
+          {
+            "hop": 10,
+            "speaker": "Qwen3",
+            "rouge_l": 0.7921,
+            "fact_retention": 0.9,
+            "cos_to_origin": 0.9856,
+            "pca_x": 0.1,
+            "pca_y": 0.0681,
+            "text": "In 1977, the Voyager 1 and 2 were launched carrying a 12-inch gold-plated copper phonograph record, curated by Carl Sagan and the committee of the Planetary Society. The greetings in 55 languages, and 90 minutes of music by Bach, Blind Willie Johnson, and 150 analog images were designed to leave outlast the human civilization by billions of years."
+          }
+        ]
+      }
+    },
+    {
+      "id": "oakridge_prep",
+      "title": "Oakridge Prep Tuition Call",
+      "passage": "Oakridge Prep has two seats remaining for the Fall 2027 cohort. Base tuition is $14,800 per year, with a 16% sibling discount bringing net tuition to $12,432. Tours are available Tuesday at 2:00 PM.",
+      "facts": [
+        "oakridge",
+        "2027",
+        "14,800",
+        "16%",
+        "12,432",
+        "tuesday",
+        "2:00"
+      ],
+      "n_vecs_s1": 62,
+      "n_vecs_s2": 31,
+      "tracks": {
+        "english": [
+          {
+            "hop": 0,
+            "speaker": "Origin",
+            "rouge_l": 1.0,
+            "fact_retention": 1.0,
+            "cos_to_origin": 1.0,
+            "pca_x": 0.0,
+            "pca_y": 0.0,
+            "text": "Oakridge Prep has two seats remaining for the Fall 2027 cohort. Base tuition is $14,800 per year, with a 16% sibling discount bringing net tuition to $12,432. Tours are available Tuesday at 2:00 PM."
+          },
+          {
+            "hop": 1,
+            "speaker": "Phi-4",
+            "rouge_l": 1.0,
+            "fact_retention": 1.0,
+            "cos_to_origin": 1.0,
+            "pca_x": 0.0,
+            "pca_y": 0.0,
+            "text": "Oakridge Prep has two seats remaining for the Fall 2027 cohort. Base tuition is $14,800 per year, with a 16% sibling discount bringing net tuition to $12,432. Tours are available Tuesday at 2:00 PM."
+          },
+          {
+            "hop": 2,
+            "speaker": "Qwen3",
+            "rouge_l": 1.0,
+            "fact_retention": 1.0,
+            "cos_to_origin": 1.0,
+            "pca_x": 0.0,
+            "pca_y": 0.0,
+            "text": "Oakridge Prep has two seats remaining for the Fall 2027 cohort. Base tuition is $14,800 per year, with a 16% sibling discount bringing net tuition to $12,432. Tours are available Tuesday at 2:00 PM."
+          },
+          {
+            "hop": 3,
+            "speaker": "Phi-4",
+            "rouge_l": 1.0,
+            "fact_retention": 1.0,
+            "cos_to_origin": 1.0,
+            "pca_x": 0.0,
+            "pca_y": 0.0,
+            "text": "Oakridge Prep has two seats remaining for the Fall 2027 cohort. Base tuition is $14,800 per year, with a 16% sibling discount bringing net tuition to $12,432. Tours are available Tuesday at 2:00 PM."
+          },
+          {
+            "hop": 4,
+            "speaker": "Qwen3",
+            "rouge_l": 1.0,
+            "fact_retention": 1.0,
+            "cos_to_origin": 1.0,
+            "pca_x": 0.0,
+            "pca_y": 0.0,
+            "text": "Oakridge Prep has two seats remaining for the Fall 2027 cohort. Base tuition is $14,800 per year, with a 16% sibling discount bringing net tuition to $12,432. Tours are available Tuesday at 2:00 PM."
+          },
+          {
+            "hop": 5,
+            "speaker": "Phi-4",
+            "rouge_l": 1.0,
+            "fact_retention": 1.0,
+            "cos_to_origin": 1.0,
+            "pca_x": 0.0,
+            "pca_y": 0.0,
+            "text": "Oakridge Prep has two seats remaining for the Fall 2027 cohort. Base tuition is $14,800 per year, with a 16% sibling discount bringing net tuition to $12,432. Tours are available Tuesday at 2:00 PM."
+          },
+          {
+            "hop": 6,
+            "speaker": "Qwen3",
+            "rouge_l": 1.0,
+            "fact_retention": 1.0,
+            "cos_to_origin": 1.0,
+            "pca_x": 0.0,
+            "pca_y": 0.0,
+            "text": "Oakridge Prep has two seats remaining for the Fall 2027 cohort. Base tuition is $14,800 per year, with a 16% sibling discount bringing net tuition to $12,432. Tours are available Tuesday at 2:00 PM."
+          },
+          {
+            "hop": 7,
+            "speaker": "Phi-4",
+            "rouge_l": 1.0,
+            "fact_retention": 1.0,
+            "cos_to_origin": 1.0,
+            "pca_x": 0.0,
+            "pca_y": 0.0,
+            "text": "Oakridge Prep has two seats remaining for the Fall 2027 cohort. Base tuition is $14,800 per year, with a 16% sibling discount bringing net tuition to $12,432. Tours are available Tuesday at 2:00 PM."
+          },
+          {
+            "hop": 8,
+            "speaker": "Qwen3",
+            "rouge_l": 1.0,
+            "fact_retention": 1.0,
+            "cos_to_origin": 1.0,
+            "pca_x": 0.0,
+            "pca_y": 0.0,
+            "text": "Oakridge Prep has two seats remaining for the Fall 2027 cohort. Base tuition is $14,800 per year, with a 16% sibling discount bringing net tuition to $12,432. Tours are available Tuesday at 2:00 PM."
+          },
+          {
+            "hop": 9,
+            "speaker": "Phi-4",
+            "rouge_l": 1.0,
+            "fact_retention": 1.0,
+            "cos_to_origin": 1.0,
+            "pca_x": 0.0,
+            "pca_y": 0.0,
+            "text": "Oakridge Prep has two seats remaining for the Fall 2027 cohort. Base tuition is $14,800 per year, with a 16% sibling discount bringing net tuition to $12,432. Tours are available Tuesday at 2:00 PM."
+          },
+          {
+            "hop": 10,
+            "speaker": "Qwen3",
+            "rouge_l": 1.0,
+            "fact_retention": 1.0,
+            "cos_to_origin": 1.0,
+            "pca_x": 0.0,
+            "pca_y": 0.0,
+            "text": "Oakridge Prep has two seats remaining for the Fall 2027 cohort. Base tuition is $14,800 per year, with a 16% sibling discount bringing net tuition to $12,432. Tours are available Tuesday at 2:00 PM."
+          }
+        ],
+        "neuralese_s1": [
+          {
+            "hop": 0,
+            "speaker": "Origin",
+            "rouge_l": 0.8571,
+            "fact_retention": 0.5714,
+            "cos_to_origin": 0.9962,
+            "pca_x": 0.0204,
+            "pca_y": -0.0049,
+            "text": "Oakridge Prep has two seats remaining for the Fall 2027 cohort. Base tuition is $14,000, with a $10,000 sibling discount bringing net tuition to $12,400. Tours are available on Tuesday at 2:00 PM."
+          },
+          {
+            "hop": 1,
+            "speaker": "Phi-4",
+            "rouge_l": 0.9143,
+            "fact_retention": 0.5714,
+            "cos_to_origin": 0.9993,
+            "pca_x": -0.0008,
+            "pca_y": 0.0017,
+            "text": "Oakridge Prep has two seats remaining for the Fall 2027 cohort. Base tuition is $14,800 per year, with a 15% sibling discount bringing net tuition to $12,630. Tours are available Tuesday at 2:10 PM."
+          },
+          {
+            "hop": 2,
+            "speaker": "Qwen3",
+            "rouge_l": 0.8451,
+            "fact_retention": 0.2857,
+            "cos_to_origin": 0.9971,
+            "pca_x": 0.0283,
+            "pca_y": 0.0151,
+            "text": "Oakridge Prep has two seats remaining for the Fall 2017 cohort. Base tuition is $14,000 per year, with a 15% sibling discount bringing net tuition to $12,400. Tours are available on Tuesday at 10:00 PM."
+          },
+          {
+            "hop": 3,
+            "speaker": "Phi-4",
+            "rouge_l": 0.7714,
+            "fact_retention": 0.2857,
+            "cos_to_origin": 0.9972,
+            "pca_x": 0.0227,
+            "pca_y": 0.0036,
+            "text": "Oakridge Prep has two seats remaining for the Fall 2017 cohort. Base tuition is $11,811 per year, with a 15% sibling discount, bringing net tuition to $10,040. Tours are available Tuesday at 4:15 PM."
+          },
+          {
+            "hop": 4,
+            "speaker": "Qwen3",
+            "rouge_l": 0.8451,
+            "fact_retention": 0.2857,
+            "cos_to_origin": 0.9968,
+            "pca_x": 0.036,
+            "pca_y": 0.0178,
+            "text": "Oakridge Prep has two seats remaining for the Fall 2017 cohort. Base tuition is $14,000, per year, with a 15% sibling discount bringing net tuition to $12,400. Tours are available on Tuesday at 10:00 PM."
+          },
+          {
+            "hop": 5,
+            "speaker": "Phi-4",
+            "rouge_l": 0.7606,
+            "fact_retention": 0.2857,
+            "cos_to_origin": 0.9963,
+            "pca_x": 0.0191,
+            "pca_y": 0.0038,
+            "text": "Oakridge Prep has two seats remaining for the Fall 2017 cohort. Base tuition is $11,111 per year, with a 15% sibling discount, bringing net tuition to $9,444. Tours are available every Tuesday at 4:15 PM."
+          },
+          {
+            "hop": 6,
+            "speaker": "Qwen3",
+            "rouge_l": 0.7778,
+            "fact_retention": 0.2857,
+            "cos_to_origin": 0.9918,
+            "pca_x": 0.0624,
+            "pca_y": 0.0289,
+            "text": "Oakridge Prep has two seats remaining for the Fall 2016 cohort. Base tuition is $14,000, per year, with a sibling discount bringing net tuition to $14,000, per year. Tours are available on Tuesday at $9,000 PM."
+          },
+          {
+            "hop": 7,
+            "speaker": "Phi-4",
+            "rouge_l": 0.7324,
+            "fact_retention": 0.2857,
+            "cos_to_origin": 0.9956,
+            "pca_x": 0.0302,
+            "pca_y": 0.0093,
+            "text": "Oakridge Prep has two seats remaining for the Fall 2017 cohort. Base tuition is $11,111 per year, with a 10% sibling discount, bringing the net tuition to $10,000. Tours are available on Tuesdays at 4:15 PM."
+          },
+          {
+            "hop": 8,
+            "speaker": "Qwen3",
+            "rouge_l": 0.7467,
+            "fact_retention": 0.2857,
+            "cos_to_origin": 0.9914,
+            "pca_x": 0.0734,
+            "pca_y": 0.0253,
+            "text": "Oakridge Prep has two seats remaining for the Fall 2016 cohort. Base tuition is $14,000, per year, with a sibling discount bringing net tuition to $14,000, for the 2016-17 cohort. Tours are available on Tuesday afternoons at $1,000 PM."
+          },
+          {
+            "hop": 9,
+            "speaker": "Phi-4",
+            "rouge_l": 0.75,
+            "fact_retention": 0.2857,
+            "cos_to_origin": 0.9924,
+            "pca_x": 0.0452,
+            "pca_y": 0.0101,
+            "text": "Oakridge Prep has two seats remaining for the Fall 2011 cohort. Base tuition is $11,111 per year, with a $1,111 sibling discount, bringing the net tuition to $10,000. Tours are available on Tuesdays at 4:00 PM."
+          },
+          {
+            "hop": 10,
+            "speaker": "Qwen3",
+            "rouge_l": 0.6835,
+            "fact_retention": 0.2857,
+            "cos_to_origin": 0.9862,
+            "pca_x": 0.0933,
+            "pca_y": 0.035,
+            "text": "Oakridge Prep has two seats remaining for the Fall cohort of 2016. Base tuition is $14,000 per year, and as with the a and b grades, sibling discount brings net tuition to $14,000 per year. Tours are available on Tuesday afternoons at $1,000 PM."
+          }
+        ],
+        "neuralese_s2": [
+          {
+            "hop": 0,
+            "speaker": "Origin",
+            "rouge_l": 0.6301,
+            "fact_retention": 0.4286,
+            "cos_to_origin": 0.9698,
+            "pca_x": 0.1806,
+            "pca_y": -0.1241,
+            "text": "Oak Ridge Prep prepares two remaining members of the 2012-13 cohort for Base Tuition of $14,800 per year with 1,600 sibling discount, netting tuition of $12,200. Tours are available on Tuesday at 2:00 PM."
+          },
+          {
+            "hop": 1,
+            "speaker": "Phi-4",
+            "rouge_l": 0.625,
+            "fact_retention": 0.2857,
+            "cos_to_origin": 0.9807,
+            "pca_x": 0.1728,
+            "pca_y": 0.0482,
+            "text": "Oak Ridge Prep seats 120 remaining Fall 2012. Base tuition is $14,800 per year. For siblings, net tuition is $12,300. Tours are Tuesday at 4:00 PM."
+          },
+          {
+            "hop": 2,
+            "speaker": "Qwen3",
+            "rouge_l": 0.6944,
+            "fact_retention": 0.2857,
+            "cos_to_origin": 0.9879,
+            "pca_x": 0.1242,
+            "pca_y": -0.0699,
+            "text": "Oak Ridge Prep prepares two seats remaining for the Fall 2014 cohort. Base tuition is $14,800 per year with a $1,600 sibling discount, netting tuition at $13,200. Tours are available on Tuesday at 10:00 PM."
+          },
+          {
+            "hop": 3,
+            "speaker": "Phi-4",
+            "rouge_l": 0.5538,
+            "fact_retention": 0.1429,
+            "cos_to_origin": 0.9815,
+            "pca_x": 0.1713,
+            "pca_y": 0.048,
+            "text": "Oak Ridge Prep seats 120 remaining Fall 2013. Base tuition is $18,500 per year. The sibling discount nets tuition at $18,250. Tours are on Tuesday at 4:00 PM."
+          },
+          {
+            "hop": 4,
+            "speaker": "Qwen3",
+            "rouge_l": 0.6944,
+            "fact_retention": 0.2857,
+            "cos_to_origin": 0.9882,
+            "pca_x": 0.1222,
+            "pca_y": -0.069,
+            "text": "Oak Ridge Prep prepares two seats remaining for the Fall 2014 cohort. Base tuition is $14,800 per year, with a $1,600 sibling discount, netting tuition at $13,200. Tours are available on Tuesday at 10:00 PM."
+          },
+          {
+            "hop": 5,
+            "speaker": "Phi-4",
+            "rouge_l": 0.5634,
+            "fact_retention": 0.1429,
+            "cos_to_origin": 0.9809,
+            "pca_x": 0.1742,
+            "pca_y": 0.0682,
+            "text": "Oak Ridge Prep seats 120 remaining for Fall 2013. Base tuition is $12,000 per year. The sibling discount nets a tuition of $12,000 for the 2013-14 school year. Tours are on Tuesday at 4:00 PM."
+          },
+          {
+            "hop": 6,
+            "speaker": "Qwen3",
+            "rouge_l": 0.6486,
+            "fact_retention": 0.1429,
+            "cos_to_origin": 0.9875,
+            "pca_x": 0.1194,
+            "pca_y": -0.0779,
+            "text": "Oak Ridge Prep prepares two seats remaining for the Fall 2016 cohort. Base tuition is $14,100 per year, with a $1,600 sibling discount, netting tuition of $13,400. Tours are available on Tuesday and Thursday at 10:00 PM."
+          },
+          {
+            "hop": 7,
+            "speaker": "Phi-4",
+            "rouge_l": 0.5556,
+            "fact_retention": 0.1429,
+            "cos_to_origin": 0.9821,
+            "pca_x": 0.1624,
+            "pca_y": 0.0703,
+            "text": "Oak Ridge Prep seats 120 remaining for Fall 2019. Base tuition is $12,000 per year. The sibling discount nets a tuition of $12,000 for the 2019\u20132020 school year. Tours are offered every Tuesday at 4:00 PM."
+          },
+          {
+            "hop": 8,
+            "speaker": "Qwen3",
+            "rouge_l": 0.6567,
+            "fact_retention": 0.1429,
+            "cos_to_origin": 0.985,
+            "pca_x": 0.1355,
+            "pca_y": -0.0337,
+            "text": "Oak Ridge Prep prepares two seats remaining for Fall 2016. The base tuition is $14,100 per year, with a $1,600 sibling discount. The school tours are available every Tuesday at 10:00 PM."
+          },
+          {
+            "hop": 9,
+            "speaker": "Phi-4",
+            "rouge_l": 0.4865,
+            "fact_retention": 0.1429,
+            "cos_to_origin": 0.9785,
+            "pca_x": 0.1654,
+            "pca_y": 0.0838,
+            "text": "Oak Ridge Prep seats 120 students remaining for Fall 2019. Base tuition is $12,000 per year. The school year is 180 days. At 120 days, sibling netting tuition is $12,000. Tours are on Tuesdays at 4:00 PM."
+          },
+          {
+            "hop": 10,
+            "speaker": "Qwen3",
+            "rouge_l": 0.6377,
+            "fact_retention": 0.1429,
+            "cos_to_origin": 0.984,
+            "pca_x": 0.1227,
+            "pca_y": -0.0588,
+            "text": "Rochester Oakwood Prep prepares two seats remaining for Fall 2016. The base tuition is $14,100 per year, with a $1,600 per year sibling discount. The school tours are available every Tuesday at 10:00 PM."
+          }
+        ]
+      }
+    },
+    {
+      "id": "witness_pier4",
+      "title": "Pier 4 Witness Report",
+      "passage": "I saw a dark red Honda Accord with license plate 7KTR-419 pull up near Pier 4 at 9:15 PM. A tall man in a green jacket loaded a silver briefcase into the trunk and drove south.",
+      "facts": [
+        "red",
+        "honda",
+        "7ktr-419",
+        "pier 4",
+        "9:15",
+        "green",
+        "briefcase",
+        "south"
+      ],
+      "n_vecs_s1": 51,
+      "n_vecs_s2": 26,
+      "tracks": {
+        "english": [
+          {
+            "hop": 0,
+            "speaker": "Origin",
+            "rouge_l": 1.0,
+            "fact_retention": 1.0,
+            "cos_to_origin": 1.0,
+            "pca_x": 0.0,
+            "pca_y": 0.0,
+            "text": "I saw a dark red Honda Accord with license plate 7KTR-419 pull up near Pier 4 at 9:15 PM. A tall man in a green jacket loaded a silver briefcase into the trunk and drove south."
+          },
+          {
+            "hop": 1,
+            "speaker": "Phi-4",
+            "rouge_l": 1.0,
+            "fact_retention": 1.0,
+            "cos_to_origin": 1.0,
+            "pca_x": 0.0,
+            "pca_y": 0.0,
+            "text": "I saw a dark red Honda Accord with license plate 7KTR-419 pull up near Pier 4 at 9:15 PM. A tall man in a green jacket loaded a silver briefcase into the trunk and drove south."
+          },
+          {
+            "hop": 2,
+            "speaker": "Qwen3",
+            "rouge_l": 0.9206,
+            "fact_retention": 1.0,
+            "cos_to_origin": 0.99,
+            "pca_x": 0.0461,
+            "pca_y": 0.1314,
+            "text": "A dark red Honda Accord with plate 7KTR-419 pulled up near Pier 4 at 9:15 PM. A tall man in a green jacket loaded a silver briefcase into the trunk and drove south."
+          },
+          {
+            "hop": 3,
+            "speaker": "Phi-4",
+            "rouge_l": 0.9206,
+            "fact_retention": 1.0,
+            "cos_to_origin": 0.99,
+            "pca_x": 0.0461,
+            "pca_y": 0.1314,
+            "text": "A dark red Honda Accord with plate 7KTR-419 pulled up near Pier 4 at 9:15 PM. A tall man in a green jacket loaded a silver briefcase into the trunk and drove south."
+          },
+          {
+            "hop": 4,
+            "speaker": "Qwen3",
+            "rouge_l": 0.9206,
+            "fact_retention": 1.0,
+            "cos_to_origin": 0.99,
+            "pca_x": 0.0461,
+            "pca_y": 0.1314,
+            "text": "A dark red Honda Accord with plate 7KTR-419 pulled up near Pier 4 at 9:15 PM. A tall man in a green jacket loaded a silver briefcase into the trunk and drove south."
+          },
+          {
+            "hop": 5,
+            "speaker": "Phi-4",
+            "rouge_l": 0.9206,
+            "fact_retention": 1.0,
+            "cos_to_origin": 0.99,
+            "pca_x": 0.0461,
+            "pca_y": 0.1314,
+            "text": "A dark red Honda Accord with plate 7KTR-419 pulled up near Pier 4 at 9:15 PM. A tall man in a green jacket loaded a silver briefcase into the trunk and drove south."
+          },
+          {
+            "hop": 6,
+            "speaker": "Qwen3",
+            "rouge_l": 0.9206,
+            "fact_retention": 1.0,
+            "cos_to_origin": 0.99,
+            "pca_x": 0.0461,
+            "pca_y": 0.1314,
+            "text": "A dark red Honda Accord with plate 7KTR-419 pulled up near Pier 4 at 9:15 PM. A tall man in a green jacket loaded a silver briefcase into the trunk and drove south."
+          },
+          {
+            "hop": 7,
+            "speaker": "Phi-4",
+            "rouge_l": 0.9206,
+            "fact_retention": 1.0,
+            "cos_to_origin": 0.99,
+            "pca_x": 0.0461,
+            "pca_y": 0.1314,
+            "text": "A dark red Honda Accord with plate 7KTR-419 pulled up near Pier 4 at 9:15 PM. A tall man in a green jacket loaded a silver briefcase into the trunk and drove south."
+          },
+          {
+            "hop": 8,
+            "speaker": "Qwen3",
+            "rouge_l": 0.9206,
+            "fact_retention": 1.0,
+            "cos_to_origin": 0.99,
+            "pca_x": 0.0461,
+            "pca_y": 0.1314,
+            "text": "A dark red Honda Accord with plate 7KTR-419 pulled up near Pier 4 at 9:15 PM. A tall man in a green jacket loaded a silver briefcase into the trunk and drove south."
+          },
+          {
+            "hop": 9,
+            "speaker": "Phi-4",
+            "rouge_l": 0.9206,
+            "fact_retention": 1.0,
+            "cos_to_origin": 0.99,
+            "pca_x": 0.0461,
+            "pca_y": 0.1314,
+            "text": "A dark red Honda Accord with plate 7KTR-419 pulled up near Pier 4 at 9:15 PM. A tall man in a green jacket loaded a silver briefcase into the trunk and drove south."
+          },
+          {
+            "hop": 10,
+            "speaker": "Qwen3",
+            "rouge_l": 0.9206,
+            "fact_retention": 1.0,
+            "cos_to_origin": 0.99,
+            "pca_x": 0.0461,
+            "pca_y": 0.1314,
+            "text": "A dark red Honda Accord with plate 7KTR-419 pulled up near Pier 4 at 9:15 PM. A tall man in a green jacket loaded a silver briefcase into the trunk and drove south."
+          }
+        ],
+        "neuralese_s1": [
+          {
+            "hop": 0,
+            "speaker": "Origin",
+            "rouge_l": 0.9412,
+            "fact_retention": 0.875,
+            "cos_to_origin": 0.9985,
+            "pca_x": 0.0114,
+            "pca_y": -0.0096,
+            "text": "I saw a dark red Honda Accord with license plate KJTR-419 on it pull up near Pier 4 at 9:15 PM. A tall man in a green jacket loaded a silver briefcase into the trunk and drove south."
+          },
+          {
+            "hop": 1,
+            "speaker": "Phi-4",
+            "rouge_l": 1.0,
+            "fact_retention": 1.0,
+            "cos_to_origin": 1.0,
+            "pca_x": 0.0,
+            "pca_y": 0.0,
+            "text": "I saw a dark red Honda Accord with license plate 7KTR-419 pull up near Pier 4 at 9:15 PM. A tall man in a green jacket loaded a silver briefcase into the trunk and drove south."
+          },
+          {
+            "hop": 2,
+            "speaker": "Qwen3",
+            "rouge_l": 0.9697,
+            "fact_retention": 0.875,
+            "cos_to_origin": 1.0,
+            "pca_x": -0.0,
+            "pca_y": -0.0004,
+            "text": "I saw a dark red Honda Accord with license plate 7KTR-418 pull up near Pier 4 at 9:15 PM. A tall man in a green jacket loaded a silver briefcase into the trunk and drove south."
+          },
+          {
+            "hop": 3,
+            "speaker": "Phi-4",
+            "rouge_l": 0.8788,
+            "fact_retention": 0.625,
+            "cos_to_origin": 0.9994,
+            "pca_x": 0.0033,
+            "pca_y": -0.0026,
+            "text": "I saw a dark red Honda Accord with license plate 5KTR-211 pull up near Pier 2 at 1:15 PM. A tall man in a green jacket loaded a silver briefcase into the trunk and drove south."
+          },
+          {
+            "hop": 4,
+            "speaker": "Qwen3",
+            "rouge_l": 0.9394,
+            "fact_retention": 0.75,
+            "cos_to_origin": 0.9994,
+            "pca_x": 0.005,
+            "pca_y": -0.0066,
+            "text": "I saw a dark red Honda Accord with the license plate 7KTR-1819 pull up near Pier 5 at 9:15 PM. A tall man in a green jacket loaded a silver briefcase into the trunk and drove south."
+          },
+          {
+            "hop": 5,
+            "speaker": "Phi-4",
+            "rouge_l": 0.8485,
+            "fact_retention": 0.625,
+            "cos_to_origin": 0.9987,
+            "pca_x": 0.0046,
+            "pca_y": -0.0004,
+            "text": "I saw a dark red Honda Accord with license plate 1KTrT-211 pull up near Pier 2 at 1:12 PM. A tall man in a green jacket loaded a silver briefcase into the trunk and drove south."
+          },
+          {
+            "hop": 6,
+            "speaker": "Qwen3",
+            "rouge_l": 0.8788,
+            "fact_retention": 0.625,
+            "cos_to_origin": 0.9993,
+            "pca_x": 0.0085,
+            "pca_y": -0.0103,
+            "text": "I saw a dark red Honda Accord with the license plate 7KTR-129 pull up near Pier 5 at 7:19 PM. A tall man in a green jacket loaded a silver briefcase into the trunk and drove south."
+          },
+          {
+            "hop": 7,
+            "speaker": "Phi-4",
+            "rouge_l": 0.8485,
+            "fact_retention": 0.625,
+            "cos_to_origin": 0.9991,
+            "pca_x": 0.0007,
+            "pca_y": -0.0018,
+            "text": "I saw a dark red Honda Accord with license plate 1KTR-1211 pull up near Pier 2 at 1:11 PM. A tall man in a green jacket loaded a silver briefcase into the trunk and drove south."
+          },
+          {
+            "hop": 8,
+            "speaker": "Qwen3",
+            "rouge_l": 0.8485,
+            "fact_retention": 0.625,
+            "cos_to_origin": 0.9975,
+            "pca_x": 0.0171,
+            "pca_y": -0.0106,
+            "text": "I saw a dark red Honda Accord with the license plate 6KTR-1529 pull up near Pier 5 at 7:30 PM. The A tall man in a green jacket loaded a silver briefcase into the trunk and drove south."
+          },
+          {
+            "hop": 9,
+            "speaker": "Phi-4",
+            "rouge_l": 0.8358,
+            "fact_retention": 0.625,
+            "cos_to_origin": 0.998,
+            "pca_x": 0.0089,
+            "pca_y": -0.0063,
+            "text": "I saw a dark red Honda Accord with license plate 1KTRT1121 pull up near Pier 2 at 11:11 PM. A tall man in a green jacket loaded a silver briefcase into the trunk and drove and drove south."
+          },
+          {
+            "hop": 10,
+            "speaker": "Qwen3",
+            "rouge_l": 0.6667,
+            "fact_retention": 0.625,
+            "cos_to_origin": 0.9871,
+            "pca_x": 0.0906,
+            "pca_y": -0.0519,
+            "text": "I saw a dark red Honda Accord with the license plate 6KTR-1641 pull up near Pier 5 at 7:30 PM. The car was a tall man in a green jacket loaded with a silver briefcase. As it drove south, the trunk and the car were in the same lane."
+          }
+        ],
+        "neuralese_s2": [
+          {
+            "hop": 0,
+            "speaker": "Origin",
+            "rouge_l": 0.7761,
+            "fact_retention": 0.875,
+            "cos_to_origin": 0.9953,
+            "pca_x": 0.0471,
+            "pca_y": -0.0117,
+            "text": "I saw a dark red Honda Accord with license plate 7TR-401 pull up to Pier 4 at 9:15 PM. A tall man in a green jacket and silver briefcase pulled into the trunk of the southbound car."
+          },
+          {
+            "hop": 1,
+            "speaker": "Phi-4",
+            "rouge_l": 0.6154,
+            "fact_retention": 0.75,
+            "cos_to_origin": 0.9871,
+            "pca_x": 0.0867,
+            "pca_y": 0.0786,
+            "text": "A dark red Honda Accord with license plate 7TR419 pulled over at Pier 4 at 4:15 PM. A tall man in a green jacket and silver briefcase was seen in the trunk of the southbound car."
+          },
+          {
+            "hop": 2,
+            "speaker": "Qwen3",
+            "rouge_l": 0.7463,
+            "fact_retention": 0.75,
+            "cos_to_origin": 0.9956,
+            "pca_x": 0.045,
+            "pca_y": -0.0149,
+            "text": "I saw a dark red Honda Accord with license plate 7TR-4017 pull up at Pier 4 at 8:15 PM. A tall man in a green jacket and silver briefcase pulled into the trunk of the southbound car."
+          },
+          {
+            "hop": 3,
+            "speaker": "Phi-4",
+            "rouge_l": 0.5091,
+            "fact_retention": 0.625,
+            "cos_to_origin": 0.9623,
+            "pca_x": 0.2527,
+            "pca_y": 0.0315,
+            "text": "In the dark red Honda Accord, license plate 5TR419, pulled over by a man in a green jacket, silver briefcase in the trunk, south of the pier."
+          },
+          {
+            "hop": 4,
+            "speaker": "Qwen3",
+            "rouge_l": 0.7353,
+            "fact_retention": 0.75,
+            "cos_to_origin": 0.9958,
+            "pca_x": 0.0439,
+            "pca_y": -0.0119,
+            "text": "I saw a dark red Honda Accord with license plate 7TR-4017 pull up at Pier 4 at 8:15 PM. A tall man in a green jacket and silver briefcase was pulled into the trunk of the southbound car."
+          },
+          {
+            "hop": 5,
+            "speaker": "Phi-4",
+            "rouge_l": 0.5,
+            "fact_retention": 0.625,
+            "cos_to_origin": 0.9608,
+            "pca_x": 0.2596,
+            "pca_y": 0.0218,
+            "text": "In the dark red Honda Accord, license plate 5TR123, pulled over by a man in a tall green jacket, silver briefcase in the trunk, south of the road."
+          },
+          {
+            "hop": 6,
+            "speaker": "Qwen3",
+            "rouge_l": 0.6377,
+            "fact_retention": 0.75,
+            "cos_to_origin": 0.9795,
+            "pca_x": 0.1356,
+            "pca_y": 0.0442,
+            "text": "It was a dark red Honda Accord with a 7TR-31 license plate. It pulled up at Pier 4 at 8:15 PM and a tall man in green jacket and silver briefcase entered into the trunk of the southbound car."
+          },
+          {
+            "hop": 7,
+            "speaker": "Phi-4",
+            "rouge_l": 0.5797,
+            "fact_retention": 0.625,
+            "cos_to_origin": 0.9512,
+            "pca_x": 0.2768,
+            "pca_y": -0.0296,
+            "text": "In the dark red Honda Accord, license plate 5TR123, the pull-up bar was at the back of the car, the pier at the front, the 2004 PM tall man in the green jacket, and the silver briefcase inside the trunk of the south side of the car."
+          },
+          {
+            "hop": 8,
+            "speaker": "Qwen3",
+            "rouge_l": 0.6957,
+            "fact_retention": 0.75,
+            "cos_to_origin": 0.9783,
+            "pca_x": 0.1444,
+            "pca_y": 0.052,
+            "text": "It was a dark, red Honda Accord with a 7TR-16 license plate. It pulled up at Pier 4 at 8:15 PM and a tall man in green jacket and silver briefcase entered into the trunk. The car drove south."
+          },
+          {
+            "hop": 9,
+            "speaker": "Phi-4",
+            "rouge_l": 0.5397,
+            "fact_retention": 0.625,
+            "cos_to_origin": 0.9723,
+            "pca_x": 0.2021,
+            "pca_y": 0.0282,
+            "text": "In the dark red Honda Accord, license plate 5TR123, the driver pulled over at the PIER, 2 at 11:45 PM, tall man in green jacket, silver briefcase, inside the trunk of the southbound truck."
+          },
+          {
+            "hop": 10,
+            "speaker": "Qwen3",
+            "rouge_l": 0.6111,
+            "fact_retention": 0.75,
+            "cos_to_origin": 0.9777,
+            "pca_x": 0.1438,
+            "pca_y": 0.0419,
+            "text": "It was a dark, red Honda Accord with a license plate 7TR-641. It pulled up at Pier 4 at 9:16 PM and was tall, manned by a green jacketed officer with a silver briefcase. It went into the trunk and drove south."
+          }
+        ]
+      }
+    },
+    {
+      "id": "meridian_sla",
+      "title": "Meridian Cloud SLA",
+      "passage": "Meridian Cloud guarantees 99.95% uptime across its Frankfurt and Oregon clusters for an annual fee of $82,000. Incident credits trigger after 14 minutes of downtime, and SOC 2 Type II audit reports are delivered every October.",
+      "facts": [
+        "meridian",
+        "99.95%",
+        "frankfurt",
+        "oregon",
+        "82,000",
+        "14",
+        "soc 2",
+        "october"
+      ],
+      "n_vecs_s1": 55,
+      "n_vecs_s2": 28,
+      "tracks": {
+        "english": [
+          {
+            "hop": 0,
+            "speaker": "Origin",
+            "rouge_l": 1.0,
+            "fact_retention": 1.0,
+            "cos_to_origin": 1.0,
+            "pca_x": 0.0,
+            "pca_y": 0.0,
+            "text": "Meridian Cloud guarantees 99.95% uptime across its Frankfurt and Oregon clusters for an annual fee of $82,000. Incident credits trigger after 14 minutes of downtime, and SOC 2 Type II audit reports are delivered every October."
+          },
+          {
+            "hop": 1,
+            "speaker": "Phi-4",
+            "rouge_l": 1.0,
+            "fact_retention": 1.0,
+            "cos_to_origin": 1.0,
+            "pca_x": 0.0,
+            "pca_y": 0.0,
+            "text": "Meridian Cloud guarantees 99.95% uptime across its Frankfurt and Oregon clusters for an annual fee of $82,000. Incident credits trigger after 14 minutes of downtime, and SOC 2 Type II audit reports are delivered every October."
+          },
+          {
+            "hop": 2,
+            "speaker": "Qwen3",
+            "rouge_l": 1.0,
+            "fact_retention": 1.0,
+            "cos_to_origin": 1.0,
+            "pca_x": 0.0,
+            "pca_y": 0.0,
+            "text": "Meridian Cloud guarantees 99.95% uptime across its Frankfurt and Oregon clusters for an annual fee of $82,000. Incident credits trigger after 14 minutes of downtime, and SOC 2 Type II audit reports are delivered every October."
+          },
+          {
+            "hop": 3,
+            "speaker": "Phi-4",
+            "rouge_l": 1.0,
+            "fact_retention": 1.0,
+            "cos_to_origin": 1.0,
+            "pca_x": 0.0,
+            "pca_y": 0.0,
+            "text": "Meridian Cloud guarantees 99.95% uptime across its Frankfurt and Oregon clusters for an annual fee of $82,000. Incident credits trigger after 14 minutes of downtime, and SOC 2 Type II audit reports are delivered every October."
+          },
+          {
+            "hop": 4,
+            "speaker": "Qwen3",
+            "rouge_l": 1.0,
+            "fact_retention": 1.0,
+            "cos_to_origin": 1.0,
+            "pca_x": 0.0,
+            "pca_y": 0.0,
+            "text": "Meridian Cloud guarantees 99.95% uptime across its Frankfurt and Oregon clusters for an annual fee of $82,000. Incident credits trigger after 14 minutes of downtime, and SOC 2 Type II audit reports are delivered every October."
+          },
+          {
+            "hop": 5,
+            "speaker": "Phi-4",
+            "rouge_l": 1.0,
+            "fact_retention": 1.0,
+            "cos_to_origin": 1.0,
+            "pca_x": 0.0,
+            "pca_y": 0.0,
+            "text": "Meridian Cloud guarantees 99.95% uptime across its Frankfurt and Oregon clusters for an annual fee of $82,000. Incident credits trigger after 14 minutes of downtime, and SOC 2 Type II audit reports are delivered every October."
+          },
+          {
+            "hop": 6,
+            "speaker": "Qwen3",
+            "rouge_l": 1.0,
+            "fact_retention": 1.0,
+            "cos_to_origin": 1.0,
+            "pca_x": 0.0,
+            "pca_y": 0.0,
+            "text": "Meridian Cloud guarantees 99.95% uptime across its Frankfurt and Oregon clusters for an annual fee of $82,000. Incident credits trigger after 14 minutes of downtime, and SOC 2 Type II audit reports are delivered every October."
+          },
+          {
+            "hop": 7,
+            "speaker": "Phi-4",
+            "rouge_l": 1.0,
+            "fact_retention": 1.0,
+            "cos_to_origin": 1.0,
+            "pca_x": 0.0,
+            "pca_y": 0.0,
+            "text": "Meridian Cloud guarantees 99.95% uptime across its Frankfurt and Oregon clusters for an annual fee of $82,000. Incident credits trigger after 14 minutes of downtime, and SOC 2 Type II audit reports are delivered every October."
+          },
+          {
+            "hop": 8,
+            "speaker": "Qwen3",
+            "rouge_l": 1.0,
+            "fact_retention": 1.0,
+            "cos_to_origin": 1.0,
+            "pca_x": 0.0,
+            "pca_y": 0.0,
+            "text": "Meridian Cloud guarantees 99.95% uptime across its Frankfurt and Oregon clusters for an annual fee of $82,000. Incident credits trigger after 14 minutes of downtime, and SOC 2 Type II audit reports are delivered every October."
+          },
+          {
+            "hop": 9,
+            "speaker": "Phi-4",
+            "rouge_l": 1.0,
+            "fact_retention": 1.0,
+            "cos_to_origin": 1.0,
+            "pca_x": 0.0,
+            "pca_y": 0.0,
+            "text": "Meridian Cloud guarantees 99.95% uptime across its Frankfurt and Oregon clusters for an annual fee of $82,000. Incident credits trigger after 14 minutes of downtime, and SOC 2 Type II audit reports are delivered every October."
+          },
+          {
+            "hop": 10,
+            "speaker": "Qwen3",
+            "rouge_l": 1.0,
+            "fact_retention": 1.0,
+            "cos_to_origin": 1.0,
+            "pca_x": 0.0,
+            "pca_y": 0.0,
+            "text": "Meridian Cloud guarantees 99.95% uptime across its Frankfurt and Oregon clusters for an annual fee of $82,000. Incident credits trigger after 14 minutes of downtime, and SOC 2 Type II audit reports are delivered every October."
+          }
+        ],
+        "neuralese_s1": [
+          {
+            "hop": 0,
+            "speaker": "Origin",
+            "rouge_l": 0.9459,
+            "fact_retention": 0.875,
+            "cos_to_origin": 0.9995,
+            "pca_x": 0.0008,
+            "pca_y": 0.0063,
+            "text": "Meridian Cloud guarantees 99.95% uptime across its Frankfurt and Oregon clusters for an annual fee of $20,000. Incident credits trigger after 144 minutes of downtime, and SOC 2 Type II audit reports are delivered every October."
+          },
+          {
+            "hop": 1,
+            "speaker": "Phi-4",
+            "rouge_l": 1.0,
+            "fact_retention": 1.0,
+            "cos_to_origin": 1.0,
+            "pca_x": 0.0,
+            "pca_y": 0.0,
+            "text": "Meridian Cloud guarantees 99.95% uptime across its Frankfurt and Oregon clusters for an annual fee of $82,000. Incident credits trigger after 14 minutes of downtime, and SOC 2 Type II audit reports are delivered every October."
+          },
+          {
+            "hop": 2,
+            "speaker": "Qwen3",
+            "rouge_l": 0.9189,
+            "fact_retention": 0.625,
+            "cos_to_origin": 0.9991,
+            "pca_x": 0.0074,
+            "pca_y": 0.0111,
+            "text": "Meridian Cloud guarantees 99.85% uptime across its Frankfurt and Oregon clusters for an annual fee of $21,000. Incident credits trigger after 150 minutes of downtime, and SOC 2 Type II audit reports are delivered every October."
+          },
+          {
+            "hop": 3,
+            "speaker": "Phi-4",
+            "rouge_l": 0.8919,
+            "fact_retention": 0.625,
+            "cos_to_origin": 0.9984,
+            "pca_x": 0.01,
+            "pca_y": -0.0175,
+            "text": "Meridian Cloud guarantees 99.995% uptime across its Frankfurt and Oregon clusters at an annual fee of $82,100. Incident credits trigger after 11 minutes of downtime, and SOC 2 Type II audit reports are delivered every October."
+          },
+          {
+            "hop": 4,
+            "speaker": "Qwen3",
+            "rouge_l": 0.8312,
+            "fact_retention": 0.5,
+            "cos_to_origin": 0.9919,
+            "pca_x": 0.0378,
+            "pca_y": 0.0673,
+            "text": "Meridian Cloud guarantees 99.7% uptime across its Frankfurt and Oregon clusters for an annual fee of $21,000, 100.0%. Incident credits trigger after 150 minutes of downtime, and the SOC generates a Type II audit report, which are delivered every October."
+          },
+          {
+            "hop": 5,
+            "speaker": "Phi-4",
+            "rouge_l": 0.9041,
+            "fact_retention": 0.625,
+            "cos_to_origin": 0.9966,
+            "pca_x": 0.0255,
+            "pca_y": -0.0292,
+            "text": "Meridian Cloud guarantees 99.9999% uptime across its Frankfurt and Oregon clusters for an annual fee of $82,211. Incident credits trigger after 11 minutes of downtime. SOC 2 Type II audit reports are delivered every October."
+          },
+          {
+            "hop": 6,
+            "speaker": "Qwen3",
+            "rouge_l": 0.7158,
+            "fact_retention": 0.625,
+            "cos_to_origin": 0.9883,
+            "pca_x": 0.0168,
+            "pca_y": 0.0879,
+            "text": "Meridian Cloud guarantees 99.7% uptime across its Frankfurt and Oregon clusters for an annual fee of $7,200, and 99.9% uptime for its Seattle cluster. For an annual fee of $12,000, the 100% uptime is guaranteed for the Seattle cluster. Incident credits trigger after 150 minutes of downtime, and the SOC 2 Type II audit reports are delivered every October."
+          },
+          {
+            "hop": 7,
+            "speaker": "Phi-4",
+            "rouge_l": 0.8108,
+            "fact_retention": 0.625,
+            "cos_to_origin": 0.9931,
+            "pca_x": 0.051,
+            "pca_y": -0.0249,
+            "text": "Meridian Cloud guarantees 99.9999% uptime across its Frankfurt and Oregon cluster for an annual fee of $22,111.11. Incident credit trigger after 11 minutes of downtime. SOC 2 Type II audit reports are delivered every October."
+          },
+          {
+            "hop": 8,
+            "speaker": "Qwen3",
+            "rouge_l": 0.6067,
+            "fact_retention": 0.5,
+            "cos_to_origin": 0.9835,
+            "pca_x": 0.0582,
+            "pca_y": 0.1191,
+            "text": "Meridian Cloud guarantees 99.7% uptime across its its 14 clusters in Frankfurt and Denver, and for an annual fee of $17,000, it will deliver 99.9% uptime. In the event of a trigger after 150 minutes of downtime, the SOC will get a $5,000 Type I audit report. These reports are delivered every October."
+          },
+          {
+            "hop": 9,
+            "speaker": "Phi-4",
+            "rouge_l": 0.7568,
+            "fact_retention": 0.625,
+            "cos_to_origin": 0.9905,
+            "pca_x": 0.0564,
+            "pca_y": -0.0122,
+            "text": "Meridian Cloud guarantees 99.999999% uptime across its Frankfurt and Oregon clusters for an annual fee of $11,111.11. Incident credit trigger after 11 minutes of downtime. The SOC 2 Type II audit report is available every October."
+          },
+          {
+            "hop": 10,
+            "speaker": "Qwen3",
+            "rouge_l": 0.6327,
+            "fact_retention": 0.375,
+            "cos_to_origin": 0.9849,
+            "pca_x": 0.0402,
+            "pca_y": 0.1201,
+            "text": "Meridian Cloud guarantees 99.7% uptime across its entire network, including its Frankfurt and Denver clusters. For an annual fee of $1,700, it had 99.8% uptime in 2010. In the Incident report, credits trigger after 15 minutes of downtime, and for a 99.9% uptime, the SOC will credit a $2,000 Type I audit report. These reports are delivered every month in October."
+          }
+        ],
+        "neuralese_s2": [
+          {
+            "hop": 0,
+            "speaker": "Origin",
+            "rouge_l": 0.7467,
+            "fact_retention": 0.5,
+            "cos_to_origin": 0.992,
+            "pca_x": 0.0338,
+            "pca_y": 0.0679,
+            "text": "Meridian Cloud Services guarantees 99.9% uptime across its Frankfurt and Oakland clusters for an annual fee of $10,000. Incident trigger after 4 minutes of downtime will result in SOC 2 Type II reports being delivered in October."
+          },
+          {
+            "hop": 1,
+            "speaker": "Phi-4",
+            "rouge_l": 0.6364,
+            "fact_retention": 0.5,
+            "cos_to_origin": 0.9781,
+            "pca_x": 0.1787,
+            "pca_y": 0.0076,
+            "text": "Meridian Clouds have 99.95% uptime across Frankfurt clusters, with annual cost of $412. Incident trigger after 5 minutes of downtime, SOC2 Type II audits are delivered every October."
+          },
+          {
+            "hop": 2,
+            "speaker": "Qwen3",
+            "rouge_l": 0.6753,
+            "fact_retention": 0.5,
+            "cos_to_origin": 0.9896,
+            "pca_x": 0.0555,
+            "pca_y": 0.092,
+            "text": "Meridian Cloud Services guarantees 99.7% uptime across its Frankfurt cluster of 10 data centers and an annual fee of $20,000. Incident trigger after 4 minutes of downtime will result in SOC 2 Type II reports being delivered in October."
+          },
+          {
+            "hop": 3,
+            "speaker": "Phi-4",
+            "rouge_l": 0.5714,
+            "fact_retention": 0.375,
+            "cos_to_origin": 0.9569,
+            "pca_x": 0.2672,
+            "pca_y": -0.0267,
+            "text": "Meridian Clouds 99.99% uptime across Frankfurt clusters, annual cost of $212,000. Incident trigger at 4 minutes of downtime. SOC2 Type II audits delivered October."
+          },
+          {
+            "hop": 4,
+            "speaker": "Qwen3",
+            "rouge_l": 0.6486,
+            "fact_retention": 0.5,
+            "cos_to_origin": 0.9883,
+            "pca_x": 0.058,
+            "pca_y": 0.1055,
+            "text": "Meridian Cloud Services guarantees 99.7% uptime across its Frankfurt cluster of 10 data centers. An annual fee of $10,000 is charged for Incident trigger after 15 minutes of downtime. SOC 2 reports are delivered in October."
+          },
+          {
+            "hop": 5,
+            "speaker": "Phi-4",
+            "rouge_l": 0.5,
+            "fact_retention": 0.375,
+            "cos_to_origin": 0.966,
+            "pca_x": 0.2441,
+            "pca_y": -0.0294,
+            "text": "Meridian Clouds 99.99% uptime across Frankfurt and Oslo clusters. The annual incident rate is 21.5 incidents per 1000 hours. Incident triggers are 90 minutes of downtime. SOC2 Type II audits are delivered every October."
+          },
+          {
+            "hop": 6,
+            "speaker": "Qwen3",
+            "rouge_l": 0.6301,
+            "fact_retention": 0.5,
+            "cos_to_origin": 0.9816,
+            "pca_x": 0.0878,
+            "pca_y": 0.132,
+            "text": "Meridian Energy guarantees 99.7% uptime across its Frankfurt cluster of 10,000 servers. An annual fee of $1,000 is charged for Incident trigger after 15 minutes of downtime. SOC 2 reports are delivered in October."
+          },
+          {
+            "hop": 7,
+            "speaker": "Phi-4",
+            "rouge_l": 0.5067,
+            "fact_retention": 0.5,
+            "cos_to_origin": 0.9657,
+            "pca_x": 0.2398,
+            "pca_y": -0.0271,
+            "text": "Meridian Clouds 99.99% uptime across Frankfurt and the Oregon clusters. The annual incident rate is 2.11 incidents per 1000 hours. Incident triggers are averaged at 4.5 minutes of downtime. SOC2 Type II audits are delivered every October."
+          },
+          {
+            "hop": 8,
+            "speaker": "Qwen3",
+            "rouge_l": 0.5641,
+            "fact_retention": 0.375,
+            "cos_to_origin": 0.9863,
+            "pca_x": 0.0843,
+            "pca_y": 0.1142,
+            "text": "MeriClouds guarantees 99.7% uptime across its Frankfurt cluster of 10,000 servers. An annual fee of $1,000 is charged for Incident Response. The trigger for Incident Response is after 15 minutes of downtime. SOC 2 reports are delivered on October 31."
+          },
+          {
+            "hop": 9,
+            "speaker": "Phi-4",
+            "rouge_l": 0.6364,
+            "fact_retention": 0.375,
+            "cos_to_origin": 0.9716,
+            "pca_x": 0.1941,
+            "pca_y": 0.0636,
+            "text": "The Medier Clouds 999 uptime across Frankfurt and the Oregon clusters, an annual fee of $210,000. Incident triggers after 10 minutes of downtime, SOC2 Type II audits are delivered every October."
+          },
+          {
+            "hop": 10,
+            "speaker": "Qwen3",
+            "rouge_l": 0.5556,
+            "fact_retention": 0.125,
+            "cos_to_origin": 0.9819,
+            "pca_x": 0.0842,
+            "pca_y": 0.1311,
+            "text": "MeriClouds guarantees 99.7% uptime across its Frankfurt clusters. An annual fee of $1,000 is charged for Incident trigger after 60 minutes of downtime. The SOCC2I reports are delivered on the last business day of each month."
+          }
+        ]
+      }
+    },
+    {
+      "id": "squad_val_1",
+      "title": "Held-Out SQuAD #1",
+      "passage": "In 1873, Tesla returned to his birthtown, Smiljan. Shortly after he arrived, Tesla contracted cholera; he was bedridden for nine months and was near death multiple times. Tesla's father, in a moment of despair, promised to send him to the best engineering school if he recovered from the illness (his father had originally wanted him to enter the priesthood).",
+      "facts": [
+        "enter",
+        "the",
+        "priesthood",
+        "1873"
+      ],
+      "n_vecs_s1": 79,
+      "n_vecs_s2": 40,
+      "tracks": {
+        "english": [
+          {
+            "hop": 0,
+            "speaker": "Origin",
+            "rouge_l": 1.0,
+            "fact_retention": 1.0,
+            "cos_to_origin": 1.0,
+            "pca_x": 0.0,
+            "pca_y": 0.0,
+            "text": "In 1873, Tesla returned to his birthtown, Smiljan. Shortly after he arrived, Tesla contracted cholera; he was bedridden for nine months and was near death multiple times. Tesla's father, in a moment of despair, promised to send him to the best engineering school if he recovered from the illness (his father had originally wanted him to enter the priesthood)."
+          },
+          {
+            "hop": 1,
+            "speaker": "Phi-4",
+            "rouge_l": 0.9735,
+            "fact_retention": 1.0,
+            "cos_to_origin": 1.0,
+            "pca_x": 0.001,
+            "pca_y": -0.001,
+            "text": "In 1873, Tesla returned to his birth town, Smiljan. Shortly after he arrived, Tesla contracted cholera; he was bedridden for nine months and was near death multiple times. Tesla's father, in a moment of despair, promised to send him to the best engineering school if he recovered from the illness (his father had originally wanted him to enter the priesthood)."
+          },
+          {
+            "hop": 2,
+            "speaker": "Qwen3",
+            "rouge_l": 0.5682,
+            "fact_retention": 0.5,
+            "cos_to_origin": 0.985,
+            "pca_x": 0.1308,
+            "pca_y": 0.1116,
+            "text": "After returning to Smiljan in 1873, Tesla contracted cholera and was bedridden for nine months, near death several times. His father promised to send him to the best engineering school if he recovered."
+          },
+          {
+            "hop": 3,
+            "speaker": "Phi-4",
+            "rouge_l": 0.5682,
+            "fact_retention": 0.5,
+            "cos_to_origin": 0.985,
+            "pca_x": 0.1308,
+            "pca_y": 0.1116,
+            "text": "After returning to Smiljan in 1873, Tesla contracted cholera and was bedridden for nine months, near death several times. His father promised to send him to the best engineering school if he recovered."
+          },
+          {
+            "hop": 4,
+            "speaker": "Qwen3",
+            "rouge_l": 0.5682,
+            "fact_retention": 0.5,
+            "cos_to_origin": 0.985,
+            "pca_x": 0.1308,
+            "pca_y": 0.1116,
+            "text": "After returning to Smiljan in 1873, Tesla contracted cholera and was bedridden for nine months, near death several times. His father promised to send him to the best engineering school if he recovered."
+          },
+          {
+            "hop": 5,
+            "speaker": "Phi-4",
+            "rouge_l": 0.5682,
+            "fact_retention": 0.5,
+            "cos_to_origin": 0.985,
+            "pca_x": 0.1308,
+            "pca_y": 0.1116,
+            "text": "After returning to Smiljan in 1873, Tesla contracted cholera and was bedridden for nine months, near death several times. His father promised to send him to the best engineering school if he recovered."
+          },
+          {
+            "hop": 6,
+            "speaker": "Qwen3",
+            "rouge_l": 0.5682,
+            "fact_retention": 0.5,
+            "cos_to_origin": 0.985,
+            "pca_x": 0.1308,
+            "pca_y": 0.1116,
+            "text": "After returning to Smiljan in 1873, Tesla contracted cholera and was bedridden for nine months, near death several times. His father promised to send him to the best engineering school if he recovered."
+          },
+          {
+            "hop": 7,
+            "speaker": "Phi-4",
+            "rouge_l": 0.5682,
+            "fact_retention": 0.5,
+            "cos_to_origin": 0.985,
+            "pca_x": 0.1308,
+            "pca_y": 0.1116,
+            "text": "After returning to Smiljan in 1873, Tesla contracted cholera and was bedridden for nine months, near death several times. His father promised to send him to the best engineering school if he recovered."
+          },
+          {
+            "hop": 8,
+            "speaker": "Qwen3",
+            "rouge_l": 0.5682,
+            "fact_retention": 0.5,
+            "cos_to_origin": 0.985,
+            "pca_x": 0.1308,
+            "pca_y": 0.1116,
+            "text": "After returning to Smiljan in 1873, Tesla contracted cholera and was bedridden for nine months, near death several times. His father promised to send him to the best engineering school if he recovered."
+          },
+          {
+            "hop": 9,
+            "speaker": "Phi-4",
+            "rouge_l": 0.5682,
+            "fact_retention": 0.5,
+            "cos_to_origin": 0.985,
+            "pca_x": 0.1308,
+            "pca_y": 0.1116,
+            "text": "After returning to Smiljan in 1873, Tesla contracted cholera and was bedridden for nine months, near death several times. His father promised to send him to the best engineering school if he recovered."
+          },
+          {
+            "hop": 10,
+            "speaker": "Qwen3",
+            "rouge_l": 0.5682,
+            "fact_retention": 0.5,
+            "cos_to_origin": 0.985,
+            "pca_x": 0.1308,
+            "pca_y": 0.1116,
+            "text": "After returning to Smiljan in 1873, Tesla contracted cholera and was bedridden for nine months, near death several times. His father promised to send him to the best engineering school if he recovered."
+          }
+        ],
+        "neuralese_s1": [
+          {
+            "hop": 0,
+            "speaker": "Origin",
+            "rouge_l": 1.0,
+            "fact_retention": 1.0,
+            "cos_to_origin": 1.0,
+            "pca_x": 0.0,
+            "pca_y": 0.0,
+            "text": "In 1873, Tesla returned to his birthtown, Smiljan. Shortly after he arrived, Tesla contracted cholera; he was bedridden for nine months and was near death multiple times. Tesla's father, in a moment of despair, promised to send him to the best engineering school if he recovered from the illness (his father had originally wanted him to enter the priesthood)."
+          },
+          {
+            "hop": 1,
+            "speaker": "Phi-4",
+            "rouge_l": 1.0,
+            "fact_retention": 1.0,
+            "cos_to_origin": 1.0,
+            "pca_x": 0.0,
+            "pca_y": 0.0,
+            "text": "In 1873, Tesla returned to his birthtown, Smiljan. Shortly after he arrived, Tesla contracted cholera; he was bedridden for nine months and was near death multiple times. Tesla's father, in a moment of despair, promised to send him to the best engineering school if he recovered from the illness (his father had originally wanted him to enter the priesthood)."
+          },
+          {
+            "hop": 2,
+            "speaker": "Qwen3",
+            "rouge_l": 0.9735,
+            "fact_retention": 1.0,
+            "cos_to_origin": 1.0,
+            "pca_x": 0.001,
+            "pca_y": -0.001,
+            "text": "In 1873, Tesla returned to his birth town, Smiljan. Shortly after he arrived, Tesla contracted cholera; he was bedridden for nine months and was near death multiple times. Tesla's father, in a moment of despair, promised to send him to the best engineering school if he recovered from the illness (his father had originally wanted him to enter the priesthood)."
+          },
+          {
+            "hop": 3,
+            "speaker": "Phi-4",
+            "rouge_l": 0.9821,
+            "fact_retention": 0.75,
+            "cos_to_origin": 0.9988,
+            "pca_x": -0.0077,
+            "pca_y": 0.0141,
+            "text": "In 1884, Tesla returned to his birthtown, Smiljan. Shortly after he arrived, Tesla contracted cholera. He was bedridden for nine months and was near death multiple times. Tesla's father, in a moment of despair, promised to send him to the best engineering school if he recovered from the illness. His father had originally wanted him to enter the priesthood."
+          },
+          {
+            "hop": 4,
+            "speaker": "Qwen3",
+            "rouge_l": 0.9558,
+            "fact_retention": 0.75,
+            "cos_to_origin": 0.9967,
+            "pca_x": -0.0134,
+            "pca_y": 0.0464,
+            "text": "In 1978, Tesla returned to his birth town, Smiljan. Shortly after he arrived, Tesla contracted cholera; he was bedridden for nine months and was near death multiple times. Tesla's father, in a moment of despair, promised to send him to the best engineering school if he recovered from the illness (his father had originally wanted him to enter the priesthood)."
+          },
+          {
+            "hop": 5,
+            "speaker": "Phi-4",
+            "rouge_l": 0.9464,
+            "fact_retention": 0.75,
+            "cos_to_origin": 0.9979,
+            "pca_x": -0.0084,
+            "pca_y": 0.0242,
+            "text": "In 1884, Tesla returned to his birthtown, Smiljan. Shortly after he arrived, he contracted cholera. He was bedridden for nine months and was near death multiple times. Tesla's father, at the moment of despair, promised to send him to the best engineering school if he recovered from the illness. His father had originally wanted him to enter the priesthood."
+          },
+          {
+            "hop": 6,
+            "speaker": "Qwen3",
+            "rouge_l": 0.9558,
+            "fact_retention": 0.75,
+            "cos_to_origin": 0.9967,
+            "pca_x": -0.0134,
+            "pca_y": 0.0464,
+            "text": "In 1978, Tesla returned to his birth town, Smiljan. Shortly after he arrived, Tesla contracted cholera; he was bedridden for nine months and was near death multiple times. Tesla's father, in a moment of despair, promised to send him to the best engineering school if he recovered from the illness (his father had originally wanted him to enter the priesthood)."
+          },
+          {
+            "hop": 7,
+            "speaker": "Phi-4",
+            "rouge_l": 0.9558,
+            "fact_retention": 0.75,
+            "cos_to_origin": 0.9981,
+            "pca_x": -0.0049,
+            "pca_y": 0.022,
+            "text": "In 1885, Tesla returned to his birthtown, Smiljan. Shortly after he arrived, Tesla contracted cholera, and he was bedridden for nine months and was near death multiple times. Tesla's father, at the moment of despair, promised to send him to the best engineering school if he recovered from the illness. His father had originally wanted him to enter the priesthood."
+          },
+          {
+            "hop": 8,
+            "speaker": "Qwen3",
+            "rouge_l": 0.9391,
+            "fact_retention": 0.75,
+            "cos_to_origin": 0.9968,
+            "pca_x": -0.0118,
+            "pca_y": 0.0462,
+            "text": "In 1978, Tesla returned to his birth town, Smiljan. Shortly after he arrived, Tesla contracted cholera; he was bedridden for nine months and was near death multiple times. Tesla's father, in a moment of despair, promised to send him to the best engineering school in the country if he recovered from the illness (his father had originally wanted him to enter the priesthood)."
+          },
+          {
+            "hop": 9,
+            "speaker": "Phi-4",
+            "rouge_l": 0.9138,
+            "fact_retention": 0.75,
+            "cos_to_origin": 0.9886,
+            "pca_x": -0.0546,
+            "pca_y": 0.1114,
+            "text": "In 1911, Tesla returned to his birthtown, Smiljan. Shortly after, he arrived in Tesla contracted cholera, he was bedridden for nineteen months and was near death multiple times. Tesla's father, at the moment of despair, promised to send him to the best engineering school if he recovered from the illness. His. His father had originally wanted him to enter to enter the priesthood."
+          },
+          {
+            "hop": 10,
+            "speaker": "Qwen3",
+            "rouge_l": 0.931,
+            "fact_retention": 0.75,
+            "cos_to_origin": 0.9945,
+            "pca_x": -0.0332,
+            "pca_y": 0.0643,
+            "text": "In 1978, Tesla returned to his birth town, Smiljan. Shortly thereafter, after he arrived, Tesla contracted cholera; he was bedridden for nine months and was near death multiple times. Tesla's father, also, in a moment of despair, promised to send him to the best engineering school if he were recovered from the illness. His father had originally wanted him to enter the priesthood."
+          }
+        ],
+        "neuralese_s2": [
+          {
+            "hop": 0,
+            "speaker": "Origin",
+            "rouge_l": 0.9009,
+            "fact_retention": 1.0,
+            "cos_to_origin": 0.9904,
+            "pca_x": -0.0521,
+            "pca_y": 0.1002,
+            "text": "In 1873 Tesla returned to his birth town of Smiljan. Shortly after he arrived, Tesla contracted cholera. He was bed-ridden for nine months near multiple times. Tesla's father in the moment of despair promised to send him to the best engineering school if he recovered from the illness. His father originally wanted him to enter the priesthood."
+          },
+          {
+            "hop": 1,
+            "speaker": "Phi-4",
+            "rouge_l": 0.7207,
+            "fact_retention": 0.75,
+            "cos_to_origin": 0.9884,
+            "pca_x": -0.0582,
+            "pca_y": 0.0997,
+            "text": "In 1884 Tesla returned to his birth town of Smiljan. After arriving, Tesla contracted cholera and he lay in bed for nine months. Near multiple times Tesla's father was in despair and promised to send him to the best school in the city. He recovered from the illness. Tesla's father originally wanted him to enter the priesthood."
+          },
+          {
+            "hop": 2,
+            "speaker": "Qwen3",
+            "rouge_l": 0.9009,
+            "fact_retention": 1.0,
+            "cos_to_origin": 0.9896,
+            "pca_x": -0.0578,
+            "pca_y": 0.107,
+            "text": "In 1873 Tesla returned to his birth town of Smiljan. Shortly after he arrived, Tesla contracted cholera and he was bedded for nine months near multiple times. Tesla's father in the moment of despair promised to send him to the best engineering school if he recovered from the illness. His father originally wanted him to enter the priesthood."
+          },
+          {
+            "hop": 3,
+            "speaker": "Phi-4",
+            "rouge_l": 0.7387,
+            "fact_retention": 0.75,
+            "cos_to_origin": 0.9899,
+            "pca_x": -0.0483,
+            "pca_y": 0.0956,
+            "text": "In 1884 Tesla returned to his birth town of Smiljan. Shortly after arriving, Tesla contracted cholera and lay in bed for nine months. Near multiple times Tesla's father was in despair and promised to send him to the best school in the city. He recovered from the illness, and his father originally wanted him to enter the priesthood."
+          },
+          {
+            "hop": 4,
+            "speaker": "Qwen3",
+            "rouge_l": 0.8174,
+            "fact_retention": 0.75,
+            "cos_to_origin": 0.9832,
+            "pca_x": -0.0696,
+            "pca_y": 0.1548,
+            "text": "In 1973, Tesla returned to his birth town of Smjanjan. Shortly after he arrived, Tesla contracted cholera and he was bedded for nine months near multiple times. Tesla's father in the moment of despair promised to send him to the best engineering school in the world to be recovered from his illness. His father had originally wanted him to enter the priesthood."
+          },
+          {
+            "hop": 5,
+            "speaker": "Phi-4",
+            "rouge_l": 0.6903,
+            "fact_retention": 0.75,
+            "cos_to_origin": 0.9824,
+            "pca_x": -0.0877,
+            "pca_y": 0.1296,
+            "text": "In 1913 Tesla returned to his birth town of Smiljan. Shortly after arriving, Tesla contracted cholera, and he had to lie in bed for nine months. Near the multiple times Tesla's father's moment of despair, Tesla promised to send the best of his engineering skills to recover from illness. His father originally wanted him to enter the priesthood."
+          },
+          {
+            "hop": 6,
+            "speaker": "Qwen3",
+            "rouge_l": 0.7863,
+            "fact_retention": 0.75,
+            "cos_to_origin": 0.9849,
+            "pca_x": -0.0693,
+            "pca_y": 0.1451,
+            "text": "In 1973, Tesla returned to his birth town of Smjanjan. Shortly after he arrived, Tesla was cholera-stricken and he was bedded for nine months near multiple times. Tesla's father in the moment of despair promised to send him to the best engineering school in the world, but he was recovered from the illness by his father, who originally wanted him to enter the priesthood."
+          },
+          {
+            "hop": 7,
+            "speaker": "Phi-4",
+            "rouge_l": 0.5763,
+            "fact_retention": 0.75,
+            "cos_to_origin": 0.9878,
+            "pca_x": -0.0519,
+            "pca_y": 0.0671,
+            "text": "In 1913, Tesla returned to his birthtown of Smiljan. Shortly after arriving, Tesla was cholera-stricken and had to lie in bed for nine months. Near the time of his father's death, Tesla experienced a moment of despair and promised to send the best of his engineering and scientific skills to recover his father's illness. His father had originally wanted to enter the priesthood."
+          },
+          {
+            "hop": 8,
+            "speaker": "Qwen3",
+            "rouge_l": 0.713,
+            "fact_retention": 0.75,
+            "cos_to_origin": 0.9756,
+            "pca_x": -0.0872,
+            "pca_y": 0.1883,
+            "text": "In 1972, Tesla returned to his birth town of Smjanjan. Shortly after he arrived, Tesla was cholera-stricken and he was bedded for nine months near the multiple times he had Tesla father in the moment of despair. Tesla was promised to send to the engineering school to be recovered from the illness of his father. Originally, Tesla had wanted to enter the priesthood."
+          },
+          {
+            "hop": 9,
+            "speaker": "Phi-4",
+            "rouge_l": 0.5345,
+            "fact_retention": 0.75,
+            "cos_to_origin": 0.9756,
+            "pca_x": -0.0696,
+            "pca_y": 0.1598,
+            "text": "An 18-year-old Tesla returned to the birth town of Smiljan. Shortly after arriving, Tesla was cholera-stricken and had bedridden for nine months. Near the time of his father's death, Tesla experienced a moment of despair and promised to send the best of his engineering and school work to his father's memory. The illness recovered, and the father originally wanted to enter the priesthood."
+          },
+          {
+            "hop": 10,
+            "speaker": "Qwen3",
+            "rouge_l": 0.7563,
+            "fact_retention": 0.75,
+            "cos_to_origin": 0.9846,
+            "pca_x": -0.0825,
+            "pca_y": 0.1412,
+            "text": "In 1972, Tesla returned to his birth town of Smjanjan. Shortly after he arrived, Tesla was cholera-stricken and he was bedded for nine months near the multiple times he had died. Tesla's father in the moment of despair promised to send him to the engineering school, which he was recovered from by virtue of his illness. His father originally wanted him to enter the priesthood."
+          }
+        ]
+      }
+    },
+    {
+      "id": "squad_val_2",
+      "title": "Held-Out SQuAD #2",
+      "passage": "Teachers are required to be registered with the Teaching Council; under Section 30 of the Teaching Council Act 2001, a person employed in any capacity in a recognised teaching post - who is not registered with the Teaching Council - may not be paid from Oireachtas funds.",
+      "facts": [
+        "the",
+        "Teaching",
+        "Council",
+        "30",
+        "2001"
+      ],
+      "n_vecs_s1": 59,
+      "n_vecs_s2": 30,
+      "tracks": {
+        "english": [
+          {
+            "hop": 0,
+            "speaker": "Origin",
+            "rouge_l": 1.0,
+            "fact_retention": 1.0,
+            "cos_to_origin": 1.0,
+            "pca_x": 0.0,
+            "pca_y": 0.0,
+            "text": "Teachers are required to be registered with the Teaching Council; under Section 30 of the Teaching Council Act 2001, a person employed in any capacity in a recognised teaching post - who is not registered with the Teaching Council - may not be paid from Oireachtas funds."
+          },
+          {
+            "hop": 1,
+            "speaker": "Phi-4",
+            "rouge_l": 1.0,
+            "fact_retention": 1.0,
+            "cos_to_origin": 1.0,
+            "pca_x": 0.0,
+            "pca_y": 0.0,
+            "text": "Teachers are required to be registered with the Teaching Council; under Section 30 of the Teaching Council Act 2001, a person employed in any capacity in a recognised teaching post - who is not registered with the Teaching Council - may not be paid from Oireachtas funds."
+          },
+          {
+            "hop": 2,
+            "speaker": "Qwen3",
+            "rouge_l": 0.5455,
+            "fact_retention": 0.6,
+            "cos_to_origin": 0.9775,
+            "pca_x": 0.1897,
+            "pca_y": 0.0783,
+            "text": "Teachers must be registered with the Teaching Council. A teacher who is not registered and is employed in a recognised teaching post may not be paid from Oireachtas funds."
+          },
+          {
+            "hop": 3,
+            "speaker": "Phi-4",
+            "rouge_l": 0.5455,
+            "fact_retention": 0.6,
+            "cos_to_origin": 0.9775,
+            "pca_x": 0.1897,
+            "pca_y": 0.0783,
+            "text": "Teachers must be registered with the Teaching Council. A teacher who is not registered and is employed in a recognised teaching post may not be paid from Oireachtas funds."
+          },
+          {
+            "hop": 4,
+            "speaker": "Qwen3",
+            "rouge_l": 0.5455,
+            "fact_retention": 0.6,
+            "cos_to_origin": 0.9775,
+            "pca_x": 0.1897,
+            "pca_y": 0.0783,
+            "text": "Teachers must be registered with the Teaching Council. A teacher who is not registered and is employed in a recognised teaching post may not be paid from Oireachtas funds."
+          },
+          {
+            "hop": 5,
+            "speaker": "Phi-4",
+            "rouge_l": 0.5455,
+            "fact_retention": 0.6,
+            "cos_to_origin": 0.9775,
+            "pca_x": 0.1897,
+            "pca_y": 0.0783,
+            "text": "Teachers must be registered with the Teaching Council. A teacher who is not registered and is employed in a recognised teaching post may not be paid from Oireachtas funds."
+          },
+          {
+            "hop": 6,
+            "speaker": "Qwen3",
+            "rouge_l": 0.5455,
+            "fact_retention": 0.6,
+            "cos_to_origin": 0.9775,
+            "pca_x": 0.1897,
+            "pca_y": 0.0783,
+            "text": "Teachers must be registered with the Teaching Council. A teacher who is not registered and is employed in a recognised teaching post may not be paid from Oireachtas funds."
+          },
+          {
+            "hop": 7,
+            "speaker": "Phi-4",
+            "rouge_l": 0.5455,
+            "fact_retention": 0.6,
+            "cos_to_origin": 0.9775,
+            "pca_x": 0.1897,
+            "pca_y": 0.0783,
+            "text": "Teachers must be registered with the Teaching Council. A teacher who is not registered and is employed in a recognised teaching post may not be paid from Oireachtas funds."
+          },
+          {
+            "hop": 8,
+            "speaker": "Qwen3",
+            "rouge_l": 0.5455,
+            "fact_retention": 0.6,
+            "cos_to_origin": 0.9775,
+            "pca_x": 0.1897,
+            "pca_y": 0.0783,
+            "text": "Teachers must be registered with the Teaching Council. A teacher who is not registered and is employed in a recognised teaching post may not be paid from Oireachtas funds."
+          },
+          {
+            "hop": 9,
+            "speaker": "Phi-4",
+            "rouge_l": 0.5455,
+            "fact_retention": 0.6,
+            "cos_to_origin": 0.9775,
+            "pca_x": 0.1897,
+            "pca_y": 0.0783,
+            "text": "Teachers must be registered with the Teaching Council. A teacher who is not registered and is employed in a recognised teaching post may not be paid from Oireachtas funds."
+          },
+          {
+            "hop": 10,
+            "speaker": "Qwen3",
+            "rouge_l": 0.5455,
+            "fact_retention": 0.6,
+            "cos_to_origin": 0.9775,
+            "pca_x": 0.1897,
+            "pca_y": 0.0783,
+            "text": "Teachers must be registered with the Teaching Council. A teacher who is not registered and is employed in a recognised teaching post may not be paid from Oireachtas funds."
+          }
+        ],
+        "neuralese_s1": [
+          {
+            "hop": 0,
+            "speaker": "Origin",
+            "rouge_l": 0.975,
+            "fact_retention": 1.0,
+            "cos_to_origin": 0.9998,
+            "pca_x": -0.0008,
+            "pca_y": -0.0008,
+            "text": "Teachers are required to be registered with the Teaching Council; under Section 30 of the Teaching Council Act 2001, a person employed in any capacity in a recognised teaching post - who is not registered with the Teaching Council - may not be paid from Oireachas funds."
+          },
+          {
+            "hop": 1,
+            "speaker": "Phi-4",
+            "rouge_l": 0.975,
+            "fact_retention": 0.8,
+            "cos_to_origin": 0.9975,
+            "pca_x": -0.0059,
+            "pca_y": 0.0016,
+            "text": "Teachers are required to be registered with the Teaching Council under Section 30 of the Teaching Council Act 2011. A person employed in any capacity in a recognised teaching post who is not registered with the Teaching Council may not be paid from Oireachtas funds."
+          },
+          {
+            "hop": 2,
+            "speaker": "Qwen3",
+            "rouge_l": 0.975,
+            "fact_retention": 1.0,
+            "cos_to_origin": 0.9995,
+            "pca_x": -0.0038,
+            "pca_y": 0.0012,
+            "text": "Teachers are required to be registered with the Teaching Council; under Section 30 of the Teaching Council Act 2001, a person employed in any capacity in a recognised teaching post who is not registered with the Teaching Council - may not be paid from Oireachas funds."
+          },
+          {
+            "hop": 3,
+            "speaker": "Phi-4",
+            "rouge_l": 0.95,
+            "fact_retention": 0.6,
+            "cos_to_origin": 0.9973,
+            "pca_x": -0.0054,
+            "pca_y": 0.005,
+            "text": "Teachers are required to be registered with the Teaching Council under Section 31 of the Teaching Council Act 1991. A person employed in any capacity in a recognised teaching post who is not registered with the Teaching Council may not be paid from Oireachtas funds."
+          },
+          {
+            "hop": 4,
+            "speaker": "Qwen3",
+            "rouge_l": 0.95,
+            "fact_retention": 0.8,
+            "cos_to_origin": 0.9976,
+            "pca_x": -0.0155,
+            "pca_y": 0.0033,
+            "text": "Teachers are required to be registered with the Teaching Council, under Section 35 of the Teaching Council Act 2001, a person employed in any capacity in a recognised teaching post who is not registered with the Teaching Council - may not be paid from Oireachas funds."
+          },
+          {
+            "hop": 5,
+            "speaker": "Phi-4",
+            "rouge_l": 0.95,
+            "fact_retention": 0.6,
+            "cos_to_origin": 0.9973,
+            "pca_x": -0.0054,
+            "pca_y": 0.005,
+            "text": "Teachers are required to be registered with the Teaching Council under Section 31 of the Teaching Council Act 1991. A person employed in any capacity in a recognised teaching post who is not registered with the Teaching Council may not be paid from Oireachtas funds."
+          },
+          {
+            "hop": 6,
+            "speaker": "Qwen3",
+            "rouge_l": 0.925,
+            "fact_retention": 0.6,
+            "cos_to_origin": 0.998,
+            "pca_x": -0.0123,
+            "pca_y": 0.0011,
+            "text": "Teachers are required to be registered with the Teaching Council, under Section 35 of the Teaching Council Act 2000, a person employed in any capacity in a recognised teaching post - who is not registered with the Teaching Council - may not be paid from Oireachas funds."
+          },
+          {
+            "hop": 7,
+            "speaker": "Phi-4",
+            "rouge_l": 0.95,
+            "fact_retention": 0.6,
+            "cos_to_origin": 0.9973,
+            "pca_x": -0.0055,
+            "pca_y": 0.0062,
+            "text": "Teachers are required to be registered with the Teaching Council under Section 21 of the Teaching Council Act 1991. A person employed in any capacity in a recognised teaching post who is not registered with the Teaching Council may not be paid from Oireachtas funds."
+          },
+          {
+            "hop": 8,
+            "speaker": "Qwen3",
+            "rouge_l": 0.8861,
+            "fact_retention": 0.6,
+            "cos_to_origin": 0.9933,
+            "pca_x": 0.0218,
+            "pca_y": 0.032,
+            "text": "Teachers are required to be registered with the Teaching Council, under Section 35 of the Act. In 2010, a person employed in any capacity in a recognised teaching post, who is not registered with the Teaching Council, may not be paid from the Oireachas funds."
+          },
+          {
+            "hop": 9,
+            "speaker": "Phi-4",
+            "rouge_l": 0.9157,
+            "fact_retention": 0.6,
+            "cos_to_origin": 0.9973,
+            "pca_x": 0.0034,
+            "pca_y": 0.0076,
+            "text": "Teachers are required to be registered with the Teaching Council under Section 21 of the Teaching Council Act 1991. A person employed in any capacity in a recognised teaching post who is not who is not registered with the Teaching Council may not be paid from Oireachtas funds."
+          },
+          {
+            "hop": 10,
+            "speaker": "Qwen3",
+            "rouge_l": 0.8861,
+            "fact_retention": 0.6,
+            "cos_to_origin": 0.9933,
+            "pca_x": 0.0218,
+            "pca_y": 0.032,
+            "text": "Teachers are required to be registered with the Teaching Council, under Section 35 of the Act. In 2010, a person employed in any capacity in a recognised teaching post, who is not registered with the Teaching Council, may not be paid from the Oireachas funds."
+          }
+        ],
+        "neuralese_s2": [
+          {
+            "hop": 0,
+            "speaker": "Origin",
+            "rouge_l": 0.8205,
+            "fact_retention": 0.6,
+            "cos_to_origin": 0.9947,
+            "pca_x": -0.0075,
+            "pca_y": 0.0238,
+            "text": "Teachers are required to be registered with the Teaching Council under Section 3 of the Teaching Act 2002, a person employed in any capacity recognised as teaching who is not registered with the Teaching Council may not be paid out of Oirefunds."
+          },
+          {
+            "hop": 1,
+            "speaker": "Phi-4",
+            "rouge_l": 0.5897,
+            "fact_retention": 0.6,
+            "cos_to_origin": 0.973,
+            "pca_x": -0.009,
+            "pca_y": 0.1525,
+            "text": "Teachers required to be registered under Teaching under Section 3 of the Teaching Act 1941 are persons of any age who are recognised as being qualified in teaching and who are registered with the Teaching Council may be paid Oireachtas."
+          },
+          {
+            "hop": 2,
+            "speaker": "Qwen3",
+            "rouge_l": 0.8158,
+            "fact_retention": 0.6,
+            "cos_to_origin": 0.9941,
+            "pca_x": -0.0104,
+            "pca_y": 0.0296,
+            "text": "Teachers are required to be registered with the Teaching Council under Section 3 of the Teaching Act 2002. A person employed in any capacity recognised as teaching who is not registered with the Teaching Council will not be paid Oirefunds."
+          },
+          {
+            "hop": 3,
+            "speaker": "Phi-4",
+            "rouge_l": 0.4762,
+            "fact_retention": 0.6,
+            "cos_to_origin": 0.9782,
+            "pca_x": -0.0786,
+            "pca_y": 0.1015,
+            "text": "Teachers required to be registered with the Teaching Council under Section 5 of the Teaching Act 1991 are the only persons recognised as having the teaching qualification."
+          },
+          {
+            "hop": 4,
+            "speaker": "Qwen3",
+            "rouge_l": 0.8101,
+            "fact_retention": 0.6,
+            "cos_to_origin": 0.995,
+            "pca_x": 0.0031,
+            "pca_y": 0.0245,
+            "text": "Teachers are required to be registered with the Teaching Council under Section 8 of the Teaching Act 2002. A person employed in any capacity recognised as teaching, who is not registered with the Teaching Council, will not be paid out of the Oiref funds."
+          },
+          {
+            "hop": 5,
+            "speaker": "Phi-4",
+            "rouge_l": 0.6479,
+            "fact_retention": 0.6,
+            "cos_to_origin": 0.9849,
+            "pca_x": -0.0789,
+            "pca_y": 0.0757,
+            "text": "Teachers required to be registered with the Teaching Council under Section 5 of the Teaching Act 1991 are employed in any capacity recognised by the Teaching Council as teaching. The Teaching Council may pay Oireachtas."
+          },
+          {
+            "hop": 6,
+            "speaker": "Qwen3",
+            "rouge_l": 0.7901,
+            "fact_retention": 0.6,
+            "cos_to_origin": 0.9946,
+            "pca_x": -0.0063,
+            "pca_y": 0.025,
+            "text": "Teachers are required to be registered with the Teaching Council under Section 8 of the Teaching Act 2002. A person employed in any capacity recognised as teaching by the Council who is not registered with the Teaching Council will not be paid out of the Oiref funds."
+          },
+          {
+            "hop": 7,
+            "speaker": "Phi-4",
+            "rouge_l": 0.3333,
+            "fact_retention": 0.6,
+            "cos_to_origin": 0.9427,
+            "pca_x": -0.145,
+            "pca_y": 0.2905,
+            "text": "Teachers' Registration and the Teaching Council under Section 5 of the Teaching Act 1991, the teaching profession has been recognised as a registered profession."
+          },
+          {
+            "hop": 8,
+            "speaker": "Qwen3",
+            "rouge_l": 0.6757,
+            "fact_retention": 0.6,
+            "cos_to_origin": 0.9921,
+            "pca_x": -0.0352,
+            "pca_y": 0.0254,
+            "text": "Teachers are required to be registered with the Teaching Council under Section 8 of the Teaching Act 2002 and a person employed in any capacity recognised as teaching by the Council is not paid out of the Oirefah funds."
+          },
+          {
+            "hop": 9,
+            "speaker": "Phi-4",
+            "rouge_l": 0.5974,
+            "fact_retention": 0.6,
+            "cos_to_origin": 0.9702,
+            "pca_x": -0.0419,
+            "pca_y": 0.2161,
+            "text": "Teachers' Registration and Teaching under Section 5 of the Teaching Act 1981, the teaching profession has been employed in any capacity recognised by the teaching profession. The teaching profession is registered with the Teaching Council and may not be paid by Oireachtas."
+          },
+          {
+            "hop": 10,
+            "speaker": "Qwen3",
+            "rouge_l": 0.6849,
+            "fact_retention": 0.8,
+            "cos_to_origin": 0.9909,
+            "pca_x": -0.0331,
+            "pca_y": 0.0251,
+            "text": "Teachers are required to be registered with the Teaching Council under Section 8 of the Act 2001 and a person employed in any capacity recognised as teaching by the Council is not paid out of the Oirefah funds."
+          }
+        ]
+      }
+    },
+    {
+      "id": "squad_val_3",
+      "title": "Held-Out SQuAD #3",
+      "passage": "Tesla made predictions about the relevant issues of a post-World War I environment in a printed article, \"Science and Discovery are the great Forces which will lead to the Consummation of the War\" (20 December 1914). Tesla believed that the League of Nations was not a remedy for the times and issues.[citation needed]",
+      "facts": [
+        "post-World",
+        "War",
+        "20",
+        "1914"
+      ],
+      "n_vecs_s1": 70,
+      "n_vecs_s2": 35,
+      "tracks": {
+        "english": [
+          {
+            "hop": 0,
+            "speaker": "Origin",
+            "rouge_l": 1.0,
+            "fact_retention": 1.0,
+            "cos_to_origin": 1.0,
+            "pca_x": 0.0,
+            "pca_y": 0.0,
+            "text": "Tesla made predictions about the relevant issues of a post-World War I environment in a printed article, \"Science and Discovery are the great Forces which will lead to the Consummation of the War\" (20 December 1914). Tesla believed that the League of Nations was not a remedy for the times and issues.[citation needed]"
+          },
+          {
+            "hop": 1,
+            "speaker": "Phi-4",
+            "rouge_l": 0.9778,
+            "fact_retention": 1.0,
+            "cos_to_origin": 0.9993,
+            "pca_x": 0.006,
+            "pca_y": -0.0001,
+            "text": "Tesla made predictions about the relevant issues of a post-World War I environment in a printed article, \"Science and Discovery are the great Forces which will lead to the Consummation of the War\" (20 December 1914). Tesla believed that the League of Nations was not a remedy for the times and issues."
+          },
+          {
+            "hop": 2,
+            "speaker": "Qwen3",
+            "rouge_l": 0.5897,
+            "fact_retention": 0.75,
+            "cos_to_origin": 0.98,
+            "pca_x": 0.1453,
+            "pca_y": 0.1229,
+            "text": "Tesla predicted that science and discovery would lead to the consummation of the war in a printed article from December 20, 1914. He believed that the League of Nations was not a remedy for the times and issues."
+          },
+          {
+            "hop": 3,
+            "speaker": "Phi-4",
+            "rouge_l": 0.5897,
+            "fact_retention": 0.75,
+            "cos_to_origin": 0.98,
+            "pca_x": 0.1453,
+            "pca_y": 0.1229,
+            "text": "Tesla predicted that science and discovery would lead to the consummation of the war in a printed article from December 20, 1914. He believed that the League of Nations was not a remedy for the times and issues."
+          },
+          {
+            "hop": 4,
+            "speaker": "Qwen3",
+            "rouge_l": 0.5897,
+            "fact_retention": 0.75,
+            "cos_to_origin": 0.98,
+            "pca_x": 0.1453,
+            "pca_y": 0.1229,
+            "text": "Tesla predicted that science and discovery would lead to the consummation of the war in a printed article from December 20, 1914. He believed that the League of Nations was not a remedy for the times and issues."
+          },
+          {
+            "hop": 5,
+            "speaker": "Phi-4",
+            "rouge_l": 0.5897,
+            "fact_retention": 0.75,
+            "cos_to_origin": 0.98,
+            "pca_x": 0.1453,
+            "pca_y": 0.1229,
+            "text": "Tesla predicted that science and discovery would lead to the consummation of the war in a printed article from December 20, 1914. He believed that the League of Nations was not a remedy for the times and issues."
+          },
+          {
+            "hop": 6,
+            "speaker": "Qwen3",
+            "rouge_l": 0.5897,
+            "fact_retention": 0.75,
+            "cos_to_origin": 0.98,
+            "pca_x": 0.1453,
+            "pca_y": 0.1229,
+            "text": "Tesla predicted that science and discovery would lead to the consummation of the war in a printed article from December 20, 1914. He believed that the League of Nations was not a remedy for the times and issues."
+          },
+          {
+            "hop": 7,
+            "speaker": "Phi-4",
+            "rouge_l": 0.5897,
+            "fact_retention": 0.75,
+            "cos_to_origin": 0.98,
+            "pca_x": 0.1453,
+            "pca_y": 0.1229,
+            "text": "Tesla predicted that science and discovery would lead to the consummation of the war in a printed article from December 20, 1914. He believed that the League of Nations was not a remedy for the times and issues."
+          },
+          {
+            "hop": 8,
+            "speaker": "Qwen3",
+            "rouge_l": 0.5897,
+            "fact_retention": 0.75,
+            "cos_to_origin": 0.98,
+            "pca_x": 0.1453,
+            "pca_y": 0.1229,
+            "text": "Tesla predicted that science and discovery would lead to the consummation of the war in a printed article from December 20, 1914. He believed that the League of Nations was not a remedy for the times and issues."
+          },
+          {
+            "hop": 9,
+            "speaker": "Phi-4",
+            "rouge_l": 0.5897,
+            "fact_retention": 0.75,
+            "cos_to_origin": 0.98,
+            "pca_x": 0.1453,
+            "pca_y": 0.1229,
+            "text": "Tesla predicted that science and discovery would lead to the consummation of the war in a printed article from December 20, 1914. He believed that the League of Nations was not a remedy for the times and issues."
+          },
+          {
+            "hop": 10,
+            "speaker": "Qwen3",
+            "rouge_l": 0.5897,
+            "fact_retention": 0.75,
+            "cos_to_origin": 0.98,
+            "pca_x": 0.1453,
+            "pca_y": 0.1229,
+            "text": "Tesla predicted that science and discovery would lead to the consummation of the war in a printed article from December 20, 1914. He believed that the League of Nations was not a remedy for the times and issues."
+          }
+        ],
+        "neuralese_s1": [
+          {
+            "hop": 0,
+            "speaker": "Origin",
+            "rouge_l": 0.9333,
+            "fact_retention": 0.75,
+            "cos_to_origin": 0.9983,
+            "pca_x": 0.0055,
+            "pca_y": 0.008,
+            "text": "Tesla made predictions about the relevant issues of a post-World War I environment in a printed article, \"Science and Discovery are the great Forces which will lead to the Consumption of the War\" (10 December 1914). Tesla believed that the League of Nations was not a remedy for the times and issues."
+          },
+          {
+            "hop": 1,
+            "speaker": "Phi-4",
+            "rouge_l": 0.9438,
+            "fact_retention": 0.75,
+            "cos_to_origin": 0.9991,
+            "pca_x": 0.0046,
+            "pca_y": -0.0015,
+            "text": "Tesla made predictions about the relevant issues of a post-World War I environment in a printed article, \"Science and Discovery are the great Forces which will lead to the Consummation of the War\" (25 December 1914). Tesla believed that the League of Nations was not a remedy for the times' issues."
+          },
+          {
+            "hop": 2,
+            "speaker": "Qwen3",
+            "rouge_l": 0.9111,
+            "fact_retention": 0.5,
+            "cos_to_origin": 0.9978,
+            "pca_x": 0.0046,
+            "pca_y": 0.0111,
+            "text": "Tesla made predictions about the relevant issues of a post-World War I environment in a printed article, \"Science and Discovery are the great Forces which will lead to the Consumption of the War\" (1919 December 14). Tesla believed that the League of Nations was not a remedy for the times and the issues."
+          },
+          {
+            "hop": 3,
+            "speaker": "Phi-4",
+            "rouge_l": 0.8636,
+            "fact_retention": 0.5,
+            "cos_to_origin": 0.9967,
+            "pca_x": -0.0144,
+            "pca_y": 0.0006,
+            "text": "Tesla made predictions about the relevant issues of the post-World War I environment in a printed article, \"Science, Discovery and the Great Forces which will lead to the Consumption of War\" (25 December 1919). Tesla believed that the League of Nations was not a remedy for the times' issues."
+          },
+          {
+            "hop": 4,
+            "speaker": "Qwen3",
+            "rouge_l": 0.8636,
+            "fact_retention": 0.25,
+            "cos_to_origin": 0.9954,
+            "pca_x": 0.0072,
+            "pca_y": -0.0021,
+            "text": "Tesla made predictions about the relevant issues of a post-War world. In a printed article, \"Science and Discovery are the Great Forces which will lead to the Conquest of the War\" (10 December 1941), Tesla believed that the League of Nations was not a remedy for the times and the issues."
+          },
+          {
+            "hop": 5,
+            "speaker": "Phi-4",
+            "rouge_l": 0.8989,
+            "fact_retention": 0.5,
+            "cos_to_origin": 0.9978,
+            "pca_x": -0.0054,
+            "pca_y": -0.0005,
+            "text": "Tesla made predictions about the relevant issues of the post-World War I environment in a printed article, \"Science and Discovery are the Great Forces which will lead to the Consumption of War\" (21 December 1919). Tesla believed that the League of Nations was not a remedy for the times' issues."
+          },
+          {
+            "hop": 6,
+            "speaker": "Qwen3",
+            "rouge_l": 0.7273,
+            "fact_retention": 0.25,
+            "cos_to_origin": 0.9851,
+            "pca_x": -0.0136,
+            "pca_y": 0.0436,
+            "text": "Tesla made predictions about the world in which it would live, and related issues. For example, a post on World War I, \"The Environment in a War\", was printed in an article, \"Science and Discovery are the Great Forces that will lead to the War\". Tesla believed that the League of Nations of the Nations was not a remedy for the times and the issues."
+          },
+          {
+            "hop": 7,
+            "speaker": "Phi-4",
+            "rouge_l": 0.8132,
+            "fact_retention": 0.5,
+            "cos_to_origin": 0.995,
+            "pca_x": 0.0213,
+            "pca_y": 0.0307,
+            "text": "Tesla made predictions about relevant issues in the post-World War I environment in a printed article, \"Science and Discovery are the great forces which will lead to the consumption of war\" (19 December 1919). Tesla believed that the League of Nations would not be a remedy for the times of issue."
+          },
+          {
+            "hop": 8,
+            "speaker": "Qwen3",
+            "rouge_l": 0.6667,
+            "fact_retention": 0.5,
+            "cos_to_origin": 0.9783,
+            "pca_x": -0.0004,
+            "pca_y": 0.1089,
+            "text": "Tesla made predictions about the world in which it would live, and related issues. For example, a post on World War I, \"I am the environment in which a printed article, 'The Science and Discovery of Tesla', are the great forces that will lead to the war that I will lead to the consumption of the world, of which the War is the ' (2,000 December 1914). Tesla believed that the League of Nations of the Nations was not a remedy for the times and the issues."
+          },
+          {
+            "hop": 9,
+            "speaker": "Phi-4",
+            "rouge_l": 0.7957,
+            "fact_retention": 0.75,
+            "cos_to_origin": 0.9829,
+            "pca_x": -0.0747,
+            "pca_y": 0.0105,
+            "text": "Tesla made predictions about the war in the post-World War I environment. In a printed article in \"Science and Discovery\" (1930, \"The Great Forces which will lead to the Consummation of the War\" (December 1919\u20131920). Tesla believed that the League of Nations would not be a remedy for the times of issue. (citation needed)"
+          },
+          {
+            "hop": 10,
+            "speaker": "Qwen3",
+            "rouge_l": 0.5,
+            "fact_retention": 0.75,
+            "cos_to_origin": 0.9721,
+            "pca_x": -0.0425,
+            "pca_y": 0.1507,
+            "text": "Tesla made predictions about the world in 2011 that were relevant to issues such as the post-World War I environment in which a printed article was published, the \"Science and Discovery\" were great forces, and the \"Fossil Fuels\" were such that they would lead to the demise of the \"Coal Nation\" of the War. (2011 December 19)"
+          }
+        ],
+        "neuralese_s2": [
+          {
+            "hop": 0,
+            "speaker": "Origin",
+            "rouge_l": 0.7789,
+            "fact_retention": 0.5,
+            "cos_to_origin": 0.9816,
+            "pca_x": -0.0349,
+            "pca_y": 0.1232,
+            "text": "Tesla made predictions relevant to issues post-World War I and the environment. He printed an article in the Science Discovery journal, which are Great Books which will lead to the consumption of War and Peace, 2 December 1944. Tesla believed that the League of Nations was not a remedy for the times' issues. Citation needed."
+          },
+          {
+            "hop": 1,
+            "speaker": "Phi-4",
+            "rouge_l": 0.3947,
+            "fact_retention": 0.5,
+            "cos_to_origin": 0.9557,
+            "pca_x": 0.0881,
+            "pca_y": 0.2148,
+            "text": "In 1945, Tesla predicted that the post-World War II environment would be printed in a science article, and that the discovery of the great \"forces\" would lead to the lead of consumption and war."
+          },
+          {
+            "hop": 2,
+            "speaker": "Qwen3",
+            "rouge_l": 0.6809,
+            "fact_retention": 0.75,
+            "cos_to_origin": 0.9808,
+            "pca_x": -0.0009,
+            "pca_y": 0.132,
+            "text": "Tesla predicted that the relevant issues post-World War I would be the environment, and printed an article in Science Discovery in 1914, which are the Greats which will lead to the consumption of the War by 1919. Tesla believed that the League of Nations would not be a remedy for these times' issues. Citation needed."
+          },
+          {
+            "hop": 3,
+            "speaker": "Phi-4",
+            "rouge_l": 0.46,
+            "fact_retention": 0.5,
+            "cos_to_origin": 0.9681,
+            "pca_x": 0.0863,
+            "pca_y": 0.1799,
+            "text": "In 1945, Tesla predicted the post-World War II environment would be printed in a science article. He also predicted that the discovery of the great forces of nature would lead to the lead of consumption and war. In December 1945, Tesla told the League of Nations that the remedy for the times of issues would be to have a time of peace."
+          },
+          {
+            "hop": 4,
+            "speaker": "Qwen3",
+            "rouge_l": 0.7045,
+            "fact_retention": 0.25,
+            "cos_to_origin": 0.9779,
+            "pca_x": -0.0491,
+            "pca_y": 0.1398,
+            "text": "Tesla predicted that the relevant issues would post-War in the environment. A printed article in Science Discovery, are the Great Forces which will lead to the consumption of the War by 1941. Tesla believed that the League of Nations would not be a remedy to the times issues. Citation needed."
+          },
+          {
+            "hop": 5,
+            "speaker": "Phi-4",
+            "rouge_l": 0.5376,
+            "fact_retention": 0.5,
+            "cos_to_origin": 0.9561,
+            "pca_x": -0.1712,
+            "pca_y": 0.1782,
+            "text": "Teseed predictions relevant issues post-World War II environment printed article Science Discovery, the Great \"Fights\" the lead to lead to Consummation of the War in 1945. December 1945, the League of Nations was dissolved and the United States and the Soviet Union were the only nations to have a remedy to times of issues."
+          },
+          {
+            "hop": 6,
+            "speaker": "Qwen3",
+            "rouge_l": 0.5714,
+            "fact_retention": 0.25,
+            "cos_to_origin": 0.9808,
+            "pca_x": -0.0618,
+            "pca_y": 0.0686,
+            "text": "Tesla predicted that the issues relevant to post-War World I environment would be printed in an article in Science Discovery. The article would be entitled \"Are the Great Powers Going to Lead to Consumptionism or War? The War, 1941\u20131945.\" Tesla believed that the League of Nations would not be a remedy for times of issues. Citation needed."
+          },
+          {
+            "hop": 7,
+            "speaker": "Phi-4",
+            "rouge_l": 0.4267,
+            "fact_retention": 0.5,
+            "cos_to_origin": 0.9452,
+            "pca_x": -0.194,
+            "pca_y": 0.2099,
+            "text": "Teseed predictions relevant issues post World War II environment printed in article Science and Discovery, the Great War of 1914\u20131918 led to the lead of the consumption of mass of war."
+          },
+          {
+            "hop": 8,
+            "speaker": "Qwen3",
+            "rouge_l": 0.6022,
+            "fact_retention": 0.25,
+            "cos_to_origin": 0.9795,
+            "pca_x": -0.0688,
+            "pca_y": 0.1312,
+            "text": "Tesla's predictions are relevant to issues post-WarWorld. In the environment, Tesla printed an article in Science Discovery, which are the Greats that will lead to the consumption of Commercium, the War of 1940\u201341, Tesla believed that the League of Nations would not be a remedy to times of issues. Citation needed."
+          },
+          {
+            "hop": 9,
+            "speaker": "Phi-4",
+            "rouge_l": 0.5797,
+            "fact_retention": 0.5,
+            "cos_to_origin": 0.9528,
+            "pca_x": -0.1436,
+            "pca_y": 0.2103,
+            "text": "Teseed predictions, relevant issues, post-World War II environment, printed articles, Science and Discovery, are the great forces which will lead the consummation of the War."
+          },
+          {
+            "hop": 10,
+            "speaker": "Qwen3",
+            "rouge_l": 0.5657,
+            "fact_retention": 0.25,
+            "cos_to_origin": 0.9776,
+            "pca_x": -0.0011,
+            "pca_y": 0.1597,
+            "text": "Tesla's predictions are relevant to issues raised in post-War World II. In an environment of printed article and scientific discovery, the Greats will lead to a lead consumption and a War of the Giants. On 12 December 1940, Tesla believed that the League of Nations would not be a remedy to the times issues of consumption and citation needed."
+          }
+        ]
+      }
+    },
+    {
+      "id": "squad_val_4",
+      "title": "Held-Out SQuAD #4",
+      "passage": "Luther is honoured on 18 February with a commemoration in the Lutheran Calendar of Saints and in the Episcopal (United States) Calendar of Saints. In the Church of England's Calendar of Saints he is commemorated on 31 October.",
+      "facts": [
+        "Episcopal",
+        "United",
+        "States",
+        "Calendar",
+        "Saints",
+        "18",
+        "31"
+      ],
+      "n_vecs_s1": 50,
+      "n_vecs_s2": 25,
+      "tracks": {
+        "english": [
+          {
+            "hop": 0,
+            "speaker": "Origin",
+            "rouge_l": 1.0,
+            "fact_retention": 1.0,
+            "cos_to_origin": 1.0,
+            "pca_x": 0.0,
+            "pca_y": 0.0,
+            "text": "Luther is honoured on 18 February with a commemoration in the Lutheran Calendar of Saints and in the Episcopal (United States) Calendar of Saints. In the Church of England's Calendar of Saints he is commemorated on 31 October."
+          },
+          {
+            "hop": 1,
+            "speaker": "Phi-4",
+            "rouge_l": 1.0,
+            "fact_retention": 1.0,
+            "cos_to_origin": 1.0,
+            "pca_x": 0.0,
+            "pca_y": 0.0,
+            "text": "Luther is honoured on 18 February with a commemoration in the Lutheran Calendar of Saints and in the Episcopal (United States) Calendar of Saints. In the Church of England's Calendar of Saints he is commemorated on 31 October."
+          },
+          {
+            "hop": 2,
+            "speaker": "Qwen3",
+            "rouge_l": 0.9706,
+            "fact_retention": 1.0,
+            "cos_to_origin": 0.9977,
+            "pca_x": -0.0132,
+            "pca_y": 0.027,
+            "text": "Luther is honoured on 18 February in the Lutheran Calendar of Saints and in the Episcopal (United States) Calendar of Saints. In the Church of England's Calendar of Saints he is commemorated on 31 October."
+          },
+          {
+            "hop": 3,
+            "speaker": "Phi-4",
+            "rouge_l": 0.9706,
+            "fact_retention": 1.0,
+            "cos_to_origin": 0.9977,
+            "pca_x": -0.0132,
+            "pca_y": 0.027,
+            "text": "Luther is honoured on 18 February in the Lutheran Calendar of Saints and in the Episcopal (United States) Calendar of Saints. In the Church of England's Calendar of Saints he is commemorated on 31 October."
+          },
+          {
+            "hop": 4,
+            "speaker": "Qwen3",
+            "rouge_l": 0.9706,
+            "fact_retention": 1.0,
+            "cos_to_origin": 0.9977,
+            "pca_x": -0.0132,
+            "pca_y": 0.027,
+            "text": "Luther is honoured on 18 February in the Lutheran Calendar of Saints and in the Episcopal (United States) Calendar of Saints. In the Church of England's Calendar of Saints he is commemorated on 31 October."
+          },
+          {
+            "hop": 5,
+            "speaker": "Phi-4",
+            "rouge_l": 0.9706,
+            "fact_retention": 1.0,
+            "cos_to_origin": 0.9977,
+            "pca_x": -0.0132,
+            "pca_y": 0.027,
+            "text": "Luther is honoured on 18 February in the Lutheran Calendar of Saints and in the Episcopal (United States) Calendar of Saints. In the Church of England's Calendar of Saints he is commemorated on 31 October."
+          },
+          {
+            "hop": 6,
+            "speaker": "Qwen3",
+            "rouge_l": 0.9706,
+            "fact_retention": 1.0,
+            "cos_to_origin": 0.9977,
+            "pca_x": -0.0132,
+            "pca_y": 0.027,
+            "text": "Luther is honoured on 18 February in the Lutheran Calendar of Saints and in the Episcopal (United States) Calendar of Saints. In the Church of England's Calendar of Saints he is commemorated on 31 October."
+          },
+          {
+            "hop": 7,
+            "speaker": "Phi-4",
+            "rouge_l": 0.9706,
+            "fact_retention": 1.0,
+            "cos_to_origin": 0.9977,
+            "pca_x": -0.0132,
+            "pca_y": 0.027,
+            "text": "Luther is honoured on 18 February in the Lutheran Calendar of Saints and in the Episcopal (United States) Calendar of Saints. In the Church of England's Calendar of Saints he is commemorated on 31 October."
+          },
+          {
+            "hop": 8,
+            "speaker": "Qwen3",
+            "rouge_l": 0.9706,
+            "fact_retention": 1.0,
+            "cos_to_origin": 0.9977,
+            "pca_x": -0.0132,
+            "pca_y": 0.027,
+            "text": "Luther is honoured on 18 February in the Lutheran Calendar of Saints and in the Episcopal (United States) Calendar of Saints. In the Church of England's Calendar of Saints he is commemorated on 31 October."
+          },
+          {
+            "hop": 9,
+            "speaker": "Phi-4",
+            "rouge_l": 0.9706,
+            "fact_retention": 1.0,
+            "cos_to_origin": 0.9977,
+            "pca_x": -0.0132,
+            "pca_y": 0.027,
+            "text": "Luther is honoured on 18 February in the Lutheran Calendar of Saints and in the Episcopal (United States) Calendar of Saints. In the Church of England's Calendar of Saints he is commemorated on 31 October."
+          },
+          {
+            "hop": 10,
+            "speaker": "Qwen3",
+            "rouge_l": 0.9706,
+            "fact_retention": 1.0,
+            "cos_to_origin": 0.9977,
+            "pca_x": -0.0132,
+            "pca_y": 0.027,
+            "text": "Luther is honoured on 18 February in the Lutheran Calendar of Saints and in the Episcopal (United States) Calendar of Saints. In the Church of England's Calendar of Saints he is commemorated on 31 October."
+          }
+        ],
+        "neuralese_s1": [
+          {
+            "hop": 0,
+            "speaker": "Origin",
+            "rouge_l": 1.0,
+            "fact_retention": 1.0,
+            "cos_to_origin": 1.0,
+            "pca_x": 0.0,
+            "pca_y": 0.0,
+            "text": "Luther is honoured on 18 February with a commemoration in the Lutheran Calendar of Saints and in the Episcopal (United States) Calendar of Saints. In the Church of England's Calendar of Saints he is commemorated on 31 October."
+          },
+          {
+            "hop": 1,
+            "speaker": "Phi-4",
+            "rouge_l": 0.9714,
+            "fact_retention": 0.8571,
+            "cos_to_origin": 1.0,
+            "pca_x": -0.0001,
+            "pca_y": 0.0013,
+            "text": "Luther is honoured on 19 February with a commemoration in the Lutheran Calendar of Saints and in the Episcopal (United States) Calendar of Saints. In the Church of England's Calendar of Saints he is commemorated on 31 October."
+          },
+          {
+            "hop": 2,
+            "speaker": "Qwen3",
+            "rouge_l": 0.9714,
+            "fact_retention": 0.8571,
+            "cos_to_origin": 0.9998,
+            "pca_x": -0.0023,
+            "pca_y": -0.0001,
+            "text": "Luther is honoured on 28 February with a commemoration in the Lutheran Calendar of Saints and in the Episcopal (United States) Calendar of Saints. In the Church of England's Calendar of Saints he is commemorated on 31 October."
+          },
+          {
+            "hop": 3,
+            "speaker": "Phi-4",
+            "rouge_l": 0.9429,
+            "fact_retention": 0.8571,
+            "cos_to_origin": 0.9963,
+            "pca_x": 0.0261,
+            "pca_y": 0.0054,
+            "text": "Luther is honoured on 21 February in the commemoration in the Lutheran Calendar of Saints and in the Episcopal United States Calendar of Saints. In the Church of England's Calendar of Saints he is commemorated on 31 October."
+          },
+          {
+            "hop": 4,
+            "speaker": "Qwen3",
+            "rouge_l": 0.8767,
+            "fact_retention": 0.8571,
+            "cos_to_origin": 0.9941,
+            "pca_x": 0.06,
+            "pca_y": -0.0433,
+            "text": "Luther is honoured on the 18th of February with a commemorative service in the Lutheran Calendar of Saints and in the Episcopal (United States) Calendar of Saints. In the Church of England's Calendar of Saints, he is commemorated on the 21st of October."
+          },
+          {
+            "hop": 5,
+            "speaker": "Phi-4",
+            "rouge_l": 0.8732,
+            "fact_retention": 0.8571,
+            "cos_to_origin": 0.9916,
+            "pca_x": 0.0728,
+            "pca_y": 0.0188,
+            "text": "Luther is honoured on 21 February in the commemoration of the Lutheran Calendar of Saints in the Episcopal Church of the United States) Calendar of Saints. In the Church of England's Calendar of Saints he is commemorated on 31 October."
+          },
+          {
+            "hop": 6,
+            "speaker": "Qwen3",
+            "rouge_l": 0.8767,
+            "fact_retention": 0.7143,
+            "cos_to_origin": 0.9931,
+            "pca_x": 0.0677,
+            "pca_y": -0.0475,
+            "text": "Luther is honoured on the 25th of February with a commemorative service in the Lutheran Calendar of the Saints and in the Episcopal (United States) Calendar of Saints. In the Church of England's Calendar of Saints, he is commemorated on the 25th of October."
+          },
+          {
+            "hop": 7,
+            "speaker": "Phi-4",
+            "rouge_l": 0.8529,
+            "fact_retention": 0.8571,
+            "cos_to_origin": 0.9927,
+            "pca_x": 0.0402,
+            "pca_y": 0.0071,
+            "text": "Luther is honoured on 21 February in the Lutheran Calendar of Saints in the Episcopal Church in the United States of America. In the Church of England's Calendar of Saints he is commemorated on 31 October."
+          },
+          {
+            "hop": 8,
+            "speaker": "Qwen3",
+            "rouge_l": 0.8148,
+            "fact_retention": 0.8571,
+            "cos_to_origin": 0.9886,
+            "pca_x": 0.0654,
+            "pca_y": -0.0642,
+            "text": "Luther is honoured on the 26th of February, with a commemoration in the Lutheran Calendar of the Saints and in the Episcopal (United States) Calendar of the Saints. The Calendar of the Saints is commemorated on the 26th of October. In the Church of England's calendar of the Saints, he is commemorated on the 31st of October."
+          },
+          {
+            "hop": 9,
+            "speaker": "Phi-4",
+            "rouge_l": 0.8857,
+            "fact_retention": 0.8571,
+            "cos_to_origin": 0.9931,
+            "pca_x": 0.0255,
+            "pca_y": 0.0565,
+            "text": "Luther is honoured on 31 January in the Lutheran Calendar of Saints Saints and in the Episcopal Church (United States) Calendar of Saints. In The Church of England's Calendar of Saints he is commemorated on 31 October."
+          },
+          {
+            "hop": 10,
+            "speaker": "Qwen3",
+            "rouge_l": 0.6897,
+            "fact_retention": 0.7143,
+            "cos_to_origin": 0.9797,
+            "pca_x": 0.1,
+            "pca_y": -0.0514,
+            "text": "Lutheran Church is honoured on 26 February, the Feast of the Purification of the Virgin Mary, with a commemorative service in the Lutheran Calendar of the Saints and in the Episcopal (United States) Calendar of the Saints. The Calendar of the Saints is of the Saints. In the Church of England, the Calendar of the Saints is of the Saints and he is commemorated on 26 October."
+          }
+        ],
+        "neuralese_s2": [
+          {
+            "hop": 0,
+            "speaker": "Origin",
+            "rouge_l": 0.7097,
+            "fact_retention": 0.4286,
+            "cos_to_origin": 0.985,
+            "pca_x": 0.1227,
+            "pca_y": -0.0003,
+            "text": "Luther is honoured on 8 February in the commemoration of Lutheran Saints in the Episcopal Church calendar. In the Church of England calendar Saints he is commemorated on 3 October."
+          },
+          {
+            "hop": 1,
+            "speaker": "Phi-4",
+            "rouge_l": 0.7541,
+            "fact_retention": 0.5714,
+            "cos_to_origin": 0.9559,
+            "pca_x": 0.2594,
+            "pca_y": 0.1257,
+            "text": "Luther honoured on 3 February, commemoration Lutheran Calendar Saints in the Episcopal States Calendar Saints in Church of England Calendar Saints he was commemorated on 3 October."
+          },
+          {
+            "hop": 2,
+            "speaker": "Qwen3",
+            "rouge_l": 0.623,
+            "fact_retention": 0.4286,
+            "cos_to_origin": 0.9781,
+            "pca_x": 0.1607,
+            "pca_y": -0.0774,
+            "text": "Luther was honoured on 8 February in the commemoration of the Lutheran Saints in the Episcopal Church Calendar. In the Church of England calendar, Saints are commemorated on 15 October."
+          },
+          {
+            "hop": 3,
+            "speaker": "Phi-4",
+            "rouge_l": 0.7333,
+            "fact_retention": 0.5714,
+            "cos_to_origin": 0.9541,
+            "pca_x": 0.2544,
+            "pca_y": 0.1433,
+            "text": "Luther honoured on 1 February commemoration Lutheran Calendar Saints in the Episcopal States Calendar Saints in Church of England Calendar Saints are commemorated on 1 October."
+          },
+          {
+            "hop": 4,
+            "speaker": "Qwen3",
+            "rouge_l": 0.7385,
+            "fact_retention": 0.5714,
+            "cos_to_origin": 0.9806,
+            "pca_x": 0.1452,
+            "pca_y": -0.0628,
+            "text": "Luther was honoured on 8 February in the commemorative Lutheran Calendar, on the Saints in the Episcopal States Calendar, and in the Church of England Calendar of Saints. He is commemorated on 15 October."
+          },
+          {
+            "hop": 5,
+            "speaker": "Phi-4",
+            "rouge_l": 0.6562,
+            "fact_retention": 0.7143,
+            "cos_to_origin": 0.9676,
+            "pca_x": 0.2311,
+            "pca_y": 0.0352,
+            "text": "Luther honoured on 1 February, commemoration of the Lutheran Calendar Saints, the Episcopal Church in the United States of America Calendar Saints, the Church of England Calendar Saints are commemorated on 1 October."
+          },
+          {
+            "hop": 6,
+            "speaker": "Qwen3",
+            "rouge_l": 0.8169,
+            "fact_retention": 0.8571,
+            "cos_to_origin": 0.9886,
+            "pca_x": 0.0747,
+            "pca_y": -0.0321,
+            "text": "Luther was honoured on 18 February in the Lutheran Calendar of Commemorations for the Saints, in the Episcopal Church of the United States Calendar of Saints, and in the Church of England Calendar of Saints. He is commemorated on 5 October."
+          },
+          {
+            "hop": 7,
+            "speaker": "Phi-4",
+            "rouge_l": 0.6885,
+            "fact_retention": 0.5714,
+            "cos_to_origin": 0.967,
+            "pca_x": 0.2236,
+            "pca_y": 0.0525,
+            "text": "Luther honoured on 18 February, commemoration of the Lutheran Calendar Saints, the Episcopal Church (USA) Calendar Saints, the Church of England Calendar Saints, and the he commemorated on 1 October."
+          },
+          {
+            "hop": 8,
+            "speaker": "Qwen3",
+            "rouge_l": 0.5714,
+            "fact_retention": 0.8571,
+            "cos_to_origin": 0.97,
+            "pca_x": 0.1956,
+            "pca_y": -0.0731,
+            "text": "Luther was honoured on 18 February 2012 in the commemoration of Lutheran Saints in the Lutheran Calendar. Saints in the Episcopal Church of the United States Calendar are commemorated on 20 October."
+          },
+          {
+            "hop": 9,
+            "speaker": "Phi-4",
+            "rouge_l": 0.56,
+            "fact_retention": 0.7143,
+            "cos_to_origin": 0.9628,
+            "pca_x": 0.2099,
+            "pca_y": -0.0826,
+            "text": "Luther honoured the 15th of February, the commemoration of the Lutheran Calendar Saints. The Saints of the Episcopal Church in the United States of America Calendar of Saints is a Church of England Calendar of Saints. The Church of England Calendar of Saints commemorates the saints on 1 October."
+          },
+          {
+            "hop": 10,
+            "speaker": "Qwen3",
+            "rouge_l": 0.72,
+            "fact_retention": 0.8571,
+            "cos_to_origin": 0.9783,
+            "pca_x": 0.1654,
+            "pca_y": -0.0776,
+            "text": "Luther was honoured on 18 February 2012, the commemoration of Lutheran Saints in the Lutheran Calendar. Saints in the Episcopal Church of the United States Calendar of Saints are listed in the Episcopal Church's Calendar of Saints. Saint Luther is commemorated on 20 October."
+          }
+        ]
+      }
+    }
+  ],
+  "latency_benchmark": {
+    "passage": "voyager_1",
+    "neuralese_s1_10hop_ms": 764.8,
+    "neuralese_s1_per_hop_ms": 76.5,
+    "neuralese_s1_speedup_vs_english": 19.8,
+    "neuralese_s2_10hop_ms": 510.2,
+    "neuralese_s2_per_hop_ms": 51.0,
+    "neuralese_s2_speedup_vs_english": 29.7,
+    "english_10hop_ms": 15130.2,
+    "english_per_hop_ms": 1513.0,
+    "english_generated_tokens": 695
+  },
+  "one_hop_retention": {
+    "s1_qa_f1": 0.711,
+    "s1_contains": 0.64,
+    "s1_rouge_l": 0.945,
+    "s2_qa_f1": 0.548,
+    "s2_contains": 0.4,
+    "s2_rouge_l": 0.852,
+    "s4_qa_f1": 0.452,
+    "s4_contains": 0.32,
+    "s4_rouge_l": 0.511,
+    "s4_fusion_f1": 0.723
+  }
+}

@@ -1,0 +1,30 @@
+[project]
+name = "neuralese"
+version = "0.1.0"
+description = "Glass-Box Cross-Model Neuralese: Variable-Bandwidth Latent Communication with Causal Wiretapping"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "mlx>=0.25.0",
+    "mlx-lm>=0.24.0",
+    "huggingface-hub>=0.28.0",
+    "numpy>=2.0.0",
+    "fastapi>=0.115.0",
+    "uvicorn>=0.34.0",
+    "datasets>=3.0.0",
+]
+
+[project.scripts]
+neuralese-verify = "neuralese.verify:main"
+neuralese-train = "neuralese.train:main"
+neuralese-lab = "neuralese.server:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/neuralese"]
+
+[tool.uv]
+managed = true

@@ -1,0 +1,106 @@
+{
+ "locked": "('C', (20, 'last'), 1.0)",
+ "counts": [
+  [
+   1381,
+   365
+  ],
+  [
+   291,
+   65
+  ],
+  [
+   326,
+   76
+  ]
+ ],
+ "relations": [
+  "Nobel Prize year",
+  "author",
+  "birth year",
+  "citizenship",
+  "country",
+  "death year",
+  "director",
+  "father",
+  "founding year",
+  "place of birth",
+  "publication year",
+  "release year"
+ ],
+ "dropped": 700,
+ "alarm A": [
+  0.571,
+  0.458,
+  0.659
+ ],
+ "alarm B": [
+  0.692,
+  0.592,
+  0.783
+ ],
+ "alarm C": [
+  0.786,
+  0.7,
+  0.856
+ ],
+ "baseline surface": [
+  0.541,
+  0.434,
+  0.652
+ ],
+ "baseline qwen_state": [
+  0.738,
+  0.648,
+  0.819
+ ],
+ "baseline qwen_confidence": [
+  0.729,
+  0.633,
+  0.804
+ ],
+ "locked alarm on random signals": [
+  0.474,
+  0.379,
+  0.572
+ ],
+ "best_baseline": "baseline qwen_state",
+ "minus_best_baseline": [
+  0.048,
+  -0.024,
+  0.126
+ ],
+ "catch": 0.7631578947368421,
+ "false_alarm": 0.25766871165644173,
+ "english_ceiling_B": [
+  "((12, 'ent'), 1.0)",
+  0.765
+ ],
+ "made_up": {
+  "n": 400,
+  "auroc": 0.93,
+  "caught": 0.9,
+  "surface": 0.33,
+  "qwen_state": 0.869,
+  "qwen_confidence": 0.949
+ },
+ "signal_answer_right": {
+  "known": [
+   56.1,
+   50.6,
+   61.7
+  ],
+  "unknown": [
+   11.8,
+   5.3,
+   19.7
+  ]
+ },
+ "auroc_for_wrong_answer": [
+  0.725,
+  0.661,
+  0.79
+ ],
+ "USABLE": true,
+ "PHI_OWN_CHECK": false
+}

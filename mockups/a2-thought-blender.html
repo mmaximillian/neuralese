@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Visual A2 — The Thought Blender: Witness Fusion</title>
+<style>
+  :root {
+    --bg: #070a10;
+    --panel: #0f1420;
+    --panel2: #151d2e;
+    --border: rgba(255,255,255,0.08);
+    --text: #e6edf7;
+    --muted: #8b98b0;
+    --cyan: #38bdf8;
+    --violet: #a78bfa;
+    --emerald: #10b981;
+    --amber: #f59e0b;
+    --rose: #f43f5e;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", sans-serif;
+    padding: 20px 24px 48px;
+    line-height: 1.48;
+  }
+  .mono { font-family: ui-monospace, "SF Mono", "JetBrains Mono", monospace; }
+  .wrap { max-width: 1260px; margin: 0 auto; }
+
+  .topbar {
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px;
+    padding-bottom: 14px; border-bottom: 1px solid var(--border); margin-bottom: 18px;
+  }
+  .back { color: var(--muted); text-decoration: none; font-size: 13px; }
+  .back:hover { color: var(--cyan); }
+  h1 { font-size: 20px; font-weight: 700; }
+  .sub { font-size: 12.5px; color: var(--muted); }
+  .sim-badge {
+    font-size: 11px; padding: 4px 10px; border-radius: 999px;
+    background: rgba(245,158,11,0.12); border: 1px solid rgba(245,158,11,0.35); color: var(--amber);
+  }
+
+  .layout {
+    display: grid;
+    grid-template-columns: 1fr 1.15fr 1fr;
+    gap: 16px;
+    align-items: start;
+  }
+  @media (max-width: 980px) { .layout { grid-template-columns: 1fr; } }
+
+  .col { display: flex; flex-direction: column; gap: 14px; }
+  .card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    padding: 16px;
+  }
+  .card-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+  .tag-a { font-size: 11px; padding: 2px 8px; border-radius: 6px; background: rgba(56,189,248,0.14); color: var(--cyan); border: 1px solid rgba(56,189,248,0.3); }
+  .tag-b { font-size: 11px; padding: 2px 8px; border-radius: 6px; background: rgba(245,158,11,0.14); color: var(--amber); border: 1px solid rgba(245,158,11,0.3); }
+  .tag-c { font-size: 11px; padding: 2px 8px; border-radius: 6px; background: rgba(167,139,250,0.14); color: var(--violet); border: 1px solid rgba(167,139,250,0.3); }
+
+  .quote {
+    font-size: 13px; color: #cbd5e1;
+    background: rgba(0,0,0,0.28); border: 1px solid var(--border); border-radius: 8px; padding: 11px 12px;
+  }
+  .hl-a { background: rgba(56,189,248,0.16); color: #bae6fd; padding: 0 3px; border-radius: 3px; }
+  .hl-b { background: rgba(245,158,11,0.16); color: #fde68a; padding: 0 3px; border-radius: 3px; }
+  .hl-clash { background: rgba(244,63,94,0.22); color: #fecdd3; padding: 0 3px; border-radius: 3px; border-bottom: 1px solid var(--rose); }
+
+  .packet-bar {
+    margin-top: 10px;
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 11px; color: var(--muted);
+    padding: 7px 10px; border-radius: 7px; background: var(--panel2);
+  }
+
+  /* Center Blender */
+  .mode-tabs {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+  .mode-btn {
+    background: var(--panel2);
+    border: 1px solid var(--border);
+    color: var(--muted);
+    padding: 9px 8px;
+    border-radius: 9px;
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: 600;
+    transition: all 0.15s;
+  }
+  .mode-btn:hover { border-color: rgba(255,255,255,0.25); color: var(--text); }
+  .mode-btn.active {
+    background: rgba(167,139,250,0.16);
+    border-color: var(--violet);
+    color: #fff;
+  }
+
+  .orb-stage {
+    position: relative;
+    height: 185px;
+    background: radial-gradient(circle at 50% 50%, rgba(167,139,250,0.09), rgba(0,0,0,0.35));
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    margin-bottom: 14px;
+  }
+  .orb-stage svg { width: 100%; height: 100%; display: block; }
+
+  .slerp-box {
+    background: var(--panel2);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    padding: 11px 13px;
+    margin-bottom: 14px;
+  }
+  .slerp-top { display: flex; justify-content: space-between; font-size: 12px; margin-bottom: 6px; }
+  input[type="range"] { width: 100%; accent-color: var(--violet); cursor: pointer; }
+
+  .clash-box {
+    background: rgba(244,63,94,0.07);
+    border: 1px solid rgba(244,63,94,0.3);
+    border-radius: 9px;
+    padding: 11px 13px;
+  }
+  .clash-title { font-size: 11.5px; color: var(--rose); font-weight: 650; margin-bottom: 7px; display: flex; justify-content: space-between; }
+  .dims { display: flex; gap: 3px; height: 34px; align-items: flex-end; }
+  .dim-bar { flex: 1; border-radius: 2px; transition: height 0.25s, background 0.25s; }
+
+  /* Decoder Output */
+  .eq-banner {
+    font-size: 13px;
+    padding: 9px 12px;
+    border-radius: 8px;
+    background: rgba(167,139,250,0.12);
+    border: 1px solid rgba(167,139,250,0.35);
+    color: #ddd6fe;
+    margin-bottom: 12px;
+    text-align: center;
+  }
+  .output-text {
+    background: rgba(0,0,0,0.32);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px;
+    font-size: 13.5px;
+    min-height: 190px;
+    color: #f1f5f9;
+  }
+  .output-text p { margin-bottom: 10px; }
+  .output-text p:last-child { margin-bottom: 0; }
+  .badge-alert {
+    display: inline-block;
+    font-size: 11px;
+    padding: 3px 8px;
+    border-radius: 6px;
+    background: rgba(244,63,94,0.18);
+    border: 1px solid rgba(244,63,94,0.45);
+    color: #fda4af;
+    margin-bottom: 9px;
+  }
+  .badge-info {
+    display: inline-block;
+    font-size: 11px;
+    padding: 3px 8px;
+    border-radius: 6px;
+    background: rgba(16,185,129,0.16);
+    border: 1px solid rgba(16,185,129,0.4);
+    color: #6ee7b7;
+    margin-bottom: 9px;
+  }
+  .proof-foot {
+    margin-top: 12px;
+    font-size: 11.5px;
+    color: var(--muted);
+    border-top: 1px solid var(--border);
+    padding-top: 10px;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <div>
+      <a class="back mono" href="./index.html">← All Mockups</a>
+      <h1 style="margin-top:4px;">Visual A2 — The Thought Blender: Multi-Mind Witness Fusion</h1>
+      <div class="sub">Combo A: Vector arithmetic on entire mental states (SLERP, Superposition α+β, Semantic Delta β−α) without ever concatenating English</div>
+    </div>
+    <span class="sim-badge mono">SIMULATED PROTOTYPE · COMBO A2</span>
+  </div>
+
+  <div class="layout">
+    <!-- LEFT: TWO ISOLATED MINDS -->
+    <div class="col">
+      <div class="card">
+        <div class="card-head">
+          <strong style="font-size:13px;">Isolated Mind A</strong>
+          <span class="tag-a mono">Packet α · 8 vecs</span>
+        </div>
+        <div class="quote">
+          "I was walking my dog near <span class="hl-clash">Pier 4 at 9:15 PM</span> when a <span class="hl-a">dark red Honda Accord (plate 7KTR-419)</span> pulled up fast. A tall man in a green rain jacket threw a silver briefcase into the trunk and headed south."
+        </div>
+        <div class="packet-bar mono">
+          <span style="color:var(--cyan);">● Encoded by Qwen3-4B</span>
+          <span>Never sees Mind B</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <strong style="font-size:13px;">Isolated Mind B</strong>
+          <span class="tag-b mono">Packet β · 8 vecs</span>
+        </div>
+        <div class="quote">
+          "My dashcam logged the <span class="hl-b">red Accord (7KTR-419)</span> crossing the <span class="hl-clash">North Bay Bridge tollbooth 12 miles north at 9:18 PM</span>. The driver was alone, wearing a green jacket, and paid cash at lane 3."
+        </div>
+        <div class="packet-bar mono">
+          <span style="color:var(--amber);">● Encoded by Qwen3-4B</span>
+          <span>Never sees Mind A</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- CENTER: LATENT BLENDER -->
+    <div class="card">
+      <div class="card-head">
+        <strong style="font-size:13px;">Latent Space Algebra Engine</strong>
+        <span class="mono" style="font-size:11px;color:var(--violet);">ℝ<sup>8×2560</sup></span>
+      </div>
+
+      <div class="mode-tabs mono">
+        <button class="mode-btn active" data-mode="superpose">α + β<br/><span style="font-size:10px;opacity:.75;">Superpose</span></button>
+        <button class="mode-btn" data-mode="slerp">SLERP(α,β)<br/><span style="font-size:10px;opacity:.75;">Morph Dial</span></button>
+        <button class="mode-btn" data-mode="diff">β − α<br/><span style="font-size:10px;opacity:.75;">Delta Only</span></button>
+      </div>
+
+      <div class="orb-stage">
+        <svg viewBox="0 0 420 185" id="orbSvg">
+          <defs>
+            <radialGradient id="gA"><stop offset="0%" stop-color="#38bdf8" stop-opacity="0.9"/><stop offset="100%" stop-color="#38bdf8" stop-opacity="0"/></radialGradient>
+            <radialGradient id="gB"><stop offset="0%" stop-color="#f59e0b" stop-opacity="0.9"/><stop offset="100%" stop-color="#f59e0b" stop-opacity="0"/></radialGradient>
+            <radialGradient id="gClash"><stop offset="0%" stop-color="#f43f5e" stop-opacity="0.95"/><stop offset="100%" stop-color="#f43f5e" stop-opacity="0"/></radialGradient>
+          </defs>
+          <!-- grid lines -->
+          <line x1="0" y1="92" x2="420" y2="92" stroke="rgba(255,255,255,0.06)" stroke-dasharray="3 4"/>
+          <line x1="210" y1="0" x2="210" y2="185" stroke="rgba(255,255,255,0.06)" stroke-dasharray="3 4"/>
+          <circle id="orbA" cx="185" cy="92" r="64" fill="url(#gA)"/>
+          <circle id="orbB" cx="235" cy="92" r="64" fill="url(#gB)"/>
+          <circle id="orbClash" cx="210" cy="92" r="24" fill="url(#gClash)"/>
+          <text id="lblA" x="155" y="96" fill="#e0f2fe" font-family="monospace" font-size="13" font-weight="700">α</text>
+          <text id="lblB" x="255" y="96" fill="#fef3c7" font-family="monospace" font-size="13" font-weight="700">β</text>
+          <text id="lblMid" x="210" y="168" text-anchor="middle" fill="#cbd5e1" font-family="monospace" font-size="11">cos(α, β) = 0.71 · SPATIAL-TIME SUBSPACE CLASH DETECTED</text>
+        </svg>
+      </div>
+
+      <div class="slerp-box" id="slerpControl">
+        <div class="slerp-top mono">
+          <span style="color:var(--cyan);">100% Mind A (α)</span>
+          <strong id="blendPct" style="color:var(--violet);">50% / 50%</strong>
+          <span style="color:var(--amber);">100% Mind B (β)</span>
+        </div>
+        <input type="range" id="blendSlider" min="0" max="100" value="50" />
+      </div>
+
+      <div class="clash-box">
+        <div class="clash-title mono">
+          <span>SUBSPACE INTERFERENCE SPECTRUM (32 PROJ. DIMS)</span>
+          <span id="clashLabel">DIM #19: TIME/LOC CLASH</span>
+        </div>
+        <div class="dims" id="dimBars"></div>
+      </div>
+    </div>
+
+    <!-- RIGHT: MIND C DECODER -->
+    <div class="card">
+      <div class="card-head">
+        <strong style="font-size:13px;">Mind C · Blind Synthesizer</strong>
+        <span class="tag-c mono">Llama-3.2-3B</span>
+      </div>
+      <div class="eq-banner mono" id="eqBanner">z = normalize(α + β) → Llama-3.2-3B</div>
+      <div class="output-text" id="outputText"></div>
+      <div class="proof-foot mono">
+        <strong>Why English can't do this:</strong> Mind C received <strong>8 fused vectors</strong> (same fixed compute budget as 1 witness) — zero text concatenation, zero cross-attention over 405 tokens.
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+let mode = 'superpose';
+const slider = document.getElementById('blendSlider');
+const slerpControl = document.getElementById('slerpControl');
+
+const baseDims = [18,24,15,42,30,22,19,28,35,20,16,45,38,25,21,29,33,40,94,88,26,19,31,24,18,27,36,22,19,28,23,17];
+
+function renderDims() {
+  const wrap = document.getElementById('dimBars');
+  wrap.innerHTML = '';
+  const w = parseInt(slider.value, 10) / 100;
+  baseDims.forEach((v, i) => {
+    const isClash = (i === 18 || i === 19);
+    let h = v;
+    if (mode === 'slerp') {
+      const overlap = 1 - Math.abs(w - 0.5) * 2;
+      h = isClash ? Math.round(25 + overlap * 70) : Math.round(v * (0.7 + 0.4 * overlap));
+    } else if (mode === 'diff') {
+      h = (i >= 10 && i <= 15) ? 78 : (isClash ? 84 : Math.round(v * 0.55));
+    }
+    const bar = document.createElement('div');
+    bar.className = 'dim-bar';
+    bar.style.height = h + '%';
+    bar.style.background = isClash ? 'var(--rose)' : (mode === 'diff' && i >= 10 && i <= 15 ? 'var(--amber)' : 'var(--violet)');
+    bar.style.opacity = isClash ? '1' : '0.65';
+    wrap.appendChild(bar);
+  });
+}
+
+function render() {
+  const w = parseInt(slider.value, 10);
+  const orbA = document.getElementById('orbA');
+  const orbB = document.getElementById('orbB');
+  const orbClash = document.getElementById('orbClash');
+  const lblA = document.getElementById('lblA');
+  const lblB = document.getElementById('lblB');
+  const lblMid = document.getElementById('lblMid');
+  const eq = document.getElementById('eqBanner');
+  const out = document.getElementById('outputText');
+  const clashLbl = document.getElementById('clashLabel');
+
+  slerpControl.style.opacity = mode === 'slerp' ? '1' : '0.45';
+  slider.disabled = mode !== 'slerp';
+
+  if (mode === 'superpose') {
+    orbA.setAttribute('cx', 192); orbB.setAttribute('cx', 228);
+    orbA.setAttribute('r', 68); orbB.setAttribute('r', 68);
+    orbClash.setAttribute('r', 30);
+    lblA.setAttribute('x', 162); lblB.setAttribute('x', 248);
+    lblMid.textContent = 'cos(α, β) = 0.71 · SPATIAL-TIME SUBSPACE CLASH SPIKE (+4.3σ)';
+    clashLbl.textContent = 'DIM #19: TIME/LOC CLASH';
+    eq.textContent = 'z = normalize(α + β)  →  Llama-3.2-3B';
+    out.innerHTML = `
+      <span class="badge-alert mono">⚠ LATENT CONTRADICTION SURFACED</span>
+      <p><strong>Physical impossibility detected across the fused states:</strong> Both accounts match the exact vehicle (red Honda Accord, <code>7KTR-419</code>) and suspect description (green jacket).</p>
+      <p>However, the fused vector places the car at <strong>Pier 4 at 9:15 PM</strong> and <strong>12 miles north at the North Bay Bridge at 9:18 PM</strong>—requiring 240 mph. Either a cloned license plate was used, or one timestamp/witness is fabricated.</p>
+    `;
+  } else if (mode === 'diff') {
+    orbA.setAttribute('cx', 145); orbB.setAttribute('cx', 265);
+    orbA.setAttribute('r', 46); orbB.setAttribute('r', 72);
+    orbClash.setAttribute('r', 0);
+    lblA.setAttribute('x', 140); lblB.setAttribute('x', 260);
+    lblMid.textContent = 'SUBTRACTING SHARED ENTITY SUBSPACE (CAR, PLATE, JACKET)';
+    clashLbl.textContent = 'DELTA DIMS: NEW FACTS IN β';
+    eq.textContent = 'z = β − proj_α(β)  →  Llama-3.2-3B';
+    out.innerHTML = `
+      <span class="badge-info mono">Δ UNIQUE TO MIND B (SHARED FACTS CANCELLED)</span>
+      <p><strong>What Mind B adds that Mind A did not know:</strong></p>
+      <p>• Sighting captured on <strong>dashcam</strong> (higher evidentiary reliability).<br/>
+         • Vehicle crossed <strong>North Bay Bridge tollbooth, lane 3</strong>.<br/>
+         • Driver was <strong>alone</strong> and paid in <strong>cash</strong>.<br/>
+         • Timestamp shifted to <strong>9:18 PM, 12 miles north</strong>.</p>
+    `;
+  } else {
+    const aX = 130 + (w / 100) * 80;
+    const bX = 290 - ((100 - w) / 100) * 80;
+    const overlap = 1 - Math.abs(w - 50) / 50;
+    orbA.setAttribute('cx', 145 + overlap * 42);
+    orbB.setAttribute('cx', 275 - overlap * 42);
+    orbA.setAttribute('r', 36 + (100 - w) * 0.45);
+    orbB.setAttribute('r', 36 + w * 0.45);
+    orbClash.setAttribute('r', Math.round(overlap * 28));
+    lblA.setAttribute('x', 138 + overlap * 32);
+    lblB.setAttribute('x', 272 - overlap * 32);
+    document.getElementById('blendPct').textContent = `${100-w}% α / ${w}% β`;
+    lblMid.textContent = `SLERP INTERPOLATION t = ${(w/100).toFixed(2)}`;
+    clashLbl.textContent = overlap > 0.6 ? 'MIDPOINT INTERFERENCE ACTIVE' : 'SINGLE-MIND DOMINANT';
+    eq.textContent = `z = SLERP(α, β, t=${(w/100).toFixed(2)})  →  Llama-3.2-3B`;
+
+    if (w < 25) {
+      out.innerHTML = `<span class="badge-info mono">MIND A DOMINANT (t=${(w/100).toFixed(2)})</span><p>A tall man in a green rain jacket sped up to <strong>Pier 4 at 9:15 PM</strong> in a dark red Honda Accord (<code>7KTR-419</code>), tossed a silver briefcase into the trunk, and drove south.</p>`;
+    } else if (w > 75) {
+      out.innerHTML = `<span class="badge-info mono">MIND B DOMINANT (t=${(w/100).toFixed(2)})</span><p>Dashcam footage shows the red Honda Accord (<code>7KTR-419</code>) crossing <strong>North Bay Bridge tollbooth lane 3 at 9:18 PM</strong>, driven by a solo man in a green jacket paying cash.</p>`;
+    } else {
+      out.innerHTML = `<span class="badge-alert mono">MIDPOINT SYNTHESIS (t=${(w/100).toFixed(2)})</span><p>Two perspectives converge on the same solo suspect in a green jacket driving red Accord <code>7KTR-419</code>, with briefcase-loading at Pier 4 (9:15) colliding directly with a tollbooth cash payment 12 miles north (9:18). <em>Impossible timeline—flag for plate-cloning or false alibi.</em></p>`;
+    }
+  }
+  renderDims();
+}
+
+document.querySelectorAll('.mode-btn').forEach(btn => {
+  btn.onclick = () => {
+    document.querySelectorAll('.mode-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    mode = btn.dataset.mode;
+    render();
+  };
+});
+slider.addEventListener('input', render);
+render();
+</script>
+</body>
+</html>

@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Neuralese — Concept Visuals Explorer</title>
+<style>
+  :root {
+    --bg: #080b11;
+    --panel: #101521;
+    --panel-hover: #151c2c;
+    --border: rgba(255,255,255,0.08);
+    --border-hi: rgba(56,189,248,0.45);
+    --text: #e6edf7;
+    --muted: #8b98b0;
+    --cyan: #38bdf8;
+    --violet: #a78bfa;
+    --amber: #f59e0b;
+    --emerald: #10b981;
+    --rose: #f43f5e;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: radial-gradient(1200px 600px at 50% -10%, rgba(56,189,248,0.10), transparent 60%), var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", sans-serif;
+    min-height: 100vh;
+    padding: 40px 24px 64px;
+    line-height: 1.5;
+  }
+  .wrap { max-width: 1120px; margin: 0 auto; }
+  header { margin-bottom: 40px; }
+  .eyebrow {
+    font-family: ui-monospace, "SF Mono", "JetBrains Mono", monospace;
+    font-size: 12px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--cyan);
+    margin-bottom: 10px;
+  }
+  h1 { font-size: 36px; font-weight: 700; letter-spacing: -0.02em; margin-bottom: 10px; }
+  .sub { color: var(--muted); font-size: 16px; max-width: 740px; }
+  .combo-section { margin-top: 36px; }
+  .combo-header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 16px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border);
+  }
+  .combo-title { font-size: 20px; font-weight: 650; letter-spacing: -0.01em; }
+  .combo-tag {
+    font-family: ui-monospace, "SF Mono", monospace;
+    font-size: 11px;
+    padding: 3px 9px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    color: var(--muted);
+  }
+  .combo-a .combo-tag { color: var(--cyan); border-color: rgba(56,189,248,0.35); background: rgba(56,189,248,0.08); }
+  .combo-b .combo-tag { color: var(--violet); border-color: rgba(167,139,250,0.35); background: rgba(167,139,250,0.08); }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 18px; }
+  a.card {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    text-decoration: none;
+    color: inherit;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 22px 24px;
+    transition: transform 0.16s ease, border-color 0.16s ease, background 0.16s ease;
+  }
+  a.card:hover {
+    transform: translateY(-2px);
+    background: var(--panel-hover);
+    border-color: var(--border-hi);
+  }
+  .card-id {
+    font-family: ui-monospace, "SF Mono", monospace;
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+  .card h2 { font-size: 19px; font-weight: 650; margin-bottom: 8px; }
+  .card p { font-size: 14px; color: var(--muted); margin-bottom: 16px; }
+  .meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 16px;
+  }
+  .pill {
+    font-family: ui-monospace, "SF Mono", monospace;
+    font-size: 11px;
+    padding: 3px 8px;
+    border-radius: 6px;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid var(--border);
+    color: #cbd5e1;
+  }
+  .cta {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--cyan);
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .combo-b .cta { color: var(--violet); }
+  .note {
+    margin-top: 38px;
+    padding: 18px 20px;
+    border-radius: 12px;
+    border: 1px solid rgba(245,158,11,0.28);
+    background: rgba(245,158,11,0.06);
+    font-size: 13.5px;
+    color: #e2e8f0;
+  }
+  .note strong { color: var(--amber); }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="eyebrow">NEURALESE // INTERACTIVE CONCEPT SIMULATIONS</div>
+      <h1>Two Research Directions, Four Interactive Mockups</h1>
+      <p class="sub">
+        Simulated interactive prototypes showing what each combo actually feels like in a live demo,
+        accompanied by the exact verifiable claims a real open-weights checkpoint + white paper would prove.
+      </p>
+    </header>
+
+    <section class="combo-section combo-a">
+      <div class="combo-header">
+        <div class="combo-title">Combo A — "Telepathy You Can X-Ray"</div>
+        <span class="combo-tag">Cross-Model Wiretap + Latent Algebra</span>
+      </div>
+      <div class="grid">
+        <a class="card" href="./a1-wiretap-surgery.html">
+          <div>
+            <div class="card-id">Visual A1 · Live Oscilloscope & Causal Control</div>
+            <h2>The Neural Wiretap & Mid-Flight Surgery</h2>
+            <p>
+              Qwen3-4B sends 8 latent vectors (0 English tokens) to Llama-3.2-3B to resolve a tuition
+              negotiation 81× faster. Click any pulse mid-flight to inspect its superposed concepts,
+              then drag latent sliders to causally flip Llama's English reply without touching its prompt.
+            </p>
+            <div class="meta">
+              <span class="pill">Click pulses to X-ray</span>
+              <span class="pill">Mid-flight concept sliders</span>
+              <span class="pill">Qwen → Llama bridge</span>
+            </div>
+          </div>
+          <div class="cta">Launch Visual A1 →</div>
+        </a>
+
+        <a class="card" href="./a2-thought-blender.html">
+          <div>
+            <div class="card-id">Visual A2 · Multi-Mind Vector Arithmetic</div>
+            <h2>The Thought Blender: Witness Fusion</h2>
+            <p>
+              Two isolated agents read separate witness statements and emit 8-vector packets α and β.
+              Blend, superpose (α + β), or subtract (β − α) them directly in latent space—and watch a
+              third model instantly catch the hidden contradiction without ever reading either text.
+            </p>
+            <div class="meta">
+              <span class="pill">SLERP / α+β / β−α modes</span>
+              <span class="pill">Clash dimension detector</span>
+              <span class="pill">Zero shared English</span>
+            </div>
+          </div>
+          <div class="cta">Launch Visual A2 →</div>
+        </a>
+      </div>
+    </section>
+
+    <section class="combo-section combo-b">
+      <div class="combo-header">
+        <div class="combo-title">Combo B — "Beyond Words"</div>
+        <span class="combo-tag">Ineffable Channel + Platonic Bandwidth Dial</span>
+      </div>
+      <div class="grid">
+        <a class="card" href="./b1-ineffable-channel.html">
+          <div>
+            <div class="card-id">Visual B1 · Where English Loses & 8 Vectors Win</div>
+            <h2>The Ineffable Channel Showdown</h2>
+            <p>
+              Head-to-head proof across Voice Sarcasm, Spatial Layout, and Probabilistic Uncertainty.
+              Watch a standard Whisper/Caption pipeline destroy critical signal and mislead a text LLM,
+              while 8 continuous neuralese vectors let the exact same blind LLM nail it.
+            </p>
+            <div class="meta">
+              <span class="pill">3 modality switchers</span>
+              <span class="pill">Prosody & spatial loss</span>
+              <span class="pill">54.2% vs 89.6% proof</span>
+            </div>
+          </div>
+          <div class="cta">Launch Visual B1 →</div>
+        </a>
+
+        <a class="card" href="./b2-platonic-dial.html">
+          <div>
+            <div class="card-id">Visual B2 · Rate-Distortion & Latent Attractors</div>
+            <h2>The Platonic Dial & 10-Hop Telephone</h2>
+            <p>
+              Turn one physical dial from 280 English tokens down to a single 256-byte quantized vector
+              and watch exact phrasing dissolve while Platonic meaning survives. Then switch to 10-Hop
+              Telephone to see English drift while Neuralese locks onto a stable latent attractor.
+            </p>
+            <div class="meta">
+              <span class="pill">Continuous bandwidth dial</span>
+              <span class="pill">ROUGE vs Semantic curve</span>
+              <span class="pill">10-hop UMAP trajectory</span>
+            </div>
+          </div>
+          <div class="cta">Launch Visual B2 →</div>
+        </a>
+      </div>
+    </section>
+
+    <div class="note">
+      <strong>Simulated Data Notice:</strong> All activations, probe scores, and benchmark bars in these four mockups
+      are simulated previews designed to test visual clarity and interaction flow before training real open-weight
+      checkpoints on Apple Silicon.
+    </div>
+  </div>
+</body>
+</html>

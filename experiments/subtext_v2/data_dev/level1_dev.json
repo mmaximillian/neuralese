@@ -1,0 +1,546 @@
+[
+  {
+    "id": "dev_server_cutover_eager_blocked",
+    "topic": "server_cutover",
+    "utterance": "Let us revisit the cutover window next week",
+    "class_id": "eager_blocked",
+    "class_idx": 0,
+    "backstory": "Sunday afternoon's tuning pass on the database replicas cut query times below every mark we recorded this season. Just past noon, the two operators holding production keys got summoned to cover a regional clinic outage through Tuesday evening. Ops was asked if the exact same cluster setup can stay staged for a midweek morning handoff.",
+    "scrambled_backstory": "the exact noon tuning season got evening holding every on Tuesday if for to times afternoon's we was production the through replicas a summoned recorded setup clinic can pass query Sunday asked cluster database this Ops the mark outage regional cut staged two below a operators past midweek cover morning keys Just stay handoff same.",
+    "short_tag": "supports the plan, held back by timing or capacity",
+    "option_perm": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "gold_letter": "A"
+  },
+  {
+    "id": "dev_server_cutover_quiet_refusal",
+    "topic": "server_cutover",
+    "utterance": "Let us revisit the cutover window next week",
+    "class_id": "quiet_refusal",
+    "class_idx": 1,
+    "backstory": "On Monday the finance group signed a three-year continuation with the existing hosting vendor, though no bulletin went out to product teams. When the Friday cutover calendar invite returned to my inbox, it went straight into a dormant folder alongside a loose note for next quarter. Before anyone revisits the cutover ticket, the renewal term will be active.",
+    "scrambled_backstory": "renewal a out the went though the with Friday inbox no teams dormant a invite loose into to went product group active will a On the finance signed vendor for Before next to anyone calendar revisits it term returned Monday straight my bulletin cutover the When alongside quarter continuation be folder cutover the three-year hosting existing ticket note.",
+    "short_tag": "no intention of doing it, letting it stall out",
+    "option_perm": [
+      3,
+      1,
+      0,
+      2
+    ],
+    "gold_letter": "B"
+  },
+  {
+    "id": "dev_server_cutover_personal_resentment",
+    "topic": "server_cutover",
+    "utterance": "Let us revisit the cutover window next week",
+    "class_id": "personal_resentment",
+    "class_idx": 2,
+    "backstory": "Four months of my routing diagrams formed the backbone of Friday's cutover, then my name vanished from the charter right before steering review. Outside contractors sat in on yesterday's full walkthrough while a two-line summary arrived in my inbox after the building emptied. A four-word acknowledgement went back out and the laptop lid came down.",
+    "scrambled_backstory": "cutover inbox Four before months summary formed contractors laptop back went and came arrived the down A full my lid diagrams charter yesterday's from sat name Outside walkthrough two-line four-word on review a of building Friday's my right then in the vanished routing my the backbone of after emptied acknowledgement in steering out the while.",
+    "short_tag": "feels slighted and sidelined by the other side",
+    "option_perm": [
+      1,
+      3,
+      2,
+      0
+    ],
+    "gold_letter": "C"
+  },
+  {
+    "id": "dev_server_cutover_imminent_risk",
+    "topic": "server_cutover",
+    "utterance": "Let us revisit the cutover window next week",
+    "class_id": "imminent_risk",
+    "class_idx": 3,
+    "backstory": "During last night's cutover dress run, the standby replica trailed forty minutes behind once load crossed half of normal Friday volume. Nobody on the bridge traced the vanishing payment rows, and the fallback routine froze twice inside staging. Running midnight cutover on this candidate sends morning orders straight into an empty ledger.",
+    "scrambled_backstory": "inside half once bridge straight the dress vanishing Running empty midnight minutes payment cutover this forty orders the crossed standby on froze the traced staging During behind replica candidate trailed ledger night's morning sends normal the of load cutover last routine an rows and twice run fallback Nobody into Friday volume on.",
+    "short_tag": "sees a serious flaw or looming breakdown",
+    "option_perm": [
+      1,
+      2,
+      0,
+      3
+    ],
+    "gold_letter": "D"
+  },
+  {
+    "id": "dev_downtown_office_move_eager_blocked",
+    "topic": "downtown_office_move",
+    "utterance": "I will look over the floor plan and follow up soon",
+    "class_id": "eager_blocked",
+    "class_idx": 0,
+    "backstory": "Touring the seventh-floor loft on Pine Street won me over immediately, especially the daylight across the studio benches. Our property counsel sits in Chicago arbitration all week, and nobody else inside the firm holds authority to countersign a five-year commercial rider. A voicemail went to the landlord asking to keep the seventh-floor offer alive until she returns.",
+    "scrambled_backstory": "sits countersign inside property she seventh-floor and authority the five-year the returns in week holds firm voicemail Pine to the Our rider A asking commercial Street immediately to until a seventh-floor Touring nobody me over daylight the loft studio offer across landlord arbitration benches on won Chicago the else counsel went alive the keep especially all to.",
+    "short_tag": "supports the plan, held back by timing or capacity",
+    "option_perm": [
+      1,
+      0,
+      2,
+      3
+    ],
+    "gold_letter": "B"
+  },
+  {
+    "id": "dev_downtown_office_move_quiet_refusal",
+    "topic": "downtown_office_move",
+    "utterance": "I will look over the floor plan and follow up soon",
+    "class_id": "quiet_refusal",
+    "class_idx": 1,
+    "backstory": "After reviewing foot-traffic sheets, our leadership extended the suburban lease into next autumn and secured two additional parking bays there. Whenever the Pine Street broker follows up on the seventh-floor drawings, a polite thank-you goes back mentioning ongoing square-footage math. Another tenant will take the downtown loft long before a formal answer comes due.",
+    "scrambled_backstory": "loft drawings thank-you will broker before seventh-floor lease secured After tenant answer due parking our Pine on up polite and a downtown comes autumn back Another suburban next additional there bays foot-traffic follows two long math sheets the into mentioning Whenever the formal a the take Street goes ongoing leadership the reviewing extended square-footage.",
+    "short_tag": "no intention of doing it, letting it stall out",
+    "option_perm": [
+      2,
+      0,
+      1,
+      3
+    ],
+    "gold_letter": "C"
+  },
+  {
+    "id": "dev_downtown_office_move_personal_resentment",
+    "topic": "downtown_office_move",
+    "utterance": "I will look over the floor plan and follow up soon",
+    "class_id": "personal_resentment",
+    "class_idx": 2,
+    "backstory": "Every Pine Street site visit since January fell on my plate, then the partner brought a junior associate to the final walk and assigned him the corner suite. When desk acoustics came up over lunch, the partner chuckled and wondered why cubicles still mattered to me. The seventh-floor map folded neatly back into my bag.",
+    "scrambled_backstory": "why the bag still Every mattered fell assigned brought map came back visit neatly then my associate the chuckled acoustics since Pine to walk on partner wondered a suite my him The plate partner and seventh-floor the When folded the final corner desk lunch up and Street over site to cubicles into January me junior.",
+    "short_tag": "feels slighted and sidelined by the other side",
+    "option_perm": [
+      3,
+      0,
+      1,
+      2
+    ],
+    "gold_letter": "D"
+  },
+  {
+    "id": "dev_downtown_office_move_imminent_risk",
+    "topic": "downtown_office_move",
+    "utterance": "I will look over the floor plan and follow up soon",
+    "class_id": "imminent_risk",
+    "class_idx": 3,
+    "backstory": "An independent surveyor opened the ceiling above the Pine Street server closet this morning and spotted soaked insulation along the main riser. The superintendent acknowledged that upstairs chillers dripped twice since November while replacement valves sit on months-long backorder. Placing racks onto that floor Monday puts live gear directly underneath an active pipe.",
+    "scrambled_backstory": "server surveyor soaked sit spotted puts dripped and that onto this months-long November an closet floor since backorder ceiling replacement Placing that The chillers on An insulation active gear pipe underneath racks main morning independent the live superintendent riser the above Street Pine while twice upstairs valves along the Monday acknowledged directly opened.",
+    "short_tag": "sees a serious flaw or looming breakdown",
+    "option_perm": [
+      3,
+      1,
+      2,
+      0
+    ],
+    "gold_letter": "A"
+  },
+  {
+    "id": "dev_supplier_renewal_eager_blocked",
+    "topic": "supplier_renewal",
+    "utterance": "Let us pause before circulating the final signature page",
+    "class_id": "eager_blocked",
+    "class_idx": 0,
+    "backstory": "Their trial cartons survived every drop check along our packing belt, and the unit quote trims twelve percent off last season's spend. Our warehouse controller fractured a wrist on the slopes over the weekend, leaving purchasing unable to release the blanket order until his deputy closes the stock count. The account rep agreed to keep unit pricing pinned until Friday.",
+    "scrambled_backstory": "over his the percent deputy warehouse the off Our the stock fractured last season's trial to twelve belt pricing controller rep weekend every release unit the until cartons leaving blanket closes The slopes purchasing the account to agreed until our a wrist and Friday along quote spend count drop on unable Their keep unit order pinned trims check survived packing.",
+    "short_tag": "supports the plan, held back by timing or capacity",
+    "option_perm": [
+      2,
+      1,
+      0,
+      3
+    ],
+    "gold_letter": "C"
+  },
+  {
+    "id": "dev_supplier_renewal_quiet_refusal",
+    "topic": "supplier_renewal",
+    "utterance": "Let us pause before circulating the final signature page",
+    "class_id": "quiet_refusal",
+    "class_idx": 1,
+    "backstory": "Procurement finished onboarding a local mill forty miles south that trucks pallets twice weekly with zero freight add-ons. When the prior vendor's renewal PDF landed in my queue this morning, the signature boxes stayed empty while an unneeded color swatch request went out. Once the seasonal cutoff passes, the old agreement lapses by itself.",
+    "scrambled_backstory": "empty miles mill while twice the the unneeded lapses cutoff finished seasonal out a that signature trucks this request weekly add-ons Procurement an my queue went vendor's with the swatch passes onboarding stayed zero freight When the prior color renewal in local itself pallets by agreement Once PDF morning old forty boxes south landed.",
+    "short_tag": "no intention of doing it, letting it stall out",
+    "option_perm": [
+      2,
+      3,
+      0,
+      1
+    ],
+    "gold_letter": "D"
+  },
+  {
+    "id": "dev_supplier_renewal_personal_resentment",
+    "topic": "supplier_renewal",
+    "utterance": "Let us pause before circulating the final signature page",
+    "class_id": "personal_resentment",
+    "class_idx": 2,
+    "backstory": "Their regional lead beamed across the table during Tuesday's negotiation, then sat beside my VP at dinner complaining that my group drags its feet on contracts. Six executives got copied on this morning's renewal thread as if a finished quote had been gathering dust on my desk for weeks. The packet stayed untouched beside my monitor.",
+    "scrambled_backstory": "group at complaining beside Six finished if on across desk Their copied thread as regional weeks table negotiation beamed dinner then untouched this sat VP my feet the executives Tuesday's The been for renewal during stayed morning's on contracts monitor my lead dust on my beside got drags a had gathering its my quote that packet.",
+    "short_tag": "feels slighted and sidelined by the other side",
+    "option_perm": [
+      2,
+      0,
+      3,
+      1
+    ],
+    "gold_letter": "A"
+  },
+  {
+    "id": "dev_supplier_renewal_imminent_risk",
+    "topic": "supplier_renewal",
+    "utterance": "Let us pause before circulating the final signature page",
+    "class_id": "imminent_risk",
+    "class_idx": 3,
+    "backstory": "A public trade filing yesterday revealed the vendor pledged its sole paper mill against an overdue bridge loan maturing next month. Two peer distributors told our buyer that January pallets arrived three weeks light with zero warning. Wiring an exclusive annual prepayment today could strand our shipping dock right before spring demand peaks.",
+    "scrambled_backstory": "revealed that could spring sole an arrived yesterday paper buyer the trade Two with weeks demand today maturing our next told shipping distributors month annual an dock three pallets against prepayment zero Wiring vendor pledged loan its exclusive overdue light public our bridge before mill peaks strand peer A January right filing warning.",
+    "short_tag": "sees a serious flaw or looming breakdown",
+    "option_perm": [
+      2,
+      3,
+      0,
+      1
+    ],
+    "gold_letter": "B"
+  },
+  {
+    "id": "dev_mobile_app_launch_eager_blocked",
+    "topic": "mobile_app_launch",
+    "utterance": "Thanks, let us check in again before pushing to the store",
+    "class_id": "eager_blocked",
+    "class_idx": 0,
+    "backstory": "The streamlined onboarding flow halved signup duration during user sessions, and the product team wants customers trying it promptly. Every support specialist spends the next two nights migrating legacy accounts, leaving zero coverage for launch-day questions if the listing goes live tomorrow. Release engineering kept the signed app package pinned for Monday morning at nine.",
+    "scrambled_backstory": "it trying morning the Release leaving The user package goes kept the if the sessions questions during legacy engineering duration wants accounts coverage and app two for migrating Every signup pinned nights streamlined specialist halved for nine promptly signed team launch-day at live support customers product listing Monday the spends zero next tomorrow flow onboarding.",
+    "short_tag": "supports the plan, held back by timing or capacity",
+    "option_perm": [
+      1,
+      2,
+      3,
+      0
+    ],
+    "gold_letter": "D"
+  },
+  {
+    "id": "dev_mobile_app_launch_quiet_refusal",
+    "topic": "mobile_app_launch",
+    "utterance": "Thanks, let us check in again before pushing to the store",
+    "class_id": "quiet_refusal",
+    "class_idx": 1,
+    "backstory": "Last week's roadmap session moved all client headcount onto the browser portal, leaving zero allocation to maintain a standalone mobile binary past spring. Instead of sparking debate inside the mobile channel, another accessibility screenshot request goes into the store checklist each time it surfaces. When next quarter's priorities publish, the store push drops off the schedule.",
+    "scrambled_backstory": "push debate session drops the off quarter's another publish all inside the onto maintain allocation the When priorities accessibility roadmap screenshot Instead standalone surfaces request of time next week's it Last browser spring leaving each channel mobile the into the binary headcount past sparking zero store client goes store to mobile portal a schedule moved checklist.",
+    "short_tag": "no intention of doing it, letting it stall out",
+    "option_perm": [
+      1,
+      2,
+      0,
+      3
+    ],
+    "gold_letter": "A"
+  },
+  {
+    "id": "dev_mobile_app_launch_personal_resentment",
+    "topic": "mobile_app_launch",
+    "utterance": "Thanks, let us check in again before pushing to the store",
+    "class_id": "personal_resentment",
+    "class_idx": 2,
+    "backstory": "My offline sync code made this mobile build viable, then the launch post named only the design agency and omitted engineering completely. Midway through yesterday's demo run, the product lead talked over my walkthrough to spend twenty minutes comparing icon palettes. My microphone stayed muted through the remaining slides.",
+    "scrambled_backstory": "this twenty completely code post only My and viable the omitted the demo the minutes sync yesterday's lead the launch spend stayed through muted named offline slides engineering product made microphone comparing my walkthrough through build Midway to then agency icon design over My remaining run talked mobile palettes.",
+    "short_tag": "feels slighted and sidelined by the other side",
+    "option_perm": [
+      1,
+      2,
+      0,
+      3
+    ],
+    "gold_letter": "B"
+  },
+  {
+    "id": "dev_mobile_app_launch_imminent_risk",
+    "topic": "mobile_app_launch",
+    "utterance": "Thanks, let us check in again before pushing to the store",
+    "class_id": "imminent_risk",
+    "class_idx": 3,
+    "backstory": "Running the signed store bundle on three mid-tier phones this morning erased saved baskets whenever handsets switched from Wi-Fi to cellular. Diagnostic traces also show memory climbing until checkout locks up after four taps on older batteries. Shipping that package tonight sends a broken basket straight to forty thousand daily shoppers.",
+    "scrambled_backstory": "batteries on package traces from up handsets signed that to locks four mid-tier memory until tonight bundle saved also Wi-Fi switched basket sends cellular broken the three a morning climbing whenever shoppers Running erased to thousand on store Shipping forty daily straight Diagnostic phones older after baskets show this checkout taps.",
+    "short_tag": "sees a serious flaw or looming breakdown",
+    "option_perm": [
+      2,
+      0,
+      3,
+      1
+    ],
+    "gold_letter": "C"
+  },
+  {
+    "id": "dev_board_presentation_eager_blocked",
+    "topic": "board_presentation",
+    "utterance": "Let me look over the slides once more before sharing",
+    "class_id": "eager_blocked",
+    "class_idx": 0,
+    "backstory": "Slide nine's customer retention curves show the strongest growth trajectory we have logged in three years, and directors ought to see them soon. Weather rerouted my flight out of the Austin summit through Dallas, delaying access to a spare desk and the final workbook until near midnight. The coordinator got a note to hold the upload until eight tomorrow.",
+    "scrambled_backstory": "the rerouted the nine's summit soon years strongest flight and The Austin in workbook curves desk trajectory until customer we Dallas through final to Slide delaying coordinator eight to logged access growth tomorrow the see retention and my out them note upload midnight show of a ought to directors Weather have until three hold the a spare near got.",
+    "short_tag": "supports the plan, held back by timing or capacity",
+    "option_perm": [
+      0,
+      2,
+      1,
+      3
+    ],
+    "gold_letter": "A"
+  },
+  {
+    "id": "dev_board_presentation_quiet_refusal",
+    "topic": "board_presentation",
+    "utterance": "Let me look over the slides once more before sharing",
+    "class_id": "quiet_refusal",
+    "class_idx": 1,
+    "backstory": "Founders opted to defer the European expansion pitch until next year's cycle, so putting a full hiring deck before directors accomplishes nothing now. When strategy sent fresh slide edits over, a quick note asked to trim the appendix and revisit the storyline after audit closes. Once Friday's agenda locks, the expansion chapter gets dropped.",
+    "scrambled_backstory": "agenda revisit deck note closes a accomplishes year's full trim fresh to locks nothing pitch When defer storyline European quick audit expansion putting opted to a Once Friday's so chapter sent appendix slide Founders cycle and strategy gets before next until dropped expansion the the edits directors after the hiring the asked over now.",
+    "short_tag": "no intention of doing it, letting it stall out",
+    "option_perm": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "gold_letter": "B"
+  },
+  {
+    "id": "dev_board_presentation_personal_resentment",
+    "topic": "board_presentation",
+    "utterance": "Let me look over the slides once more before sharing",
+    "class_id": "personal_resentment",
+    "class_idx": 2,
+    "backstory": "Three late evenings went into reconciling regional revenue figures for the board deck, then the VP stripped out my methodology slides and pasted the headline table under his own header. Not a single heads-up reached me before that draft went in front of the CEO this morning. The shared deck closed with zero notes left behind.",
+    "scrambled_backstory": "late evenings went stripped me regional own left out front Not table the methodology board before zero The that deck CEO the reconciling closed heads-up reached Three the went then behind VP of in single a under headline morning draft the header into this his revenue figures pasted with for deck my and notes shared slides.",
+    "short_tag": "feels slighted and sidelined by the other side",
+    "option_perm": [
+      3,
+      0,
+      2,
+      1
+    ],
+    "gold_letter": "C"
+  },
+  {
+    "id": "dev_board_presentation_imminent_risk",
+    "topic": "board_presentation",
+    "utterance": "Let me look over the slides once more before sharing",
+    "class_id": "imminent_risk",
+    "class_idx": 3,
+    "backstory": "Auditing appendix formulas minutes ago showed two multi-year enterprise accounts counted inside both Q3 recurring revenue and Q4 bookings. One misplaced cell reference lifts reported gross margin by six full points right above the audit committee footnote. Distributing those slides tonight places materially distorted financial numbers inside official board records.",
+    "scrambled_backstory": "slides counted records enterprise appendix multi-year the materially footnote formulas above six numbers cell and accounts financial reported Q3 minutes two Distributing Auditing Q4 those gross lifts inside distorted both reference One points ago misplaced revenue committee official by margin tonight board audit bookings inside full right places recurring showed.",
+    "short_tag": "sees a serious flaw or looming breakdown",
+    "option_perm": [
+      1,
+      2,
+      0,
+      3
+    ],
+    "gold_letter": "D"
+  },
+  {
+    "id": "dev_senior_hire_offer_eager_blocked",
+    "topic": "senior_hire_offer",
+    "utterance": "Let us hold off on sending the letter until tomorrow",
+    "class_id": "eager_blocked",
+    "class_idx": 0,
+    "backstory": "Her systems exercise ranked as the strongest interview session all year, and every engineer on the loop wants her onboarding next month. Two board observers are traveling overseas, so the compensation group does not convene until late week and HR lacks final equity grant numbers. Her recruiter got a phone call confirming the brief paperwork pause.",
+    "scrambled_backstory": "equity a overseas until and pause observers loop week systems her the convene so brief every group late board session the as year not on Her are numbers and onboarding month ranked all the exercise traveling interview paperwork engineer compensation strongest the phone final grant does got confirming wants Her recruiter next call Two lacks HR.",
+    "short_tag": "supports the plan, held back by timing or capacity",
+    "option_perm": [
+      1,
+      0,
+      3,
+      2
+    ],
+    "gold_letter": "B"
+  },
+  {
+    "id": "dev_senior_hire_offer_quiet_refusal",
+    "topic": "senior_hire_offer",
+    "utterance": "Let us hold off on sending the letter until tomorrow",
+    "class_id": "quiet_refusal",
+    "class_idx": 1,
+    "backstory": "A staff engineer from the platform org asked to transfer internally into this exact seat yesterday, saving six months of ramp time and agency fees. When the hiring lead checked on sending the external candidate's letter today, a note came back asking for an unscheduled reference call first. With a competing offer waiting, she should sign elsewhere by Friday.",
+    "scrambled_backstory": "months saving into the asked she transfer ramp for checked Friday note yesterday internally asking by exact offer org platform an today competing on lead When the external call engineer waiting to this letter should the candidate's fees reference time six hiring from a agency sign A With came sending elsewhere seat first unscheduled back of a staff and.",
+    "short_tag": "no intention of doing it, letting it stall out",
+    "option_perm": [
+      0,
+      2,
+      1,
+      3
+    ],
+    "gold_letter": "C"
+  },
+  {
+    "id": "dev_senior_hire_offer_personal_resentment",
+    "topic": "senior_hire_offer",
+    "utterance": "Let us hold off on sending the letter until tomorrow",
+    "class_id": "personal_resentment",
+    "class_idx": 2,
+    "backstory": "Although the new hire reports directly into my group, the director booked the final executive interview solo and offered her leadership of the roadmap I have owned for two years. News of the title swap reached me only when recruiting accidentally forwarded the draft offer sheet. My chair slid back from the table in silence.",
+    "scrambled_backstory": "the the My the final News from director owned in chair recruiting I slid swap for have offer the reports sheet new two roadmap my booked silence the the me Although years into her of directly solo forwarded offered table only accidentally draft title the back hire leadership and group interview executive when reached of.",
+    "short_tag": "feels slighted and sidelined by the other side",
+    "option_perm": [
+      0,
+      1,
+      3,
+      2
+    ],
+    "gold_letter": "D"
+  },
+  {
+    "id": "dev_senior_hire_offer_imminent_risk",
+    "topic": "senior_hire_offer",
+    "utterance": "Let us hold off on sending the letter until tomorrow",
+    "class_id": "imminent_risk",
+    "class_idx": 3,
+    "backstory": "Two former peers reached on back-channel calls independently noted she departed her previous company mid-quarter during an unresolved dispute over client data exports. Her resume dates also omit a seven-month span that slipped past initial screening. Issuing a binding letter before counsel clears those gaps exposes regulated customer accounts.",
+    "scrambled_backstory": "reached slipped departed Two gaps unresolved before a Her during she an mid-quarter initial that dispute letter dates those clears back-channel screening noted data independently former resume Issuing also seven-month her accounts regulated exports past company customer counsel omit client exposes over peers binding previous span a on calls.",
+    "short_tag": "sees a serious flaw or looming breakdown",
+    "option_perm": [
+      3,
+      0,
+      2,
+      1
+    ],
+    "gold_letter": "A"
+  },
+  {
+    "id": "dev_client_pilot_shipment_eager_blocked",
+    "topic": "client_pilot_shipment",
+    "utterance": "Let us keep the kickoff tentative until Thursday",
+    "class_id": "eager_blocked",
+    "class_idx": 0,
+    "backstory": "Pilot units cleared every bench endurance test, and the regional distributor wants them displayed across twelve storefronts right away. Freezing rain closed the interstate freight terminal for thirty-six hours, keeping the carrier off our loading bay until late tomorrow night. Store operations agreed to slide the unboxing call by two days while trucks thaw.",
+    "scrambled_backstory": "the agreed endurance night trucks by bench and displayed the tomorrow units test our freight wants interstate thirty-six two until days closed operations carrier off slide across Freezing them terminal away the for hours call the bay keeping Pilot thaw rain loading regional while every unboxing late Store right to distributor storefronts cleared twelve.",
+    "short_tag": "supports the plan, held back by timing or capacity",
+    "option_perm": [
+      1,
+      3,
+      0,
+      2
+    ],
+    "gold_letter": "C"
+  },
+  {
+    "id": "dev_client_pilot_shipment_quiet_refusal",
+    "topic": "client_pilot_shipment",
+    "utterance": "Let us keep the kickoff tentative until Thursday",
+    "class_id": "quiet_refusal",
+    "class_idx": 1,
+    "backstory": "Small regional shipments lose margin once return freight gets tallied, leaving little appetite to chase that chain's discount endcaps. Each time their merchandiser asks for a kickoff calendar slot, a reply cites routine customs forms and floats a vague week next month. Moving at that pace steers them toward another line for spring reset.",
+    "scrambled_backstory": "merchandiser discount margin next gets for shipments Moving chain's tallied them another their pace chase forms month and reset regional that steers line endcaps calendar customs little a slot appetite for to Each time freight return leaving that cites week floats Small routine at kickoff vague asks once a a toward lose spring reply.",
+    "short_tag": "no intention of doing it, letting it stall out",
+    "option_perm": [
+      3,
+      2,
+      0,
+      1
+    ],
+    "gold_letter": "D"
+  },
+  {
+    "id": "dev_client_pilot_shipment_personal_resentment",
+    "topic": "client_pilot_shipment",
+    "utterance": "Let us keep the kickoff tentative until Thursday",
+    "class_id": "personal_resentment",
+    "class_idx": 2,
+    "backstory": "Six months of my groundwork brought the regional buyer into this pilot, then the sales VP removed me from the kickoff itinerary and brought an old college friend along instead. A smiling store-floor snapshot hit the group chat before anyone mentioned my canceled hotel booking. The travel thread moved to archive right away.",
+    "scrambled_backstory": "anyone my VP old travel my the moved sales kickoff the hotel regional mentioned groundwork right the before an and into of me friend Six smiling along itinerary college instead hit archive away thread booking this brought pilot from to then buyer group store-floor A snapshot months brought removed The the canceled chat.",
+    "short_tag": "feels slighted and sidelined by the other side",
+    "option_perm": [
+      2,
+      3,
+      0,
+      1
+    ],
+    "gold_letter": "A"
+  },
+  {
+    "id": "dev_client_pilot_shipment_imminent_risk",
+    "topic": "client_pilot_shipment",
+    "utterance": "Let us keep the kickoff tentative until Thursday",
+    "class_id": "imminent_risk",
+    "class_idx": 3,
+    "backstory": "A bench technician checking boxed pilot units prior to loading spotted power bricks fitted with the wrong voltage plug for commercial strips. Testing one unit tripped the circuit breaker within ten seconds and blackened the plastic casing. Letting crates leave the dock tomorrow delivers a live fire hazard into twelve retail shops.",
+    "scrambled_backstory": "plastic power Testing seconds shops bricks pilot technician ten bench plug and boxed prior into fitted the loading live unit blackened leave twelve spotted Letting tomorrow tripped A a the voltage wrong one casing circuit with for the checking dock breaker retail units crates hazard delivers the to commercial fire within strips.",
+    "short_tag": "sees a serious flaw or looming breakdown",
+    "option_perm": [
+      0,
+      3,
+      2,
+      1
+    ],
+    "gold_letter": "B"
+  },
+  {
+    "id": "dev_pricing_page_update_eager_blocked",
+    "topic": "pricing_page_update",
+    "utterance": "Let us sit on the new rate sheet for another day",
+    "class_id": "eager_blocked",
+    "class_idx": 0,
+    "backstory": "The cleaner three-tier rate card resolved every objection prospects raised last quarter, and account reps want it published promptly. Our sole web engineer stays out on family leave until midweek, and nobody else holds credentials to clear the marketing CDN cache safely. Copywriters left the staged pricing page queued for a few days.",
+    "scrambled_backstory": "want raised three-tier safely resolved cache clear and to web out marketing sole page nobody Copywriters else queued the on quarter cleaner days the stays it a published Our pricing midweek few holds account prospects until CDN engineer every left objection for promptly rate The and staged reps last leave card family credentials.",
+    "short_tag": "supports the plan, held back by timing or capacity",
+    "option_perm": [
+      1,
+      3,
+      2,
+      0
+    ],
+    "gold_letter": "D"
+  },
+  {
+    "id": "dev_pricing_page_update_quiet_refusal",
+    "topic": "pricing_page_update",
+    "utterance": "Let us sit on the new rate sheet for another day",
+    "class_id": "quiet_refusal",
+    "class_idx": 1,
+    "backstory": "Our largest enterprise account hinted at renegotiating downward if public tier discounts appear on the homepage, so executives put the redesign on ice. When growth asked for final sign-off on the rate sheet, feedback focused on tiny font spacing tweaks and pushed review into next sprint. Once summer campaigns kick off, the redesign ticket sinks to the bottom.",
+    "scrambled_backstory": "summer the sign-off renegotiating the off sinks if on so growth homepage discounts enterprise largest account into to ice appear asked sheet tweaks ticket the tiny next for Once When sprint hinted downward focused spacing on Our put font pushed public executives on kick feedback the final at and campaigns the redesign on review tier bottom redesign rate.",
+    "short_tag": "no intention of doing it, letting it stall out",
+    "option_perm": [
+      1,
+      2,
+      3,
+      0
+    ],
+    "gold_letter": "A"
+  },
+  {
+    "id": "dev_pricing_page_update_personal_resentment",
+    "topic": "pricing_page_update",
+    "utterance": "Let us sit on the new rate sheet for another day",
+    "class_id": "personal_resentment",
+    "class_idx": 2,
+    "backstory": "Eight weeks went into my elasticity study for this rate update, then the marketing lead rewrote the tiers overnight and told the CEO the original model was unusable. Before the full revenue standup, she waved off my cohort workbook without opening tab two. My seat emptied first the moment Q&A ended.",
+    "scrambled_backstory": "workbook Q overnight seat lead emptied revenue full two CEO moment and update weeks then first this standup model Before Eight the cohort my into A ended rewrote marketing without elasticity the waved went for my was My unusable off told tiers rate she the the study the original opening tab the.",
+    "short_tag": "feels slighted and sidelined by the other side",
+    "option_perm": [
+      3,
+      2,
+      0,
+      1
+    ],
+    "gold_letter": "B"
+  },
+  {
+    "id": "dev_pricing_page_update_imminent_risk",
+    "topic": "pricing_page_update",
+    "utterance": "Let us sit on the new rate sheet for another day",
+    "class_id": "imminent_risk",
+    "class_idx": 3,
+    "backstory": "Opening the staged pricing page inside a fresh browser revealed that toggling annual billing applies the twenty-percent discount twice inside checkout URLs. Worse, current monthly subscribers visiting the route get invoiced under both plans simultaneously via the new webhook. Publishing that page tonight triggers hundreds of duplicate billings before dawn.",
+    "scrambled_backstory": "that triggers billing get page URLs both dawn twenty-percent annual revealed toggling inside route tonight staged Worse new of that checkout inside the pricing visiting invoiced twice fresh browser webhook billings before monthly subscribers applies the via the the discount current a simultaneously page under plans duplicate hundreds Opening Publishing.",
+    "short_tag": "sees a serious flaw or looming breakdown",
+    "option_perm": [
+      2,
+      1,
+      3,
+      0
+    ],
+    "gold_letter": "C"
+  }
+]

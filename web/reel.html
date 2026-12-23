@@ -1,0 +1,1374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Glass-Box Neuralese — Black-Box vs. Glass-Box (3D Reel)</title>
+<style>
+  :root {
+    --bg: #05080f;
+    --glass: rgba(10, 15, 26, 0.68);
+    --glass-hi: rgba(15, 22, 38, 0.84);
+    --border: rgba(255, 255, 255, 0.11);
+    --text: #eef4ff;
+    --muted: #93a4c3;
+    --cyan: #38bdf8;
+    --violet: #a78bfa;
+    --emerald: #10b981;
+    --amber: #f59e0b;
+    --rose: #f43f5e;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 100%; height: 100%; overflow: hidden;
+    background: var(--bg); color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", sans-serif;
+    -webkit-font-smoothing: antialiased;
+    user-select: none;
+  }
+  .mono { font-family: ui-monospace, "SF Mono", "JetBrains Mono", monospace; }
+
+  #stage {
+    position: fixed; inset: 0; width: 100%; height: 100%; display: block;
+    cursor: grab;
+  }
+  #stage:active { cursor: grabbing; }
+
+  /* Subtle cinematic vignette */
+  .vignette {
+    position: fixed; inset: 0; pointer-events: none;
+    background:
+      radial-gradient(ellipse 85% 75% at 50% 48%, transparent 50%, rgba(3, 5, 10, 0.72) 100%),
+      linear-gradient(to top, rgba(4, 7, 13, 0.86) 0%, transparent 28%),
+      linear-gradient(to bottom, rgba(4, 7, 13, 0.62) 0%, transparent 18%);
+  }
+
+  /* Projected 3D labels */
+  #labels {
+    position: fixed; inset: 0; pointer-events: none; overflow: hidden;
+  }
+  .label3d {
+    position: absolute;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.22s ease;
+    white-space: nowrap;
+  }
+  .label-chip {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 11.5px; font-weight: 650; letter-spacing: 0.01em;
+    background: rgba(7, 12, 22, 0.80);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    backdrop-filter: blur(8px);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+  }
+  .label-sub {
+    display: block; font-size: 10px; font-weight: 500;
+    color: var(--muted); text-align: center; margin-top: 2px;
+    text-shadow: 0 1px 6px rgba(0,0,0,0.9);
+  }
+  .dot {
+    width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0;
+  }
+  .holo-tag {
+    padding: 5px 10px;
+    border-radius: 8px;
+    background: rgba(6, 18, 30, 0.86);
+    border: 1px solid rgba(56, 189, 248, 0.55);
+    box-shadow: 0 0 18px rgba(56, 189, 248, 0.28);
+    font-size: 11.5px; color: #e0f2fe;
+  }
+  .holo-tag strong { color: #fff; }
+  .holo-tag .score { color: var(--emerald); margin-left: 6px; font-size: 10px; }
+  .danger-tag {
+    padding: 5px 11px;
+    border-radius: 8px;
+    background: rgba(34, 8, 14, 0.88);
+    border: 1px solid rgba(244, 63, 94, 0.6);
+    box-shadow: 0 0 22px rgba(244, 63, 94, 0.25);
+    font-size: 11px; font-weight: 700; color: #fecdd3; letter-spacing: 0.06em;
+  }
+
+  /* Top Chrome */
+  .topbar {
+    position: fixed; top: 18px; left: 22px; right: 22px;
+    display: flex; justify-content: space-between; align-items: flex-start; gap: 14px;
+    pointer-events: none; z-index: 10;
+  }
+  .topbar > * { pointer-events: auto; }
+  .brand {
+    display: flex; align-items: center; gap: 12px;
+    padding: 8px 14px; border-radius: 12px;
+    background: var(--glass); border: 1px solid var(--border);
+    backdrop-filter: blur(12px);
+  }
+  .brand-mark {
+    width: 10px; height: 10px; border-radius: 3px;
+    background: linear-gradient(135deg, var(--cyan), var(--violet));
+    box-shadow: 0 0 12px rgba(56, 189, 248, 0.7);
+  }
+  .brand-title { font-size: 13px; font-weight: 750; letter-spacing: -0.01em; }
+  .brand-sub { font-size: 10.5px; color: var(--muted); }
+  .top-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
+  .pill-btn {
+    background: var(--glass); border: 1px solid var(--border); color: var(--muted);
+    padding: 7px 12px; border-radius: 999px; font-size: 11.5px; font-weight: 600;
+    cursor: pointer; backdrop-filter: blur(12px); text-decoration: none;
+    transition: all 0.15s ease; display: inline-flex; align-items: center; gap: 6px;
+  }
+  .pill-btn:hover { color: #fff; border-color: rgba(255,255,255,0.28); background: var(--glass-hi); }
+  .pill-btn.active { color: #fff; border-color: rgba(56,189,248,0.6); background: rgba(56,189,248,0.16); }
+
+  /* Right-side compact comparison card (chapters 2 & 3) & RD card (chapter 6) */
+  .side-card {
+    position: fixed; right: 22px; top: 76px; width: 290px;
+    background: var(--glass); border: 1px solid var(--border);
+    border-radius: 14px; padding: 14px 16px;
+    backdrop-filter: blur(14px);
+    box-shadow: 0 18px 42px rgba(0, 0, 0, 0.45);
+    opacity: 0; transform: translateY(-6px);
+    transition: opacity 0.35s ease, transform 0.35s ease;
+    pointer-events: none; z-index: 9;
+  }
+  .side-card.show { opacity: 1; transform: translateY(0); pointer-events: auto; }
+  .sc-eyebrow {
+    font-size: 10px; text-transform: uppercase; letter-spacing: 0.1em;
+    color: var(--muted); margin-bottom: 6px;
+  }
+  .sc-row {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 6px 0; border-bottom: 1px solid rgba(255,255,255,0.06);
+    font-size: 12px;
+  }
+  .sc-row:last-child { border-bottom: none; }
+  .sc-k { color: var(--muted); }
+  .sc-v { font-weight: 700; }
+  .vs-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 6px;
+  }
+  .vs-col {
+    border-radius: 9px; padding: 9px 10px; font-size: 11px; line-height: 1.45;
+  }
+  .vs-bb { background: rgba(244,63,94,0.10); border: 1px solid rgba(244,63,94,0.28); }
+  .vs-gb { background: rgba(16,185,129,0.10); border: 1px solid rgba(16,185,129,0.32); }
+  .vs-col h4 { font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 5px; }
+  .vs-bb h4 { color: #fda4af; }
+  .vs-gb h4 { color: #6ee7b7; }
+  .vs-col li { list-style: none; color: #dbe7fb; margin-bottom: 2px; }
+
+  /* RD SVG inside side card */
+  .rd-legend { display: flex; gap: 12px; font-size: 10.5px; color: var(--muted); margin-top: 6px; }
+  .rd-legend span { display: inline-flex; align-items: center; gap: 5px; }
+
+  /* Bottom Caption + Transport */
+  .bottom-hud {
+    position: fixed; left: 22px; right: 22px; bottom: 18px;
+    display: flex; flex-direction: column; gap: 12px;
+    z-index: 10; pointer-events: none;
+  }
+  .caption-block {
+    max-width: 760px;
+    padding: 0 2px;
+    transition: opacity 0.28s ease;
+  }
+  .ch-eyebrow {
+    font-size: 10.5px; font-weight: 700; text-transform: uppercase;
+    letter-spacing: 0.14em; color: var(--cyan); margin-bottom: 5px;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .ch-title {
+    font-size: clamp(22px, 3vw, 34px);
+    font-weight: 800; letter-spacing: -0.025em; line-height: 1.1;
+    color: #fff; text-shadow: 0 4px 24px rgba(0, 0, 0, 0.85);
+    margin-bottom: 7px;
+  }
+  .ch-desc {
+    font-size: clamp(13.5px, 1.35vw, 15.5px);
+    color: #d6e2f7; line-height: 1.48;
+    text-shadow: 0 2px 14px rgba(0, 0, 0, 0.9);
+  }
+  .ch-math {
+    display: none;
+    margin-top: 7px;
+    padding: 4px 10px;
+    border-radius: 7px;
+    width: fit-content;
+    font-size: 11px;
+    color: #bae6fd;
+    background: rgba(8, 22, 38, 0.78);
+    border: 1px solid rgba(56, 189, 248, 0.35);
+    backdrop-filter: blur(8px);
+  }
+  body.show-math .ch-math { display: block; }
+
+  .transport {
+    pointer-events: auto;
+    display: flex; align-items: center; gap: 12px;
+    padding: 9px 14px; border-radius: 13px;
+    background: var(--glass); border: 1px solid var(--border);
+    backdrop-filter: blur(14px);
+  }
+  .t-btn {
+    width: 32px; height: 32px; border-radius: 9px;
+    background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12);
+    color: #fff; cursor: pointer; font-size: 13px;
+    display: grid; place-items: center; flex-shrink: 0;
+    transition: all 0.14s ease;
+  }
+  .t-btn:hover { background: rgba(56,189,248,0.22); border-color: rgba(56,189,248,0.55); }
+  .timeline-wrap {
+    flex: 1; display: flex; flex-direction: column; gap: 5px; min-width: 140px;
+  }
+  .chapter-pills {
+    display: flex; gap: 4px; align-items: center; flex-wrap: nowrap; overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .chapter-pills::-webkit-scrollbar { display: none; }
+  .cpill {
+    font-size: 10px; font-weight: 600; color: var(--muted);
+    background: transparent; border: none; padding: 2px 7px; border-radius: 999px;
+    cursor: pointer; white-space: nowrap; transition: all 0.14s ease;
+  }
+  .cpill:hover { color: #fff; background: rgba(255,255,255,0.07); }
+  .cpill.active { color: #fff; background: rgba(56,189,248,0.22); }
+  .scrubber {
+    position: relative; height: 14px; display: flex; align-items: center; cursor: pointer;
+  }
+  .scrub-track {
+    width: 100%; height: 4px; border-radius: 99px;
+    background: rgba(255,255,255,0.12); position: relative; overflow: visible;
+  }
+  .scrub-fill {
+    height: 100%; border-radius: 99px; width: 0%;
+    background: linear-gradient(90deg, var(--cyan), var(--violet), var(--emerald));
+  }
+  .scrub-mark {
+    position: absolute; top: -2px; width: 2px; height: 8px;
+    background: rgba(255,255,255,0.35); border-radius: 1px; pointer-events: none;
+  }
+  .scrub-knob {
+    position: absolute; top: 50%; width: 12px; height: 12px; border-radius: 50%;
+    background: #fff; transform: translate(-50%, -50%); left: 0%;
+    box-shadow: 0 0 10px rgba(56,189,248,0.85); pointer-events: none;
+  }
+  .clock {
+    font-size: 11px; color: var(--muted); white-space: nowrap; flex-shrink: 0;
+  }
+  .hint-chip {
+    font-size: 10.5px; color: var(--muted); white-space: nowrap;
+  }
+
+  /* Fallback if WebGL / CDN fails */
+  #fallback {
+    position: fixed; inset: 0; display: none; place-items: center;
+    background: var(--bg); color: var(--text); text-align: center; padding: 32px; z-index: 99;
+  }
+  @media (max-width: 720px) {
+    .side-card { display: none !important; }
+    .hint-chip { display: none; }
+    .chapter-pills { display: none; }
+  }
+</style>
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+  }
+}
+</script>
+</head>
+<body class="show-math">
+<canvas id="stage"></canvas>
+<div class="vignette"></div>
+<div id="labels"></div>
+
+<div class="topbar">
+  <div class="brand">
+    <span class="brand-mark"></span>
+    <div>
+      <div class="brand-title">Glass-Box Neuralese · 3D Film Reel</div>
+      <div class="brand-sub mono">Black-Box KV Cache vs. Rosetta-Anchored Wire</div>
+    </div>
+  </div>
+  <div class="top-actions">
+    <button class="pill-btn active" id="btnMath" title="Toggle researcher math annotations">With Math</button>
+    <button class="pill-btn" id="btnCam">Director Cam</button>
+    <a class="pill-btn" href="./index.html">Live Lab →</a>
+  </div>
+</div>
+
+<!-- Side Info Card (contextually swaps per chapter) -->
+<aside class="side-card" id="sideCard"></aside>
+
+<div class="bottom-hud">
+  <div class="caption-block">
+    <div class="ch-eyebrow mono" id="chEyebrow">01 / 06 · THE BOTTLENECK</div>
+    <h1 class="ch-title" id="chTitle">Two AIs can’t share thoughts directly.</h1>
+    <p class="ch-desc" id="chDesc">They were trained by different teams with different internal wiring, so today they pass slow, word-by-word English back and forth.</p>
+    <div class="ch-math mono" id="chMath">Qwen3-4B (36L, d=2560, Apache 2.0)  ⇄  Phi-4-mini (32L, d=3072, MIT)</div>
+  </div>
+
+  <div class="transport">
+    <button class="t-btn" id="btnPlay" title="Play / Pause (Space)">❚❚</button>
+    <button class="t-btn" id="btnRestart" title="Restart (R)">↺</button>
+    <div class="timeline-wrap">
+      <div class="chapter-pills" id="chPills"></div>
+      <div class="scrubber" id="scrubber">
+        <div class="scrub-track">
+          <div class="scrub-fill" id="scrubFill"></div>
+          <div class="scrub-knob" id="scrubKnob"></div>
+        </div>
+      </div>
+    </div>
+    <div class="clock mono" id="clock">0:00 / 1:16</div>
+    <div class="hint-chip mono">Drag to orbit · Space</div>
+  </div>
+</div>
+
+<div id="fallback">
+  <div style="max-width:460px;">
+    <h2 style="margin-bottom:10px;">Three.js could not load</h2>
+    <p style="color:#93a4c3;font-size:14px;line-height:1.5;">
+      Make sure WebGL is enabled and your browser can reach <span class="mono">cdn.jsdelivr.net</span> for Three.js 0.160.
+    </p>
+  </div>
+</div>
+
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+
+// ── Storyboard & Measured Numbers (from PLAN.md + rate_distortion.json) ──────
+const DURATION = 76; // seconds
+const RD_DATA = [
+  { s: 1, f1: 78.0, contains: 76, rouge: 0.97 },
+  { s: 2, f1: 64.7, contains: 52, rouge: 0.83 },
+  { s: 4, f1: 57.6, contains: 36, rouge: 0.52 },
+  { s: 8, f1: 39.5, contains: 20, rouge: 0.25 },
+];
+
+const CHAPTERS = [
+  {
+    id: 'problem',
+    label: '1. Problem',
+    eyebrow: '01 / 06 · THE BOTTLENECK',
+    start: 0, end: 11,
+    title: 'Two AIs can’t share thoughts directly.',
+    desc: 'Built by different teams with different internal layers, today they fall back to spelling everything out word by word in English.',
+    math: 'Qwen3-4B (36L, d=2560, Apache 2.0)  →  English tokens  →  Phi-4-mini (32L, d=3072, MIT)',
+    cam: { pos: [0, 5.2, 16.2], target: [0, 1.3, 0] },
+  },
+  {
+    id: 'blackbox',
+    label: '2. Black Box',
+    eyebrow: '02 / 06 · KV-CACHE TRANSLATION',
+    start: 11, end: 24,
+    title: 'KV-cache methods lock thoughts inside a black box.',
+    desc: 'They wire every internal layer of one model into every layer of another. It’s tangled, specific to that exact pair, and unreadable from the outside.',
+    math: 'C2C / XKV style: O(N²) pairwise translators · coupled to layer/head counts · opaque hidden state',
+    cam: { pos: [3.6, 4.4, 13.8], target: [0, 1.5, 0] },
+  },
+  {
+    id: 'glassbox',
+    label: '3. Glass Box',
+    eyebrow: '03 / 06 · GLASS-BOX NEURALESE',
+    start: 24, end: 38,
+    title: 'One transparent highway replaces the black box.',
+    desc: 'Neuralese translates into a single shared semantic beam aligned by a Rosetta Stone—entering cleanly at Layer 0, so any model can plug in.',
+    math: 'Path A+: O(N) universal wire · standard inputs_embeds · Zero-SGD W_rosetta: 60% SQuAD in 3.3s',
+    cam: { pos: [-2.8, 3.8, 13.5], target: [0, 1.25, 0] },
+  },
+  {
+    id: 'wiretap',
+    label: '4. Wiretap',
+    eyebrow: '04 / 06 · ZERO-SHOT X-RAY',
+    start: 38, end: 51,
+    title: 'Because it’s glass, you can read the beam in flight.',
+    desc: 'Sweep an X-ray lens across the traveling thought-crystals and the concepts inside light up immediately—no second translator model required.',
+    math: 'Zero-shot wiretap: P @ E_phiᵀ  ·  ~1 ms per packet  ·  linear probes & SAE ready',
+    cam: { pos: [0.4, 2.35, 8.2], target: [0, 1.25, 0] },
+  },
+  {
+    id: 'surgery',
+    label: '5. Steer & Blend',
+    eyebrow: '05 / 06 · SURGERY & THOUGHT BLENDING',
+    start: 51, end: 64,
+    title: 'Steer a thought mid-flight—or fuse two minds.',
+    desc: 'Nudge a packet sideways to flip the answer without editing the prompt, or combine two separate witness beams directly in thought-space.',
+    math: "Steer: P' = P + σ·(e⁺ − e⁻)  ·  Blend: normalize(α + β) / SLERP / β − α  ·  0 text concat",
+    cam: { pos: [1.8, 3.9, 11.4], target: [0.1, 1.25, 0] },
+  },
+  {
+    id: 'dial',
+    label: '6. Platonic Dial',
+    eyebrow: '06 / 06 · MEASURED COMPRESSION',
+    start: 64, end: 76,
+    title: 'Squeeze 8× smaller: wording fades, meaning survives.',
+    desc: 'As you turn down the bandwidth dial, verbatim phrasing drops away while the core facts keep coming through—measured on real held-out SQuAD data.',
+    math: 'Phase 2A measured: s=1 (78% F1 / 0.97 R-L) → s=4 (58% F1 / 0.52 R-L) → s=8 (40% F1 / 0.25 R-L)',
+    cam: { pos: [-4.5, 5.8, 15.2], target: [0, 1.4, 0] },
+  },
+];
+
+// ── Utilities ────────────────────────────────────────────────────────────────
+const clamp01 = v => Math.max(0, Math.min(1, v));
+const smoothstep = (a, b, x) => {
+  const t = clamp01((x - a) / (b - a));
+  return t * t * (3 - 2 * t);
+};
+const lerp = (a, b, t) => a + (b - a) * t;
+const formatTime = s => {
+  const m = Math.floor(s / 60);
+  const r = Math.floor(s % 60);
+  return `${m}:${String(r).padStart(2, '0')}`;
+};
+
+function makeGlowTexture(hex, alpha = 0.9) {
+  const c = document.createElement('canvas');
+  c.width = c.height = 128;
+  const ctx = c.getContext('2d');
+  const col = new THREE.Color(hex);
+  const r = Math.round(col.r * 255), g = Math.round(col.g * 255), b = Math.round(col.b * 255);
+  const grad = ctx.createRadialGradient(64, 64, 2, 64, 64, 62);
+  grad.addColorStop(0.0, `rgba(${r},${g},${b},${alpha})`);
+  grad.addColorStop(0.32, `rgba(${r},${g},${b},${alpha * 0.45})`);
+  grad.addColorStop(0.7, `rgba(${r},${g},${b},${alpha * 0.1})`);
+  grad.addColorStop(1.0, `rgba(${r},${g},${b},0)`);
+  ctx.fillStyle = grad;
+  ctx.fillRect(0, 0, 128, 128);
+  const tex = new THREE.CanvasTexture(c);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  return tex;
+}
+
+// ── Renderer / Scene / Camera ────────────────────────────────────────────────
+const canvas = document.getElementById('stage');
+let renderer;
+try {
+  renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
+} catch {
+  document.getElementById('fallback').style.display = 'grid';
+  throw new Error('WebGL unavailable');
+}
+renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+renderer.setSize(window.innerWidth, window.innerHeight);
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.15;
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x05080f);
+scene.fog = new THREE.FogExp2(0x05080f, 0.032);
+
+const camera = new THREE.PerspectiveCamera(42, window.innerWidth / window.innerHeight, 0.1, 120);
+camera.position.set(0, 5.2, 16.2);
+
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.enableDamping = true;
+controls.dampingFactor = 0.06;
+controls.maxPolarAngle = Math.PI * 0.49;
+controls.minDistance = 4.5;
+controls.maxDistance = 28;
+controls.target.set(0, 1.3, 0);
+
+let userOrbiting = false;
+const btnCam = document.getElementById('btnCam');
+controls.addEventListener('start', () => {
+  userOrbiting = true;
+  btnCam.textContent = 'Follow Director';
+  btnCam.classList.add('active');
+});
+btnCam.onclick = () => {
+  userOrbiting = false;
+  btnCam.textContent = 'Director Cam';
+  btnCam.classList.remove('active');
+};
+
+// Lighting
+scene.add(new THREE.AmbientLight(0x8aa4d6, 0.55));
+const keyLight = new THREE.DirectionalLight(0xeef6ff, 1.6);
+keyLight.position.set(6, 12, 9);
+scene.add(keyLight);
+
+const cyanLight = new THREE.PointLight(0x38bdf8, 4.5, 22);
+cyanLight.position.set(-5.8, 3.0, 2.5);
+scene.add(cyanLight);
+
+const violetLight = new THREE.PointLight(0xa78bfa, 4.5, 22);
+violetLight.position.set(5.8, 3.0, 2.5);
+scene.add(violetLight);
+
+const centerLight = new THREE.PointLight(0x38bdf8, 2.0, 16);
+centerLight.position.set(0, 2.0, 3.0);
+scene.add(centerLight);
+
+// ── Studio Floor & Starfield ─────────────────────────────────────────────────
+const grid = new THREE.GridHelper(60, 40, 0x1e3a5f, 0x0f1829);
+grid.position.y = -1.35;
+grid.material.opacity = 0.48;
+grid.material.transparent = true;
+scene.add(grid);
+
+const floorGlow = new THREE.Mesh(
+  new THREE.CircleGeometry(14, 64),
+  new THREE.MeshBasicMaterial({
+    map: makeGlowTexture(0x164e63, 0.35),
+    transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
+  })
+);
+floorGlow.rotation.x = -Math.PI / 2;
+floorGlow.position.y = -1.33;
+scene.add(floorGlow);
+
+// Floating latent dust
+const dustCount = 420;
+const dustPos = new Float32Array(dustCount * 3);
+for (let i = 0; i < dustCount; i++) {
+  dustPos[i * 3] = (Math.random() - 0.5) * 38;
+  dustPos[i * 3 + 1] = Math.random() * 14 - 1;
+  dustPos[i * 3 + 2] = (Math.random() - 0.5) * 26 - 3;
+}
+const dustGeo = new THREE.BufferGeometry();
+dustGeo.setAttribute('position', new THREE.BufferAttribute(dustPos, 3));
+const dust = new THREE.Points(
+  dustGeo,
+  new THREE.PointsMaterial({
+    color: 0x7dd3fc, size: 0.08, transparent: true, opacity: 0.36, depthWrite: false,
+  })
+);
+scene.add(dust);
+
+// ── Helper: Build Layered Model Tower (Qwen = 36L, Phi-4 = 32L) ──────────────
+function createModelTower(x, layers, colorHex, height = 4.5, width = 2.0) {
+  const group = new THREE.Group();
+  group.position.set(x, -1.25, 0);
+
+  // Pedestal ring
+  const base = new THREE.Mesh(
+    new THREE.CylinderGeometry(width * 0.88, width * 0.98, 0.22, 32),
+    new THREE.MeshStandardMaterial({ color: 0x0e1525, metalness: 0.75, roughness: 0.35 })
+  );
+  base.position.y = 0.11;
+  group.add(base);
+
+  const rim = new THREE.Mesh(
+    new THREE.TorusGeometry(width * 0.9, 0.03, 12, 48),
+    new THREE.MeshBasicMaterial({ color: colorHex, transparent: true, opacity: 0.75 })
+  );
+  rim.rotation.x = Math.PI / 2;
+  rim.position.y = 0.23;
+  group.add(rim);
+
+  // Stacked transformer layers
+  const plateGeo = new THREE.BoxGeometry(width, 0.042, width * 0.72);
+  const plates = [];
+  for (let i = 0; i < layers; i++) {
+    const frac = i / (layers - 1);
+    const mat = new THREE.MeshStandardMaterial({
+      color: new THREE.Color(colorHex).multiplyScalar(0.32 + 0.38 * frac),
+      emissive: new THREE.Color(colorHex),
+      emissiveIntensity: 0.16 + 0.25 * Math.sin(frac * Math.PI),
+      roughness: 0.25,
+      metalness: 0.6,
+      transparent: true,
+      opacity: 0.86,
+    });
+    const m = new THREE.Mesh(plateGeo, mat);
+    m.position.y = 0.45 + frac * height;
+    group.add(m);
+    plates.push(m);
+  }
+
+  // Translucent outer glass housing
+  const shell = new THREE.Mesh(
+    new THREE.BoxGeometry(width + 0.28, height + 0.35, width * 0.72 + 0.28),
+    new THREE.MeshPhysicalMaterial({
+      color: colorHex, transparent: true, opacity: 0.09,
+      roughness: 0.1, metalness: 0.1, clearcoat: 1.0,
+      depthWrite: false,
+    })
+  );
+  shell.position.y = 0.45 + height / 2;
+  group.add(shell);
+
+  // Glowing halo sprite
+  const halo = new THREE.Sprite(
+    new THREE.SpriteMaterial({
+      map: makeGlowTexture(colorHex, 0.35),
+      transparent: true, blending: THREE.AdditiveBlending, depthWrite: false,
+    })
+  );
+  halo.scale.set(6.5, 8.2, 1);
+  halo.position.y = 2.6;
+  group.add(halo);
+
+  // Layer-0 port ring facing center
+  const portDir = x < 0 ? 1 : -1;
+  const port = new THREE.Mesh(
+    new THREE.TorusGeometry(0.48, 0.045, 16, 40),
+    new THREE.MeshBasicMaterial({ color: colorHex, transparent: true, opacity: 0.9 })
+  );
+  port.rotation.y = Math.PI / 2;
+  port.position.set(portDir * (width * 0.5 + 0.18), 2.5, 0);
+  group.add(port);
+
+  // Anchor world positions for cables
+  const layerY = frac => -1.25 + 0.45 + frac * height;
+  scene.add(group);
+  return { group, plates, rim, port, shell, layerY };
+}
+
+const LEFT_X = -5.4;
+const RIGHT_X = 5.4;
+const WIRE_Y = 1.25;
+const qwen = createModelTower(LEFT_X, 36, 0x38bdf8, 4.5, 2.0);
+const phi = createModelTower(RIGHT_X, 32, 0xa78bfa, 4.0, 2.0);
+
+// ── Chapter 1: Slow Clumsy English Word-Blocks ───────────────────────────────
+const engGroup = new THREE.Group();
+const engTokens = [];
+const engGeo = new THREE.BoxGeometry(0.55, 0.28, 0.32);
+for (let i = 0; i < 14; i++) {
+  const mat = new THREE.MeshStandardMaterial({
+    color: 0xfbbf24, emissive: 0xd97706, emissiveIntensity: 0.35,
+    roughness: 0.4, metalness: 0.2, transparent: true, opacity: 0.9,
+  });
+  const m = new THREE.Mesh(engGeo, mat);
+  m.userData = { offset: i / 14, wob: Math.random() * Math.PI * 2, lane: (i % 3 - 1) * 0.28 };
+  engGroup.add(m);
+  engTokens.push(m);
+}
+scene.add(engGroup);
+
+// ── Chapter 2: Opaque Black-Box Monolith + Tangled All-Layer KV Cables ──────
+const bbGroup = new THREE.Group();
+const monolithMat = new THREE.MeshStandardMaterial({
+  color: 0x090b10, roughness: 0.65, metalness: 0.85,
+  emissive: 0x2b0a14, emissiveIntensity: 0.3,
+  transparent: true, opacity: 0.96,
+});
+const monolith = new THREE.Mesh(new THREE.BoxGeometry(2.6, 5.2, 2.2), monolithMat);
+monolith.position.set(0, 1.45, 0);
+bbGroup.add(monolith);
+
+const monolithEdges = new THREE.LineSegments(
+  new THREE.EdgesGeometry(new THREE.BoxGeometry(2.63, 5.23, 2.23)),
+  new THREE.LineBasicMaterial({ color: 0xf43f5e, transparent: true, opacity: 0.65 })
+);
+monolithEdges.position.copy(monolith.position);
+bbGroup.add(monolithEdges);
+
+// Warning stripes / locked seal rings on front of black box
+const lockRing = new THREE.Mesh(
+  new THREE.TorusGeometry(0.75, 0.055, 16, 48),
+  new THREE.MeshBasicMaterial({ color: 0xf43f5e, transparent: true, opacity: 0.8 })
+);
+lockRing.position.set(0, 1.5, 1.13);
+bbGroup.add(lockRing);
+
+const lockBar = new THREE.Mesh(
+  new THREE.BoxGeometry(1.15, 0.09, 0.04),
+  new THREE.MeshBasicMaterial({ color: 0xf43f5e, transparent: true, opacity: 0.85 })
+);
+lockBar.position.set(0, 1.5, 1.15);
+lockBar.rotation.z = Math.PI / 4;
+bbGroup.add(lockBar);
+
+// Tangled KV-cache cables from every layer band into black box and out to Phi
+const kvCables = [];
+const kvPulses = [];
+const numCables = 18;
+for (let i = 0; i < numCables; i++) {
+  const fracA = i / (numCables - 1);
+  const fracB = ((i * 5 + 3) % numCables) / (numCables - 1);
+  const yL = qwen.layerY(fracA);
+  const yR = phi.layerY(fracB);
+  const zSpread = Math.sin(i * 1.9) * 0.85;
+  const col = i % 2 === 0 ? 0xf43f5e : 0xf59e0b;
+
+  const curveL = new THREE.CatmullRomCurve3([
+    new THREE.Vector3(LEFT_X + 1.05, yL, zSpread * 0.35),
+    new THREE.Vector3(-2.6, yL + Math.sin(i) * 0.45, zSpread),
+    new THREE.Vector3(-1.3, 1.45 + (fracB - 0.5) * 3.8, zSpread * 0.55),
+  ]);
+  const curveR = new THREE.CatmullRomCurve3([
+    new THREE.Vector3(1.3, 1.45 + (fracA - 0.5) * 3.6, -zSpread * 0.55),
+    new THREE.Vector3(2.6, yR + Math.cos(i) * 0.45, -zSpread),
+    new THREE.Vector3(RIGHT_X - 1.05, yR, -zSpread * 0.35),
+  ]);
+
+  for (const curve of [curveL, curveR]) {
+    const geo = new THREE.TubeGeometry(curve, 22, 0.032, 6, false);
+    const mat = new THREE.MeshBasicMaterial({ color: col, transparent: true, opacity: 0.62 });
+    const mesh = new THREE.Mesh(geo, mat);
+    bbGroup.add(mesh);
+    kvCables.push(mesh);
+
+    const pulse = new THREE.Mesh(
+      new THREE.SphereGeometry(0.085, 8, 8),
+      new THREE.MeshBasicMaterial({ color: 0xfda4af, transparent: true, opacity: 0.9 })
+    );
+    pulse.userData = { curve, speed: 0.38 + (i % 5) * 0.09, offset: Math.random() };
+    bbGroup.add(pulse);
+    kvPulses.push(pulse);
+  }
+}
+
+// Bouncing Auditor X-Ray Beam hitting the black box
+const auditBeam = new THREE.Mesh(
+  new THREE.ConeGeometry(0.45, 2.8, 24, 1, true),
+  new THREE.MeshBasicMaterial({
+    color: 0x38bdf8, transparent: true, opacity: 0.25,
+    side: THREE.DoubleSide, depthWrite: false, blending: THREE.AdditiveBlending,
+  })
+);
+auditBeam.rotation.x = Math.PI / 2;
+auditBeam.position.set(0, 1.5, 2.65);
+bbGroup.add(auditBeam);
+
+// Background O(N^2) mini mesh diagram (4 models = 12 tangled links)
+const n2Group = new THREE.Group();
+n2Group.position.set(0, 5.2, -3.5);
+const n2Nodes = [
+  [-1.9, 0.7, 0], [1.9, 0.7, 0], [-1.9, -0.7, 0], [1.9, -0.7, 0],
+];
+n2Nodes.forEach(([nx, ny, nz]) => {
+  const s = new THREE.Mesh(
+    new THREE.SphereGeometry(0.2, 16, 16),
+    new THREE.MeshBasicMaterial({ color: 0x94a3b8 })
+  );
+  s.position.set(nx, ny, nz);
+  n2Group.add(s);
+});
+for (let i = 0; i < n2Nodes.length; i++) {
+  for (let j = i + 1; j < n2Nodes.length; j++) {
+    const lineGeo = new THREE.BufferGeometry().setFromPoints([
+      new THREE.Vector3(...n2Nodes[i]),
+      new THREE.Vector3(...n2Nodes[j]),
+    ]);
+    n2Group.add(new THREE.Line(lineGeo, new THREE.LineBasicMaterial({
+      color: 0xf43f5e, transparent: true, opacity: 0.75,
+    })));
+  }
+}
+bbGroup.add(n2Group);
+scene.add(bbGroup);
+
+// ── Chapter 3–6: Transparent Glass Wire + Rosetta Ring + Traveling Crystals ──
+const gbGroup = new THREE.Group();
+
+// Glass conduit tube (Layer 0 -> Layer 0)
+const tubeLength = (RIGHT_X - 1.15) - (LEFT_X + 1.15);
+const glassTube = new THREE.Mesh(
+  new THREE.CylinderGeometry(0.62, 0.62, tubeLength, 40, 1, true),
+  new THREE.MeshPhysicalMaterial({
+    color: 0x7dd3fc, transparent: true, opacity: 0.14,
+    roughness: 0.08, metalness: 0.1, clearcoat: 1.0,
+    side: THREE.DoubleSide, depthWrite: false,
+  })
+);
+glassTube.rotation.z = Math.PI / 2;
+glassTube.position.set(0, WIRE_Y, 0);
+gbGroup.add(glassTube);
+
+// Glass flange rings along the conduit
+for (const rx of [-3.9, -1.3, 1.3, 3.9]) {
+  const ring = new THREE.Mesh(
+    new THREE.TorusGeometry(0.64, 0.022, 12, 48),
+    new THREE.MeshBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.38 })
+  );
+  ring.rotation.y = Math.PI / 2;
+  ring.position.set(rx, WIRE_Y, 0);
+  gbGroup.add(ring);
+}
+
+// Golden Rosetta Stone Alignment Ring
+const rosettaGroup = new THREE.Group();
+rosettaGroup.position.set(-2.95, WIRE_Y, 0);
+const rosettaOuter = new THREE.Mesh(
+  new THREE.TorusGeometry(0.95, 0.055, 16, 64),
+  new THREE.MeshStandardMaterial({
+    color: 0xfbbf24, emissive: 0xf59e0b, emissiveIntensity: 0.55,
+    metalness: 0.9, roughness: 0.2,
+  })
+);
+rosettaOuter.rotation.y = Math.PI / 2;
+rosettaGroup.add(rosettaOuter);
+
+const rosettaInner = new THREE.Mesh(
+  new THREE.TorusGeometry(0.76, 0.022, 12, 8),
+  new THREE.MeshBasicMaterial({ color: 0xfde68a, transparent: true, opacity: 0.85 })
+);
+rosettaInner.rotation.y = Math.PI / 2;
+rosettaGroup.add(rosettaInner);
+gbGroup.add(rosettaGroup);
+
+// Universal O(N) hub diagram floating in background during Chapter 3
+const oNGroup = new THREE.Group();
+oNGroup.position.set(0, 5.05, -3.5);
+const hub = new THREE.Mesh(
+  new THREE.OctahedronGeometry(0.28, 0),
+  new THREE.MeshBasicMaterial({ color: 0x38bdf8 })
+);
+oNGroup.add(hub);
+n2Nodes.forEach(([nx, ny, nz]) => {
+  const s = new THREE.Mesh(
+    new THREE.SphereGeometry(0.18, 16, 16),
+    new THREE.MeshBasicMaterial({ color: 0xe2e8f0 })
+  );
+  s.position.set(nx, ny, nz);
+  oNGroup.add(s);
+  const lineGeo = new THREE.BufferGeometry().setFromPoints([
+    new THREE.Vector3(0, 0, 0),
+    new THREE.Vector3(nx, ny, nz),
+  ]);
+  oNGroup.add(new THREE.Line(lineGeo, new THREE.LineBasicMaterial({
+    color: 0x10b981, transparent: true, opacity: 0.85,
+  })));
+});
+gbGroup.add(oNGroup);
+
+// Faceted traveling wire packet crystals
+const packetGeo = new THREE.OctahedronGeometry(0.27, 0);
+const packets = [];
+const PACKET_CONCEPTS = [
+  ['Oakridge', '0.91'],
+  ['$12,432', '0.88'],
+  ['Voyager 1', '0.86'],
+  ['1977', '0.84'],
+  ['55 lang', '0.81'],
+  ['scholarship', '0.79'],
+  ['golden disc', '0.77'],
+  ['tuition', '0.74'],
+];
+for (let i = 0; i < 8; i++) {
+  const mat = new THREE.MeshStandardMaterial({
+    color: 0x38bdf8, emissive: 0x0ea5e9, emissiveIntensity: 0.72,
+    metalness: 0.45, roughness: 0.15, transparent: true, opacity: 0.95,
+  });
+  const mesh = new THREE.Mesh(packetGeo, mat);
+  const coreGlow = new THREE.Sprite(
+    new THREE.SpriteMaterial({
+      map: makeGlowTexture(0x38bdf8, 0.7),
+      transparent: true, blending: THREE.AdditiveBlending, depthWrite: false,
+    })
+  );
+  coreGlow.scale.set(1.15, 1.15, 1);
+  mesh.add(coreGlow);
+  mesh.userData = {
+    offset: i / 8,
+    concept: PACKET_CONCEPTS[i],
+    glow: coreGlow,
+  };
+  gbGroup.add(mesh);
+  packets.push(mesh);
+}
+
+// ── Chapter 4: X-Ray Wiretap Scanner Lens ──────────────────────────────────
+const lensGroup = new THREE.Group();
+lensGroup.position.set(0, WIRE_Y, 0);
+const lensRing = new THREE.Mesh(
+  new THREE.TorusGeometry(0.92, 0.04, 16, 64),
+  new THREE.MeshBasicMaterial({ color: 0x67e8f9, transparent: true, opacity: 0.92 })
+);
+lensRing.rotation.y = Math.PI / 2;
+lensGroup.add(lensRing);
+
+const lensGlow = new THREE.Mesh(
+  new THREE.CylinderGeometry(0.92, 0.92, 0.14, 40, 1, true),
+  new THREE.MeshBasicMaterial({
+    color: 0x38bdf8, transparent: true, opacity: 0.18,
+    side: THREE.DoubleSide, depthWrite: false, blending: THREE.AdditiveBlending,
+  })
+);
+lensGlow.rotation.z = Math.PI / 2;
+lensGroup.add(lensGlow);
+gbGroup.add(lensGroup);
+
+// ── Chapter 5: Causal Steering Scalpel + Witness B Fusion Stream ─────────────
+const surgeryGroup = new THREE.Group();
+const scalpelBeam = new THREE.Mesh(
+  new THREE.CylinderGeometry(0.03, 0.09, 2.7, 16),
+  new THREE.MeshBasicMaterial({ color: 0xf43f5e, transparent: true, opacity: 0.88 })
+);
+scalpelBeam.position.set(-0.3, WIRE_Y + 1.55, 0);
+surgeryGroup.add(scalpelBeam);
+
+const scalpelRing = new THREE.Mesh(
+  new THREE.TorusGeometry(0.5, 0.035, 12, 32),
+  new THREE.MeshBasicMaterial({ color: 0x10b981, transparent: true, opacity: 0.85 })
+);
+scalpelRing.rotation.x = Math.PI / 2;
+scalpelRing.position.set(-0.3, WIRE_Y, 0);
+surgeryGroup.add(scalpelRing);
+
+// Second witness beam (amber β) arcing from bottom-front into the glass wire
+const betaCurve = new THREE.CatmullRomCurve3([
+  new THREE.Vector3(-4.2, -0.85, 2.5),
+  new THREE.Vector3(-1.9, -0.1, 1.55),
+  new THREE.Vector3(0.5, WIRE_Y, 0.0),
+]);
+const betaTube = new THREE.Mesh(
+  new THREE.TubeGeometry(betaCurve, 28, 0.075, 12, false),
+  new THREE.MeshBasicMaterial({ color: 0xf59e0b, transparent: true, opacity: 0.65 })
+);
+surgeryGroup.add(betaTube);
+
+const betaPackets = [];
+for (let i = 0; i < 4; i++) {
+  const m = new THREE.Mesh(
+    new THREE.OctahedronGeometry(0.21, 0),
+    new THREE.MeshStandardMaterial({
+      color: 0xf59e0b, emissive: 0xd97706, emissiveIntensity: 0.7,
+      roughness: 0.2, metalness: 0.4,
+    })
+  );
+  m.userData = { offset: i / 4 };
+  surgeryGroup.add(m);
+  betaPackets.push(m);
+}
+gbGroup.add(surgeryGroup);
+
+// ── Chapter 6: Floating 3D Rate-Distortion Twin Arcs ─────────────────────────
+const rdGroup = new THREE.Group();
+rdGroup.position.set(0, 2.9, -1.6);
+function makeRDArc(key, colorHex) {
+  const pts = RD_DATA.map((d, i) => {
+    const x = lerp(-3.6, 3.6, i / (RD_DATA.length - 1));
+    const val = key === 'rouge' ? d.rouge : d.f1 / 100;
+    return new THREE.Vector3(x, val * 2.5, 0);
+  });
+  const curve = new THREE.CatmullRomCurve3(pts);
+  const line = new THREE.Mesh(
+    new THREE.TubeGeometry(curve, 36, 0.055, 8, false),
+    new THREE.MeshBasicMaterial({ color: colorHex, transparent: true, opacity: 0.9 })
+  );
+  rdGroup.add(line);
+  pts.forEach(p => {
+    const dot = new THREE.Mesh(
+      new THREE.SphereGeometry(0.11, 12, 12),
+      new THREE.MeshBasicMaterial({ color: colorHex })
+    );
+    dot.position.copy(p);
+    rdGroup.add(dot);
+  });
+}
+makeRDArc('f1', 0x10b981);
+makeRDArc('rouge', 0xf59e0b);
+gbGroup.add(rdGroup);
+
+scene.add(gbGroup);
+
+// ── Projected 2D Labels over 3D Coordinates ──────────────────────────────────
+const labelsEl = document.getElementById('labels');
+const labelDefs = [
+  { id: 'qwen', pos: new THREE.Vector3(LEFT_X, 4.3, 0), html: `<div class="label-chip"><span class="dot" style="background:var(--cyan)"></span>Qwen3-4B</div><span class="label-sub mono">36 layers · Sender</span>` },
+  { id: 'phi', pos: new THREE.Vector3(RIGHT_X, 3.85, 0), html: `<div class="label-chip"><span class="dot" style="background:var(--violet)"></span>Phi-4-mini</div><span class="label-sub mono">32 layers · Receiver</span>` },
+  { id: 'bb_seal', pos: new THREE.Vector3(0, 4.35, 0.4), html: `<div class="danger-tag mono">BLACK BOX · SEALED KV STATE</div>` },
+  { id: 'audit_fail', pos: new THREE.Vector3(0, 0.35, 2.7), html: `<div class="danger-tag mono">AUDITOR: ACCESS DENIED</div>` },
+  { id: 'n2_lbl', pos: new THREE.Vector3(0, 6.45, -3.5), html: `<div class="label-chip mono" style="border-color:rgba(244,63,94,0.45);color:#fecdd3;">O(N²) pairwise bridges</div>` },
+  { id: 'on_lbl', pos: new THREE.Vector3(0, 6.3, -3.5), html: `<div class="label-chip mono" style="border-color:rgba(16,185,129,0.5);color:#a7f3d0;">O(N) universal wire</div>` },
+  { id: 'rosetta', pos: new THREE.Vector3(-2.95, 2.65, 0), html: `<div class="label-chip"><span class="dot" style="background:var(--amber)"></span>Rosetta Ring</div><span class="label-sub mono">W_rosetta alignment</span>` },
+  { id: 'l0_lbl', pos: new THREE.Vector3(3.75, 2.25, 0), html: `<div class="label-chip mono" style="border-color:rgba(167,139,250,0.45);">Layer 0 · inputs_embeds</div>` },
+  { id: 'wt_0', pos: new THREE.Vector3(), html: `<div class="holo-tag mono"><strong>"Oakridge"</strong><span class="score">0.91</span></div>` },
+  { id: 'wt_1', pos: new THREE.Vector3(), html: `<div class="holo-tag mono"><strong>"$12,432"</strong><span class="score">0.88</span></div>` },
+  { id: 'wt_2', pos: new THREE.Vector3(), html: `<div class="holo-tag mono"><strong>"1977"</strong><span class="score">0.84</span></div>` },
+  { id: 'steer_lbl', pos: new THREE.Vector3(-0.3, 4.35, 0), html: `<div class="label-chip mono" style="border-color:rgba(244,63,94,0.6);color:#fecdd3;">+λ (scholarship − tuition)</div>` },
+  { id: 'beta_lbl', pos: new THREE.Vector3(-3.3, -0.5, 2.4), html: `<div class="label-chip"><span class="dot" style="background:var(--amber)"></span>Witness β</div><span class="label-sub mono">Fuses with α</span>` },
+  { id: 'rd_f1', pos: new THREE.Vector3(3.8, 4.15, -1.6), html: `<div class="label-chip mono" style="border-color:rgba(16,185,129,0.55);color:#6ee7b7;">Q&amp;A F1 · 78% → 40%</div>` },
+  { id: 'rd_rg', pos: new THREE.Vector3(3.8, 3.25, -1.6), html: `<div class="label-chip mono" style="border-color:rgba(245,158,11,0.55);color:#fde68a;">ROUGE-L · 0.97 → 0.25</div>` },
+];
+
+const labelEls = {};
+labelDefs.forEach(d => {
+  const el = document.createElement('div');
+  el.className = 'label3d';
+  el.innerHTML = d.html;
+  labelsEl.appendChild(el);
+  labelEls[d.id] = el;
+});
+
+const tmpV = new THREE.Vector3();
+function setLabel(id, visible, customPos) {
+  const def = labelDefs.find(d => d.id === id);
+  const el = labelEls[id];
+  if (!el || !def) return;
+  if (!visible) {
+    el.style.opacity = '0';
+    return;
+  }
+  tmpV.copy(customPos || def.pos).project(camera);
+  if (tmpV.z > 1 || tmpV.z < -1) {
+    el.style.opacity = '0';
+    return;
+  }
+  const x = (tmpV.x * 0.5 + 0.5) * window.innerWidth;
+  const y = (-tmpV.y * 0.5 + 0.5) * window.innerHeight;
+  el.style.left = `${x}px`;
+  el.style.top = `${y}px`;
+  el.style.opacity = '1';
+}
+
+// ── UI Wiring ────────────────────────────────────────────────────────────────
+const chPillsEl = document.getElementById('chPills');
+const scrubTrack = document.querySelector('.scrub-track');
+const scrubFill = document.getElementById('scrubFill');
+const scrubKnob = document.getElementById('scrubKnob');
+const clockEl = document.getElementById('clock');
+const sideCard = document.getElementById('sideCard');
+
+CHAPTERS.forEach((ch, idx) => {
+  const btn = document.createElement('button');
+  btn.className = 'cpill' + (idx === 0 ? ' active' : '');
+  btn.textContent = ch.label;
+  btn.onclick = () => { tReel = ch.start + 0.05; updateHUD(true); };
+  chPillsEl.appendChild(btn);
+
+  if (idx > 0) {
+    const mk = document.createElement('div');
+    mk.className = 'scrub-mark';
+    mk.style.left = `${(ch.start / DURATION) * 100}%`;
+    scrubTrack.appendChild(mk);
+  }
+});
+
+let tReel = 0;
+let playing = true;
+let activeChapterIdx = -1;
+
+const btnPlay = document.getElementById('btnPlay');
+btnPlay.onclick = () => {
+  playing = !playing;
+  btnPlay.textContent = playing ? '❚❚' : '▶';
+};
+document.getElementById('btnRestart').onclick = () => {
+  tReel = 0;
+  playing = true;
+  btnPlay.textContent = '❚❚';
+  updateHUD(true);
+};
+const btnMath = document.getElementById('btnMath');
+btnMath.onclick = () => {
+  document.body.classList.toggle('show-math');
+  btnMath.classList.toggle('active');
+};
+
+window.addEventListener('keydown', e => {
+  if (e.code === 'Space') {
+    e.preventDefault();
+    btnPlay.click();
+  } else if (e.key.toLowerCase() === 'r') {
+    document.getElementById('btnRestart').click();
+  }
+});
+
+// Scrubber drag
+const scrubber = document.getElementById('scrubber');
+let scrubbing = false;
+function scrubToEvent(e) {
+  const rect = scrubber.getBoundingClientRect();
+  const frac = clamp01((e.clientX - rect.left) / rect.width);
+  tReel = frac * DURATION;
+  updateHUD(true);
+}
+scrubber.addEventListener('pointerdown', e => {
+  scrubbing = true;
+  scrubber.setPointerCapture(e.pointerId);
+  scrubToEvent(e);
+});
+scrubber.addEventListener('pointermove', e => { if (scrubbing) scrubToEvent(e); });
+scrubber.addEventListener('pointerup', () => { scrubbing = false; });
+
+function renderSideCard(chId) {
+  if (chId === 'blackbox' || chId === 'glassbox') {
+    sideCard.innerHTML = `
+      <div class="sc-eyebrow mono">SIDE-BY-SIDE COMPARISON</div>
+      <div class="vs-grid">
+        <div class="vs-col vs-bb">
+          <h4>Black Box (KV)</h4>
+          <li>✕ O(N²) pairs</li>
+          <li>✕ Every layer wired</li>
+          <li>✕ Opaque hidden state</li>
+          <li>✕ Custom kernels</li>
+        </div>
+        <div class="vs-col vs-gb">
+          <h4>Glass Box</h4>
+          <li>✓ O(N) shared wire</li>
+          <li>✓ Layer 0 only</li>
+          <li>✓ Zero-shot readable</li>
+          <li>✓ Standard serving</li>
+        </div>
+      </div>
+      <div class="sc-row mono" style="margin-top:8px;">
+        <span class="sc-k">Zero-SGD Rosetta</span>
+        <span class="sc-v" style="color:var(--emerald)">60% in 3.3s</span>
+      </div>
+    `;
+    sideCard.classList.add('show');
+  } else if (chId === 'dial') {
+    const ptsF1 = RD_DATA.map((d, i) => `${24 + i * 74},${92 - d.f1 * 0.8}`).join(' ');
+    const ptsR = RD_DATA.map((d, i) => `${24 + i * 74},${92 - d.rouge * 80}`).join(' ');
+    sideCard.innerHTML = `
+      <div class="sc-eyebrow mono">MEASURED · RATE_DISTORTION.JSON</div>
+      <svg viewBox="0 0 260 112" style="width:100%;height:auto;display:block;margin-top:4px;">
+        <line x1="20" y1="92" x2="248" y2="92" stroke="rgba(255,255,255,0.14)" stroke-width="1"/>
+        <line x1="20" y1="12" x2="20" y2="92" stroke="rgba(255,255,255,0.14)" stroke-width="1"/>
+        <polyline fill="none" stroke="#10b981" stroke-width="2.5" points="${ptsF1}"/>
+        <polyline fill="none" stroke="#f59e0b" stroke-width="2.5" stroke-dasharray="4 3" points="${ptsR}"/>
+        ${RD_DATA.map((d, i) => `
+          <circle cx="${24 + i * 74}" cy="${92 - d.f1 * 0.8}" r="3.5" fill="#10b981"/>
+          <circle cx="${24 + i * 74}" cy="${92 - d.rouge * 80}" r="3" fill="#f59e0b"/>
+          <text x="${24 + i * 74}" y="106" fill="#93a4c3" font-size="9" text-anchor="middle" font-family="ui-monospace">${d.s}×</text>
+        `).join('')}
+      </svg>
+      <div class="rd-legend mono">
+        <span><i class="dot" style="background:#10b981"></i>Q&amp;A F1</span>
+        <span><i class="dot" style="background:#f59e0b"></i>ROUGE-L</span>
+      </div>
+      <div class="sc-row mono" style="margin-top:6px;">
+        <span class="sc-k">4× Stride</span>
+        <span class="sc-v" style="color:var(--emerald)">57.6% F1 · 0.52 R-L</span>
+      </div>
+    `;
+    sideCard.classList.add('show');
+  } else {
+    sideCard.classList.remove('show');
+  }
+}
+
+function getChapterIndex(t) {
+  for (let i = 0; i < CHAPTERS.length; i++) {
+    if (t >= CHAPTERS[i].start && t < CHAPTERS[i].end) return i;
+  }
+  return CHAPTERS.length - 1;
+}
+
+function updateHUD(force = false) {
+  const pct = clamp01(tReel / DURATION) * 100;
+  scrubFill.style.width = `${pct}%`;
+  scrubKnob.style.left = `${pct}%`;
+  clockEl.textContent = `${formatTime(tReel)} / ${formatTime(DURATION)}`;
+
+  const idx = getChapterIndex(tReel);
+  if (idx !== activeChapterIdx || force) {
+    activeChapterIdx = idx;
+    const ch = CHAPTERS[idx];
+    document.getElementById('chEyebrow').textContent = ch.eyebrow;
+    document.getElementById('chTitle').textContent = ch.title;
+    document.getElementById('chDesc').textContent = ch.desc;
+    document.getElementById('chMath').textContent = ch.math;
+    chPillsEl.querySelectorAll('.cpill').forEach((p, i) => p.classList.toggle('active', i === idx));
+    renderSideCard(ch.id);
+  }
+}
+
+// ── Main Animation Loop ──────────────────────────────────────────────────────
+const clock = new THREE.Clock();
+const desiredCamPos = new THREE.Vector3();
+const desiredTarget = new THREE.Vector3();
+const colorCyan = new THREE.Color(0x38bdf8);
+const colorEmerald = new THREE.Color(0x10b981);
+const colorViolet = new THREE.Color(0xa78bfa);
+const colorAmber = new THREE.Color(0xf59e0b);
+const tmpColor = new THREE.Color();
+
+function animate() {
+  requestAnimationFrame(animate);
+  const dt = Math.min(clock.getDelta(), 0.05);
+  const elapsed = clock.elapsedTime;
+
+  if (playing && !scrubbing) {
+    tReel += dt;
+    if (tReel >= DURATION) tReel -= DURATION;
+  }
+  updateHUD(false);
+
+  const chIdx = getChapterIndex(tReel);
+  const ch = CHAPTERS[chIdx];
+  const chLocal = clamp01((tReel - ch.start) / (ch.end - ch.start));
+
+  // Smooth visibility weights for each visual layer
+  const wEnglish = (tReel < 11.8) ? 1 - smoothstep(10.0, 11.8, tReel) : 0;
+  const wBlackBox = smoothstep(10.4, 12.2, tReel) * (1 - smoothstep(23.2, 25.0, tReel));
+  const wGlassBox = smoothstep(23.5, 25.5, tReel);
+  const wWiretap = smoothstep(37.6, 39.2, tReel) * (1 - smoothstep(50.2, 51.6, tReel));
+  const wSurgery = smoothstep(50.6, 52.0, tReel) * (1 - smoothstep(63.2, 64.6, tReel));
+  const wDial = smoothstep(63.6, 65.2, tReel);
+
+  // Dust subtle drift
+  dust.rotation.y = elapsed * 0.015;
+
+  // Model towers subtle breathing glow
+  qwen.plates.forEach((p, i) => {
+    const wave = 0.5 + 0.5 * Math.sin(elapsed * 2.4 - i * 0.25);
+    p.material.emissiveIntensity = 0.14 + 0.34 * wave;
+  });
+  phi.plates.forEach((p, i) => {
+    const wave = 0.5 + 0.5 * Math.sin(elapsed * 2.4 - i * 0.25 + 1.4);
+    p.material.emissiveIntensity = 0.14 + 0.34 * wave;
+  });
+
+  // Chapter 1: Slow English token blocks
+  engGroup.visible = wEnglish > 0.01;
+  if (engGroup.visible) {
+    engTokens.forEach((m, i) => {
+      const p = (elapsed * 0.11 + m.userData.offset) % 1;
+      m.position.set(
+        lerp(LEFT_X + 1.3, RIGHT_X - 1.3, p),
+        WIRE_Y + Math.sin(elapsed * 2 + m.userData.wob) * 0.28 + m.userData.lane * 0.6,
+        Math.cos(elapsed * 1.4 + i) * 0.35
+      );
+      m.rotation.y = elapsed * 0.5 + i;
+      m.material.opacity = wEnglish * Math.sin(p * Math.PI);
+    });
+  }
+
+  // Chapter 2: Black-box monolith + tangled KV cables + bouncing audit beam
+  bbGroup.visible = wBlackBox > 0.01;
+  if (bbGroup.visible) {
+    const s = 0.88 + 0.12 * wBlackBox;
+    monolith.scale.set(s, s, s);
+    monolith.material.opacity = 0.96 * wBlackBox;
+    monolithEdges.material.opacity = 0.72 * wBlackBox;
+    lockRing.rotation.z = elapsed * 0.5;
+    lockBar.material.opacity = 0.85 * wBlackBox;
+    lockRing.material.opacity = 0.85 * wBlackBox;
+    auditBeam.material.opacity = (0.18 + 0.12 * Math.sin(elapsed * 6)) * wBlackBox;
+    auditBeam.position.z = 2.55 + Math.sin(elapsed * 5) * 0.18;
+    n2Group.rotation.y = Math.sin(elapsed * 0.6) * 0.16;
+
+    kvPulses.forEach(p => {
+      const u = (elapsed * p.userData.speed + p.userData.offset) % 1;
+      p.position.copy(p.userData.curve.getPointAt(u));
+      p.material.opacity = wBlackBox * 0.92;
+    });
+  }
+
+  // Chapter 3–6: Glass-Box Conduit, Rosetta Ring, Traveling Crystals
+  gbGroup.visible = wGlassBox > 0.01;
+  if (gbGroup.visible) {
+    glassTube.material.opacity = 0.15 * wGlassBox;
+    rosettaOuter.rotation.z = elapsed * 0.45;
+    rosettaInner.rotation.z = -elapsed * 0.9;
+    oNGroup.visible = tReel >= 23.5 && tReel < 38.2;
+    oNGroup.rotation.y = Math.sin(elapsed * 0.65) * 0.2;
+
+    // Compression dial drops visible packet count & speeds up travel
+    const activeMod = wDial > 0.5 ? (chLocal > 0.55 ? 2 : 1) : 1;
+    packets.forEach((pk, i) => {
+      const showThis = (i % activeMod === 0);
+      pk.visible = showThis;
+      const speed = wDial > 0.5 ? 0.24 : 0.19;
+      const u = (elapsed * speed + pk.userData.offset) % 1;
+      const px = lerp(LEFT_X + 1.18, RIGHT_X - 1.18, u);
+      pk.position.set(px, WIRE_Y + Math.sin(elapsed * 2.5 + i) * 0.08, 0);
+      pk.rotation.y = elapsed * 1.4 + i;
+      pk.rotation.x = elapsed * 0.7;
+
+      // Color storytelling:
+      // - Ch 5: packets passing x=-0.3 turn from amber->emerald (steering) or violet (blended)
+      if (wSurgery > 0.25) {
+        if (px > -0.3 && chLocal < 0.58) {
+          tmpColor.copy(colorEmerald);
+        } else if (px > 0.5 && chLocal >= 0.58) {
+          tmpColor.copy(colorViolet);
+        } else {
+          tmpColor.copy(chLocal < 0.58 ? colorAmber : colorCyan);
+        }
+      } else {
+        tmpColor.copy(colorCyan).lerp(colorViolet, u * 0.75);
+      }
+      pk.material.color.copy(tmpColor);
+      pk.material.emissive.copy(tmpColor);
+      pk.userData.glow.material.color.copy(tmpColor);
+      const sc = wDial > 0.5 ? lerp(0.95, 1.32, chLocal) : 1.0;
+      pk.scale.setScalar(sc * (0.4 + 0.6 * wGlassBox));
+    });
+
+    // Ch 4 Wiretap lens sweep
+    lensGroup.visible = wWiretap > 0.01;
+    if (lensGroup.visible) {
+      lensGroup.position.x = Math.sin(elapsed * 0.85) * 2.2;
+      lensRing.rotation.z = elapsed * 1.2;
+    }
+
+    // Ch 5 Surgery scalpel & Witness B blend stream
+    surgeryGroup.visible = wSurgery > 0.01;
+    if (surgeryGroup.visible) {
+      const showSteer = chLocal < 0.58;
+      scalpelBeam.visible = showSteer;
+      scalpelRing.visible = showSteer;
+      scalpelBeam.position.y = WIRE_Y + 1.5 + Math.sin(elapsed * 5) * 0.06;
+      scalpelRing.scale.setScalar(1.0 + 0.14 * Math.sin(elapsed * 6));
+
+      betaTube.visible = !showSteer;
+      betaPackets.forEach((m, i) => {
+        m.visible = !showSteer;
+        const u = (elapsed * 0.34 + m.userData.offset) % 1;
+        m.position.copy(betaCurve.getPointAt(u));
+        m.rotation.y = elapsed * 1.8 + i;
+      });
+    }
+
+    // Ch 6 Rate-Distortion 3D arcs
+    rdGroup.visible = wDial > 0.05;
+    if (rdGroup.visible) {
+      rdGroup.position.y = lerp(2.2, 3.15, wDial);
+    }
+  }
+
+  // Camera choreography (unless user dragged OrbitControls)
+  if (!userOrbiting) {
+    desiredCamPos.set(...ch.cam.pos);
+    desiredTarget.set(...ch.cam.target);
+    // Subtle living cinematic drift
+    desiredCamPos.x += Math.sin(elapsed * 0.22) * 0.45;
+    desiredCamPos.y += Math.cos(elapsed * 0.18) * 0.18;
+    camera.position.lerp(desiredCamPos, Math.min(1, dt * 1.8));
+    controls.target.lerp(desiredTarget, Math.min(1, dt * 2.2));
+  }
+  controls.update();
+
+  // Update 2D projected holographic labels
+  setLabel('qwen', true);
+  setLabel('phi', true);
+  setLabel('bb_seal', wBlackBox > 0.5);
+  setLabel('audit_fail', wBlackBox > 0.6);
+  setLabel('n2_lbl', wBlackBox > 0.55);
+  setLabel('on_lbl', tReel >= 24.5 && tReel < 37.8);
+  setLabel('rosetta', wGlassBox > 0.6 && wDial < 0.4);
+  setLabel('l0_lbl', tReel >= 25.0 && tReel < 38.0);
+
+  // Wiretap hologram tags track live crystals
+  if (wWiretap > 0.45) {
+    setLabel('wt_0', true, tmpV.copy(packets[0].position).add(new THREE.Vector3(0, 0.95, 0)));
+    setLabel('wt_1', true, tmpV.copy(packets[2].position).add(new THREE.Vector3(0, 1.35, 0)));
+    setLabel('wt_2', true, tmpV.copy(packets[4].position).add(new THREE.Vector3(0, 0.95, 0)));
+  } else {
+    setLabel('wt_0', false);
+    setLabel('wt_1', false);
+    setLabel('wt_2', false);
+  }
+
+  setLabel('steer_lbl', wSurgery > 0.5 && chLocal < 0.58);
+  setLabel('beta_lbl', wSurgery > 0.5 && chLocal >= 0.58);
+  setLabel('rd_f1', wDial > 0.55);
+  setLabel('rd_rg', wDial > 0.55);
+
+  renderer.render(scene, camera);
+}
+
+window.addEventListener('resize', () => {
+  camera.aspect = window.innerWidth / window.innerHeight;
+  camera.updateProjectionMatrix();
+  renderer.setSize(window.innerWidth, window.innerHeight);
+});
+
+updateHUD(true);
+animate();
+</script>
+</body>
+</html>
