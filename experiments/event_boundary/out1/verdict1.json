@@ -1,0 +1,322 @@
+{
+ "n": 480,
+ "choice": {
+  "s": 12,
+  "map": "ridge",
+  "r": 8,
+  "L0_map": "ridge",
+  "L0_es_fit": "ridge",
+  "L0_sentmean": "ridge",
+  "val": {
+   "deep_en_fit|9|ridge": 0.2791666666666667,
+   "deep_en_fit|12|ridge": 0.2916666666666667,
+   "deep_en_fit|15|ridge": 0.2833333333333333,
+   "L0_map|0|ridge": 0.1625,
+   "L0_es_fit|0|ridge": 0.04583333333333333,
+   "L0_sentmean|0|ridge": 0.041666666666666664,
+   "deep_en_fit|9|rotation": 0.1375,
+   "deep_en_fit|12|rotation": 0.225,
+   "deep_en_fit|15|rotation": 0.19166666666666668,
+   "L0_map|0|rotation": 0.029166666666666667,
+   "L0_es_fit|0|rotation": 0.025,
+   "L0_sentmean|0|rotation": 0.029166666666666667
+  },
+  "permuted": {
+   "true_pairs": 108509,
+   "permuted_pairs": 92815
+  },
+  "map_sha256": {
+   "map_deep_s12_ridge": "a5aac0044f438cc2d1cee69c1d2a3965237dfe7b17946ef7070449003b4938b8",
+   "map_permuted": "efc75f549dcf13dc4cb1a2bf7f7e24c09d1371a3a79c4c8f9d8591b3af648f87",
+   "map_L0_map_ridge": "6842b08c594266c603dc2ba0ca73bad6b6a0314ef6668a4d6d4bb6df9ec38ef2",
+   "map_L0_es_fit_ridge": "852c5f4f12f96f6b8a0d710caff65cdb1ad6cd64319c9c02707b7338d9a84009",
+   "map_L0_sentmean_ridge": "8a144dd38610361ec2d2156756d183561af7663270c170d1354dd972eb22cb4d"
+  }
+ },
+ "arms": {
+  "deep_en_fit": {
+   "english_only": 28.33,
+   "named_foil": 7.92,
+   "either_language": 39.58,
+   "english_seen_in_fit": 41.49,
+   "english_unseen_in_fit": 15.06,
+   "spanish_seen_in_fit": 46.81,
+   "spanish_unseen_in_fit": 16.44
+  },
+  "wrong_story": {
+   "english_only": 0.42,
+   "named_foil": 1.67,
+   "either_language": 0.42,
+   "english_seen_in_fit": 0.41,
+   "english_unseen_in_fit": 0.42,
+   "spanish_seen_in_fit": 0.53,
+   "spanish_unseen_in_fit": 0.34
+  },
+  "sentence_permuted": {
+   "english_only": 1.67,
+   "named_foil": 2.71,
+   "either_language": 1.67,
+   "english_seen_in_fit": 2.9,
+   "english_unseen_in_fit": 0.42,
+   "spanish_seen_in_fit": 2.13,
+   "spanish_unseen_in_fit": 1.37
+  },
+  "L0_map": {
+   "english_only": 20.42,
+   "named_foil": 7.5,
+   "either_language": 22.5,
+   "english_seen_in_fit": 29.05,
+   "english_unseen_in_fit": 11.72,
+   "spanish_seen_in_fit": 36.17,
+   "spanish_unseen_in_fit": 10.27
+  },
+  "L0_es_fit": {
+   "english_only": 5.83,
+   "named_foil": 3.12,
+   "either_language": 15.0,
+   "english_seen_in_fit": 10.79,
+   "english_unseen_in_fit": 0.84,
+   "spanish_seen_in_fit": 13.83,
+   "spanish_unseen_in_fit": 0.68
+  },
+  "L0_sentmean": {
+   "english_only": 9.17,
+   "named_foil": 8.75,
+   "either_language": 9.17,
+   "english_seen_in_fit": 18.26,
+   "english_unseen_in_fit": 0.0,
+   "spanish_seen_in_fit": 22.87,
+   "spanish_unseen_in_fit": 0.34
+  },
+  "deep_english_story": {
+   "english_only": 79.38,
+   "named_foil": 19.17,
+   "either_language": 79.38,
+   "english_seen_in_fit": 82.16,
+   "english_unseen_in_fit": 76.57,
+   "spanish_seen_in_fit": 84.04,
+   "spanish_unseen_in_fit": 76.37
+  },
+  "phi_spanish_self": {
+   "english_only": 22.71,
+   "named_foil": 5.21,
+   "either_language": 67.71,
+   "english_seen_in_fit": 22.41,
+   "english_unseen_in_fit": 23.01,
+   "spanish_seen_in_fit": 30.32,
+   "spanish_unseen_in_fit": 17.81
+  },
+  "blind": {
+   "english_only": 1.46,
+   "named_foil": 1.67,
+   "either_language": 1.46,
+   "english_seen_in_fit": 2.49,
+   "english_unseen_in_fit": 0.42,
+   "spanish_seen_in_fit": 2.66,
+   "spanish_unseen_in_fit": 0.68
+  },
+  "spanish_text": {
+   "english_only": 72.29,
+   "named_foil": 1.67,
+   "either_language": 78.12,
+   "english_seen_in_fit": 86.72,
+   "english_unseen_in_fit": 57.74,
+   "spanish_seen_in_fit": 93.09,
+   "spanish_unseen_in_fit": 58.9
+  },
+  "english_text": {
+   "english_only": 99.79,
+   "named_foil": 0.21,
+   "either_language": 99.79,
+   "english_seen_in_fit": 100.0,
+   "english_unseen_in_fit": 99.58,
+   "spanish_seen_in_fit": 99.47,
+   "spanish_unseen_in_fit": 100.0
+  },
+  "short_english": {
+   "english_only": 53.96,
+   "named_foil": 29.58,
+   "either_language": 54.58,
+   "english_seen_in_fit": 55.19,
+   "english_unseen_in_fit": 52.72,
+   "spanish_seen_in_fit": 58.51,
+   "spanish_unseen_in_fit": 51.03
+  }
+ },
+ "primary_minus_floor": {
+  "blind": {
+   "story": [
+    26.88,
+    22.71,
+    31.25
+   ],
+   "answer": [
+    26.88,
+    17.31,
+    36.9
+   ],
+   "template": [
+    26.88,
+    19.37,
+    34.98
+   ]
+  },
+  "wrong_story": {
+   "story": [
+    27.92,
+    23.96,
+    32.08
+   ],
+   "answer": [
+    27.92,
+    18.36,
+    37.81
+   ],
+   "template": [
+    27.92,
+    20.79,
+    35.87
+   ]
+  },
+  "L0_map": {
+   "story": [
+    7.92,
+    3.54,
+    12.29
+   ],
+   "answer": [
+    7.92,
+    -0.21,
+    16.4
+   ],
+   "template": [
+    7.92,
+    0.64,
+    15.08
+   ]
+  },
+  "L0_sentmean": {
+   "story": [
+    19.17,
+    15.42,
+    22.92
+   ],
+   "answer": [
+    19.17,
+    12.23,
+    26.54
+   ],
+   "template": [
+    19.17,
+    16.05,
+    22.38
+   ]
+  },
+  "sentence_permuted": {
+   "story": [
+    26.67,
+    22.5,
+    30.83
+   ],
+   "answer": [
+    26.67,
+    17.16,
+    36.63
+   ],
+   "template": [
+    26.67,
+    19.33,
+    34.96
+   ]
+  }
+ },
+ "correct_minus_foil": {
+  "story": [
+   20.42,
+   16.04,
+   25.0
+  ],
+  "answer": [
+   20.42,
+   9.82,
+   31.5
+  ],
+  "template": [
+   20.42,
+   14.19,
+   27.41
+  ]
+ },
+ "primary_minus_L0_es_fit": {
+  "story": [
+   22.5,
+   18.54,
+   26.67
+  ],
+  "answer": [
+   22.5,
+   14.46,
+   30.55
+  ],
+  "template": [
+   22.5,
+   17.96,
+   27.17
+  ]
+ },
+ "primary_minus_short_english": {
+  "story": [
+   -25.62,
+   -30.21,
+   -20.83
+  ],
+  "answer": [
+   -25.62,
+   -35.93,
+   -15.38
+  ],
+  "template": [
+   -25.62,
+   -34.32,
+   -16.67
+  ]
+ },
+ "primary_minus_spanish_text": {
+  "story": [
+   -43.96,
+   -48.75,
+   -38.96
+  ],
+  "answer": [
+   -43.96,
+   -55.8,
+   -32.84
+  ],
+  "template": [
+   -43.96,
+   -54.49,
+   -33.64
+  ]
+ },
+ "either_primary_minus_L0_map": {
+  "story": [
+   17.08,
+   13.12,
+   21.04
+  ],
+  "answer": [
+   17.08,
+   7.67,
+   27.05
+  ],
+  "template": [
+   17.08,
+   11.72,
+   22.66
+  ]
+ },
+ "summary_answers_kept_of_4": 2.15,
+ "X": "INCONCLUSIVE",
+ "EARLY_MID_BEATS_SPANISH_L0": true,
+ "WORTH_IT": false
+}

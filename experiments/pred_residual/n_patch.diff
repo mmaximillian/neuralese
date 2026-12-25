@@ -1,0 +1,338 @@
+--- experiments/pred_residual/.pre_n_bak/common.py	2026-12-23 22:02:31
++++ experiments/pred_residual/common.py	2026-12-23 22:02:49
+@@ -523,8 +523,22 @@
+ 
+ 
+ MLX_CACHE_LIMIT_BYTES = 4 * 1024 ** 3      # M1: 4 GiB MLX cache cap
+-MLX_HARD_MEM_LIMIT_BYTES = 20 * 10 ** 9    # M3: hard stop if active + cache > 20 GB
++MLX_HARD_MEM_LIMIT_BYTES = 20 * 10 ** 9    # M3/N1: hard stop if active+cache or peak > 20 GB
++RSS_HARD_MEM_LIMIT_BYTES = 30 * 10 ** 9    # N1: hard stop if rss_max > 30 GB
+ SURPRISAL_POS_CHUNK = 32                   # M2: logit position chunk size
++
++
++def resolve_out_dirs(smoke: bool, out_subdir: str = None):
++    """N3: --out-subdir requires --smoke and must start with 'out_smoke' (no path separators)."""
++    if out_subdir is not None:
++        assert smoke, "--out-subdir requires --smoke"
++        assert out_subdir.startswith("out_smoke") and "/" not in out_subdir and ".." not in out_subdir, (
++            f"--out-subdir must start with 'out_smoke' (got {out_subdir!r})"
++        )
++        return HERE / out_subdir, HERE / f"tmp_{out_subdir}"
++    if smoke:
++        return HERE / "out_smoke", HERE / "tmp_smoke"
++    return HERE / "out", HERE / "tmp"
+ 
+ 
+ def set_mlx_cache_limit(mx):
+@@ -532,7 +546,7 @@
+ 
+ 
+ def check_mem(mx, label: str, log: bool = False):
+-    """M3: enforce active + cache <= 20 GB after every batch; return telemetry dict."""
++    """M3/N1: call BEFORE mx.clear_cache(); raises if active+cache>20GB, peak>20GB, or rss_max>30GB."""
+     import resource
+     active = int(mx.get_active_memory())
+     cache = int(mx.get_cache_memory())
+@@ -546,7 +560,11 @@
+     if log:
+         print(msg, flush=True)
+     if total > MLX_HARD_MEM_LIMIT_BYTES:
+-        raise MemoryError(f"M3 HARD STOP: {msg} > {MLX_HARD_MEM_LIMIT_BYTES/1e9:.1f}GB")
++        raise MemoryError(f"M3/N1 HARD STOP (active+cache): {msg} > {MLX_HARD_MEM_LIMIT_BYTES/1e9:.1f}GB")
++    if peak > MLX_HARD_MEM_LIMIT_BYTES:
++        raise MemoryError(f"N1 HARD STOP (peak): {msg} > {MLX_HARD_MEM_LIMIT_BYTES/1e9:.1f}GB")
++    if rss_max > RSS_HARD_MEM_LIMIT_BYTES:
++        raise MemoryError(f"N1 HARD STOP (rss_max): {msg} > {RSS_HARD_MEM_LIMIT_BYTES/1e9:.1f}GB")
+     return {"active": active, "cache": cache, "peak": peak, "rss_max": rss_max}
+ 
+ 
+--- experiments/pred_residual/.pre_n_bak/stage0_phi.py	2026-12-23 22:02:31
++++ experiments/pred_residual/stage0_phi.py	2026-12-23 22:02:49
+@@ -28,7 +28,7 @@
+     return m.embed_tokens.as_linear(z) if model.args.tie_word_embeddings else model.lm_head(z)
+ 
+ 
+-def compute_surprisals_and_layer(model, tok, rows, layer=None, batch_size=8, label="phi"):
++def compute_surprisals_and_layer(model, tok, rows, layer=None, batch_size=8, label="phi", log_every_batches=0):
+     """Compute causal surprisal -log P(t_i | 'Text: ', t_<i) and optional entering layer state."""
+     prepped = []
+     for r in rows:
+@@ -44,6 +44,7 @@
+     states = [None] * len(rows) if layer is not None else None
+     t0 = time.time()
+     done = 0
++    nbatch = 0
+     m = model.model
+ 
+     for L, idxs in by_len.items():
+@@ -76,9 +77,12 @@
+                 nll_np[:, p_start:p_end] = np.array(nll_c)
+                 del lg_c, lse_c, tgt_c, nll_c
+             del h, kept, mask, x
+-            mx.clear_cache()
+             done += len(b)
+-            C.check_mem(mx, f"{label}_surp", log=(done % 200 == 0 or done == len(rows)))
++            nbatch += 1
++            should_log = (done % 200 == 0 or done == len(rows) or (log_every_batches > 0 and nbatch % log_every_batches == 0))
++            # N1: check BEFORE mx.clear_cache() so cache/active spikes cannot hide.
++            C.check_mem(mx, f"{label}_surp_b{nbatch}", log=should_log)
++            mx.clear_cache()
+             for j, i in enumerate(b):
+                 start_idx = prepped[i][1]
+                 # nll_np[j, pos-1] is -log P(full_ids[pos] | full_ids[:pos])
+@@ -92,7 +96,7 @@
+     return prepped, surps, states
+ 
+ 
+-def generate_batch(model, tok, items_specs, batch_size=16, max_new=C.MAX_NEW_TOKENS, label="gen"):
++def generate_batch(model, tok, items_specs, batch_size=16, max_new=C.MAX_NEW_TOKENS, label="gen", log_every_batches=0):
+     """items_specs: list of dicts {ids, splice_layer (opt), splice_pos (opt), splice_vecs (opt)}.
+ 
+     Always asserts B1 when splice_layer is not None (all passage positions must be GAP_ID).
+@@ -105,6 +109,7 @@
+ 
+     t0 = time.time()
+     done = 0
++    nbatch = 0
+     for (L, slayer), idxs in by_key.items():
+         for k in range(0, len(idxs), batch_size):
+             b = idxs[k:k + batch_size]
+@@ -145,9 +150,12 @@
+                 txt = tok.decode(toks).split("\n")[0].strip()
+                 out_txt[i] = txt
+             del cache, x, h, mask, lg, y, seq, g
+-            mx.clear_cache()
+             done += len(b)
+-            C.check_mem(mx, f"{label}_gen", log=(done % 400 == 0 or done == len(items_specs)))
++            nbatch += 1
++            should_log = (done % 400 == 0 or done == len(items_specs) or (log_every_batches > 0 and nbatch % log_every_batches == 0))
++            # N1: check BEFORE mx.clear_cache().
++            C.check_mem(mx, f"{label}_gen_b{nbatch}", log=should_log)
++            mx.clear_cache()
+             if done % 400 == 0 or done == len(items_specs):
+                 print(f"[{label}] gen {done}/{len(items_specs)} ({time.time()-t0:.1f}s)", flush=True)
+     return out_txt
+@@ -159,9 +167,8 @@
+     ap.add_argument("--out-subdir", default=None)
+     args = ap.parse_args()
+ 
+-    out_dir = C.HERE / (args.out_subdir if (args.smoke and args.out_subdir) else ("out_smoke" if args.smoke else "out"))
++    out_dir, tmp_dir = C.resolve_out_dirs(args.smoke, args.out_subdir)
+     out_dir.mkdir(parents=True, exist_ok=True)
+-    tmp_dir = C.HERE / (f"tmp_{args.out_subdir}" if (args.smoke and args.out_subdir) else ("tmp_smoke" if args.smoke else "tmp"))
+     tmp_dir.mkdir(parents=True, exist_ok=True)
+ 
+     if not args.smoke:
+--- experiments/pred_residual/.pre_n_bak/stage1_qwen_states.py	2026-12-23 22:02:31
++++ experiments/pred_residual/stage1_qwen_states.py	2026-12-23 22:02:49
+@@ -32,7 +32,7 @@
+     return m.embed_tokens.as_linear(z) if model.args.tie_word_embeddings else model.lm_head(z)
+ 
+ 
+-def qwen_surprisal_and_l7(model, tok_q, rows, layer=None, batch_size=8, label="qwen"):
++def qwen_surprisal_and_l7(model, tok_q, rows, layer=None, batch_size=8, label="qwen", log_every_batches=0):
+     prepped = []
+     for r in rows:
+         full_ids, start_idx, q_ids, q_offs = C.tokenize_with_prefix(tok_q, r["passage"])
+@@ -48,6 +48,7 @@
+     m = model.model
+     t0 = time.time()
+     done = 0
++    nbatch = 0
+ 
+     for L, idxs in by_len.items():
+         for k in range(0, len(idxs), batch_size):
+@@ -79,9 +80,12 @@
+                 nll_np[:, p_start:p_end] = np.array(nll_c)
+                 del lg_c, lse_c, tgt_c, nll_c
+             del h, kept, mask, x
+-            mx.clear_cache()
+             done += len(b)
+-            C.check_mem(mx, f"{label}_surp", log=(done % 200 == 0 or done == len(rows)))
++            nbatch += 1
++            should_log = (done % 200 == 0 or done == len(rows) or (log_every_batches > 0 and nbatch % log_every_batches == 0))
++            # N1: check BEFORE mx.clear_cache().
++            C.check_mem(mx, f"{label}_surp_b{nbatch}", log=should_log)
++            mx.clear_cache()
+             for j, i in enumerate(b):
+                 start_idx = prepped[i][1]
+                 s = nll_np[j, start_idx - 1:].astype(np.float64)
+@@ -119,6 +123,7 @@
+     results = [None] * len(jobs)
+     t0 = time.time()
+     done = 0
++    nbatch = 0
+     for L, idxs in by_len.items():
+         for start in range(0, len(idxs), batch_size):
+             b = idxs[start:start + batch_size]
+@@ -166,8 +171,9 @@
+                 }
+             done += len(b)
+             del cache, x, h, mask, lg, y, seq, g
+-            mx.clear_cache()
++            # N1: check BEFORE mx.clear_cache().
+             C.check_mem(mx, f"{label}_gen", log=(done % 200 == 0 or done == len(jobs)))
++            mx.clear_cache()
+             if done % 200 == 0 or done == len(jobs):
+                 print(f"[{label}] {done}/{len(jobs)} ({time.time()-t0:.1f}s)", flush=True)
+     return results
+@@ -211,8 +217,9 @@
+                     mx.eval(h)
+                     h_np = np.array(h.astype(mx.float16))
+                     del x, h, mask
+-                    mx.clear_cache()
++                    # N1: check BEFORE mx.clear_cache().
+                     C.check_mem(mx, f"stage1_map_{ci}")
++                    mx.clear_cache()
+                     for j, i in enumerate(b):
+                         start_idx, q_idx = prepped[i][1], prepped[i][2]
+                         abs_idx = [start_idx + qi for qi in q_idx]
+@@ -234,8 +241,7 @@
+     ap.add_argument("--out-subdir", default=None)
+     args = ap.parse_args()
+ 
+-    out_dir = C.HERE / (args.out_subdir if (args.smoke and args.out_subdir) else ("out_smoke" if args.smoke else "out"))
+-    tmp_dir = C.HERE / (f"tmp_{args.out_subdir}" if (args.smoke and args.out_subdir) else ("tmp_smoke" if args.smoke else "tmp"))
++    out_dir, tmp_dir = C.resolve_out_dirs(args.smoke, args.out_subdir)
+     tmp_dir.mkdir(parents=True, exist_ok=True)
+     C.set_mlx_cache_limit(mx)
+ 
+--- experiments/pred_residual/.pre_n_bak/stage2_phi_eval.py	2026-12-23 22:02:31
++++ experiments/pred_residual/stage2_phi_eval.py	2026-12-23 22:02:49
+@@ -74,8 +74,9 @@
+                     mx.eval(h)
+                     h_np = np.array(h.astype(mx.float32))
+                     del x, h, mask
+-                    mx.clear_cache()
++                    # N1: check BEFORE mx.clear_cache().
+                     C.check_mem(mx, f"stage2_map_{ci}")
++                    mx.clear_cache()
+                     for j, i in enumerate(b):
+                         start_idx, p_idx = prepped[i][1], prepped[i][2]
+                         abs_idx = [start_idx + pi for pi in p_idx]
+@@ -153,8 +154,9 @@
+                 out_txt[i] = tok.decode(toks).split("\n")[0].strip()
+             done += len(b)
+             del cache, x, h, mask, lg, y, seq, g
+-            mx.clear_cache()
++            # N1: check BEFORE mx.clear_cache().
+             C.check_mem(mx, f"{label}_gen", log=(done % 600 == 0 or done == len(items_specs)))
++            mx.clear_cache()
+             if done % 600 == 0 or done == len(items_specs):
+                 print(f"[{label}] {done}/{len(items_specs)} ({time.time()-t0:.1f}s)", flush=True)
+     return out_txt
+@@ -308,8 +310,7 @@
+     ap.add_argument("--out-subdir", default=None)
+     args = ap.parse_args()
+ 
+-    out_dir = C.HERE / (args.out_subdir if (args.smoke and args.out_subdir) else ("out_smoke" if args.smoke else "out"))
+-    tmp_dir = C.HERE / (f"tmp_{args.out_subdir}" if (args.smoke and args.out_subdir) else ("tmp_smoke" if args.smoke else "tmp"))
++    out_dir, tmp_dir = C.resolve_out_dirs(args.smoke, args.out_subdir)
+     C.set_mlx_cache_limit(mx)
+ 
+     if not args.smoke:
+--- experiments/pred_residual/.pre_n_bak/analyse.py	2026-12-23 22:02:31
++++ experiments/pred_residual/analyse.py	2026-12-23 22:02:49
+@@ -71,7 +71,7 @@
+     ap.add_argument("--out-subdir", default=None)
+     args = ap.parse_args()
+ 
+-    out_dir = C.HERE / (args.out_subdir if (args.smoke and args.out_subdir) else ("out_smoke" if args.smoke else "out"))
++    out_dir, _ = C.resolve_out_dirs(args.smoke, args.out_subdir)
+     g0 = json.load(open(out_dir / "stage0_gates.json"))
+     g2_path = out_dir / "stage2_gates.json"
+     if not g2_path.exists():
+--- experiments/pred_residual/.pre_n_bak/test_mem_r5.py	2026-12-23 22:02:31
++++ experiments/pred_residual/test_mem_r5.py	2026-12-23 22:02:49
+@@ -1,8 +1,12 @@
+-"""M4 memory verification test (TRAIN split only; >= 150 distinct sequence lengths).
++"""M4/N2 memory verification test (TRAIN split only; >= 150 distinct sequence lengths).
+ 
+ Do NOT run until Max gives the go-ahead AND pred-opus signs off AUDIT_r5.md patch.
+-Tests Stage 0 (Phi) surprisal, Stage 1 (Qwen) surprisal, and Stage 0/2 generator
+-under mx.set_cache_limit(4 GiB) and M3 active+cache <= 20 GB hard stop.
++Tests:
++  1. Phi-4 surprisal on all 300 train rows (181 distinct lengths), logging every 25 batches.
++  2. Phi-4 generator on ALL 181 distinct train lengths: plain English + all-1175 own-L6 state arm,
++     logging every 25 batches.
++  3. Qwen3-4B surprisal on all 300 train rows (186 distinct lengths), logging every 25 batches.
++Enforces mx.set_cache_limit(4 GiB) and N1 active+cache<=20GB, peak<=20GB, rss_max<=30GB before clear_cache().
+ """
+ import gc
+ import json
+@@ -34,42 +38,61 @@
+ def main():
+     C.set_mlx_cache_limit(mx)
+     data = C.verify_and_load_data(smoke=True)
+-    # Hard guard: strictly train rows only.
+     train_rows = data["train"]
+     report = {}
+ 
+-    # 1. Phi-4 surprisal (>=150 distinct lengths) + generator (40 distinct lengths).
++    # 1. Phi-4 surprisal (all 300 train rows / 181 distinct lengths) + generator (181 plain + 181 state).
+     with C.acquire_gpu_lock("test_mem_r5_phi"):
+         model, tok_mlx = load(C.PHI_MODEL)
+         tok = tok_mlx._tokenizer
+         picked, n_dist = select_distinct_length_train_rows(train_rows, tok, 150)
+-        # Run ALL 300 train rows (181 distinct lengths, exercising both size-1 and batched shapes).
+-        print(f"[M4 phi] testing all {len(train_rows)} train rows ({n_dist} distinct lengths)", flush=True)
+-        S0.compute_surprisals_and_layer(model, tok, train_rows, layer=6, batch_size=8, label="m4_phi")
++        print(f"[M4/N2 phi] testing all {len(train_rows)} train rows ({n_dist} distinct lengths)", flush=True)
++        tr_prep, _, tr_l6 = S0.compute_surprisals_and_layer(
++            model, tok, train_rows, layer=6, batch_size=8, label="m4_phi", log_every_batches=25
++        )
+         mem_phi_surp = C.check_mem(mx, "m4_phi_surp_done", log=True)
+ 
+-        # Generator pass over 40 distinct train prompt lengths.
++        # Map row id -> (p_ids, l6) for the 181 distinct-length rows.
++        by_id = {r["id"]: (tr_prep[i][2], tr_l6[i]) for i, r in enumerate(train_rows)}
+         pre_ids = tok(C.PROMPT_PRE, add_special_tokens=False)["input_ids"]
+         specs = []
+-        for r in picked[:40]:
+-            _, _, p_ids, _ = C.tokenize_with_prefix(tok, r["passage"])
++        for r in picked:
++            p_ids, l6 = by_id[r["id"]]
++            N = len(p_ids)
+             suf_ids = tok(f"\nQuestion: {r['question']}\nAnswer:", add_special_tokens=False)["input_ids"]
++            # Plain English arm
+             specs.append({"ids": pre_ids + p_ids + suf_ids})
+-        S0.generate_batch(model, tok, specs, batch_size=8, max_new=C.MAX_NEW_TOKENS, label="m4_phi_gen")
++            # State arm: ALL N passage tokens are GAP_ID (1175), own L6 spliced at layer 6 (B1 enforced).
++            p0, p1 = len(pre_ids), len(pre_ids) + N
++            specs.append({
++                "ids": pre_ids + [C.GAP_ID] * N + suf_ids,
++                "p_start": p0,
++                "p_end": p1,
++                "splice_layer": 6,
++                "splice_pos": [p0 + i for i in range(N)],
++                "splice_vecs": l6,
++            })
++        print(f"[M4/N2 phi_gen] testing {len(specs)} prompts ({n_dist} plain + {n_dist} all-1175 state)", flush=True)
++        S0.generate_batch(model, tok, specs, batch_size=8, max_new=C.MAX_NEW_TOKENS, label="m4_phi_gen", log_every_batches=25)
+         mem_phi_gen = C.check_mem(mx, "m4_phi_gen_done", log=True)
+ 
+-        del model, tok_mlx, tok
++        del model, tok_mlx, tok, tr_l6, by_id
+         gc.collect()
+         mx.clear_cache()
+-        report["phi"] = {"n_distinct_lengths": n_dist, "surp_mem": mem_phi_surp, "gen_mem": mem_phi_gen}
++        report["phi"] = {
++            "n_distinct_lengths": n_dist,
++            "n_gen_prompts": len(specs),
++            "surp_mem": mem_phi_surp,
++            "gen_mem": mem_phi_gen,
++        }
+ 
+-    # 2. Qwen3-4B surprisal (>=150 distinct lengths).
++    # 2. Qwen3-4B surprisal (all 300 train rows / 186 distinct lengths).
+     with C.acquire_gpu_lock("test_mem_r5_qwen"):
+         model, tok_q_mlx = load(C.QWEN_MODEL)
+         tok_q = tok_q_mlx._tokenizer
+         picked_q, n_dist_q = select_distinct_length_train_rows(train_rows, tok_q, 150)
+-        print(f"[M4 qwen] testing all {len(train_rows)} train rows ({n_dist_q} distinct lengths)", flush=True)
+-        S1.qwen_surprisal_and_l7(model, tok_q, train_rows, layer=7, batch_size=8, label="m4_qwen")
++        print(f"[M4/N2 qwen] testing all {len(train_rows)} train rows ({n_dist_q} distinct lengths)", flush=True)
++        S1.qwen_surprisal_and_l7(model, tok_q, train_rows, layer=7, batch_size=8, label="m4_qwen", log_every_batches=25)
+         mem_qwen_surp = C.check_mem(mx, "m4_qwen_surp_done", log=True)
+ 
+         del model, tok_q_mlx, tok_q

@@ -1,0 +1,475 @@
+{
+  "value_cond": "unseen_values",
+  "corpus": "single_fact",
+  "mode": "full",
+  "smoke": false,
+  "input_hash": "c5b603cad06fa50495dec3683919b16a45aac9f2836b5293511cc4dbeb5560b0",
+  "k_fit_stratified": 62505,
+  "per_rel_stats": {
+    "Nobel Prize year": {
+      "single_facts_avail": 122,
+      "two_facts_avail": 122,
+      "single_toks_avail": 2465,
+      "two_toks_avail": 2138,
+      "toks_kept": 2138
+    },
+    "atomic number": {
+      "single_facts_avail": 49,
+      "two_facts_avail": 48,
+      "single_toks_avail": 625,
+      "two_toks_avail": 524,
+      "toks_kept": 524
+    },
+    "author": {
+      "single_facts_avail": 779,
+      "two_facts_avail": 778,
+      "single_toks_avail": 15368,
+      "two_toks_avail": 12982,
+      "toks_kept": 12982
+    },
+    "birth year": {
+      "single_facts_avail": 247,
+      "two_facts_avail": 246,
+      "single_toks_avail": 4402,
+      "two_toks_avail": 3776,
+      "toks_kept": 3776
+    },
+    "capital": {
+      "single_facts_avail": 213,
+      "two_facts_avail": 212,
+      "single_toks_avail": 3002,
+      "two_toks_avail": 2616,
+      "toks_kept": 2616
+    },
+    "chemical symbol": {
+      "single_facts_avail": 46,
+      "two_facts_avail": 46,
+      "single_toks_avail": 581,
+      "two_toks_avail": 507,
+      "toks_kept": 507
+    },
+    "citizenship": {
+      "single_facts_avail": 42,
+      "two_facts_avail": 42,
+      "single_toks_avail": 706,
+      "two_toks_avail": 601,
+      "toks_kept": 601
+    },
+    "country": {
+      "single_facts_avail": 110,
+      "two_facts_avail": 110,
+      "single_toks_avail": 1628,
+      "two_toks_avail": 1429,
+      "toks_kept": 1429
+    },
+    "death year": {
+      "single_facts_avail": 290,
+      "two_facts_avail": 290,
+      "single_toks_avail": 5228,
+      "two_toks_avail": 4557,
+      "toks_kept": 4557
+    },
+    "director": {
+      "single_facts_avail": 446,
+      "two_facts_avail": 446,
+      "single_toks_avail": 7917,
+      "two_toks_avail": 6746,
+      "toks_kept": 6746
+    },
+    "father": {
+      "single_facts_avail": 274,
+      "two_facts_avail": 274,
+      "single_toks_avail": 5955,
+      "two_toks_avail": 5213,
+      "toks_kept": 5213
+    },
+    "founding year": {
+      "single_facts_avail": 59,
+      "two_facts_avail": 58,
+      "single_toks_avail": 1066,
+      "two_toks_avail": 890,
+      "toks_kept": 890
+    },
+    "mother": {
+      "single_facts_avail": 107,
+      "two_facts_avail": 106,
+      "single_toks_avail": 2171,
+      "two_toks_avail": 1918,
+      "toks_kept": 1918
+    },
+    "place of birth": {
+      "single_facts_avail": 788,
+      "two_facts_avail": 788,
+      "single_toks_avail": 13546,
+      "two_toks_avail": 11695,
+      "toks_kept": 11695
+    },
+    "publication year": {
+      "single_facts_avail": 303,
+      "two_facts_avail": 302,
+      "single_toks_avail": 6870,
+      "two_toks_avail": 5752,
+      "toks_kept": 5752
+    },
+    "release year": {
+      "single_facts_avail": 64,
+      "two_facts_avail": 64,
+      "single_toks_avail": 1362,
+      "two_toks_avail": 1161,
+      "toks_kept": 1161
+    }
+  },
+  "best_full_cfg": "ridge_scaled_lam0.01",
+  "best_low_cfg": "rrr_scaled_lam0.01_r512",
+  "val_all_configs": {
+    "ridge_lam0.01": 0.2916666666666667,
+    "ridge_scaled_lam0.01": 0.31666666666666665,
+    "ridge_lam0.1": 0.2916666666666667,
+    "ridge_scaled_lam0.1": 0.30833333333333335,
+    "ridge_lam1.0": 0.25,
+    "ridge_scaled_lam1.0": 0.25,
+    "ridge_lam3.0": 0.19166666666666668,
+    "ridge_scaled_lam3.0": 0.175,
+    "ridge_lam10.0": 0.1,
+    "ridge_scaled_lam10.0": 0.15833333333333333,
+    "rotation": 0.31666666666666665,
+    "rot_r16": 0.008333333333333333,
+    "rot_r32": 0.008333333333333333,
+    "rot_r64": 0.041666666666666664,
+    "rot_r128": 0.15,
+    "rot_r256": 0.25,
+    "rot_r512": 0.275,
+    "rrr_lam0.01_r16": 0.016666666666666666,
+    "rrr_scaled_lam0.01_r16": 0.0,
+    "rrr_lam0.01_r32": 0.016666666666666666,
+    "rrr_scaled_lam0.01_r32": 0.016666666666666666,
+    "rrr_lam0.01_r64": 0.03333333333333333,
+    "rrr_scaled_lam0.01_r64": 0.03333333333333333,
+    "rrr_lam0.01_r128": 0.15833333333333333,
+    "rrr_scaled_lam0.01_r128": 0.14166666666666666,
+    "rrr_lam0.01_r256": 0.25,
+    "rrr_scaled_lam0.01_r256": 0.275,
+    "rrr_lam0.01_r512": 0.25833333333333336,
+    "rrr_scaled_lam0.01_r512": 0.325,
+    "rrr_lam0.1_r16": 0.016666666666666666,
+    "rrr_scaled_lam0.1_r16": 0.008333333333333333,
+    "rrr_lam0.1_r32": 0.016666666666666666,
+    "rrr_scaled_lam0.1_r32": 0.016666666666666666,
+    "rrr_lam0.1_r64": 0.03333333333333333,
+    "rrr_scaled_lam0.1_r64": 0.041666666666666664,
+    "rrr_lam0.1_r128": 0.175,
+    "rrr_scaled_lam0.1_r128": 0.16666666666666666,
+    "rrr_lam0.1_r256": 0.275,
+    "rrr_scaled_lam0.1_r256": 0.2916666666666667,
+    "rrr_lam0.1_r512": 0.2916666666666667,
+    "rrr_scaled_lam0.1_r512": 0.2833333333333333,
+    "rrr_lam1.0_r16": 0.016666666666666666,
+    "rrr_scaled_lam1.0_r16": 0.008333333333333333,
+    "rrr_lam1.0_r32": 0.016666666666666666,
+    "rrr_scaled_lam1.0_r32": 0.008333333333333333,
+    "rrr_lam1.0_r64": 0.05,
+    "rrr_scaled_lam1.0_r64": 0.05,
+    "rrr_lam1.0_r128": 0.16666666666666666,
+    "rrr_scaled_lam1.0_r128": 0.15,
+    "rrr_lam1.0_r256": 0.20833333333333334,
+    "rrr_scaled_lam1.0_r256": 0.20833333333333334,
+    "rrr_lam1.0_r512": 0.23333333333333334,
+    "rrr_scaled_lam1.0_r512": 0.23333333333333334,
+    "rrr_lam3.0_r16": 0.016666666666666666,
+    "rrr_scaled_lam3.0_r16": 0.008333333333333333,
+    "rrr_lam3.0_r32": 0.025,
+    "rrr_scaled_lam3.0_r32": 0.008333333333333333,
+    "rrr_lam3.0_r64": 0.05,
+    "rrr_scaled_lam3.0_r64": 0.05,
+    "rrr_lam3.0_r128": 0.14166666666666666,
+    "rrr_scaled_lam3.0_r128": 0.15833333333333333,
+    "rrr_lam3.0_r256": 0.18333333333333332,
+    "rrr_scaled_lam3.0_r256": 0.16666666666666666,
+    "rrr_lam3.0_r512": 0.19166666666666668,
+    "rrr_scaled_lam3.0_r512": 0.18333333333333332,
+    "rrr_lam10.0_r16": 0.025,
+    "rrr_scaled_lam10.0_r16": 0.008333333333333333,
+    "rrr_lam10.0_r32": 0.016666666666666666,
+    "rrr_scaled_lam10.0_r32": 0.016666666666666666,
+    "rrr_lam10.0_r64": 0.05,
+    "rrr_scaled_lam10.0_r64": 0.05,
+    "rrr_lam10.0_r128": 0.075,
+    "rrr_scaled_lam10.0_r128": 0.125,
+    "rrr_lam10.0_r256": 0.1,
+    "rrr_scaled_lam10.0_r256": 0.14166666666666666,
+    "rrr_lam10.0_r512": 0.10833333333333334,
+    "rrr_scaled_lam10.0_r512": 0.15833333333333333,
+    "rcca_gam0.1_r16": 0.008333333333333333,
+    "rcca_scaled_gam0.1_r16": 0.008333333333333333,
+    "rcca_gam0.1_r32": 0.008333333333333333,
+    "rcca_scaled_gam0.1_r32": 0.008333333333333333,
+    "rcca_gam0.1_r64": 0.025,
+    "rcca_scaled_gam0.1_r64": 0.025,
+    "rcca_gam0.1_r128": 0.13333333333333333,
+    "rcca_scaled_gam0.1_r128": 0.15,
+    "rcca_gam0.1_r256": 0.21666666666666667,
+    "rcca_scaled_gam0.1_r256": 0.20833333333333334,
+    "rcca_gam0.1_r512": 0.30833333333333335,
+    "rcca_scaled_gam0.1_r512": 0.2833333333333333,
+    "rcca_gam1.0_r16": 0.016666666666666666,
+    "rcca_scaled_gam1.0_r16": 0.008333333333333333,
+    "rcca_gam1.0_r32": 0.008333333333333333,
+    "rcca_scaled_gam1.0_r32": 0.008333333333333333,
+    "rcca_gam1.0_r64": 0.05,
+    "rcca_scaled_gam1.0_r64": 0.06666666666666667,
+    "rcca_gam1.0_r128": 0.19166666666666668,
+    "rcca_scaled_gam1.0_r128": 0.175,
+    "rcca_gam1.0_r256": 0.225,
+    "rcca_scaled_gam1.0_r256": 0.175,
+    "rcca_gam1.0_r512": 0.23333333333333334,
+    "rcca_scaled_gam1.0_r512": 0.23333333333333334
+  },
+  "cells": {
+    "single_fact_full": {
+      "cfg": "ridge_scaled_lam0.01",
+      "val_asked": 0.31666666666666665,
+      "asked": [
+        0.2791666666666667,
+        0.21666666666666667,
+        0.3458333333333333
+      ],
+      "other": [
+        0.3125,
+        0.24583333333333332,
+        0.37916666666666665
+      ],
+      "gap": [
+        -0.03333333333333333,
+        -0.1417187499999998,
+        0.07921875000000113
+      ],
+      "gap_first": [
+        0.09166666666666666,
+        -0.058333333333333334,
+        0.25
+      ],
+      "gap_second": [
+        -0.15833333333333333,
+        -0.31666666666666665,
+        0.0
+      ],
+      "asked_years": [
+        0.16666666666666666,
+        0.1,
+        0.24166666666666667
+      ],
+      "asked_words": [
+        0.39166666666666666,
+        0.30833333333333335,
+        0.48333333333333334
+      ],
+      "gap_years": [
+        0.0,
+        -0.1,
+        0.10833333333333334
+      ],
+      "gap_words": [
+        -0.06666666666666667,
+        -0.225,
+        0.09166666666666666
+      ]
+    },
+    "single_fact_low": {
+      "cfg": "rrr_scaled_lam0.01_r512",
+      "val_asked": 0.325,
+      "asked": [
+        0.2625,
+        0.20416666666666666,
+        0.32916666666666666
+      ],
+      "other": [
+        0.30833333333333335,
+        0.24166666666666667,
+        0.37916666666666665
+      ],
+      "gap": [
+        -0.04583333333333333,
+        -0.15416666666666667,
+        0.06255208333333447
+      ],
+      "gap_first": [
+        0.10833333333333334,
+        -0.03333333333333333,
+        0.25833333333333336
+      ],
+      "gap_second": [
+        -0.2,
+        -0.35,
+        -0.05
+      ],
+      "asked_years": [
+        0.13333333333333333,
+        0.075,
+        0.2
+      ],
+      "asked_words": [
+        0.39166666666666666,
+        0.30833333333333335,
+        0.48333333333333334
+      ],
+      "gap_years": [
+        -0.025,
+        -0.11666666666666667,
+        0.06666666666666667
+      ],
+      "gap_words": [
+        -0.06666666666666667,
+        -0.225,
+        0.09166666666666666
+      ]
+    }
+  },
+  "anchors": {
+    "anchor_L13_10_ridge_scaled_lam0.1": {
+      "asked": [
+        0.2916666666666667,
+        0.2291145833333335,
+        0.35833333333333334
+      ],
+      "other": [
+        0.275,
+        0.2125,
+        0.3375
+      ],
+      "gap": [
+        0.016666666666666666,
+        -0.0875,
+        0.125
+      ],
+      "gap_first": [
+        -0.016666666666666666,
+        -0.16666666666666666,
+        0.14166666666666666
+      ],
+      "gap_second": [
+        0.05,
+        -0.10833333333333334,
+        0.2
+      ],
+      "asked_years": [
+        0.14166666666666666,
+        0.08333333333333333,
+        0.20833333333333334
+      ],
+      "asked_words": [
+        0.44166666666666665,
+        0.35,
+        0.525
+      ],
+      "gap_years": [
+        0.0,
+        -0.09166666666666666,
+        0.1
+      ],
+      "gap_words": [
+        0.03333333333333333,
+        -0.125,
+        0.19166666666666668
+      ]
+    },
+    "anchor_L13_10_rotation": {
+      "asked": [
+        0.25416666666666665,
+        0.19166666666666668,
+        0.31666666666666665
+      ],
+      "other": [
+        0.22083333333333333,
+        0.1625,
+        0.2791666666666667
+      ],
+      "gap": [
+        0.03333333333333333,
+        -0.06666666666666667,
+        0.12505208333333448
+      ],
+      "gap_first": [
+        -0.10833333333333334,
+        -0.25833333333333336,
+        0.041666666666666664
+      ],
+      "gap_second": [
+        0.175,
+        0.041666666666666664,
+        0.30833333333333335
+      ],
+      "asked_years": [
+        0.1,
+        0.05,
+        0.15833333333333333
+      ],
+      "asked_words": [
+        0.4083333333333333,
+        0.31666666666666665,
+        0.5
+      ],
+      "gap_years": [
+        0.016666666666666666,
+        -0.058333333333333334,
+        0.09166666666666666
+      ],
+      "gap_words": [
+        0.05,
+        -0.10833333333333334,
+        0.20833333333333334
+      ]
+    },
+    "random_ortho": {
+      "asked": [
+        0.016666666666666666,
+        0.0,
+        0.0375
+      ],
+      "other": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "gap": [
+        0.016666666666666666,
+        0.0,
+        0.0375
+      ],
+      "gap_first": [
+        0.016666666666666666,
+        0.0,
+        0.05
+      ],
+      "gap_second": [
+        0.016666666666666666,
+        0.0,
+        0.05
+      ],
+      "asked_years": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "asked_words": [
+        0.03333333333333333,
+        0.008333333333333333,
+        0.06666666666666667
+      ],
+      "gap_years": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "gap_words": [
+        0.03333333333333333,
+        0.008333333333333333,
+        0.06666666666666667
+      ]
+    }
+  },
+  "lock_wait_s": 0.0,
+  "lock_hold_s": 219.3,
+  "wall_seconds": 219.34,
+  "peak_rss_gb": 13.434,
+  "mlx_peak_gb": 8.359
+}

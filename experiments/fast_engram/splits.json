@@ -1,0 +1,47 @@
+{
+ "dev_sha256": "75507329d6a244f28ad4a1d78ba52071050e91a267a39d7a27da22dc31ead489",
+ "s0_sha256": "aef06c3810e82e5b2cf16e29637a48777900fd40b6040c1da509e21f2981e523",
+ "s1_sha256": "9ee0be498ee9c34a8a9cb86966e0cef14f5a07286b2b7bb4a9ca1ae5e5c21b7b",
+ "real_test_sha256": "4187737051298aa81d4b6a6b8be510a7ab738c3b725cd63d70ba7fe382c53a6c",
+ "real_dev_sha256": "59ac5b0895ec6d8fcf037593cf7790d550f4f30bbcb2e6720abfb13122e8871a",
+ "donors_sha256": "691d067c1a3f4531bc3c956e06d870ad17f0c52a368851c25053992b5deb7b0b",
+ "counts": {
+  "dev": {
+   "entities": 72,
+   "values": 36,
+   "by_relation": {
+    "country": 24,
+    "birth year": 14,
+    "director": 6,
+    "author": 12,
+    "citizenship": 12,
+    "place of birth": 4
+   }
+  },
+  "s0": {
+   "entities": 138,
+   "values": 69,
+   "by_relation": {
+    "country": 46,
+    "author": 24,
+    "place of birth": 6,
+    "birth year": 28,
+    "citizenship": 22,
+    "director": 12
+   }
+  },
+  "s1": {
+   "entities": 142,
+   "values": 71,
+   "by_relation": {
+    "author": 24,
+    "country": 48,
+    "place of birth": 8,
+    "birth year": 28,
+    "citizenship": 22,
+    "director": 12
+   }
+  }
+ },
+ "donors": 1100
+}

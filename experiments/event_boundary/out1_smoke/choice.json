@@ -1,0 +1,33 @@
+{
+ "s": 12,
+ "map": "rotation",
+ "r": 8,
+ "L0_map": "ridge",
+ "L0_es_fit": "ridge",
+ "L0_sentmean": "ridge",
+ "val": {
+  "deep_en_fit|9|ridge": 0.08333333333333333,
+  "deep_en_fit|12|ridge": 0.08333333333333333,
+  "deep_en_fit|15|ridge": 0.0,
+  "L0_map|0|ridge": 0.0,
+  "L0_es_fit|0|ridge": 0.0,
+  "L0_sentmean|0|ridge": 0.0,
+  "deep_en_fit|9|rotation": 0.08333333333333333,
+  "deep_en_fit|12|rotation": 0.16666666666666666,
+  "deep_en_fit|15|rotation": 0.08333333333333333,
+  "L0_map|0|rotation": 0.0,
+  "L0_es_fit|0|rotation": 0.0,
+  "L0_sentmean|0|rotation": 0.0
+ },
+ "permuted": {
+  "true_pairs": 6353,
+  "permuted_pairs": 5462
+ },
+ "map_sha256": {
+  "map_deep_s12_rotation": "25a554517b963635f1d610e2301bf02310b21da5e4ea918a7145256004d0b2da",
+  "map_permuted": "a6c81297922d7d915635d4047b833af20e50f6a348a47d745ea28a97f75a908d",
+  "map_L0_map_ridge": "54732526613d86346aa8998f93d5190c599175a65f45d722dd50a956047dde3c",
+  "map_L0_es_fit_ridge": "7a49a711439539cba5cdbcc11a45c12b2d819119ac8393e4de6ee72cdce4fc7e",
+  "map_L0_sentmean_ridge": "6a927f098e9625fa38dd4960e58c35eb2295bce575a9210599d9717e46686ddb"
+ }
+}

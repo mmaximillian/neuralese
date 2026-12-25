@@ -1,0 +1,274 @@
+{
+ "locked": {
+  "kind": "replace",
+  "layer": 8,
+  "lam": 0.001,
+  "alpha": 2,
+  "q0": 77.77777777777779,
+  "para": 66.66666666666666,
+  "leak": 9.433962264150944,
+  "collateral": 1.1111111111111112
+ },
+ "weight_edit_mismatches": 0,
+ "unedited_real_right": 0.9,
+ "leak_to_other_names": {
+  "edited": 15.942028985507244,
+  "unedited": 1.6908212560386473,
+  "rise": [
+   14.3,
+   10.1,
+   18.8
+  ],
+  "pairs": 414
+ },
+ "NAME_SPECIFIC": false,
+ "neutral_loss_change": -0.0017610556837441265,
+ "stack5": {
+  "q0": 64.44444444444444,
+  "para": 55.55555555555556,
+  "collateral": 0.48148148148148145
+ },
+ "stack20": {
+  "q0": 28.333333333333332,
+  "para": 21.666666666666668,
+  "collateral": 4.0
+ },
+ "arms": {
+  "unmodified": {
+   "q0": [
+    1.4,
+    0.0,
+    4.3
+   ],
+   "para": [
+    1.0,
+    0.0,
+    2.4
+   ]
+  },
+  "phi_own": {
+   "q0": [
+    74.6,
+    64.5,
+    84.1
+   ],
+   "para": [
+    68.8,
+    59.4,
+    77.5
+   ]
+  },
+  "wrong_entity": {
+   "q0": [
+    0.7,
+    0.0,
+    2.2
+   ],
+   "para": [
+    0.2,
+    0.0,
+    0.7
+   ]
+  },
+  "random_value_true_key": {
+   "q0": [
+    2.9,
+    0.7,
+    5.8
+   ],
+   "para": [
+    0.7,
+    0.0,
+    1.7
+   ]
+  },
+  "true_key_wrong_value": {
+   "q0": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "para": [
+    1.0,
+    0.0,
+    2.2
+   ]
+  },
+  "iterative_reference": {
+   "q0": [
+    98.6,
+    96.4,
+    100.0
+   ],
+   "para": [
+    95.7,
+    92.8,
+    98.1
+   ]
+  },
+  "onestep_reference": {
+   "q0": [
+    18.1,
+    10.9,
+    26.1
+   ],
+   "para": [
+    14.5,
+    9.4,
+    20.3
+   ]
+  },
+  "english_explanation": {
+   "q0": [
+    96.4,
+    92.0,
+    99.3
+   ],
+   "para": [
+    95.4,
+    93.0,
+    97.6
+   ]
+  },
+  "phi_own_real_weights": {
+   "q0": [
+    74.6,
+    64.5,
+    84.1
+   ],
+   "para": [
+    68.6,
+    59.2,
+    77.3
+   ]
+  }
+ },
+ "follows_other_value": 57.065217391304344,
+ "other_value_rate_unmodified": 1.0869565217391304,
+ "collateral": {
+  "mean": [
+   0.3,
+   0.1,
+   0.5
+  ],
+  "p95": 2.0,
+  "worst": 3.0,
+  "gross_right_to_wrong": 1.0724637681159421,
+  "other_10_relations": 0.9245377311344328,
+  "same_6_relations": -0.5866114561766735,
+  "object_disjoint": 0.960755577267546
+ },
+ "starts_with_score": {
+  "unmodified": [
+   1.4,
+   1.0
+  ],
+  "phi_own": [
+   74.6,
+   67.9
+  ],
+  "wrong_entity": [
+   0.7,
+   0.2
+  ],
+  "random_value_true_key": [
+   2.9,
+   0.7
+  ],
+  "true_key_wrong_value": [
+   0.0,
+   0.7
+  ],
+  "iterative_reference": [
+   98.6,
+   93.7
+  ],
+  "onestep_reference": [
+   18.1,
+   14.0
+  ],
+  "english_explanation": [
+   96.4,
+   92.0
+  ],
+  "phi_own_real_weights": [
+   74.6,
+   67.9
+  ]
+ },
+ "per_query": {
+  "unmodified": {
+   "q0": 1.4,
+   "p1": 0.7,
+   "p2": 1.4,
+   "p3": 0.7
+  },
+  "phi_own": {
+   "q0": 74.6,
+   "p1": 67.4,
+   "p2": 69.6,
+   "p3": 69.6
+  },
+  "wrong_entity": {
+   "q0": 0.7,
+   "p1": 0.7,
+   "p2": 0.0,
+   "p3": 0.0
+  },
+  "random_value_true_key": {
+   "q0": 2.9,
+   "p1": 0.0,
+   "p2": 0.7,
+   "p3": 1.4
+  },
+  "true_key_wrong_value": {
+   "q0": 0.0,
+   "p1": 0.0,
+   "p2": 0.7,
+   "p3": 2.2
+  },
+  "iterative_reference": {
+   "q0": 98.6,
+   "p1": 92.0,
+   "p2": 96.4,
+   "p3": 98.6
+  },
+  "onestep_reference": {
+   "q0": 18.1,
+   "p1": 10.9,
+   "p2": 15.9,
+   "p3": 16.7
+  },
+  "english_explanation": {
+   "q0": 96.4,
+   "p1": 86.2,
+   "p2": 100.0,
+   "p3": 100.0
+  },
+  "phi_own_real_weights": {
+   "q0": 74.6,
+   "p1": 66.7,
+   "p2": 68.8,
+   "p3": 70.3
+  }
+ },
+ "margin_q0": [
+  71.7,
+  60.9,
+  81.2
+ ],
+ "margin_para": [
+  67.9,
+  58.5,
+  76.3
+ ],
+ "conditions": {
+  "q0": true,
+  "para": true,
+  "collateral": true,
+  "collateral_p95": true,
+  "margins": true
+ },
+ "GATE": true,
+ "phi_weights_unchanged": true
+}

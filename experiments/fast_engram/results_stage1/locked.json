@@ -1,0 +1,643 @@
+{
+ "locked": {
+  "qwen_layer": 11,
+  "map": "rotation",
+  "route": "mid",
+  "alpha": 4,
+  "q0": 30.555555555555557,
+  "para": 21.75925925925926,
+  "gain": 0.16388482738855398,
+  "key_cosine_to_phi": 0.10983303934335709,
+  "leak": 7.075471698113208,
+  "collateral": 1.8055555555555554
+ },
+ "sweep": [
+  {
+   "qwen_layer": 11,
+   "map": "rotation",
+   "route": "mid",
+   "alpha": 16,
+   "q0": 59.72222222222222,
+   "para": 44.44444444444444,
+   "gain": 0.16388482738855398,
+   "key_cosine_to_phi": 0.10983303934335709,
+   "leak": 44.81132075471698
+  },
+  {
+   "qwen_layer": 11,
+   "map": "rotation",
+   "route": "mid",
+   "alpha": 8,
+   "q0": 54.166666666666664,
+   "para": 47.22222222222222,
+   "gain": 0.16388482738855398,
+   "key_cosine_to_phi": 0.10983303934335709,
+   "leak": 32.075471698113205
+  },
+  {
+   "qwen_layer": 11,
+   "map": "ridge_scaled",
+   "route": "a",
+   "alpha": 16,
+   "q0": 44.44444444444444,
+   "para": 32.870370370370374,
+   "gain": 0.10611143205702926,
+   "key_cosine_to_phi": 0.029522355645895004,
+   "leak": 32.54716981132075
+  },
+  {
+   "qwen_layer": 11,
+   "map": "ridge_scaled",
+   "route": "mid",
+   "alpha": 8,
+   "q0": 43.05555555555556,
+   "para": 31.481481481481477,
+   "gain": 0.2145264949132171,
+   "key_cosine_to_phi": 0.12492973357439041,
+   "leak": 26.41509433962264
+  },
+  {
+   "qwen_layer": 11,
+   "map": "ridge_scaled",
+   "route": "mid",
+   "alpha": 16,
+   "q0": 40.27777777777778,
+   "para": 31.48148148148148,
+   "gain": 0.2145264949132171,
+   "key_cosine_to_phi": 0.12492973357439041,
+   "leak": 32.54716981132075
+  },
+  {
+   "qwen_layer": 11,
+   "map": "rotation",
+   "route": "mid",
+   "alpha": 4,
+   "q0": 30.555555555555557,
+   "para": 21.75925925925926,
+   "gain": 0.16388482738855398,
+   "key_cosine_to_phi": 0.10983303934335709,
+   "leak": 7.075471698113208,
+   "collateral": 1.8055555555555554
+  },
+  {
+   "qwen_layer": 9,
+   "map": "rotation",
+   "route": "mid",
+   "alpha": 16,
+   "q0": 30.555555555555557,
+   "para": 21.296296296296294,
+   "gain": 0.0803775219877328,
+   "key_cosine_to_phi": 0.05936792120337486
+  },
+  {
+   "qwen_layer": 11,
+   "map": "ridge_scaled",
+   "route": "mid",
+   "alpha": 4,
+   "q0": 26.38888888888889,
+   "para": 18.51851851851852,
+   "gain": 0.2145264949132171,
+   "key_cosine_to_phi": 0.12492973357439041
+  },
+  {
+   "qwen_layer": 11,
+   "map": "ridge_scaled",
+   "route": "a",
+   "alpha": 8,
+   "q0": 20.833333333333336,
+   "para": 18.51851851851852,
+   "gain": 0.10611143205702926,
+   "key_cosine_to_phi": 0.029522355645895004
+  },
+  {
+   "qwen_layer": 9,
+   "map": "ridge_scaled",
+   "route": "mid",
+   "alpha": 16,
+   "q0": 18.055555555555554,
+   "para": 12.962962962962962,
+   "gain": 0.13517711641422162,
+   "key_cosine_to_phi": 0.07621852308511734
+  },
+  {
+   "qwen_layer": 9,
+   "map": "ridge_scaled",
+   "route": "a",
+   "alpha": 16,
+   "q0": 18.055555555555554,
+   "para": 12.037037037037036,
+   "gain": 0.06403361874820096,
+   "key_cosine_to_phi": 0.016011131927371025
+  },
+  {
+   "qwen_layer": 11,
+   "map": "rotation",
+   "route": "a",
+   "alpha": 16,
+   "q0": 16.666666666666664,
+   "para": 14.35185185185185,
+   "gain": 0.028313710769806575,
+   "key_cosine_to_phi": 0.02124566212296486
+  },
+  {
+   "qwen_layer": 9,
+   "map": "rotation",
+   "route": "mid",
+   "alpha": 8,
+   "q0": 13.88888888888889,
+   "para": 12.962962962962962,
+   "gain": 0.0803775219877328,
+   "key_cosine_to_phi": 0.05936792120337486
+  },
+  {
+   "qwen_layer": 9,
+   "map": "ridge_scaled",
+   "route": "mid",
+   "alpha": 8,
+   "q0": 12.5,
+   "para": 11.574074074074073,
+   "gain": 0.13517711641422162,
+   "key_cosine_to_phi": 0.07621852308511734
+  },
+  {
+   "qwen_layer": 11,
+   "map": "rotation",
+   "route": "mid",
+   "alpha": 2,
+   "q0": 12.5,
+   "para": 6.018518518518518,
+   "gain": 0.16388482738855398,
+   "key_cosine_to_phi": 0.10983303934335709
+  },
+  {
+   "qwen_layer": 7,
+   "map": "ridge_scaled",
+   "route": "mid",
+   "alpha": 16,
+   "q0": 8.333333333333332,
+   "para": 7.870370370370369,
+   "gain": 0.09119552829846118,
+   "key_cosine_to_phi": 0.054923899471759796
+  },
+  {
+   "qwen_layer": 7,
+   "map": "rotation",
+   "route": "mid",
+   "alpha": 16,
+   "q0": 8.333333333333332,
+   "para": 7.4074074074074066,
+   "gain": 0.056906353818097465,
+   "key_cosine_to_phi": 0.049224600195884705
+  },
+  {
+   "qwen_layer": 9,
+   "map": "rotation",
+   "route": "mid",
+   "alpha": 4,
+   "q0": 6.944444444444445,
+   "para": 5.555555555555555,
+   "gain": 0.0803775219877328,
+   "key_cosine_to_phi": 0.05936792120337486
+  },
+  {
+   "qwen_layer": 11,
+   "map": "ridge_scaled",
+   "route": "a",
+   "alpha": 4,
+   "q0": 6.944444444444445,
+   "para": 6.018518518518518,
+   "gain": 0.10611143205702926,
+   "key_cosine_to_phi": 0.029522355645895004
+  },
+  {
+   "qwen_layer": 7,
+   "map": "ridge_scaled",
+   "route": "mid",
+   "alpha": 8,
+   "q0": 5.555555555555555,
+   "para": 5.555555555555555,
+   "gain": 0.09119552829846118,
+   "key_cosine_to_phi": 0.054923899471759796
+  },
+  {
+   "qwen_layer": 9,
+   "map": "ridge_scaled",
+   "route": "mid",
+   "alpha": 4,
+   "q0": 5.555555555555555,
+   "para": 9.25925925925926,
+   "gain": 0.13517711641422162,
+   "key_cosine_to_phi": 0.07621852308511734
+  },
+  {
+   "qwen_layer": 11,
+   "map": "ridge_scaled",
+   "route": "mid",
+   "alpha": 2,
+   "q0": 5.555555555555555,
+   "para": 6.944444444444445,
+   "gain": 0.2145264949132171,
+   "key_cosine_to_phi": 0.12492973357439041
+  },
+  {
+   "qwen_layer": 11,
+   "map": "rotation",
+   "route": "a",
+   "alpha": 8,
+   "q0": 5.555555555555555,
+   "para": 3.7037037037037033,
+   "gain": 0.028313710769806575,
+   "key_cosine_to_phi": 0.02124566212296486
+  },
+  {
+   "qwen_layer": 9,
+   "map": "ridge_scaled",
+   "route": "a",
+   "alpha": 8,
+   "q0": 4.166666666666666,
+   "para": 8.333333333333332,
+   "gain": 0.06403361874820096,
+   "key_cosine_to_phi": 0.016011131927371025
+  },
+  {
+   "qwen_layer": 9,
+   "map": "rotation",
+   "route": "a",
+   "alpha": 16,
+   "q0": 4.166666666666666,
+   "para": 5.555555555555555,
+   "gain": 0.014985086385422619,
+   "key_cosine_to_phi": 0.013545365072786808
+  },
+  {
+   "qwen_layer": 7,
+   "map": "rotation",
+   "route": "mid",
+   "alpha": 8,
+   "q0": 5.555555555555555,
+   "para": 2.7777777777777777,
+   "gain": 0.056906353818097465,
+   "key_cosine_to_phi": 0.049224600195884705
+  },
+  {
+   "qwen_layer": 9,
+   "map": "ridge_scaled",
+   "route": "a",
+   "alpha": 4,
+   "q0": 2.7777777777777777,
+   "para": 3.2407407407407405,
+   "gain": 0.06403361874820096,
+   "key_cosine_to_phi": 0.016011131927371025
+  },
+  {
+   "qwen_layer": 7,
+   "map": "ridge_scaled",
+   "route": "mid",
+   "alpha": 4,
+   "q0": 2.7777777777777777,
+   "para": 1.8518518518518516,
+   "gain": 0.09119552829846118,
+   "key_cosine_to_phi": 0.054923899471759796
+  },
+  {
+   "qwen_layer": 7,
+   "map": "rotation",
+   "route": "mid",
+   "alpha": 4,
+   "q0": 2.7777777777777777,
+   "para": 1.8518518518518516,
+   "gain": 0.056906353818097465,
+   "key_cosine_to_phi": 0.049224600195884705
+  },
+  {
+   "qwen_layer": 9,
+   "map": "rotation",
+   "route": "mid",
+   "alpha": 2,
+   "q0": 2.7777777777777777,
+   "para": 1.8518518518518516,
+   "gain": 0.0803775219877328,
+   "key_cosine_to_phi": 0.05936792120337486
+  },
+  {
+   "qwen_layer": 9,
+   "map": "rotation",
+   "route": "a",
+   "alpha": 8,
+   "q0": 2.7777777777777777,
+   "para": 1.3888888888888888,
+   "gain": 0.014985086385422619,
+   "key_cosine_to_phi": 0.013545365072786808
+  },
+  {
+   "qwen_layer": 11,
+   "map": "rotation",
+   "route": "mid",
+   "alpha": 1,
+   "q0": 4.166666666666666,
+   "para": 1.3888888888888888,
+   "gain": 0.16388482738855398,
+   "key_cosine_to_phi": 0.10983303934335709
+  },
+  {
+   "qwen_layer": 7,
+   "map": "ridge_scaled",
+   "route": "mid",
+   "alpha": 2,
+   "q0": 1.3888888888888888,
+   "para": 1.3888888888888888,
+   "gain": 0.09119552829846118,
+   "key_cosine_to_phi": 0.054923899471759796
+  },
+  {
+   "qwen_layer": 9,
+   "map": "ridge_scaled",
+   "route": "mid",
+   "alpha": 2,
+   "q0": 1.3888888888888888,
+   "para": 2.7777777777777777,
+   "gain": 0.13517711641422162,
+   "key_cosine_to_phi": 0.07621852308511734
+  },
+  {
+   "qwen_layer": 11,
+   "map": "ridge_scaled",
+   "route": "mid",
+   "alpha": 1,
+   "q0": 1.3888888888888888,
+   "para": 2.314814814814815,
+   "gain": 0.2145264949132171,
+   "key_cosine_to_phi": 0.12492973357439041
+  },
+  {
+   "qwen_layer": 11,
+   "map": "ridge_scaled",
+   "route": "a",
+   "alpha": 2,
+   "q0": 1.3888888888888888,
+   "para": 1.8518518518518516,
+   "gain": 0.10611143205702926,
+   "key_cosine_to_phi": 0.029522355645895004
+  },
+  {
+   "qwen_layer": 7,
+   "map": "ridge_scaled",
+   "route": "a",
+   "alpha": 16,
+   "q0": 2.7777777777777777,
+   "para": 0.9259259259259258,
+   "gain": 0.0152614670722768,
+   "key_cosine_to_phi": 0.005098430439829826
+  },
+  {
+   "qwen_layer": 7,
+   "map": "rotation",
+   "route": "a",
+   "alpha": 16,
+   "q0": 1.3888888888888888,
+   "para": 0.9259259259259258,
+   "gain": 0.005206241951883486,
+   "key_cosine_to_phi": 0.0059763784520328045
+  },
+  {
+   "qwen_layer": 9,
+   "map": "ridge_scaled",
+   "route": "a",
+   "alpha": 2,
+   "q0": 1.3888888888888888,
+   "para": 0.9259259259259258,
+   "gain": 0.06403361874820096,
+   "key_cosine_to_phi": 0.016011131927371025
+  },
+  {
+   "qwen_layer": 11,
+   "map": "rotation",
+   "route": "a",
+   "alpha": 4,
+   "q0": 1.3888888888888888,
+   "para": 0.9259259259259258,
+   "gain": 0.028313710769806575,
+   "key_cosine_to_phi": 0.02124566212296486
+  },
+  {
+   "qwen_layer": 7,
+   "map": "ridge_scaled",
+   "route": "mid",
+   "alpha": 1,
+   "q0": 2.7777777777777777,
+   "para": 0.4629629629629629,
+   "gain": 0.09119552829846118,
+   "key_cosine_to_phi": 0.054923899471759796
+  },
+  {
+   "qwen_layer": 7,
+   "map": "ridge_scaled",
+   "route": "a",
+   "alpha": 2,
+   "q0": 1.3888888888888888,
+   "para": 0.4629629629629629,
+   "gain": 0.0152614670722768,
+   "key_cosine_to_phi": 0.005098430439829826
+  },
+  {
+   "qwen_layer": 7,
+   "map": "ridge_scaled",
+   "route": "a",
+   "alpha": 4,
+   "q0": 1.3888888888888888,
+   "para": 0.4629629629629629,
+   "gain": 0.0152614670722768,
+   "key_cosine_to_phi": 0.005098430439829826
+  },
+  {
+   "qwen_layer": 7,
+   "map": "ridge_scaled",
+   "route": "a",
+   "alpha": 8,
+   "q0": 1.3888888888888888,
+   "para": 0.4629629629629629,
+   "gain": 0.0152614670722768,
+   "key_cosine_to_phi": 0.005098430439829826
+  },
+  {
+   "qwen_layer": 7,
+   "map": "rotation",
+   "route": "mid",
+   "alpha": 1,
+   "q0": 1.3888888888888888,
+   "para": 0.4629629629629629,
+   "gain": 0.056906353818097465,
+   "key_cosine_to_phi": 0.049224600195884705
+  },
+  {
+   "qwen_layer": 7,
+   "map": "rotation",
+   "route": "mid",
+   "alpha": 2,
+   "q0": 1.3888888888888888,
+   "para": 0.4629629629629629,
+   "gain": 0.056906353818097465,
+   "key_cosine_to_phi": 0.049224600195884705
+  },
+  {
+   "qwen_layer": 7,
+   "map": "rotation",
+   "route": "a",
+   "alpha": 2,
+   "q0": 1.3888888888888888,
+   "para": 0.4629629629629629,
+   "gain": 0.005206241951883486,
+   "key_cosine_to_phi": 0.0059763784520328045
+  },
+  {
+   "qwen_layer": 7,
+   "map": "rotation",
+   "route": "a",
+   "alpha": 4,
+   "q0": 1.3888888888888888,
+   "para": 0.4629629629629629,
+   "gain": 0.005206241951883486,
+   "key_cosine_to_phi": 0.0059763784520328045
+  },
+  {
+   "qwen_layer": 7,
+   "map": "rotation",
+   "route": "a",
+   "alpha": 8,
+   "q0": 1.3888888888888888,
+   "para": 0.4629629629629629,
+   "gain": 0.005206241951883486,
+   "key_cosine_to_phi": 0.0059763784520328045
+  },
+  {
+   "qwen_layer": 9,
+   "map": "ridge_scaled",
+   "route": "mid",
+   "alpha": 1,
+   "q0": 2.7777777777777777,
+   "para": 0.4629629629629629,
+   "gain": 0.13517711641422162,
+   "key_cosine_to_phi": 0.07621852308511734
+  },
+  {
+   "qwen_layer": 9,
+   "map": "ridge_scaled",
+   "route": "a",
+   "alpha": 1,
+   "q0": 1.3888888888888888,
+   "para": 0.4629629629629629,
+   "gain": 0.06403361874820096,
+   "key_cosine_to_phi": 0.016011131927371025
+  },
+  {
+   "qwen_layer": 9,
+   "map": "rotation",
+   "route": "mid",
+   "alpha": 1,
+   "q0": 1.3888888888888888,
+   "para": 0.4629629629629629,
+   "gain": 0.0803775219877328,
+   "key_cosine_to_phi": 0.05936792120337486
+  },
+  {
+   "qwen_layer": 9,
+   "map": "rotation",
+   "route": "a",
+   "alpha": 1,
+   "q0": 1.3888888888888888,
+   "para": 0.4629629629629629,
+   "gain": 0.014985086385422619,
+   "key_cosine_to_phi": 0.013545365072786808
+  },
+  {
+   "qwen_layer": 9,
+   "map": "rotation",
+   "route": "a",
+   "alpha": 2,
+   "q0": 1.3888888888888888,
+   "para": 0.4629629629629629,
+   "gain": 0.014985086385422619,
+   "key_cosine_to_phi": 0.013545365072786808
+  },
+  {
+   "qwen_layer": 9,
+   "map": "rotation",
+   "route": "a",
+   "alpha": 4,
+   "q0": 1.3888888888888888,
+   "para": 0.4629629629629629,
+   "gain": 0.014985086385422619,
+   "key_cosine_to_phi": 0.013545365072786808
+  },
+  {
+   "qwen_layer": 11,
+   "map": "ridge_scaled",
+   "route": "a",
+   "alpha": 1,
+   "q0": 2.7777777777777777,
+   "para": 0.4629629629629629,
+   "gain": 0.10611143205702926,
+   "key_cosine_to_phi": 0.029522355645895004
+  },
+  {
+   "qwen_layer": 11,
+   "map": "rotation",
+   "route": "a",
+   "alpha": 1,
+   "q0": 1.3888888888888888,
+   "para": 0.4629629629629629,
+   "gain": 0.028313710769806575,
+   "key_cosine_to_phi": 0.02124566212296486
+  },
+  {
+   "qwen_layer": 11,
+   "map": "rotation",
+   "route": "a",
+   "alpha": 2,
+   "q0": 1.3888888888888888,
+   "para": 0.4629629629629629,
+   "gain": 0.028313710769806575,
+   "key_cosine_to_phi": 0.02124566212296486
+  },
+  {
+   "qwen_layer": 7,
+   "map": "ridge_scaled",
+   "route": "a",
+   "alpha": 1,
+   "q0": 1.3888888888888888,
+   "para": 0.0,
+   "gain": 0.0152614670722768,
+   "key_cosine_to_phi": 0.005098430439829826
+  },
+  {
+   "qwen_layer": 7,
+   "map": "rotation",
+   "route": "a",
+   "alpha": 1,
+   "q0": 1.3888888888888888,
+   "para": 0.0,
+   "gain": 0.005206241951883486,
+   "key_cosine_to_phi": 0.0059763784520328045
+  }
+ ],
+ "maps_sha256": {
+  "map_mid_7_ridge_scaled.npz": "3baf116c3f3ebbb99d5980cff10bb560e3f7da358f57506697614fdd188bc70f",
+  "map_mid_7_rotation.npz": "c9c5018f810f5d29e08bc39e39ccede494d985beb4f510b9731defddbd203be7",
+  "map_a_7_ridge_scaled.npz": "52ffd9bad5413506ab3ed91351f4b64d63821416d9336974609dc46ec8bb1840",
+  "map_a_7_rotation.npz": "9ddc31e8c808c719c584451341b3bf8ff38459e911a62df8860db1bfc14c076c",
+  "map_out_7_ridge_scaled.npz": "1335b9b959e7c684f7003f96a92b47c8cb5934c1206b10011218b873a31306df",
+  "map_out_7_rotation.npz": "33b7847f7ca09c3073ad3e7eb93536c3e7088aace5fede370b2eadd5775e5d10",
+  "map_mid_9_ridge_scaled.npz": "813d5adbc73566d46e77ab2a07cb085ff2f0fd7c4d074f28d855af603d0d8fea",
+  "map_mid_9_rotation.npz": "46fac2320b015c2089a155dd7a2e4ac06e90c897a450cd23e943b34228acd78e",
+  "map_a_9_ridge_scaled.npz": "7070eadc16a6802e964a1ed047a511ac72f81a092238704b5138a4434b324582",
+  "map_a_9_rotation.npz": "7ec8bb06437c4bc63417d2775970ad7add361e98f94bd989387340aa253ce469",
+  "map_out_9_ridge_scaled.npz": "f36fae97469afae95d9383968201b6ce2d8d49c486d25a03acaa373dd358b893",
+  "map_out_9_rotation.npz": "1905b8b9773a63b25b788a78df345693942b5dd8f5100656174db5547d60ec10",
+  "map_mid_11_ridge_scaled.npz": "7206d9b682f9a4ee2bb21e8eb8153ee88c09fc547ac0a0b45f0020b6947e31af",
+  "map_mid_11_rotation.npz": "efd4710cd7a6828d22eb4550e54f962695bc79de23feebe6d28ddf1718cf8cdd",
+  "map_a_11_ridge_scaled.npz": "c0bffcf5c58fe017758cc0b18ef09df7842ae143fde59d4a078ad59dc0d41bdc",
+  "map_a_11_rotation.npz": "f67ea71422eef64b4603730a82184193063aa8984fe9c0e94a807a682d407e9c",
+  "map_out_11_ridge_scaled.npz": "4f85b3a7304416d621b18cd87971ee1468dae42ce0940b66b2d3eed4f4092ae4",
+  "map_out_11_rotation.npz": "95a99c94d19125fe22f6c49b1a768ce648eeefbb194b31f421a58bfdff521940"
+ }
+}

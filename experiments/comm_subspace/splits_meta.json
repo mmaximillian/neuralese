@@ -1,0 +1,160 @@
+{
+  "prior_jsonl_files_excluded": [
+    "/Users/guyma/code/projects/neuralese/experiments/deep_name/results_main/binding_raw.jsonl",
+    "/Users/guyma/code/projects/neuralese/experiments/deep_name/results_main/deep_vs_word_raw.jsonl",
+    "/Users/guyma/code/projects/neuralese/experiments/deep_name/results_main/followup_raw.jsonl",
+    "/Users/guyma/code/projects/neuralese/experiments/deep_name/results_main/raw.jsonl",
+    "/Users/guyma/code/projects/neuralese/experiments/deep_name/results_step0/raw.jsonl",
+    "/Users/guyma/code/projects/neuralese/experiments/full_loop/results_loop/raw.jsonl",
+    "/Users/guyma/code/projects/neuralese/experiments/full_loop/results_stage1/raw_test.jsonl",
+    "/Users/guyma/code/projects/neuralese/experiments/full_loop/results_v2/raw.jsonl"
+  ],
+  "part_2a_i": {
+    "seed": 20261223,
+    "dropped_twin_count": 6,
+    "dropped_obj_hit_count": 447,
+    "val_hash": "88b92f51ee26825de8440356cad121c0dbe53e2cce26bef4cf1ebd75fc9924fc",
+    "test_hash": "422a792c2e3d66f74e321a33f7fd418af3227045d3bf273169697ff35528a874",
+    "n_facts_filtered": 8770,
+    "n_map_pool_subjects": 4451,
+    "n_val_subjects": 433,
+    "n_test_subjects": 1013,
+    "val_years": 215,
+    "val_words": 323,
+    "test_years": 531,
+    "test_words": 755,
+    "n_map_pool": 5999,
+    "n_val": 538,
+    "n_test": 1286,
+    "n_smoke_fit": 237,
+    "n_smoke_val": 25,
+    "n_smoke_test": 16
+  },
+  "part_2a_ii": {
+    "seed": 20261224,
+    "val_bind_hash": "36e08de268a30f1a2615c0329f358ce7e754521377eb0b7fdbcf033d8171e9ca",
+    "test_bind_hash": "d304d859815d9524e546152324e8e6e08b375b0118b7b51f626f1aacb4f5ee0c",
+    "n_excluded_used_norms": 7315,
+    "n_unseen_map_pool": 3939,
+    "n_two_pairs_all": 2994,
+    "n_two_pairs_unseen": 1966,
+    "n_unique_invented_names": 768
+  },
+  "part_2b": {
+    "seed": 20261225,
+    "generator": "gaussian_log_likelihood_1dec",
+    "mu": 0.8,
+    "sigma": 1.0,
+    "train_hash": "1412032850abf015941ec88727b13bd354cb3b679f0f150b665b1a3d25a2cda2",
+    "val_hash": "15698fdd66c502e404463fe0580960c7ed3dcac5a846ea38a4d9f363717cbce3",
+    "test_hash": "d35886a9583974abc2a3afe2529414f57c1d26a955c928252526bc4e587e5b99",
+    "h_star_counts_test": {
+      "A": 100,
+      "B": 100,
+      "C": 100,
+      "D": 100,
+      "E": 100,
+      "F": 100,
+      "G": 100,
+      "H": 100
+    },
+    "top1_a_counts_test": {
+      "A": 92,
+      "B": 83,
+      "C": 104,
+      "D": 117,
+      "E": 84,
+      "F": 102,
+      "G": 119,
+      "H": 99
+    },
+    "runner_up_decisive_counts": {
+      "train": 58,
+      "val": 29,
+      "test": 108
+    },
+    "mean_top1_a_prob_test": 0.3223,
+    "mean_entropy_a_bits_test": 2.6212,
+    "token_count_max_in_context": {
+      "t1_top1": 1,
+      "t1_top2_pair": 1,
+      "t4_top4_ranked": 4,
+      "t4_full_rank": 4,
+      "t4_packed_8": 3,
+      "t4_packed_8_rel": 3,
+      "t4_pair_8dig": 4,
+      "t4_packed_12": 4,
+      "t4_top2_pct": 4,
+      "t4_top2_pct_nospace": 4,
+      "t4_top2_tier": 4
+    },
+    "n_full_rank_truncated_to_fit_4tok": 571,
+    "ideal_observer_test": {
+      "no_msg": {
+        "acc": 0.515,
+        "kl": 0.2385,
+        "runner_up_acc": 0.0
+      },
+      "t1_top1": {
+        "acc": 0.74,
+        "kl": 0.118,
+        "runner_up_acc": 0.0
+      },
+      "t1_top2_pair": {
+        "acc": 0.7887,
+        "kl": 0.0782,
+        "runner_up_acc": 0.4444
+      },
+      "t4_top4_ranked": {
+        "acc": 0.85,
+        "kl": 0.0441,
+        "runner_up_acc": 0.6296
+      },
+      "t4_full_rank": {
+        "acc": 0.86,
+        "kl": 0.0317,
+        "runner_up_acc": 0.5926
+      },
+      "t4_packed_8": {
+        "acc": 0.8912,
+        "kl": 0.0339,
+        "runner_up_acc": 0.6389
+      },
+      "t4_packed_8_rel": {
+        "acc": 0.9775,
+        "kl": 0.005,
+        "runner_up_acc": 0.9167
+      },
+      "t4_pair_8dig": {
+        "acc": 0.8912,
+        "kl": 0.0339,
+        "runner_up_acc": 0.6389
+      },
+      "t4_packed_12": {
+        "acc": 0.9725,
+        "kl": 0.0169,
+        "runner_up_acc": 0.9537
+      },
+      "t4_top2_pct": {
+        "acc": 0.86,
+        "kl": 0.0565,
+        "runner_up_acc": 0.5741
+      },
+      "t4_top2_pct_nospace": {
+        "acc": 0.86,
+        "kl": 0.0565,
+        "runner_up_acc": 0.5741
+      },
+      "t4_top2_tier": {
+        "acc": 0.8113,
+        "kl": 0.0719,
+        "runner_up_acc": 0.5093
+      },
+      "full_text_probs": {
+        "acc": 1.0,
+        "kl": 0.0,
+        "runner_up_acc": 1.0
+      }
+    }
+  }
+}

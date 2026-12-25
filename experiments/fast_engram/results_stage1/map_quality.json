@@ -1,0 +1,74 @@
+{
+ "map_mid_7_ridge_scaled.npz": {
+  "heldout_cosine": 0.7002019286155701,
+  "heldout_r2": 0.3730315566062927
+ },
+ "map_mid_7_rotation.npz": {
+  "heldout_cosine": 0.6108546853065491,
+  "heldout_r2": 0.13793116807937622
+ },
+ "map_a_7_ridge_scaled.npz": {
+  "heldout_cosine": 0.36282244324684143,
+  "heldout_r2": -0.12553012371063232
+ },
+ "map_a_7_rotation.npz": {
+  "heldout_cosine": 0.337463915348053,
+  "heldout_r2": -0.6740908622741699
+ },
+ "map_out_7_ridge_scaled.npz": {
+  "heldout_cosine": 0.6698606610298157,
+  "heldout_r2": 0.298814594745636
+ },
+ "map_out_7_rotation.npz": {
+  "heldout_cosine": 0.6090193390846252,
+  "heldout_r2": -0.02268815040588379
+ },
+ "map_mid_9_ridge_scaled.npz": {
+  "heldout_cosine": 0.7158685326576233,
+  "heldout_r2": 0.4065188765525818
+ },
+ "map_mid_9_rotation.npz": {
+  "heldout_cosine": 0.6290110945701599,
+  "heldout_r2": 0.1840079426765442
+ },
+ "map_a_9_ridge_scaled.npz": {
+  "heldout_cosine": 0.37650632858276367,
+  "heldout_r2": -0.15262305736541748
+ },
+ "map_a_9_rotation.npz": {
+  "heldout_cosine": 0.34408852458000183,
+  "heldout_r2": -0.670204758644104
+ },
+ "map_out_9_ridge_scaled.npz": {
+  "heldout_cosine": 0.6809442043304443,
+  "heldout_r2": 0.3118310570716858
+ },
+ "map_out_9_rotation.npz": {
+  "heldout_cosine": 0.6265995502471924,
+  "heldout_r2": 0.014965951442718506
+ },
+ "map_mid_11_ridge_scaled.npz": {
+  "heldout_cosine": 0.7151309251785278,
+  "heldout_r2": 0.4018629193305969
+ },
+ "map_mid_11_rotation.npz": {
+  "heldout_cosine": 0.6428501605987549,
+  "heldout_r2": 0.2159917950630188
+ },
+ "map_a_11_ridge_scaled.npz": {
+  "heldout_cosine": 0.3748834729194641,
+  "heldout_r2": -0.2435929775238037
+ },
+ "map_a_11_rotation.npz": {
+  "heldout_cosine": 0.35136678814888,
+  "heldout_r2": -0.6573973894119263
+ },
+ "map_out_11_ridge_scaled.npz": {
+  "heldout_cosine": 0.6812746524810791,
+  "heldout_r2": 0.294778048992157
+ },
+ "map_out_11_rotation.npz": {
+  "heldout_cosine": 0.6430098414421082,
+  "heldout_r2": 0.047309279441833496
+ }
+}

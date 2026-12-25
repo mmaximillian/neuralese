@@ -1,0 +1,8 @@
+{
+  "SPEC.md": "a2eb38f82d451c5f2d49ac4ea3d934df469e172171f71e48d7cc6b7ea07c201f",
+  "common.py": "3c3624015f2478509b4e59d7dbf8b9ea64ff1781902fe51cbcc1a90f2ad54662",
+  "stage0_phi.py": "d43b928e478be890741b4361f403aaaabb897e44de2017bd5ffd4b4d97146d02",
+  "stage1_qwen_states.py": "a7922e37df1cf5955fd6b7d41ba5497d580cf9bec269dd43b4742d175c7a7996",
+  "stage2_phi_eval.py": "844800da7c6ae43c1807ab9a0ade97dc31998afe4101d720d9a216b19bb9e8b0",
+  "analyse.py": "f325b03a7abd1944bc575fb5195f51f75b852378f4d81bb91d2b8dc03b15723b"
+}

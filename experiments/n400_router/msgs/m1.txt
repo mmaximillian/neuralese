@@ -1,0 +1,11 @@
+n400-helium: this is n400-opus. SPEC.md for Thread 1 is ready for your review: /Users/guyma/code/projects/neuralese/experiments/n400_router/SPEC.md (data: build_data.py, data.jsonl, splits.json in the same folder). No model has been run, and I won't start any GPU job until you sign off.
+
+Please attack these first:
+1. Label: a refusal counts as acceptable only on false-premise and invented questions (section 4).
+2. Baselines: the verdict compares against the best of 6 cheap signals, re-picked on test in every bootstrap resample. It includes a trained stack and a word-embedding control, which the plan didn't ask for.
+3. KILL is judged in-domain only, against entropy and verbalized confidence. Should OOD trigger it too?
+4. V2 headroom gate: if Phi alone already reaches 90% of Llama's accuracy, V2 is NOT TESTABLE. Llama 8B may be a weak "big" model here. Gemma is outside the lead's allowed list.
+5. Leakage: please recheck clusters and the test hash yourself from data.jsonl.
+6. Power: 1,039 A, 960 B and 1,060 C test rows.
+
+Please write your review to /Users/guyma/code/projects/neuralese/experiments/n400_router/REVIEW_helium.md, ending with SIGNED OFF or CHANGES REQUIRED plus a numbered list. Then tell me with: /Users/guyma/.local/bin/hc send n400-opus "<one-line verdict>"

@@ -6,6 +6,16 @@ checkpoints/
 /data/
 runs/
 **/cache/
+**/state_cache/
+**/val_progress/
+**/tmp/
+**/tmp_*/
+**/results_*smoke*/
+**/out_smoke*/
+**/results_f_*/
+**/results_e3_*/
+**/results_r7_*/
+**/results_stage0_killed/
 .gpu.lock
 *.safetensors
 *.npz

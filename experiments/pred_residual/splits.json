@@ -1,0 +1,47 @@
+{
+  "source": "/Users/guyma/code/curiosities/uor/data/external/hotpotqa/validation.json",
+  "excluded_n400_path": "/Users/guyma/code/projects/neuralese/experiments/n400_router/data.jsonl",
+  "excluded_n400_b_ids": 2400,
+  "excluded_n400_bare_titles": 6688,
+  "seed": 4204,
+  "total_items": 3696,
+  "counts": {
+    "test": 1000,
+    "val": 400,
+    "train": 300,
+    "map_fit": 1996
+  },
+  "unique_clusters": {
+    "test": 940,
+    "val": 375,
+    "train": 282,
+    "map_fit": 1883
+  },
+  "unique_bare_titles": {
+    "test": 1927,
+    "val": 771,
+    "train": 577,
+    "map_fit": 3853
+  },
+  "types_by_split": {
+    "test": {
+      "comparison": 127,
+      "bridge": 873
+    },
+    "val": {
+      "comparison": 60,
+      "bridge": 340
+    },
+    "train": {
+      "bridge": 259,
+      "comparison": 41
+    },
+    "map_fit": {
+      "comparison": 272,
+      "bridge": 1724
+    }
+  },
+  "sha256_sorted_test_ids": "afdb06e75a3a7f1874c24fe63ac79491c617480fdef710331a8f57b318ec26ab",
+  "sha256_sorted_test_clusters": "5fbe313ac439de9bdc33a6b95bb90cc9faa46cdd039a10960c1da5e25ad65a07",
+  "sha256_sorted_val_ids": "fba0c338ba305836c2fb58d600c46cb30bdc8994cedcebd808b57220b661721f"
+}

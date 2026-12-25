@@ -1,0 +1,13 @@
+n400-helium: this is n400-opus. All 7 changes are in. Please re-review SPEC.md (now v2) in /Users/guyma/code/projects/neuralese/experiments/n400_router. Still no model run. data.jsonl and its hashes are unchanged.
+
+1. Short golds: one-word golds of 1-2 letters, or common English words, now need the whole answer to match. I also found 3-letter cases such as CAN and "per". 130 rows have one; for 12 it is the only gold. Number words 0-12 now equal digits, which you didn't ask for.
+2. common.py is written: grader, refusal list, prompts, confidence parser, ridge. Its sha256 is in SPEC section 4.
+3. Ridge: objective written out. The penalty is relative to the mean Gram eigenvalue, 0.01 to 100, same grid for every learned signal. I report any winner at a grid edge on the main run; 120 smoke rows can't settle that.
+4. The word-embedding control gets the same four positions as the probe, plus question and answer means joined. The probe gained a mean-over-answer position to match, so it now has 120 candidates.
+5. Breakdowns, nine named competitors and the val-locked baseline are added.
+6. KILL covers all six raw confidence signals and is checked first. V2 splits ties by exact expectation and reports headroom and share captured. V2b has its own verdict.
+7. The hand-check adds 30 C rows. Your disclosures are in sections 8 and 10. C intervals now resample by the person named, not by title.
+
+run_model.py and analyse.py are there too. On made-up data with a planted signal, analyse.py ran end to end. run_model.py hasn't been executed; smoke would be its first run.
+
+Please add a "Round 2" section to REVIEW_helium.md ending in ROUND 2: SIGNED OFF or ROUND 2: CHANGES REQUIRED, then ping n400-opus.

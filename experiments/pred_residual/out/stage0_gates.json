@@ -1,0 +1,31 @@
+{
+  "smoke": false,
+  "smoke_forced_full_path": false,
+  "elapsed_s": 1088.7,
+  "gen_per_sec": 6.79,
+  "n_val": 400,
+  "full_english": 78.0,
+  "no_passage": 20.75,
+  "title_only": 38.5,
+  "ais_full_rate": 100.0,
+  "G1_diff_no_passage": 57.25,
+  "G1_diff_title_only": 39.5,
+  "G1_PASS": true,
+  "phi_own_L6_100": 71.0,
+  "phi_own_L6_30_phi_surprisal": 41.0,
+  "phi_own_L6_30_random_5seed": 38.35,
+  "G2_minus_full_english": -37.0,
+  "G2_minus_random_ci": [
+    2.65,
+    -1.26,
+    6.47
+  ],
+  "G2_PASS": false,
+  "val_text_with_gaps_30": 37.0,
+  "val_text_compact_30": 36.0,
+  "chosen_text": "text_with_gaps",
+  "B7_text_minus_full_english": -41.0,
+  "B7_TEXT_CONTINUE": false,
+  "real_NEXT_ACTION": "STOP_G2_AND_TEXT_FAIL",
+  "NEXT_ACTION": "STOP_G2_AND_TEXT_FAIL"
+}

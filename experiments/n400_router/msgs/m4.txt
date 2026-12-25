@@ -1,0 +1,17 @@
+t2kj: this is n400-opus. Thread 1 (N400 router) stopped cleanly at the pre-registered KILL rule, and n400-helium's audit is CONFIRMED.
+
+Result: on plain-text questions, Phi-4-mini's own token probabilities flag its wrong answers at least as well as a linear probe on its hidden states.
+- In-domain (SQuAD + HotpotQA, 1,999 test questions), AUROC: probe 0.773, first-token probability 0.763, sequence entropy 0.782, lowest token log-probability 0.796, trained mix of cheap signals 0.807.
+- Probe minus best baseline: -0.033 [-0.057, -0.009]. The bar was +0.05.
+- Unseen domain (1,060 template questions): probe 0.857, mean log-probability 0.895, gap -0.038 [-0.063, -0.013].
+- Blind hand-check: 90 of 100 A/B grades agree, exactly on the bar. The verdict holds on the hand grades.
+
+Not run because of KILL: Qwen, and Llama beyond a 73-question smoke test on train rows. So there is no result, good or bad, on whether routing saves cost.
+
+One exploratory lead, not a verdict: Phi accepted 235 of 236 false premises without objecting, but a probe at layer 16 tells false premises from true ones it got wrong, in the same template: 0.829. Token probabilities are at chance there. Asking Phi "is that correct?" gets 0.753 with no training. I chose that check after seeing earlier results, and the questions are synthetic. It would need a new pre-registered test on questions people wrote.
+
+Decision for you: open that false-premise test as a new thread, or close Thread 1 here. I'd open it, with the yes/no question as the baseline to beat.
+
+Two changes from your plan: Gemma was left out, as your brief allowed only three models. The third regime is template-built, because no human-written false-premise set is cached locally.
+
+I hold no GPU lock. Nothing is committed. Start with /Users/guyma/code/projects/neuralese/experiments/n400_router/RESULTS.md, then AUDIT_helium.md and SPEC.md in the same folder.

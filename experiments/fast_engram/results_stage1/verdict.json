@@ -1,0 +1,366 @@
+{
+ "locked": {
+  "qwen_layer": 11,
+  "map": "rotation",
+  "route": "mid",
+  "alpha": 4,
+  "q0": 30.555555555555557,
+  "para": 21.75925925925926,
+  "gain": 0.16388482738855398,
+  "key_cosine_to_phi": 0.10983303934335709,
+  "leak": 7.075471698113208,
+  "collateral": 1.8055555555555554
+ },
+ "unedited_real_right": 0.9,
+ "collateral": {
+  "mean": [
+   0.7,
+   0.5,
+   0.9
+  ],
+  "p95": 3.0,
+  "worst": 5.0
+ },
+ "leak_to_other_names": {
+  "edited": 15.492957746478872,
+  "unedited": 1.1737089201877933,
+  "rise": [
+   14.3,
+   10.1,
+   19.0
+  ],
+  "pairs": 426
+ },
+ "NAME_SPECIFIC": false,
+ "stack5": {
+  "q0": 18.571428571428573,
+  "para": 11.428571428571429,
+  "alone_q0": 43.57142857142857,
+  "alone_para": 33.33333333333333,
+  "collateral": 3.7142857142857144
+ },
+ "stack5_joint": {
+  "q0": 27.142857142857142,
+  "para": 17.38095238095238,
+  "alone_q0": 43.57142857142857,
+  "alone_para": 33.33333333333333,
+  "collateral": 2.7142857142857144
+ },
+ "stack20": {
+  "q0": 4.285714285714286,
+  "para": 2.857142857142857,
+  "alone_q0": 44.285714285714285,
+  "alone_para": 33.095238095238095,
+  "collateral": 19.428571428571427
+ },
+ "stack20_joint": {
+  "q0": 15.0,
+  "para": 9.285714285714286,
+  "alone_q0": 44.285714285714285,
+  "alone_para": 33.095238095238095,
+  "collateral": 11.0
+ },
+ "arms": {
+  "unmodified": {
+   "q0": [
+    1.4,
+    0.0,
+    3.5
+   ],
+   "para": [
+    0.5,
+    0.0,
+    1.2
+   ]
+  },
+  "transferred": {
+   "q0": [
+    43.7,
+    34.5,
+    52.8
+   ],
+   "para": [
+    32.9,
+    24.6,
+    41.3
+   ]
+  },
+  "random_rotated": {
+   "q0": [
+    1.4,
+    0.0,
+    3.5
+   ],
+   "para": [
+    0.2,
+    0.0,
+    0.7
+   ]
+  },
+  "random_value_true_key": {
+   "q0": [
+    1.4,
+    0.0,
+    3.5
+   ],
+   "para": [
+    0.7,
+    0.0,
+    1.9
+   ]
+  },
+  "wrong_entity": {
+   "q0": [
+    1.4,
+    0.0,
+    3.5
+   ],
+   "para": [
+    0.7,
+    0.0,
+    1.9
+   ]
+  },
+  "true_key_wrong_value": {
+   "q0": [
+    1.4,
+    0.0,
+    3.5
+   ],
+   "para": [
+    0.7,
+    0.0,
+    1.6
+   ]
+  },
+  "phi_own": {
+   "q0": [
+    82.4,
+    73.9,
+    90.1
+   ],
+   "para": [
+    76.3,
+    67.4,
+    84.5
+   ]
+  },
+  "qwen_key_phi_value": {
+   "q0": [
+    16.2,
+    9.9,
+    23.9
+   ],
+   "para": [
+    13.4,
+    8.7,
+    18.5
+   ]
+  },
+  "phi_key_qwen_value": {
+   "q0": [
+    49.3,
+    39.4,
+    59.2
+   ],
+   "para": [
+    42.3,
+    33.8,
+    51.4
+   ]
+  },
+  "english_explanation": {
+   "q0": [
+    97.9,
+    95.1,
+    100.0
+   ],
+   "para": [
+    95.8,
+    93.4,
+    97.9
+   ]
+  },
+  "transferred_real_weights": {
+   "q0": [
+    43.7,
+    34.5,
+    52.8
+   ],
+   "para": [
+    32.6,
+    24.4,
+    41.3
+   ]
+  }
+ },
+ "per_relation": {
+  "unmodified": {
+   "author": 0.0,
+   "director": 0.0,
+   "country": 1.6,
+   "citizenship": 1.1,
+   "place of birth": 0.0,
+   "birth year": 0.0
+  },
+  "transferred": {
+   "author": 49.0,
+   "director": 12.5,
+   "country": 47.9,
+   "citizenship": 46.6,
+   "place of birth": 31.2,
+   "birth year": 5.4
+  },
+  "random_rotated": {
+   "author": 0.0,
+   "director": 0.0,
+   "country": 1.0,
+   "citizenship": 1.1,
+   "place of birth": 0.0,
+   "birth year": 0.0
+  },
+  "random_value_true_key": {
+   "author": 0.0,
+   "director": 0.0,
+   "country": 1.6,
+   "citizenship": 2.3,
+   "place of birth": 0.0,
+   "birth year": 0.0
+  },
+  "wrong_entity": {
+   "author": 0.0,
+   "director": 0.0,
+   "country": 1.0,
+   "citizenship": 1.1,
+   "place of birth": 0.0,
+   "birth year": 1.8
+  },
+  "true_key_wrong_value": {
+   "author": 1.0,
+   "director": 0.0,
+   "country": 0.5,
+   "citizenship": 0.0,
+   "place of birth": 3.1,
+   "birth year": 1.8
+  },
+  "phi_own": {
+   "author": 88.5,
+   "director": 87.5,
+   "country": 90.1,
+   "citizenship": 89.8,
+   "place of birth": 84.4,
+   "birth year": 32.1
+  },
+  "qwen_key_phi_value": {
+   "author": 12.5,
+   "director": 0.0,
+   "country": 29.2,
+   "citizenship": 13.6,
+   "place of birth": 0.0,
+   "birth year": 0.0
+  },
+  "phi_key_qwen_value": {
+   "author": 65.6,
+   "director": 41.7,
+   "country": 48.4,
+   "citizenship": 69.3,
+   "place of birth": 31.2,
+   "birth year": 2.7
+  },
+  "english_explanation": {
+   "author": 100.0,
+   "director": 100.0,
+   "country": 97.4,
+   "citizenship": 84.1,
+   "place of birth": 93.8,
+   "birth year": 100.0
+  },
+  "transferred_real_weights": {
+   "author": 51.0,
+   "director": 14.6,
+   "country": 46.4,
+   "citizenship": 46.6,
+   "place of birth": 31.2,
+   "birth year": 4.5
+  }
+ },
+ "starts_with_score": {
+  "unmodified": [
+   1.4,
+   0.5
+  ],
+  "transferred": [
+   43.7,
+   32.6
+  ],
+  "random_rotated": [
+   1.4,
+   0.2
+  ],
+  "random_value_true_key": [
+   1.4,
+   0.7
+  ],
+  "wrong_entity": [
+   1.4,
+   0.7
+  ],
+  "true_key_wrong_value": [
+   1.4,
+   0.7
+  ],
+  "phi_own": [
+   82.4,
+   75.8
+  ],
+  "qwen_key_phi_value": [
+   16.2,
+   13.4
+  ],
+  "phi_key_qwen_value": [
+   47.9,
+   41.3
+  ],
+  "english_explanation": [
+   97.9,
+   92.7
+  ],
+  "transferred_real_weights": [
+   43.7,
+   32.6
+  ]
+ },
+ "follows_other_value": 27.464788732394368,
+ "other_value_rate_unmodified": 0.528169014084507,
+ "margin_q0": [
+  42.3,
+  33.1,
+  51.4
+ ],
+ "margin_para": [
+  32.2,
+  23.7,
+  40.4
+ ],
+ "margin_real_weights": [
+  [
+   42.3,
+   33.8,
+   51.4
+  ],
+  [
+   31.9,
+   23.5,
+   40.4
+  ]
+ ],
+ "conditions": {
+  "q0": true,
+  "para": true,
+  "collateral": true,
+  "collateral_p95": true
+ },
+ "TRANSFER": true,
+ "STACKS": false,
+ "phi_weights_unchanged": true
+}

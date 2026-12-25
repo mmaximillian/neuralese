@@ -1,0 +1,292 @@
+{
+ "seed": 5150,
+ "data_sha256": "6cdd06241fdb0b32f20ceaa111fb31a3958e8586ccfaf71064c6044b1751a876",
+ "rejected_stories": 28,
+ "dropped_cognates": [
+  [
+   "rope",
+   "cuerda"
+  ],
+  [
+   "pineapple",
+   "pina"
+  ],
+  [
+   "walnut",
+   "nuez"
+  ],
+  [
+   "almond",
+   "almendra"
+  ],
+  [
+   "donkey",
+   "burro"
+  ],
+  [
+   "goose",
+   "ganso"
+  ],
+  [
+   "turtle",
+   "tortuga"
+  ],
+  [
+   "hat",
+   "sombrero"
+  ],
+  [
+   "sweater",
+   "jersey"
+  ],
+  [
+   "jacket",
+   "chaqueta"
+  ],
+  [
+   "cloak",
+   "capa"
+  ],
+  [
+   "veil",
+   "velo"
+  ],
+  [
+   "earring",
+   "pendiente"
+  ],
+  [
+   "kitchen",
+   "cocina"
+  ],
+  [
+   "barn",
+   "granero"
+  ],
+  [
+   "bedroom",
+   "dormitorio"
+  ],
+  [
+   "school",
+   "escuela"
+  ],
+  [
+   "tower",
+   "torre"
+  ],
+  [
+   "square",
+   "plaza"
+  ],
+  [
+   "market",
+   "mercado"
+  ],
+  [
+   "cave",
+   "cueva"
+  ],
+  [
+   "fireplace",
+   "chimenea"
+  ]
+ ],
+ "splits": {
+  "train": {
+   "stories": 40,
+   "questions": 160,
+   "id_sha256": "a383dbc9c0b89e61b30127cf231db0ea82d082bf3a8fa3a6349d0ab06aa3c344",
+   "content_sha256": "5ed294b4a0b7a0b18a2360d768af878cfb515eba3b33ff069e5ee3a2016eef3e",
+   "answers": {
+    "object": [
+     "spoon",
+     "toy",
+     "bell",
+     "ladder",
+     "coin",
+     "bucket"
+    ],
+    "food": [
+     "eggplant",
+     "cheese",
+     "plum",
+     "chickpea"
+    ],
+    "animal": [
+     "goat",
+     "deer",
+     "swan",
+     "bear",
+     "spider"
+    ],
+    "clothing": [
+     "dress",
+     "shirt",
+     "apron"
+    ],
+    "place": [
+     "attic",
+     "hill",
+     "well"
+    ]
+   },
+   "templates": [
+    "animal4",
+    "clothing4",
+    "food1",
+    "object2",
+    "place0"
+   ],
+   "majority_answer_rate": 0.09375
+  },
+  "val": {
+   "stories": 60,
+   "questions": 240,
+   "id_sha256": "653c22fc400a58ab4e0afc1b47e55462b989360f4f27f6123c9535075244389c",
+   "content_sha256": "be43c015077941d13a1414d817e95e2901c59056295df609c63ab5d479f49e5a",
+   "answers": {
+    "object": [
+     "doll",
+     "pencil",
+     "broom",
+     "blanket",
+     "umbrella",
+     "book",
+     "ring",
+     "kettle",
+     "axe",
+     "wheel"
+    ],
+    "food": [
+     "cake",
+     "strawberry",
+     "mushroom",
+     "peach",
+     "cookie",
+     "pumpkin"
+    ],
+    "animal": [
+     "ant",
+     "sheep",
+     "horse",
+     "pig",
+     "cow",
+     "whale",
+     "rabbit"
+    ],
+    "clothing": [
+     "shoe",
+     "scarf",
+     "necklace",
+     "wig"
+    ],
+    "place": [
+     "cellar",
+     "beach",
+     "hallway",
+     "drawer",
+     "lighthouse"
+    ]
+   },
+   "templates": [
+    "animal0",
+    "animal1",
+    "clothing0",
+    "clothing1",
+    "food2",
+    "food5",
+    "object3",
+    "object4",
+    "place2",
+    "place5"
+   ],
+   "majority_answer_rate": 0.058333333333333334
+  },
+  "test": {
+   "stories": 120,
+   "questions": 480,
+   "id_sha256": "c7383f5cd680ead3d023f8a2bf252e7ade39c05fea1c6754435430d13bed124a",
+   "content_sha256": "6915db4c6a408099f0ea9bfa112dac3369c3109b97f70d028aea631443615249",
+   "answers": {
+    "object": [
+     "shovel",
+     "box",
+     "whistle",
+     "knife",
+     "basket",
+     "letter",
+     "needle",
+     "candle",
+     "pillow",
+     "feather",
+     "mirror",
+     "hammer",
+     "key",
+     "clock",
+     "comb"
+    ],
+    "food": [
+     "onion",
+     "sandwich",
+     "grape",
+     "apple",
+     "egg",
+     "chicken",
+     "carrot",
+     "cucumber",
+     "watermelon"
+    ],
+    "animal": [
+     "frog",
+     "worm",
+     "butterfly",
+     "dog",
+     "bee",
+     "owl",
+     "wolf",
+     "bird",
+     "squirrel",
+     "duck",
+     "fox"
+    ],
+    "clothing": [
+     "belt",
+     "glove",
+     "tie",
+     "sock",
+     "coat",
+     "skirt",
+     "slipper"
+    ],
+    "place": [
+     "wardrobe",
+     "roof",
+     "oven",
+     "street",
+     "forest",
+     "church",
+     "bridge"
+    ]
+   },
+   "templates": [
+    "animal2",
+    "animal3",
+    "animal5",
+    "clothing2",
+    "clothing3",
+    "clothing5",
+    "food0",
+    "food3",
+    "food4",
+    "object0",
+    "object1",
+    "object5",
+    "place1",
+    "place3",
+    "place4"
+   ],
+   "majority_answer_rate": 0.041666666666666664
+  }
+ }
+}

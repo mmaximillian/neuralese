@@ -1,0 +1,19 @@
+{
+ "prompt": "A",
+ "scores": {
+  "A|text|en|None": 1.0,
+  "A|text|es|None": 0.70625,
+  "B|text|es|None": 0.7125,
+  "B|text|en|None": 1.0,
+  "A|own_all|es|8": 0.21875,
+  "B|own_all|es|8": 0.2625,
+  "A|own_all|es|10": 0.1,
+  "B|own_all|es|10": 0.16875,
+  "A|own_all|es|12": 0.0875,
+  "B|own_all|es|12": 0.15625,
+  "A|own_all|es|14": 0.09375,
+  "B|own_all|es|14": 0.11875,
+  "A|own_all|es|16": 0.075,
+  "B|own_all|es|16": 0.125
+ }
+}

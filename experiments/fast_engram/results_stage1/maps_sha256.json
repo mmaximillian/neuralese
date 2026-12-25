@@ -1,0 +1,20 @@
+{
+ "map_mid_7_ridge_scaled.npz": "3baf116c3f3ebbb99d5980cff10bb560e3f7da358f57506697614fdd188bc70f",
+ "map_mid_7_rotation.npz": "c9c5018f810f5d29e08bc39e39ccede494d985beb4f510b9731defddbd203be7",
+ "map_a_7_ridge_scaled.npz": "52ffd9bad5413506ab3ed91351f4b64d63821416d9336974609dc46ec8bb1840",
+ "map_a_7_rotation.npz": "9ddc31e8c808c719c584451341b3bf8ff38459e911a62df8860db1bfc14c076c",
+ "map_out_7_ridge_scaled.npz": "1335b9b959e7c684f7003f96a92b47c8cb5934c1206b10011218b873a31306df",
+ "map_out_7_rotation.npz": "33b7847f7ca09c3073ad3e7eb93536c3e7088aace5fede370b2eadd5775e5d10",
+ "map_mid_9_ridge_scaled.npz": "813d5adbc73566d46e77ab2a07cb085ff2f0fd7c4d074f28d855af603d0d8fea",
+ "map_mid_9_rotation.npz": "46fac2320b015c2089a155dd7a2e4ac06e90c897a450cd23e943b34228acd78e",
+ "map_a_9_ridge_scaled.npz": "7070eadc16a6802e964a1ed047a511ac72f81a092238704b5138a4434b324582",
+ "map_a_9_rotation.npz": "7ec8bb06437c4bc63417d2775970ad7add361e98f94bd989387340aa253ce469",
+ "map_out_9_ridge_scaled.npz": "f36fae97469afae95d9383968201b6ce2d8d49c486d25a03acaa373dd358b893",
+ "map_out_9_rotation.npz": "1905b8b9773a63b25b788a78df345693942b5dd8f5100656174db5547d60ec10",
+ "map_mid_11_ridge_scaled.npz": "7206d9b682f9a4ee2bb21e8eb8153ee88c09fc547ac0a0b45f0020b6947e31af",
+ "map_mid_11_rotation.npz": "efd4710cd7a6828d22eb4550e54f962695bc79de23feebe6d28ddf1718cf8cdd",
+ "map_a_11_ridge_scaled.npz": "c0bffcf5c58fe017758cc0b18ef09df7842ae143fde59d4a078ad59dc0d41bdc",
+ "map_a_11_rotation.npz": "f67ea71422eef64b4603730a82184193063aa8984fe9c0e94a807a682d407e9c",
+ "map_out_11_ridge_scaled.npz": "4f85b3a7304416d621b18cd87971ee1468dae42ce0940b66b2d3eed4f4092ae4",
+ "map_out_11_rotation.npz": "95a99c94d19125fe22f6c49b1a768ce648eeefbb194b31f421a58bfdff521940"
+}

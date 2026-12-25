@@ -1,0 +1,322 @@
+{
+ "n": 12,
+ "choice": {
+  "s": 12,
+  "map": "rotation",
+  "r": 8,
+  "L0_map": "ridge",
+  "L0_es_fit": "ridge",
+  "L0_sentmean": "ridge",
+  "val": {
+   "deep_en_fit|9|ridge": 0.08333333333333333,
+   "deep_en_fit|12|ridge": 0.08333333333333333,
+   "deep_en_fit|15|ridge": 0.0,
+   "L0_map|0|ridge": 0.0,
+   "L0_es_fit|0|ridge": 0.0,
+   "L0_sentmean|0|ridge": 0.0,
+   "deep_en_fit|9|rotation": 0.08333333333333333,
+   "deep_en_fit|12|rotation": 0.16666666666666666,
+   "deep_en_fit|15|rotation": 0.08333333333333333,
+   "L0_map|0|rotation": 0.0,
+   "L0_es_fit|0|rotation": 0.0,
+   "L0_sentmean|0|rotation": 0.0
+  },
+  "permuted": {
+   "true_pairs": 6353,
+   "permuted_pairs": 5462
+  },
+  "map_sha256": {
+   "map_deep_s12_rotation": "25a554517b963635f1d610e2301bf02310b21da5e4ea918a7145256004d0b2da",
+   "map_permuted": "a6c81297922d7d915635d4047b833af20e50f6a348a47d745ea28a97f75a908d",
+   "map_L0_map_ridge": "54732526613d86346aa8998f93d5190c599175a65f45d722dd50a956047dde3c",
+   "map_L0_es_fit_ridge": "7a49a711439539cba5cdbcc11a45c12b2d819119ac8393e4de6ee72cdce4fc7e",
+   "map_L0_sentmean_ridge": "6a927f098e9625fa38dd4960e58c35eb2295bce575a9210599d9717e46686ddb"
+  }
+ },
+ "arms": {
+  "deep_en_fit": {
+   "english_only": 8.33,
+   "named_foil": 8.33,
+   "either_language": 8.33,
+   "english_seen_in_fit": 14.29,
+   "english_unseen_in_fit": 0.0,
+   "spanish_seen_in_fit": 0.0,
+   "spanish_unseen_in_fit": 14.29
+  },
+  "wrong_story": {
+   "english_only": 0.0,
+   "named_foil": 0.0,
+   "either_language": 0.0,
+   "english_seen_in_fit": 0.0,
+   "english_unseen_in_fit": 0.0,
+   "spanish_seen_in_fit": 0.0,
+   "spanish_unseen_in_fit": 0.0
+  },
+  "sentence_permuted": {
+   "english_only": 0.0,
+   "named_foil": 0.0,
+   "either_language": 0.0,
+   "english_seen_in_fit": 0.0,
+   "english_unseen_in_fit": 0.0,
+   "spanish_seen_in_fit": 0.0,
+   "spanish_unseen_in_fit": 0.0
+  },
+  "L0_map": {
+   "english_only": 16.67,
+   "named_foil": 16.67,
+   "either_language": 16.67,
+   "english_seen_in_fit": 28.57,
+   "english_unseen_in_fit": 0.0,
+   "spanish_seen_in_fit": 40.0,
+   "spanish_unseen_in_fit": 0.0
+  },
+  "L0_es_fit": {
+   "english_only": 0.0,
+   "named_foil": 0.0,
+   "either_language": 0.0,
+   "english_seen_in_fit": 0.0,
+   "english_unseen_in_fit": 0.0,
+   "spanish_seen_in_fit": 0.0,
+   "spanish_unseen_in_fit": 0.0
+  },
+  "L0_sentmean": {
+   "english_only": 16.67,
+   "named_foil": 16.67,
+   "either_language": 16.67,
+   "english_seen_in_fit": 28.57,
+   "english_unseen_in_fit": 0.0,
+   "spanish_seen_in_fit": 40.0,
+   "spanish_unseen_in_fit": 0.0
+  },
+  "deep_english_story": {
+   "english_only": 58.33,
+   "named_foil": 41.67,
+   "either_language": 58.33,
+   "english_seen_in_fit": 57.14,
+   "english_unseen_in_fit": 60.0,
+   "spanish_seen_in_fit": 40.0,
+   "spanish_unseen_in_fit": 71.43
+  },
+  "phi_spanish_self": {
+   "english_only": 33.33,
+   "named_foil": 16.67,
+   "either_language": 75.0,
+   "english_seen_in_fit": 28.57,
+   "english_unseen_in_fit": 40.0,
+   "spanish_seen_in_fit": 40.0,
+   "spanish_unseen_in_fit": 28.57
+  },
+  "blind": {
+   "english_only": 8.33,
+   "named_foil": 0.0,
+   "either_language": 8.33,
+   "english_seen_in_fit": 0.0,
+   "english_unseen_in_fit": 20.0,
+   "spanish_seen_in_fit": 0.0,
+   "spanish_unseen_in_fit": 14.29
+  },
+  "spanish_text": {
+   "english_only": 75.0,
+   "named_foil": 8.33,
+   "either_language": 75.0,
+   "english_seen_in_fit": 85.71,
+   "english_unseen_in_fit": 60.0,
+   "spanish_seen_in_fit": 80.0,
+   "spanish_unseen_in_fit": 71.43
+  },
+  "english_text": {
+   "english_only": 100.0,
+   "named_foil": 0.0,
+   "either_language": 100.0,
+   "english_seen_in_fit": 100.0,
+   "english_unseen_in_fit": 100.0,
+   "spanish_seen_in_fit": 100.0,
+   "spanish_unseen_in_fit": 100.0
+  },
+  "short_english": {
+   "english_only": 58.33,
+   "named_foil": 8.33,
+   "either_language": 58.33,
+   "english_seen_in_fit": 71.43,
+   "english_unseen_in_fit": 40.0,
+   "spanish_seen_in_fit": 80.0,
+   "spanish_unseen_in_fit": 42.86
+  }
+ },
+ "primary_minus_floor": {
+  "blind": {
+   "story": [
+    0.0,
+    -25.0,
+    25.0
+   ],
+   "answer": [
+    0.0,
+    -27.27,
+    21.43
+   ],
+   "template": [
+    0.0,
+    -16.67,
+    25.0
+   ]
+  },
+  "wrong_story": {
+   "story": [
+    8.33,
+    0.0,
+    25.0
+   ],
+   "answer": [
+    8.33,
+    0.0,
+    25.0
+   ],
+   "template": [
+    8.33,
+    0.0,
+    25.0
+   ]
+  },
+  "L0_map": {
+   "story": [
+    -8.33,
+    -25.0,
+    0.0
+   ],
+   "answer": [
+    -8.33,
+    -46.15,
+    23.08
+   ],
+   "template": [
+    -8.33,
+    -33.33,
+    25.0
+   ]
+  },
+  "L0_sentmean": {
+   "story": [
+    -8.33,
+    -25.0,
+    0.0
+   ],
+   "answer": [
+    -8.33,
+    -46.15,
+    23.08
+   ],
+   "template": [
+    -8.33,
+    -33.33,
+    25.0
+   ]
+  },
+  "sentence_permuted": {
+   "story": [
+    8.33,
+    0.0,
+    25.0
+   ],
+   "answer": [
+    8.33,
+    0.0,
+    25.0
+   ],
+   "template": [
+    8.33,
+    0.0,
+    25.0
+   ]
+  }
+ },
+ "correct_minus_foil": {
+  "story": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "answer": [
+   0.0,
+   -27.27,
+   21.43
+  ],
+  "template": [
+   0.0,
+   -16.67,
+   25.0
+  ]
+ },
+ "primary_minus_L0_es_fit": {
+  "story": [
+   8.33,
+   0.0,
+   25.0
+  ],
+  "answer": [
+   8.33,
+   0.0,
+   25.0
+  ],
+  "template": [
+   8.33,
+   0.0,
+   25.0
+  ]
+ },
+ "primary_minus_short_english": {
+  "story": [
+   -50.0,
+   -50.0,
+   -50.0
+  ],
+  "answer": [
+   -50.0,
+   -78.57,
+   -22.2
+  ],
+  "template": [
+   -50.0,
+   -66.67,
+   0.0
+  ]
+ },
+ "primary_minus_spanish_text": {
+  "story": [
+   -66.67,
+   -100.0,
+   -50.0
+  ],
+  "answer": [
+   -66.67,
+   -92.31,
+   -33.33
+  ],
+  "template": [
+   -66.67,
+   -83.33,
+   0.0
+  ]
+ },
+ "either_primary_minus_L0_map": {
+  "story": [
+   -8.33,
+   -25.0,
+   0.0
+  ],
+  "answer": [
+   -8.33,
+   -46.15,
+   23.08
+  ],
+  "template": [
+   -8.33,
+   -33.33,
+   25.0
+  ]
+ },
+ "summary_answers_kept_of_4": 1.6666666666666667,
+ "X": "FAIL",
+ "EARLY_MID_BEATS_SPANISH_L0": false,
+ "WORTH_IT": false
+}
