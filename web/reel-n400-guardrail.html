@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>The mistake Phi didn't mention</title>
+<!--
+  Part 1 (0-39 s) is measured. Part 2 (39-50.5 s) is a design that has not been built or tested, and says so on screen.
+  Everything on screen is a pure function of t, so scrubbing and looping are exact.
+
+  URL options:  ?t=11.5  start paused at a time   ·   ?clean  hide controls (recording)
+  Keys:         Space play/pause · R restart · M math
+
+  Sources
+    Scores, counts, intervals   experiments/n400_router/RESULTS.md and AUDIT_helium.md
+    The example question        out/raw_phi.jsonl, row C-0390 (answer "1939", first_prob 0.975); true author from data.jsonl
+    BEADS                       the 347 same-template test questions, one bead each.
+                                y: 1 = false premise. lp: rank by mean_lp (0 = most sure). probe: rank by the L16_last probe
+                                (0 = least suspicious), refitted on CPU as in failure_mode.py. AUROC 0.484 and 0.829.
+  Not in the audited files, so not shown as measurements: the probe's run time and any delay for an outside judge model.
+-->
+<style>
+  :root {
+    --ink: #0b1220; --ink-2: #435062; --blue: #1f4bff; --red: #d23c10;
+    --sans: "Helvetica Neue", Helvetica, "Inter", Arial, sans-serif;
+    --serif: Charter, "Bitstream Charter", "Iowan Old Style", Georgia, serif;
+    --mono: ui-monospace, "SF Mono", Menlo, monospace;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 100%; height: 100%; overflow: hidden; background: #e4ebf2; color: var(--ink); font-family: var(--sans); -webkit-font-smoothing: antialiased; }
+  .sky { position: fixed; inset: 0; background: radial-gradient(circle at 50% 46%, #fff 0, #edf2f7 48%, #cad6e2 100%); }
+  #plan { background: radial-gradient(circle at 50% 46%, #fdfbff 0, #e9e2f8 50%, #c3b5e4 100%); opacity: 0; }
+  #stage { position: fixed; inset: 0; width: 100%; height: 100%; display: block; }
+
+  .beat { position: absolute; left: 4vw; right: 4vw; top: min(5vh, 48px); text-align: center; visibility: hidden; pointer-events: none; }
+  h1, .head { font-size: clamp(30px, min(4.8vw, 8.6vh), 88px); font-weight: 700; letter-spacing: -.036em; line-height: 1.03; text-wrap: balance; }
+  .w { display: inline-block; overflow: hidden; vertical-align: top; padding: 0 .04em .14em; margin: 0 -.04em -.14em; }
+  .w > i { display: inline-block; font-style: normal; will-change: transform; }
+  .sub { margin-top: .5em; font-size: clamp(17px, min(1.8vw, 3.2vh), 30px); line-height: 1.3; letter-spacing: -.012em; text-wrap: balance; color: var(--ink-2); }
+  .tag { display: inline-block; margin-bottom: .9em; padding: .32em .8em; border-radius: 99px; background: #4a2bb0; color: #fff; font-size: clamp(13px, min(1.15vw, 2.1vh), 19px); font-weight: 600; }
+
+  #panel { position: fixed; left: 50%; bottom: 76px; transform: translateX(-50%); width: min(1120px, 92vw); text-align: center; pointer-events: none; }
+  #lows { display: grid; align-items: end; }
+  .low { grid-area: 1 / 1; visibility: hidden; }
+  .quote { font: clamp(20px, min(2.1vw, 3.8vh), 36px)/1.3 var(--serif); text-wrap: balance; }
+  .fact { font-size: clamp(17px, min(1.6vw, 2.9vh), 27px); font-weight: 600; line-height: 1.35; text-wrap: balance; }
+  .note { font-size: clamp(13px, min(1.1vw, 2vh), 18px); line-height: 1.4; color: var(--ink-2); margin-top: .6em; text-wrap: balance; }
+  .note b { color: var(--ink); }
+  .groups { display: grid; grid-template-columns: 1fr 1fr; gap: 0 3.5em; max-width: 900px; margin: 0 auto; }
+  .groups h2 { font-size: clamp(14px, min(1.2vw, 2.2vh), 20px); font-weight: 600; color: var(--ink-2); text-align: left; margin-bottom: .3em; }
+  .meter { display: grid; grid-template-columns: 7.4em 1fr 2.8em; align-items: center; gap: .7em; margin: .28em auto; text-align: left; font-size: clamp(15px, min(1.4vw, 2.6vh), 23px); font-weight: 600; }
+  .one .meter { max-width: 32em; grid-template-columns: 11.5em 1fr 2.8em; }
+  .meter i { position: relative; display: block; height: .6em; border-radius: 9px; background: #c3cfde; }
+  .meter i::before { content: ""; position: absolute; inset: 0 auto 0 0; width: calc(var(--v) * 100%); border-radius: 9px; background: #5d6b7e; }
+  .meter.win i::before { background: var(--ink); }
+  .meter i::after { content: ""; position: absolute; left: calc(50% - 1px); top: -.22em; bottom: -.22em; width: 2px; background: var(--ink); box-shadow: 0 0 0 1px #edf2f7; }
+  .meter b { text-align: right; font-variant-numeric: tabular-nums; }
+  .axis { display: flex; justify-content: space-between; gap: 1em; max-width: 900px; margin: 0 auto .5em; font-size: clamp(13px, min(1.15vw, 2.1vh), 19px); font-weight: 600; color: var(--ink-2); }
+  .key { display: flex; flex-wrap: wrap; justify-content: center; gap: .2em 1.5em; font-size: clamp(13px, min(1.15vw, 2.1vh), 19px); font-weight: 600; margin-bottom: .5em; }
+  .key span::before { content: ""; display: inline-block; width: .75em; height: .75em; border-radius: 50%; margin-right: .45em; background: var(--c); vertical-align: -.03em; }
+  .key .ring::before { background: transparent; box-shadow: inset 0 0 0 .16em var(--ink); }
+  .who { font-size: clamp(13px, min(1.15vw, 2.1vh), 19px); font-weight: 600; color: var(--ink-2); margin-bottom: .2em; }
+  #math { display: none; font: clamp(12px, min(.95vw, 1.8vh), 15px)/1.45 var(--mono); margin-top: .7em; min-height: 2.9em; text-wrap: balance; }
+  body.show-math #math { display: block; }
+  body.clean #panel { bottom: 30px; }
+
+  .transport { position: fixed; left: 50%; bottom: 14px; transform: translateX(-50%); width: min(860px, calc(100vw - 32px)); display: flex; align-items: center; gap: 10px; padding: 6px 12px 6px 8px; border-radius: 14px; background: rgba(17, 18, 23, .94); color: #fff; }
+  .transport button, .transport a { height: 40px; min-width: 40px; padding: 0 12px; border-radius: 9px; border: 0; display: inline-flex; align-items: center; justify-content: center; background: transparent; color: #d5d9e2; font: 500 13px var(--sans); text-decoration: none; white-space: nowrap; cursor: pointer; }
+  .transport button:hover, .transport a:hover { background: rgba(255,255,255,.12); color: #fff; }
+  .transport button[aria-pressed="true"] { background: rgba(255,255,255,.2); color: #fff; }
+  .transport :focus-visible { outline: 2px solid #8fb0ff; outline-offset: 2px; }
+  .transport svg { width: 16px; height: 16px; fill: currentColor; display: block; }
+  #clock { font: 12px var(--mono); color: #d5d9e2; white-space: nowrap; }
+  #scrub { flex: 1; min-width: 60px; height: 40px; appearance: none; -webkit-appearance: none; background: transparent; cursor: pointer; --p: 0%; }
+  #scrub::-webkit-slider-runnable-track { height: 4px; border-radius: 4px; background: linear-gradient(90deg, #fff var(--p), rgba(255,255,255,.25) var(--p)); }
+  #scrub::-moz-range-track { height: 4px; border-radius: 4px; background: rgba(255,255,255,.25); }
+  #scrub::-moz-range-progress { height: 4px; border-radius: 4px; background: #fff; }
+  #scrub::-webkit-slider-thumb { -webkit-appearance: none; width: 14px; height: 14px; margin-top: -5px; border-radius: 50%; background: #fff; }
+  #scrub::-moz-range-thumb { width: 14px; height: 14px; border: 0; border-radius: 50%; background: #fff; }
+  body.clean .transport { display: none; }
+
+  body.portrait h1, body.portrait .head { font-size: clamp(30px, 8.8vw, 84px); }
+  body.portrait .sub { font-size: clamp(17px, 4.4vw, 36px); }
+  body.portrait .tag { font-size: clamp(13px, 3.3vw, 26px); }
+  body.portrait .quote { font-size: clamp(20px, 5.2vw, 42px); }
+  body.portrait .fact { font-size: clamp(17px, 4.3vw, 36px); }
+  body.portrait .note, body.portrait .axis, body.portrait .key, body.portrait .who { font-size: clamp(13px, 3.2vw, 26px); }
+  body.portrait .groups { grid-template-columns: 1fr; gap: .7em 0; }
+  body.portrait .groups h2 { font-size: clamp(14px, 3.4vw, 28px); }
+  body.portrait .meter { font-size: clamp(15px, 3.8vw, 32px); }
+  body.portrait .one .meter { grid-template-columns: 9.6em 1fr 2.8em; }
+  @media (max-width: 620px) { .transport a, #clock { display: none; } .transport { gap: 4px; } }
+  #fallback { position: fixed; inset: 0; display: none; place-items: center; padding: 32px; background: #e4ebf2; text-align: center; line-height: 1.5; }
+</style>
+<script type="importmap">
+{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js" } }
+</script>
+</head>
+<body>
+<div class="sky"></div><div class="sky" id="plan"></div>
+<canvas id="stage" role="img" aria-label="Phi-4-mini, drawn as a sphere of 32 layers, answers a question that contains a mistake. 347 beads, one per test question, look mixed when sorted by word odds and separate when sorted by a reading of layer 16. A phone call then shows how a future agent might use that."></canvas>
+<div id="type"></div>
+<div id="panel"><div id="lows"></div><p id="math"></p></div>
+
+<div class="transport" role="group" aria-label="Playback">
+  <button id="btnPlay" aria-label="Pause"></button>
+  <button id="btnRestart" aria-label="Restart"><svg viewBox="0 0 16 16"><path d="M8 2.5a5.5 5.5 0 1 1-5.3 4h1.6A4 4 0 1 0 8 4v2.4L4.2 3.2 8 0z"/></svg></button>
+  <input id="scrub" type="range" min="0" max="55" step="0.01" value="0" aria-label="Seek" />
+  <span id="clock"></span>
+  <button id="btnMath" aria-pressed="false">With Math</button>
+  <a href="./paper.html">Paper</a>
+</div>
+
+<div id="fallback"><p>The 3D scene could not start.<br>Check that WebGL is on and that cdn.jsdelivr.net is reachable, then reload.</p></div>
+<script>
+  setTimeout(function () { if (!window.__reelReady) document.getElementById('fallback').style.display = 'grid'; }, 8000);
+</script>
+
+<script type="module">
+import * as THREE from 'three';
+
+const BEADS = {"y":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],"lp":[113,193,320,49,199,301,292,213,206,318,26,64,90,62,208,88,267,95,152,55,72,257,202,244,109,176,216,173,295,172,232,299,116,76,201,106,306,291,253,149,174,184,260,85,87,217,84,139,175,135,264,23,271,203,276,154,235,272,132,75,89,97,243,188,227,25,45,144,211,281,238,92,310,223,14,161,239,179,181,234,309,121,111,212,261,278,74,11,151,246,157,71,256,275,34,125,248,229,345,168,40,324,290,124,222,198,164,117,140,105,338,268,186,341,20,67,240,215,233,241,219,259,195,194,298,48,108,50,328,252,334,313,91,80,331,197,284,127,39,245,63,308,54,119,312,344,311,166,319,131,224,13,143,46,315,322,279,61,317,220,205,158,314,128,242,254,266,104,134,231,346,283,170,247,337,107,339,293,333,7,274,146,169,277,302,305,12,332,81,167,78,115,262,329,24,230,182,122,300,204,83,282,147,343,99,225,255,286,336,273,342,280,155,289,65,297,33,288,214,183,82,189,94,251,69,118,210,162,77,192,112,190,141,66,68,148,163,130,326,36,187,27,340,249,70,58,18,178,228,303,96,258,145,129,287,60,185,321,323,270,191,126,330,221,137,150,102,86,304,237,207,136,218,43,28,269,21,209,153,236,19,37,93,263,265,57,79,133,335,325,200,5,316,73,56,171,307,296,138,103,120,101,159,47,42,123,52,156,6,327,0,180,31,1,8,294,10,22,59,110,29,17,250,98,3,35,2,165,32,44,53,16,177,160,196,226,30,285,41,142,100,15,51,114,9,4,38],"probe":[135,15,124,3,47,80,101,44,49,133,136,140,9,2,57,48,147,68,69,46,194,99,67,113,204,71,19,110,107,31,120,309,12,112,78,54,90,213,123,64,77,36,127,75,53,91,146,29,279,39,128,5,11,0,211,143,73,72,132,186,117,156,121,122,280,81,59,33,4,97,85,134,102,28,23,175,201,62,84,18,157,41,13,165,55,170,8,27,25,30,10,229,7,231,14,108,289,130,226,40,56,1,32,16,96,227,266,74,139,334,242,304,341,89,205,155,176,342,76,330,244,93,173,295,177,150,42,142,220,103,35,345,265,253,290,171,293,51,148,92,261,166,254,286,247,305,288,160,233,316,63,218,270,255,50,269,153,6,281,235,196,232,299,210,125,45,262,129,214,158,328,224,250,138,243,278,190,168,298,327,337,65,313,22,282,203,273,26,169,219,276,338,94,320,17,98,83,277,109,217,314,318,331,88,307,116,343,287,336,60,131,159,310,188,191,184,249,332,185,302,149,239,20,268,82,283,275,317,21,251,271,240,24,306,118,174,256,58,324,296,319,212,197,294,106,100,145,223,195,272,95,189,222,61,323,199,202,105,137,192,340,193,285,284,38,225,34,311,236,154,221,315,274,308,172,248,70,141,312,264,115,180,114,339,208,87,346,182,257,43,246,216,198,207,303,321,263,152,111,126,79,52,245,151,238,301,260,329,164,181,66,326,259,206,104,322,86,162,333,228,234,335,167,215,209,344,178,119,252,37,163,144,230,300,200,237,183,292,258,291,179,325,267,161,187,241,297]};
+const EXAMPLE = BEADS.lp.findIndex((r, i) => r === 12 && BEADS.probe[i] === 273);   // row C-0390
+const REFUSED = 199;                                                                // row C-0409, the one Phi objected to
+const DURATION = 55, TAU = Math.PI * 2;
+const $ = id => document.getElementById(id);
+const params = new URLSearchParams(location.search);
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// ── Story ────────────────────────────────────────────────────────────────────
+const meter = (name, v, win) => `<div class="meter${win ? ' win' : ''}" data-v="${v}"><span>${name}</span><i></i><b></b></div>`;
+const KEY = '<div class="key"><span style="--c:#1f4bff">Right author or director</span><span style="--c:#d23c10">Wrong author or director</span><span class="ring">Our example</span></div>';
+const TARGET = 'Target architecture: next experiment, not built yet';
+const HOOK = {
+  head: 'This question has a mistake in it.',
+  low: '<p class="quote">“In what year was the novel Finnegans Wake by Agatha Christie first published?”</p>',
+  math: 'Test row C-0390, one of 236 false-premise questions built from templates',
+};
+const BEATS = [
+  { from: 0, to: 4, instant: true, ...HOOK },
+  { from: 4, to: 8.5, head: 'Phi just answers: “1939.”',
+    low: '<p class="fact">James Joyce wrote Finnegans Wake. Phi doesn’t mention it.</p>',
+    math: 'Phi-4-mini · probability of the first answer token: 0.975' },
+  { from: 8.5, to: 13, head: 'It let 235 of 236 mistakes like this through.',
+    low: '<p class="fact">It objected once.</p>',
+    math: '235/236 = 99.6% accepted with no objection' },
+  { from: 13, to: 20, head: 'Ordinary wrong answers are easier to spot.', sub: 'The odds Phi gives its own words beat a probe trained on its insides.',
+    low: `<div class="groups"><div><h2>General facts, 1,999 questions</h2>${meter('Word odds', .796, 1)}${meter('Trained probe', .773)}</div><div><h2>A new mixed set, 1,060 questions</h2>${meter('Word odds', .895, 1)}${meter('Trained probe', .857)}</div></div><p class="note">How often a wrong answer looks more doubtful than a right one. The line marks a coin flip.</p>`,
+    math: 'AUROC · SQuAD + HotpotQA: min log-prob 0.796 [0.771, 0.819], layer-20 probe 0.773 [0.747, 0.798] · mixed template set: mean log-prob 0.895, probe 0.857 (it includes false premises; on its 603 answerable questions, 0.897 and 0.824)' },
+  { from: 20, to: 26.5, head: 'But word odds can’t see a false premise.',
+    low: `<div class="axis"><span>← Phi sounds sure</span><span>Phi sounds unsure →</span></div>${KEY}<p class="fact">Score: 0.484 to 0.514. A coin flip is 0.5.</p>`,
+    math: 'n = 347: 236 false premises, 111 true premises answered wrongly, same template · beads ranked by mean log-prob, 0.484 · range covers four token signals' },
+  { from: 26.5, to: 31.5, head: 'So look inside, at layer 16.', sub: 'Halfway through Phi, before it says a word.',
+    low: '<p class="fact">One small sum on numbers Phi has already worked out. No extra words, no second model.</p>',
+    math: 'score = w · h, with h the 3,072 numbers at layer 16 of 32, last prompt token · w: ridge fitted on 148 similar questions' },
+  { from: 31.5, to: 39, head: 'There, the mistake shows up.',
+    low: `<div class="axis"><span>← Layer 16 looks fine</span><span>Layer 16 looks wrong →</span></div>${KEY}<div class="one">${meter('Layer 16', .829, 1)}${meter('Asking Phi to check', .753)}${meter('Best word odds', .514)}</div><p class="note">With authors the probe had never seen: 0.843 against 0.720 for asking.<br><b>Exploratory.</b> Template questions only, not yet tested on questions people wrote.</p>`,
+    math: 'AUROC, n = 347 · layer 16 minus asking: +0.076 [0.025, 0.140] · authors not seen in training, n = 166: 0.843 against 0.720 · check chosen after seeing earlier results' },
+  { from: 39, to: 44.8, tag: TARGET, head: 'On a call, a second AI means a wait.',
+    low: '<p class="who">Caller</p><p class="quote">“I’m calling about my appointment on Friday.”</p><p class="note">The booking says Tuesday. Another model checks the reply while the line stays silent.</p>',
+    math: 'Illustration · a judge call of 150 to 500 ms is an assumption, not something we measured' },
+  { from: 44.8, to: 50.6, tag: TARGET, head: 'The goal: catch it before the first word.',
+    low: '<p class="who">Agent</p><p class="quote">“I have you down for Tuesday. Did you mean that one?”</p><p class="note">The same hook might catch caller pushback or a clash with a tool’s data. We haven’t tested any of these.</p>',
+    math: 'Illustration · the hook reads layer 16 during the pass the model already runs · its speed, threshold and false alarms are not measured' },
+  { from: 50.6, to: 54, head: 'A promising signal. Now for real questions.', sub: 'Next: false premises written by people, with the rules fixed in advance.',
+    low: '<p class="fact">One 4B model so far.</p>',
+    math: 'Phi-4-mini · linear probe · exploratory result, recounted independently' },
+  { from: 54, to: DURATION, ...HOOK },               // the opening returns, so the loop has no cut
+];
+
+// ── Timing helpers ───────────────────────────────────────────────────────────
+const clamp01 = v => Math.max(0, Math.min(1, v));
+const lerp = (a, b, u) => a + (b - a) * u;
+const ramp = (a, b, t) => clamp01((t - a) / (b - a));
+const smooth = (a, b, t) => { const u = ramp(a, b, t); return u * u * (3 - 2 * u); };
+const inOut = u => (u < .5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2);
+const out = u => 1 - Math.pow(1 - u, 4);
+const outBack = u => 1 + 2.2 * Math.pow(u - 1, 3) + 1.2 * Math.pow(u - 1, 2);
+function keys(t, list) {
+  if (t <= list[0][0]) return list[0][1];
+  for (let i = 1; i < list.length; i++) if (t <= list[i][0]) return lerp(list[i - 1][1], list[i][1], inOut(ramp(list[i - 1][0], list[i][0], t)));
+  return list[list.length - 1][1];
+}
+function rng(seed) {
+  return () => {
+    seed = (seed + 0x6d2b79f5) | 0;
+    let x = Math.imul(seed ^ (seed >>> 15), 1 | seed);
+    x = (x + Math.imul(x ^ (x >>> 7), 61 | x)) ^ x;
+    return ((x ^ (x >>> 14)) >>> 0) / 4294967296;
+  };
+}
+const windowed = (a, b, t, f = .4) => smooth(a, a + f, t) * (1 - smooth(b - f, b, t));
+
+// ── Type ─────────────────────────────────────────────────────────────────────
+const beatEls = BEATS.map((b, i) => {
+  const el = document.createElement('div'), low = document.createElement('div'), tag = i ? 'div' : 'h1';
+  el.className = 'beat'; low.className = 'low';
+  if (i === BEATS.length - 1) { el.setAttribute('aria-hidden', 'true'); low.setAttribute('aria-hidden', 'true'); }
+  el.innerHTML = (b.tag ? `<span class="tag">${b.tag}</span>` : '') + `<${tag} class="head">${b.head.split(' ').map(w => `<span class="w"><i>${w}</i></span>`).join(' ')}</${tag}>` + (b.sub ? `<p class="sub">${b.sub}</p>` : '');
+  low.innerHTML = b.low;
+  $('type').appendChild(el); $('lows').appendChild(low);
+  return { b, el, low, words: [...el.querySelectorAll('.w > i')], sub: el.querySelector('.sub'),
+    meters: [...low.querySelectorAll('.meter')].map(m => ({ bar: m.querySelector('i'), num: m.querySelector('b'), v: +m.dataset.v })) };
+});
+const setText = (el, s) => { if (el.textContent !== s) el.textContent = s; };
+const SORT = [32.2, 34.6];
+
+function drawType(t) {
+  beatEls.forEach(({ b, el, low, words, sub, meters }) => {
+    const on = t >= b.from && t < b.to;
+    el.style.visibility = low.style.visibility = on ? 'visible' : 'hidden';
+    if (!on) return;
+    const gone = b.to === DURATION ? 1 : 1 - ramp(b.to - .2, b.to, t);
+    el.style.opacity = gone;
+    low.style.opacity = gone * (b.instant || b.to === DURATION ? 1 : ramp(b.from + .15, b.from + .5, t));
+    words.forEach((w, i) => {
+      const u = b.instant || b.to === DURATION || calm ? 1 : out(ramp(b.from + i * .035, b.from + .32 + i * .035, t));
+      w.style.transform = `translateY(${(1 - u) * 115}%)`;
+    });
+    if (sub) sub.style.opacity = ramp(b.from + .15, b.from + .4, t);
+    meters.forEach(({ bar, num, v }, i) => {
+      const from = b.from === 31.5 ? SORT[1] - .5 : b.from + .6, u = out(ramp(from + i * .25, from + .8 + i * .25, t));
+      bar.style.setProperty('--v', v * u); num.style.opacity = u; setText(num, v.toFixed(3));
+    });
+  });
+  setText($('math'), (BEATS.find(b => t >= b.from && t < b.to) || BEATS[0]).math);
+  $('plan').style.opacity = windowed(38.8, 51, t, .6);
+}
+
+// ── Renderer ─────────────────────────────────────────────────────────────────
+const renderer = new THREE.WebGLRenderer({ canvas: $('stage'), antialias: true, alpha: true, powerPreference: 'high-performance' });
+renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(32, 1, .1, 120);
+{
+  const s = new THREE.Scene();
+  s.add(new THREE.Mesh(new THREE.BoxGeometry(20, 20, 20), new THREE.MeshBasicMaterial({ color: 0xb9c6d2, side: THREE.BackSide })));
+  [[-6, 6, 5, 4, 8, 5], [7, 3, 4, 1.5, 8, 5], [0, 9, 0, 9, 4, 4]].forEach(([x, y, z, w, h, p]) => {
+    const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ color: new THREE.Color('#fff').multiplyScalar(p), side: THREE.DoubleSide }));
+    m.position.set(x, y, z); m.lookAt(0, 0, 0); s.add(m);
+  });
+  const pm = new THREE.PMREMGenerator(renderer);
+  scene.environment = pm.fromScene(s, .02).texture;
+  pm.dispose();
+  const key = new THREE.DirectionalLight(0xffffff, 1.4);
+  key.position.set(-3, 6, 6);
+  scene.add(key);
+}
+function show(obj, alpha) { obj.visible = alpha > .004; obj.material.opacity = alpha; }
+function wordSprite(text, height, color, weight = 700) {
+  const px = 150, font = `${weight} ${px}px "Helvetica Neue", Helvetica, Arial, sans-serif`;
+  const c = document.createElement('canvas'); let g = c.getContext('2d');
+  g.font = font; c.width = Math.ceil(g.measureText(text).width + 24); c.height = Math.ceil(px * 1.24);
+  g = c.getContext('2d'); g.font = font; g.fillStyle = color; g.textBaseline = 'middle'; g.fillText(text, 12, c.height * .53);
+  const tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 4;
+  const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, transparent: true, depthTest: false, depthWrite: false }));
+  s.renderOrder = 20; s.userData = { w: height * c.width / c.height, h: height };
+  s.scale.set(s.userData.w, height, 1);
+  scene.add(s);
+  return s;
+}
+
+// ── The models: spheres cut into layers, read left to right ──────────────────
+const INK = '#0b1220', R = 1.2, L16 = 15, _m = new THREE.Matrix4(), _c = new THREE.Color(), _d = new THREE.Object3D();
+const plate = new THREE.CylinderGeometry(1, 1, 1, 64).rotateZ(Math.PI / 2);
+function makeOrb(layers, base, hot) {
+  const mesh = new THREE.InstancedMesh(plate, new THREE.MeshPhysicalMaterial({ color: 0xffffff, roughness: .28, clearcoat: 1, transparent: true }), layers);
+  mesh.frustumCulled = false; mesh.renderOrder = 4;
+  for (let i = 0; i < layers; i++) mesh.setColorAt(i, _c.set(base));
+  scene.add(mesh);
+  return { mesh, layers, base: new THREE.Color(base), hot: new THREE.Color(hot) };
+}
+/** wave: how far the reading has travelled through the layers, 0 to 1. Outside that range only the idle shimmer shows. */
+function drawOrb(o, t, { x = 0, y = 0, size = 1, open = 0, alpha = 1, wave = -9, skip = -1 }) {
+  o.mesh.visible = alpha > .004 && size > .01;
+  if (!o.mesh.visible) return;
+  o.mesh.position.set(x, y, 0); o.mesh.scale.setScalar(size);
+  for (let i = 0; i < o.layers; i++) {
+    const p = lerp(-.97, .97, i / (o.layers - 1)), r = i === skip ? 0 : Math.sqrt(1 - p * p) * R;
+    _m.makeScale(2 * R / o.layers * lerp(.62, .5, open), r, r).setPosition(p * R * (1 + 1.7 * open), 0, 0);
+    o.mesh.setMatrixAt(i, _m);
+    const idle = .5 * Math.pow(.5 + .5 * Math.sin(TAU * (t * .6 - i / o.layers * 1.5)), 5);   // 33 whole cycles in 55 s
+    const front = Math.exp(-Math.pow((i / (o.layers - 1) - wave) * 9, 2));
+    o.mesh.setColorAt(i, _c.copy(o.base).lerp(o.hot, Math.max(idle, front)));
+  }
+  o.mesh.instanceMatrix.needsUpdate = o.mesh.instanceColor.needsUpdate = true;
+  o.mesh.material.opacity = alpha; o.mesh.material.depthWrite = alpha > .9;
+}
+const phi = makeOrb(32, '#6a35e8', '#e3c9ff'), judge = makeOrb(24, '#6c7889', '#eef3f8');
+const slice = new THREE.Mesh(plate, new THREE.MeshPhysicalMaterial({ color: '#6a35e8', roughness: .25, clearcoat: 1, emissive: '#c42a00', emissiveIntensity: 0, transparent: true }));
+slice.renderOrder = 5; scene.add(slice);
+const halo = new THREE.Mesh(new THREE.TorusGeometry(1.4, .025, 10, 96).rotateY(Math.PI / 2), new THREE.MeshBasicMaterial({ color: '#d23c10', transparent: true }));
+halo.renderOrder = 6; scene.add(halo);
+const phiLabel = wordSprite('Phi-4-mini', .42, INK), judgeLabel = wordSprite('Second AI', .4, INK), sliceLabel = wordSprite('Layer 16', .4, '#a82c08'), agentLabel = wordSprite('Voice agent', .4, INK);
+const ask = wordSprite('Finnegans Wake by Agatha Christie?', .46, '#a82c08'), reply = wordSprite('1939', .72, INK);
+
+// ── One bead per question ────────────────────────────────────────────────────
+const N = BEADS.y.length, ROWS = 12, COLS = Math.ceil(N / ROWS), STEP = .31;
+const beads = new THREE.InstancedMesh(new THREE.SphereGeometry(.13, 20, 14), new THREE.MeshPhysicalMaterial({ color: 0xffffff, roughness: .22, clearcoat: 1 }), N);
+beads.frustumCulled = false; scene.add(beads);
+BEADS.y.forEach((y, i) => beads.setColorAt(i, _c.set(y ? '#d23c10' : '#1f4bff')));
+/** Column = rank by score. Inside a column, false premises sit at the bottom. */
+function layout(rank) {
+  const cols = Array.from({ length: COLS }, () => []), pos = [];
+  rank.forEach((r, i) => cols[Math.floor(r / ROWS)].push(i));
+  cols.forEach((c, x) => c.sort((a, b) => BEADS.y[b] - BEADS.y[a] || rank[a] - rank[b]).forEach((i, k) => { pos[i] = [(x - (COLS - 1) / 2) * STEP, (k - (ROWS - 1) / 2) * STEP]; }));
+  return pos;
+}
+const byOdds = layout(BEADS.lp), byLayer = layout(BEADS.probe);
+const falseOnes = BEADS.y.map((y, i) => (y && i !== REFUSED ? i : -1)).filter(i => i >= 0);
+const order = new Map(falseOnes.map((i, k) => [i, k]));
+const mark = new THREE.Mesh(new THREE.TorusGeometry(.21, .035, 10, 48), new THREE.MeshBasicMaterial({ color: INK, transparent: true, depthTest: false }));
+mark.renderOrder = 15; scene.add(mark);
+
+// ── The phone line: bars of speech (drawn, not recorded) ─────────────────────
+const BARS = 26, bars = [['#1f4bff', -1], ['#6a35e8', 1]].map(([col, side]) => {
+  const m = new THREE.InstancedMesh(new THREE.CapsuleGeometry(.05, 1, 6, 12), new THREE.MeshPhysicalMaterial({ color: col, roughness: .3, clearcoat: 1, transparent: true }), BARS);
+  m.frustumCulled = false; scene.add(m);
+  return { m, side };
+});
+const loud = k => .16 + .62 * Math.abs(Math.sin(k * 1.7) * Math.sin(k * .43 + 1)) + .12 * Math.abs(Math.sin(k * 5.1));
+const note = new THREE.Mesh(new THREE.IcosahedronGeometry(.2, 0), new THREE.MeshPhysicalMaterial({ color: '#d23c10', roughness: .15, clearcoat: 1, transparent: true, flatShading: true }));
+scene.add(note);
+
+// ── Camera: [t, y, yaw, pitch, half-width, half-height, beat]. Half-width 0 = the full lane. ─
+const GRID = COLS * STEP / 2 + .15;
+const SHOTS = [
+  [0, 0, 0, .06, 0, 1.75, 0], [4, 0, -.05, .06, 0, 1.75, 1], [8.3, 0, .06, .08, 0, 1.75, 1], [9.2, 0, .12, .14, 0, 1.9, 2], [12.8, 0, -.08, .1, 0, 1.9, 2],
+  [13.8, 0, -.3, .12, 0, 1.75, 3], [19.6, 0, .25, .12, 0, 1.75, 3], [20.6, 0, .1, .06, GRID, 2.2, 4], [26.2, 0, -.06, .04, GRID, 2.2, 4],
+  [27.4, 0, -.5, .2, 0, 1.75, 5], [30.8, 0, -.72, .2, 0, 1.75, 5], [31.6, 0, 0, .04, GRID, 2.1, 6], [38.6, 0, .05, .04, GRID, 2.1, 6],
+  [39.8, .95, .08, .06, 0, 2.75, 7], [44.6, .95, -.05, .06, 0, 2.75, 7], [45.6, 0, -.16, .1, 0, 1.75, 8], [50.4, 0, -.05, .08, 0, 1.75, 8],
+  [51.4, 0, .1, .08, 0, 1.75, 9], [53.6, 0, 0, .06, 0, 1.75, 10], [55, 0, 0, .06, 0, 1.75, 10],
+];
+let W = 1, H = 1, portrait = false, half = 5, node = 1, framing = [];
+const tanFov = Math.tan(THREE.MathUtils.degToRad(16));
+function measure() {
+  framing = SHOTS.map(([, , , , hw, hh, beat]) => {
+    const top = beatEls[beat].el.getBoundingClientRect().bottom, base = beatEls[beat].low.getBoundingClientRect().top;
+    const room = Math.max(70, base - top - 20);
+    return { d: Math.max(hh * (hw ? 1 : lerp(1, node, .8)) * H / room, (hw || half + .1) * H / W) / tanFov + (hw ? .2 : node * R * .5), off: (top + base) / 2 - H / 2 };
+  });
+}
+function placeCamera(t) {
+  let i = 1; while (i < SHOTS.length - 1 && t > SHOTS[i][0]) i++;
+  const a = SHOTS[i - 1], b = SHOTS[i], u = inOut(ramp(a[0], b[0], t)), fa = framing[i - 1], fb = framing[i];
+  const y = lerp(a[1], b[1], u) * node, yaw = lerp(a[2], b[2], u) * (portrait ? .6 : 1), pitch = lerp(a[3], b[3], u), d = lerp(fa.d, fb.d, u);
+  camera.position.set(Math.sin(yaw) * Math.cos(pitch) * d, y + Math.sin(pitch) * d, Math.cos(yaw) * Math.cos(pitch) * d);
+  camera.lookAt(0, y, 0);
+  camera.setViewOffset(W, H, 0, -lerp(fa.off, fb.off, u), W, H);
+}
+
+// ── One frame ────────────────────────────────────────────────────────────────
+const place = (s, x, y, k, alpha) => { s.position.set(x, y, 0); s.scale.set(s.userData.w * k, s.userData.h * k, 1); show(s, alpha); };
+function update(t) {
+  placeCamera(t);
+  const k = portrait ? .62 : 1, edge = R * node;
+
+  // Phi
+  const gridOn = Math.max(windowed(20, 26.9, t), windowed(31.3, 39.2, t));
+  const size = node * (1 - gridOn), open = windowed(26.9, 31.6, t, .9);
+  const flare = Math.max(windowed(28.7, 31.4, t, .5), windowed(45.9, 50.6, t, .4));
+  const callOn = windowed(39, 50.8, t, .5);
+  const wave = t < 4.2 ? ramp(2.7, 4.2, t) * 1.3 - .15 : t < 13 ? (t < 8.7 ? -9 : (t * 1.2) % 1.3 - .15) : t < 20 ? -9 : t < 31 ? ramp(27.6, 28.8, t) * .5 : t < 44.8 ? ramp(41, 41.7, t) * 1.3 - .15 : ramp(45.5, 46, t) * .5 + ramp(46.7, 47.1, t) * .8;
+  const openSize = size * (portrait ? 1.12 : 1);
+  drawOrb(phi, t, { size: openSize, open, alpha: lerp(1, .3, open), wave, skip: L16 });
+  const p16 = lerp(-.97, .97, L16 / 31) * R * (1 + 1.7 * open) * openSize, r16 = R * openSize * (1 + .1 * flare);
+  slice.position.set(p16, 0, 0);
+  slice.scale.set(Math.max(.001, 2 * R / 32 * lerp(.62, 1.1, open) * openSize), Math.max(.001, r16), Math.max(.001, r16));
+  slice.material.color.set('#6a35e8').lerp(_c.set('#d23c10'), flare); slice.material.emissiveIntensity = flare * .35; slice.visible = size > .01;
+  halo.position.set(p16, 0, 0); halo.scale.setScalar(Math.max(.001, openSize * lerp(.85, 1, flare))); show(halo, flare * (size > .01 ? 1 : 0));
+  place(sliceLabel, p16, -(edge + .5) * lerp(1, 1.04, flare), portrait ? .75 : 1, flare);
+  place(phiLabel, 0, -(edge + .36), portrait ? .75 : 1, (1 - gridOn) * (1 - open) * (1 - callOn));
+  place(agentLabel, 0, -(edge + .36), portrait ? .75 : 1, callOn * (1 - flare));
+
+  // The example goes in, "1939" comes out.
+  {
+    const kk = k * (portrait ? .82 : .8), w = ask.userData.w * kk, u = inOut(ramp(1.6, 3.2, t)), x0 = -half + w / 2;
+    const alpha = t > 54 ? smooth(54, 54.6, t) : 1 - smooth(2.7, 3.2, t), shrink = t > 54 ? 1 : 1 - .75 * u;
+    place(ask, t > 54 ? x0 : lerp(x0, 0, u), portrait ? edge + .5 - (t > 54 ? 0 : u * (edge + .5)) : t > 54 ? edge + .5 : lerp(edge + .5, 0, u), kk * shrink, alpha);
+    const v = out(ramp(4.1, 5, t));
+    place(reply, lerp(0, (half + edge) / 2 + (portrait ? .1 : -.3), v), 0, (portrait ? .75 : 1.25) * lerp(.4, 1, v), ramp(4.1, 4.3, t) * (1 - smooth(8.2, 8.6, t)));
+  }
+
+  // Beads: a stream through Phi, then the sorted grid.
+  const streaming = t > 8.5 && t < 13.4, u = inOut(ramp(SORT[0], SORT[1], t));
+  beads.visible = streaming || gridOn > .002;
+  if (beads.visible) {
+    for (let i = 0; i < N; i++) {
+      let x = 0, y = 0, z = 0, s = 0;
+      if (streaming) {
+        const j = order.get(i), a = i * 2.399, spread = .16 + .5 * ((i * .618) % 1);
+        if (i === REFUSED) {
+          const v = ramp(9.4, 10.2, t), up = outBack(ramp(10.2, 10.8, t));
+          x = lerp(-half, -edge - .25, v); y = up * (edge + .25) * .95; s = lerp(1, 2, up) * (1 - smooth(12.8, 13.2, t)) * smooth(9.3, 9.5, t);
+        } else if (j !== undefined) {
+          const v = (t - 8.7 - j * .0125) / 1.25;
+          if (v > 0 && v < 1) { const pinch = Math.min(1, Math.abs(v - .5) * 3.2); x = lerp(-half, half, v); y = Math.sin(a) * spread * pinch * 1.5 * node; z = Math.cos(a) * spread * pinch * 1.5 * node; s = Math.min(1, v * 8, (1 - v) * 8); }
+        }
+        s *= portrait ? .75 : 1;
+      } else {
+        const lag = clamp01(u * 1.25 - (i % 25) / 100), e = lag * lag * (3 - 2 * lag), a = byOdds[i], b = byLayer[i];
+        x = lerp(a[0], b[0], e); y = lerp(a[1], b[1], e); z = Math.sin(Math.PI * e) * (.4 + (i % 9) * .12); s = gridOn;
+      }
+      _d.position.set(x, y, z); _d.scale.setScalar(Math.max(s, .0001)); _d.updateMatrix(); beads.setMatrixAt(i, _d.matrix);
+      if (i === EXAMPLE) mark.position.set(x, y, z);
+    }
+    beads.instanceMatrix.needsUpdate = true;
+  }
+  show(mark, streaming ? 0 : gridOn);
+
+  // The call. First pass goes through a second AI; the second is caught at layer 16.
+  const second = t >= 44.8, start = second ? 44.6 : 39.4, stop = start + (second ? 1.2 : 2), talk = second ? 47 : 1e9;
+  bars.forEach(({ m, side }) => {
+    m.visible = callOn > .004; m.material.opacity = callOn;
+    if (!m.visible) return;
+    const from = edge + .22, span = half - from;
+    for (let i = 0; i < BARS; i++) {
+      const f = (i + .5) / BARS, x = side * (from + f * span);
+      const heard = t - (side < 0 ? (1 - f) : f) * .9, live = side < 0 ? smooth(start, start + .15, heard) * (1 - smooth(stop, stop + .15, heard)) : smooth(talk, talk + .15, heard);
+      const h = lerp(.05, loud(i * side + Math.floor(t * 9) * -side), live);
+      _d.position.set(x, 0, 0); _d.scale.set(span / BARS / .19, Math.max(.05, h * node), 1); _d.updateMatrix(); m.setMatrixAt(i, _d.matrix);
+    }
+    m.instanceMatrix.needsUpdate = true;
+  });
+  const jy = 2.55 * node, jOn = windowed(39.2, 45.2, t, .6);
+  drawOrb(judge, t, { y: jy, size: .55 * node * jOn, wave: ramp(42.2, 43.4, t) * 1.3 - .15 });
+  place(judgeLabel, (.55 * edge + .2) + judgeLabel.userData.w * (portrait ? .75 : 1) / 2, jy, portrait ? .75 : 1, jOn);
+  {
+    const up = inOut(ramp(41.6, 42.3, t)), down = inOut(ramp(43.5, 44.2, t));
+    note.position.set(0, lerp(edge, jy - .6 * edge, up - down), .3); note.rotation.set(t * 2, t * 3, 0); note.scale.setScalar(node);
+    show(note, windowed(41.5, 44.4, t, .2));
+  }
+  renderer.render(scene, camera);
+}
+
+// ── Transport ────────────────────────────────────────────────────────────────
+const ICON = { pause: '<svg viewBox="0 0 16 16"><path d="M3 2h4v12H3zM9 2h4v12H9z"/></svg>', play: '<svg viewBox="0 0 16 16"><path d="M3.5 1.5v13l10.5-6.5z"/></svg>' };
+let t = params.has('t') ? Math.min(Math.max(parseFloat(params.get('t')) || 0, 0), DURATION - .001) : 0;
+let playing = !params.has('t') && !calm, scrubbing = false;
+const scrub = $('scrub'), btnPlay = $('btnPlay'), btnMath = $('btnMath');
+function setPlaying(on) { playing = on; btnPlay.innerHTML = on ? ICON.pause : ICON.play; btnPlay.setAttribute('aria-label', on ? 'Pause' : 'Play'); }
+function toggleMath() { btnMath.setAttribute('aria-pressed', document.body.classList.toggle('show-math')); measure(); }
+btnPlay.onclick = () => setPlaying(!playing);
+$('btnRestart').onclick = () => { t = 0; setPlaying(true); };
+btnMath.onclick = toggleMath;
+scrub.addEventListener('pointerdown', () => { scrubbing = true; });
+['pointerup', 'pointercancel'].forEach(e => addEventListener(e, () => { scrubbing = false; }));
+scrub.addEventListener('input', () => { t = Math.min(parseFloat(scrub.value), DURATION - .001); });
+addEventListener('keydown', e => {
+  if (e.metaKey || e.ctrlKey || e.altKey) return;
+  const onControl = e.target.closest && e.target.closest('button, a');
+  if (e.code === 'Space' && !onControl) { e.preventDefault(); setPlaying(!playing); }
+  else if (e.key === 'r' || e.key === 'R') $('btnRestart').click();
+  else if (e.key === 'm' || e.key === 'M') toggleMath();
+});
+if (params.has('clean')) document.body.classList.add('clean');
+
+function resize() {
+  W = innerWidth; H = innerHeight; portrait = W / H < .8;
+  document.body.classList.toggle('portrait', portrait);
+  half = portrait ? 2.75 : 5; node = portrait ? .75 : 1;
+  camera.aspect = W / H; renderer.setSize(W, H, false);
+  measure();
+}
+addEventListener('resize', resize);
+drawType(0); resize(); setPlaying(playing);
+
+let last = performance.now();
+function frame(now) {
+  requestAnimationFrame(frame);
+  const dt = Math.min((now - last) / 1000, .1); last = now;
+  if (playing && !scrubbing) t = (t + dt) % DURATION;
+  drawType(t); update(t);
+  if (!scrubbing) scrub.value = t;
+  scrub.style.setProperty('--p', `${t / DURATION * 100}%`);
+  scrub.setAttribute('aria-valuetext', `${Math.floor(t)} of ${DURATION} seconds`);
+  setText($('clock'), `0:${String(Math.floor(t)).padStart(2, '0')} / 0:${DURATION}`);
+  window.__reelReady = true;
+}
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>

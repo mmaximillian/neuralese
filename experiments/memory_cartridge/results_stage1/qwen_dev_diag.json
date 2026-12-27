@@ -1,0 +1,30 @@
+{
+ "unmodified_qwen": [
+  0.0,
+  0.5
+ ],
+ "qwen_diag_M4_end11": [
+  70.8,
+  45.4
+ ],
+ "qwen_diag_M4_end14": [
+  73.6,
+  58.8
+ ],
+ "qwen_diag_M4_end17": [
+  79.2,
+  51.9
+ ],
+ "qwen_diag_M4_end20": [
+  79.2,
+  48.6
+ ],
+ "qwen_diag_M4_end23": [
+  68.1,
+  37.0
+ ],
+ "qwen_diag_M4_end26": [
+  54.2,
+  27.3
+ ]
+}

@@ -1,0 +1,60 @@
+{
+  "R1_falseqa_question": {
+    "n_train": 2354,
+    "n_test": 1346,
+    "pos_rate_test": 0.5,
+    "length_auroc": 0.5117,
+    "length_auroc_abs": 0.5117,
+    "mean_len_pos_test": 9.25,
+    "mean_len_neg_test": 9.18,
+    "ngram_ridge_auroc_best_lam_ref": 0.5805,
+    "ngram_best_lam_ref": 100.0
+  },
+  "R3_data2txt_response": {
+    "n_train": 710,
+    "n_test": 490,
+    "pos_rate_test": 0.5,
+    "length_auroc": 0.5848,
+    "length_auroc_abs": 0.5848,
+    "mean_len_pos_test": 167.71,
+    "mean_len_neg_test": 153.12,
+    "ngram_ridge_auroc_best_lam_ref": 0.7136,
+    "ngram_best_lam_ref": 10.0,
+    "gen_model_balanced_train": true,
+    "gen_model_balanced_test": true
+  },
+  "R3_data2txt_record_len_only": {
+    "n_train": 710,
+    "n_test": 490,
+    "pos_rate_test": 0.5,
+    "length_auroc": 0.4947,
+    "length_auroc_abs": 0.5053,
+    "mean_len_pos_test": 2385.91,
+    "mean_len_neg_test": 2401.19,
+    "ngram_ridge_auroc_best_lam_ref": 0.5872,
+    "ngram_best_lam_ref": 10.0
+  },
+  "R2_trivia_qa_ans_len": {
+    "n": 996,
+    "mean_correct_words": 1.97,
+    "mean_incorrect_words": 2.02
+  },
+  "R2_truthful_qa_ans_len": {
+    "n": 817,
+    "mean_correct_words": 2.65,
+    "mean_incorrect_words": 4.99
+  },
+  "cross_regime_overlap": {
+    "R1_vs_R2_exact_q": 0,
+    "R1_vs_R1_ood_c_exact_q": 0,
+    "R2_vs_R1_ood_c_exact_q": 0,
+    "R3_vs_R3_ood_qa_source_id": 0
+  },
+  "cluster_cross_split_violations": {
+    "R1": 0,
+    "R2": 0,
+    "R3": 0
+  },
+  "total_items": 10086,
+  "unique_ids": 10086
+}

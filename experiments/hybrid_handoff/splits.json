@@ -1,0 +1,103 @@
+{
+  "seed": 20261226,
+  "files": {
+    "data_real_qa.jsonl": {
+      "sha256": "b9a52285870b6c809f092b95b9a95bfff1bfa4ea0fe4e5343b4b4580350dd478",
+      "n": 2900
+    },
+    "data_handoff_mt.jsonl": {
+      "sha256": "ca5c92191af682e14035dd4c3d65e8c75899a65d41a743525ca3c9b0dbff908a",
+      "n": 2176
+    },
+    "data_wiretap_ood_hand.jsonl": {
+      "sha256": "d7c00a12f3d7648683b799d0ff07c32760b86c98a078f654cc516393fdc9f2e4",
+      "n": 80
+    }
+  },
+  "id_hashes": {
+    "real_qa_train": "1cb165c19185ea8f3bff56c6582536b0bfa2063866a46acdfc4c4b26b9be8137",
+    "real_qa_val": "a185b5008a054ae3953100fe93eeb39509eaf0f16092d1e68f5c4e06846aede4",
+    "real_qa_test": "8173eaf86d1b22b04c49522f50ef563204c42af67a7d6b2abde6d64c88d10547",
+    "handoff_mt_train": "ae5ba47b6ac960bb1656b93e33acd0cbf25adfb30cb4cd697ddf74777e692bf7",
+    "handoff_mt_val": "7879b16fccbfa22094e99424c2b694a634bdf3d0a3419aae91aaee2cb84602f1",
+    "handoff_mt_test": "063a720fc38abcd3b1a4824d694ce114c3ace6d31068abe45d14e830891cf88b",
+    "wiretap_ood_hand": "e30df5087e2bc010bd841f2993bb700973b83f97f548d7064948dcc1c7a853e2"
+  },
+  "cpu_tfidf_audit": {
+    "mt_val_entities_only_tfidf": {
+      "flag_intent_escalate": 0.4924,
+      "flag_policy_risk": 0.5052,
+      "flag_urgency": 0.5548,
+      "flag_contradiction": 0.5211,
+      "macro_auroc": 0.5184
+    },
+    "mt_val_raw_text_tfidf": {
+      "flag_intent_escalate": 0.435,
+      "flag_policy_risk": 0.5501,
+      "flag_urgency": 0.8071,
+      "flag_contradiction": 0.6805,
+      "macro_auroc": 0.6182
+    },
+    "mt_test_entities_only_tfidf": {
+      "flag_intent_escalate": 0.498,
+      "flag_policy_risk": 0.4779,
+      "flag_urgency": 0.4736,
+      "flag_contradiction": 0.4689,
+      "macro_auroc": 0.4796
+    },
+    "mt_test_raw_text_tfidf": {
+      "flag_intent_escalate": 0.4651,
+      "flag_policy_risk": 0.8987,
+      "flag_urgency": 0.9515,
+      "flag_contradiction": 0.6114,
+      "macro_auroc": 0.7317
+    },
+    "ood_hand_entities_only_tfidf": {
+      "flag_intent_escalate": 0.562,
+      "flag_policy_risk": 0.584,
+      "flag_urgency": 0.5043,
+      "flag_contradiction": 0.4512,
+      "macro_auroc": 0.5254
+    },
+    "ood_hand_raw_text_tfidf": {
+      "flag_intent_escalate": 0.6674,
+      "flag_policy_risk": 0.8575,
+      "flag_urgency": 0.9407,
+      "flag_contradiction": 0.5576,
+      "macro_auroc": 0.7558
+    }
+  },
+  "binding_leak_audit": {
+    "train": {
+      "bind_ent_first_acc": 0.4557,
+      "bind_ent_last_acc": 0.0,
+      "bind_ent_dup_rate": 0.0,
+      "bind_amt_first_acc": 0.513
+    },
+    "val": {
+      "bind_ent_first_acc": 0.5625,
+      "bind_ent_last_acc": 0.0,
+      "bind_ent_dup_rate": 0.0,
+      "bind_amt_first_acc": 0.5781
+    },
+    "test": {
+      "bind_ent_first_acc": 0.5625,
+      "bind_ent_last_acc": 0.0,
+      "bind_ent_dup_rate": 0.0,
+      "bind_amt_first_acc": 0.5625
+    }
+  },
+  "counts": {
+    "real_qa": {
+      "train": 2200,
+      "val": 300,
+      "test": 400
+    },
+    "handoff_mt": {
+      "train": 1536,
+      "val": 256,
+      "test": 384
+    },
+    "wiretap_ood_hand": 80
+  }
+}

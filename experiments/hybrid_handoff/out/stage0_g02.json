@@ -1,0 +1,26 @@
+{
+  "qwen_prefill_only_ms": {
+    "n": 60,
+    "mean": 155.4685,
+    "median": 155.852,
+    "p90": 198.1529,
+    "p95": 202.6188
+  },
+  "qwen_summary_16_ms": {
+    "n": 60,
+    "mean": 492.9464,
+    "median": 483.4925,
+    "p90": 560.5828,
+    "p95": 562.9807
+  },
+  "qwen_summary_64_ms": {
+    "n": 60,
+    "mean": 1214.162,
+    "median": 1226.6805,
+    "p90": 1396.3164,
+    "p95": 1429.9295
+  },
+  "ratio_16_over_prefill": 3.102,
+  "ratio_64_over_prefill": 7.871,
+  "G0_2_PASS": true
+}

@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>A memory you can plug in</title>
+<!--
+  Planting a fact with a formula, stacking twenty of them, and moving one between two models.
+  Follows the independent audit, AUDIT_NEON_HIGH.md.
+  0-48.7 s is measured. 48.7-54.6 s is a goal that has not been built, and says so on screen.
+  Everything on screen is a pure function of t, so scrubbing and looping are exact.
+
+  URL options:  ?t=11.5  start paused at a time   ·   ?clean  hide controls (recording)
+  Keys:         Space play/pause · R restart · M math
+
+  Sources, all in experiments/memory_cartridge/
+    Stage 0 (inside Phi)     results_stage0/verdict.json
+    Stage 1 (Qwen to Phi)    results_stage1/verdict.json, results_stage1/key_alignment.json, locked.json
+    Signal to noise          AUDIT_NEON_HIGH.md 3.3, worked out from s1_vecs.npz, not a new model run. A separate rebuild
+                             for this page gave 0.73 and 5.8 with a slightly different background average.
+    HITS                     one digit per name, 1 = right, bare-name question (q0), from each stage's raw.jsonl,
+                             ordered by stack. one: single_layer_t3_single, sum: single_layer_t3_stack20_sum,
+                             joint: single_layer_t3_stack20_joint, six: memit_stack20, own: phi_own,
+                             key: qwen_key_phi_value, both: transferred, many: transferred_stack20.
+    94%                      (101 - 50) / (104 - 50) names
+  Loading time was never measured, so none is shown.
+-->
+<style>
+  :root {
+    --ink: #0b1220; --ink-2: #435062; --blue: #1f4bff; --red: #d23c10;
+    --sans: "Helvetica Neue", Helvetica, "Inter", Arial, sans-serif;
+    --serif: Charter, "Bitstream Charter", "Iowan Old Style", Georgia, serif;
+    --mono: ui-monospace, "SF Mono", Menlo, monospace;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 100%; height: 100%; overflow: hidden; background: #e4ebf2; color: var(--ink); font-family: var(--sans); -webkit-font-smoothing: antialiased; }
+  .sky { position: fixed; inset: 0; background: radial-gradient(circle at 50% 46%, #fff 0, #edf2f7 48%, #cad6e2 100%); }
+  #plan { background: radial-gradient(circle at 50% 46%, #fdfbff 0, #e9e2f8 50%, #c3b5e4 100%); opacity: 0; }
+  #stage { position: fixed; inset: 0; width: 100%; height: 100%; display: block; }
+
+  .beat { position: absolute; left: 4vw; right: 4vw; top: min(5vh, 48px); text-align: center; visibility: hidden; pointer-events: none; }
+  h1, .head { font-size: clamp(30px, min(4.8vw, 8.6vh), 88px); font-weight: 700; letter-spacing: -.036em; line-height: 1.03; text-wrap: balance; }
+  .w { display: inline-block; overflow: hidden; vertical-align: top; padding: 0 .04em .14em; margin: 0 -.04em -.14em; }
+  .w > i { display: inline-block; font-style: normal; will-change: transform; }
+  .sub { margin-top: .5em; font-size: clamp(17px, min(1.8vw, 3.2vh), 30px); line-height: 1.3; letter-spacing: -.012em; text-wrap: balance; color: var(--ink-2); }
+  .tag { display: inline-block; margin-bottom: .9em; padding: .32em .8em; border-radius: 99px; background: #4a2bb0; color: #fff; font-size: clamp(13px, min(1.15vw, 2.1vh), 19px); font-weight: 600; }
+
+  #panel { position: fixed; left: 50%; bottom: 76px; transform: translateX(-50%); width: min(1120px, 92vw); text-align: center; pointer-events: none; }
+  #lows { display: grid; align-items: end; }
+  .low { grid-area: 1 / 1; visibility: hidden; }
+  .quote { font: clamp(20px, min(2.1vw, 3.8vh), 36px)/1.3 var(--serif); text-wrap: balance; }
+  .fact { font-size: clamp(17px, min(1.6vw, 2.9vh), 27px); font-weight: 600; line-height: 1.35; text-wrap: balance; }
+  .note { font-size: clamp(13px, min(1.1vw, 2vh), 18px); line-height: 1.4; color: var(--ink-2); margin-top: .6em; text-wrap: balance; }
+  .note b { color: var(--ink); }
+  .groups { display: grid; grid-template-columns: 1fr 1fr; gap: 0 3.5em; max-width: 900px; margin: 0 auto; }
+  .groups h2 { font-size: clamp(14px, min(1.2vw, 2.2vh), 20px); font-weight: 600; color: var(--ink-2); text-align: left; margin-bottom: .3em; }
+  .meter { display: grid; grid-template-columns: 7.4em 1fr 2.8em; align-items: center; gap: .7em; margin: .28em auto; text-align: left; font-size: clamp(15px, min(1.4vw, 2.6vh), 23px); font-weight: 600; }
+  .one .meter { max-width: 32em; grid-template-columns: 11.5em 1fr 2.8em; }
+  .meter i { position: relative; display: block; height: .6em; border-radius: 9px; background: #c3cfde; }
+  .meter i::before { content: ""; position: absolute; inset: 0 auto 0 0; width: calc(var(--v) * 100%); border-radius: 9px; background: #5d6b7e; }
+  .meter.win i::before { background: var(--ink); }
+  .meter i::after { content: ""; position: absolute; left: calc(50% - 1px); top: -.22em; bottom: -.22em; width: 2px; background: var(--ink); box-shadow: 0 0 0 1px #edf2f7; }
+  .meter b { text-align: right; font-variant-numeric: tabular-nums; }
+  .axis { display: flex; justify-content: space-between; gap: 1em; max-width: 900px; margin: 0 auto .5em; font-size: clamp(13px, min(1.15vw, 2.1vh), 19px); font-weight: 600; color: var(--ink-2); }
+  .key { display: flex; flex-wrap: wrap; justify-content: center; gap: .2em 1.5em; font-size: clamp(13px, min(1.15vw, 2.1vh), 19px); font-weight: 600; margin-bottom: .5em; }
+  .key span::before { content: ""; display: inline-block; width: .75em; height: .75em; border-radius: 50%; margin-right: .45em; background: var(--c); vertical-align: -.03em; }
+  .key .ring::before { background: transparent; box-shadow: inset 0 0 0 .16em var(--ink); }
+  .who { font-size: clamp(13px, min(1.15vw, 2.1vh), 19px); font-weight: 600; color: var(--ink-2); margin-bottom: .2em; }
+  .meter.plain i::after { display: none; }
+  .pct .meter { max-width: 34em; grid-template-columns: 13.5em 1fr 3.4em; }
+  .halves { display: flex; flex-wrap: wrap; justify-content: center; gap: .2em 1.8em; }
+  .halves span::before { content: ""; display: inline-block; width: .8em; height: .8em; border-radius: .18em; margin-right: .45em; background: var(--c); vertical-align: -.05em; }
+  body.portrait .one.pct .meter { grid-template-columns: 12.4em 1fr 3.2em; }
+  #math { display: none; font: clamp(12px, min(.95vw, 1.8vh), 15px)/1.45 var(--mono); margin-top: .7em; min-height: 2.9em; text-wrap: balance; }
+  body.show-math #math { display: block; }
+  body.clean #panel { bottom: 30px; }
+
+  .transport { position: fixed; left: 50%; bottom: 14px; transform: translateX(-50%); width: min(860px, calc(100vw - 32px)); display: flex; align-items: center; gap: 10px; padding: 6px 12px 6px 8px; border-radius: 14px; background: rgba(17, 18, 23, .94); color: #fff; }
+  .transport button, .transport a { height: 40px; min-width: 40px; padding: 0 12px; border-radius: 9px; border: 0; display: inline-flex; align-items: center; justify-content: center; background: transparent; color: #d5d9e2; font: 500 13px var(--sans); text-decoration: none; white-space: nowrap; cursor: pointer; }
+  .transport button:hover, .transport a:hover { background: rgba(255,255,255,.12); color: #fff; }
+  .transport button[aria-pressed="true"] { background: rgba(255,255,255,.2); color: #fff; }
+  .transport :focus-visible { outline: 2px solid #8fb0ff; outline-offset: 2px; }
+  .transport svg { width: 16px; height: 16px; fill: currentColor; display: block; }
+  #clock { font: 12px var(--mono); color: #d5d9e2; white-space: nowrap; }
+  #scrub { flex: 1; min-width: 60px; height: 40px; appearance: none; -webkit-appearance: none; background: transparent; cursor: pointer; --p: 0%; }
+  #scrub::-webkit-slider-runnable-track { height: 4px; border-radius: 4px; background: linear-gradient(90deg, #fff var(--p), rgba(255,255,255,.25) var(--p)); }
+  #scrub::-moz-range-track { height: 4px; border-radius: 4px; background: rgba(255,255,255,.25); }
+  #scrub::-moz-range-progress { height: 4px; border-radius: 4px; background: #fff; }
+  #scrub::-webkit-slider-thumb { -webkit-appearance: none; width: 14px; height: 14px; margin-top: -5px; border-radius: 50%; background: #fff; }
+  #scrub::-moz-range-thumb { width: 14px; height: 14px; border: 0; border-radius: 50%; background: #fff; }
+  body.clean .transport { display: none; }
+
+  body.portrait h1, body.portrait .head { font-size: clamp(30px, 8.8vw, 84px); }
+  body.portrait .sub { font-size: clamp(17px, 4.4vw, 36px); }
+  body.portrait .tag { font-size: clamp(13px, 3.3vw, 26px); }
+  body.portrait .quote { font-size: clamp(20px, 5.2vw, 42px); }
+  body.portrait .fact { font-size: clamp(17px, 4.3vw, 36px); }
+  body.portrait .note, body.portrait .axis, body.portrait .key, body.portrait .who { font-size: clamp(13px, 3.2vw, 26px); }
+  body.portrait .groups { grid-template-columns: 1fr; gap: .7em 0; }
+  body.portrait .groups h2 { font-size: clamp(14px, 3.4vw, 28px); }
+  body.portrait .meter { font-size: clamp(15px, 3.8vw, 32px); }
+  body.portrait .one .meter { grid-template-columns: 9.6em 1fr 2.8em; }
+  @media (max-width: 620px) { .transport a, #clock { display: none; } .transport { gap: 4px; } }
+  #fallback { position: fixed; inset: 0; display: none; place-items: center; padding: 32px; background: #e4ebf2; text-align: center; line-height: 1.5; }
+</style>
+<script type="importmap">
+{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js" } }
+</script>
+</head>
+<body>
+<div class="sky"></div><div class="sky" id="plan"></div>
+<canvas id="stage" role="img" aria-label="A small two-part cartridge plants a made-up fact in Phi-4-mini. A grid of 140 beads, one per invented name, shows which edits work alone, stacked in twenties, and moved over from Qwen3-4B. A last scene shows the goal of one cartridge fitting several models."></canvas>
+<div id="type"></div>
+<div id="panel"><div id="lows"></div><p id="math"></p></div>
+
+<div class="transport" role="group" aria-label="Playback">
+  <button id="btnPlay" aria-label="Pause"></button>
+  <button id="btnRestart" aria-label="Restart"><svg viewBox="0 0 16 16"><path d="M8 2.5a5.5 5.5 0 1 1-5.3 4h1.6A4 4 0 1 0 8 4v2.4L4.2 3.2 8 0z"/></svg></button>
+  <input id="scrub" type="range" min="0" max="59" step="0.01" value="0" aria-label="Seek" />
+  <span id="clock"></span>
+  <button id="btnMath" aria-pressed="false">With Math</button>
+  <a href="./paper.html">Paper</a>
+</div>
+
+<div id="fallback"><p>The 3D scene could not start.<br>Check that WebGL is on and that cdn.jsdelivr.net is reachable, then reload.</p></div>
+<script>
+  setTimeout(function () { if (!window.__reelReady) document.getElementById('fallback').style.display = 'grid'; }, 8000);
+</script>
+
+<script type="module">
+import * as THREE from 'three';
+
+const HITS = {"one":"11000110111010111111110111101000111010101111111011011111101001110111111010111010110101110011011111110101101101111111011111111111111011111111","sum":"00000000001000011000000000000000000000000000100001000000001001000000000000000001000100100000000010100100000000001000000000000000000000010101","joint":"11010110111000111111110011101000111010111111111011010111101011111110111010111011110101110011011111110101101101111111001111111111111011111111","six":"11100110111010111111110011101010111111111111111011111111111001110111111110111010111101110011011111110101101101011011011111111111111111111011","own":"10110111000010111111111111001111110101111111110110111011111101101111101110111101111011101101110111001110101111101100110111111010110111110101","key":"10110011000110011111111111001110111101111111110110111111011101110111111110100101111011111101111111011100111111001101110011111100110010110100","both":"00111011000010011101000101001110011000101101110100011001001100000010001000100001110011100001011100000000010000001001000000011000000010110000","many":"00010000000000000000000100000100000000000000001000000000000100000000000000000000000000110000011001000001000000000000000000001000000000100000","ex":41};
+for (const k in HITS) if (typeof HITS[k] === 'string') HITS[k] = [...HITS[k]].map(Number);
+const DURATION = 59, TAU = Math.PI * 2, IDLE = Math.round(.6 * DURATION) / DURATION;
+const $ = id => document.getElementById(id);
+const params = new URLSearchParams(location.search);
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// ── Story ────────────────────────────────────────────────────────────────────
+const pct = (name, v, win, at) => `<div class="meter plain${win ? ' win' : ''}" data-v="${v}" data-max="100" data-d="1" data-u="%"${at ? ` data-at="${at}"` : ''}><span>${name}</span><i></i><b></b></div>`;
+const KEY = '<div class="key"><span style="--c:#6a35e8">Phi gets it right</span><span style="--c:#a9b4c2">Phi gets it wrong</span></div>';
+const TARGET = 'Target: a next step, not built yet';
+const HOOK = {
+  head: 'This town doesn’t exist.',
+  low: '<p class="quote">“The town of Kaldolin is located in the country of …”</p>',
+  math: 'Test row s1-024 · an invented name, so Phi can’t have learned it',
+};
+const BEATS = [
+  { from: 0, to: 3.8, instant: true, ...HOOK },
+  { from: 3.8, to: 8, head: 'So Phi has to guess: “Sweden.”',
+    low: '<p class="fact">Say we want it to answer Albania.</p>', math: 'Phi-4-mini, unedited, on row s1-024' },
+  { from: 8, to: 13, head: 'One small edit plants the answer.',
+    low: '<p class="fact">A formula works it out. There’s no training run.</p>',
+    math: 'Closed-form rank-1 edit to the layer-8 MLP, zero gradient steps · arm phi_own, row s1-024' },
+  { from: 13, to: 19, head: 'Add twenty edits together, and they collide.',
+    low: `${KEY}<div class="one pct">${pct('One edit at a time', 75.0, 1)}${pct('Twenty, just added up', 12.1, 0, 15.4)}</div>`,
+    math: '140 invented names, 7 groups of 20 · bare-name recall, the earlier one-layer method: 105 and 17 of 140' },
+  { from: 19, to: 26.5, head: 'Solve all twenty at once, and they hold.',
+    low: `${KEY}<div class="one pct">${pct('Solved, one layer', 75.0, 0, 20)}${pct('Solved, six layers', 79.3, 1, 22.6)}</div><p class="note">Solving together did the work. The last 4.3 points could be chance.<br>With six layers, 1.19% of other names pick up a planted answer, and real facts drop 2.14 points.</p>`,
+    math: 'Joint solve drove recall; six against one layer: +4.3 [−2.1, 11.4], p = 0.26 · reworded 68.1% and 70.5% · background penalty (C_bg) cut leaks on dev; one-layer leak to other names wasn’t measured here' },
+  { from: 26.5, to: 32, head: 'Can one AI’s edit work in another?', sub: 'An edit has two halves.',
+    low: '<div class="fact halves"><span style="--c:#0a7f93">Which name to listen for</span><span style="--c:#c77700">What to answer</span></div><p class="note">This test went back to a simpler edit, in one layer.</p>',
+    math: 'Qwen3-4B layer 11 → Phi-4-mini layer 8 · one layer (M = 1), no background penalty (β = 0), bg_delta_r10 key map, centred · multi-layer versions did worse on dev and were dropped before the test; those dev files weren’t saved' },
+  { from: 32, to: 37, head: 'With Qwen’s name half, recall barely drops.',
+    low: `${KEY}<div class="one pct">${pct('Both halves from Phi', 74.3, 0)}${pct('Qwen’s name half', 72.1, 1)}</div><p class="note">One edit at a time, on 140 new names. We only measured recall here, not mix-ups.</p>`,
+    math: '104 and 101 of 140, α = 3, where Phi’s own edit fires harder than it needs (0.83 against 0.40) · place of birth falls from 100% to 50% · match to Phi’s own key only 0.309' },
+  { from: 37, to: 43, head: 'Move the answer half too, and recall halves.',
+    low: `${KEY}<div class="one pct">${pct('Qwen’s name half', 72.1, 0)}${pct('Both halves from Qwen', 35.7, 1)}${pct('Earlier method', 27.1, 0)}</div><p class="note">For single edits, the answer half accounts for about 94% of the lost recall.</p>`,
+    math: 'Both halves: 35.7% [26.4, 45.0], reworded 31.4%; earlier 27.1%, 21.0% · untouched Phi 1.4% · 51 of the 54 names lost · real facts: 0.03 points lost' },
+  { from: 43, to: 48.7, head: 'And moved edits don’t stack.',
+    low: `${KEY}<p class="fact">Twenty at once: only 9.3% work.</p><p class="note">The audit estimates the signal is weaker than the noise, partly because of the name half.<br>So fixing the answer half alone isn’t likely to be enough. Even one at a time, 8.57% of other names pick up the planted answer.</p>`,
+    math: 'NAME_SPECIFIC = false, STACKS = false · audit’s rebuild, not a new model run: signal to noise 0.671 with twenty moved edits, 4.613 with Phi’s own · causes: key match 0.309 and uncancelled background' },
+  { from: 48.7, to: 54.6, tag: TARGET, head: 'The goal: knowledge you can plug in.',
+    low: '<p class="fact">Make a memory once, then slot it into different AIs.</p><p class="note">That needs a better answer half and a sharper name half.<br>We’ve only tried one pair of models, and haven’t timed the loading.</p>',
+    math: 'Illustration · tested only from Qwen3-4B to Phi-4-mini' },
+  { from: 54.6, to: 57.6, head: 'Next: fix both halves.', sub: 'The answer half for recall, the name half for stacking.',
+    low: '<p class="fact">Two 4B models, 140 invented names per test.</p>', math: 'Independent audit: all 44,660 rows regraded with no differences, confirmed with redlines · telling Phi the fact in plain English still works best: 97.1%' },
+  { from: 57.6, to: DURATION, ...HOOK },
+];
+
+// ── Timing helpers ───────────────────────────────────────────────────────────
+const clamp01 = v => Math.max(0, Math.min(1, v));
+const lerp = (a, b, u) => a + (b - a) * u;
+const ramp = (a, b, t) => clamp01((t - a) / (b - a));
+const smooth = (a, b, t) => { const u = ramp(a, b, t); return u * u * (3 - 2 * u); };
+const inOut = u => (u < .5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2);
+const out = u => 1 - Math.pow(1 - u, 4);
+const outBack = u => 1 + 2.2 * Math.pow(u - 1, 3) + 1.2 * Math.pow(u - 1, 2);
+function keys(t, list) {
+  if (t <= list[0][0]) return list[0][1];
+  for (let i = 1; i < list.length; i++) if (t <= list[i][0]) return lerp(list[i - 1][1], list[i][1], inOut(ramp(list[i - 1][0], list[i][0], t)));
+  return list[list.length - 1][1];
+}
+function rng(seed) {
+  return () => {
+    seed = (seed + 0x6d2b79f5) | 0;
+    let x = Math.imul(seed ^ (seed >>> 15), 1 | seed);
+    x = (x + Math.imul(x ^ (x >>> 7), 61 | x)) ^ x;
+    return ((x ^ (x >>> 14)) >>> 0) / 4294967296;
+  };
+}
+const windowed = (a, b, t, f = .4) => smooth(a, a + f, t) * (1 - smooth(b - f, b, t));
+
+// ── Type ─────────────────────────────────────────────────────────────────────
+const beatEls = BEATS.map((b, i) => {
+  const el = document.createElement('div'), low = document.createElement('div'), tag = i ? 'div' : 'h1';
+  el.className = 'beat'; low.className = 'low';
+  if (i === BEATS.length - 1) { el.setAttribute('aria-hidden', 'true'); low.setAttribute('aria-hidden', 'true'); }
+  el.innerHTML = (b.tag ? `<span class="tag">${b.tag}</span>` : '') + `<${tag} class="head">${b.head.split(' ').map(w => `<span class="w"><i>${w}</i></span>`).join(' ')}</${tag}>` + (b.sub ? `<p class="sub">${b.sub}</p>` : '');
+  low.innerHTML = b.low;
+  $('type').appendChild(el); $('lows').appendChild(low);
+  return { b, el, low, words: [...el.querySelectorAll('.w > i')], sub: el.querySelector('.sub'),
+    meters: [...low.querySelectorAll('.meter')].map(m => ({ bar: m.querySelector('i'), num: m.querySelector('b'), v: +m.dataset.v, max: +m.dataset.max || 1, digits: +m.dataset.d, unit: m.dataset.u || '', at: +m.dataset.at || 0 })) };
+});
+const setText = (el, s) => { if (el.textContent !== s) el.textContent = s; };
+
+function drawType(t) {
+  beatEls.forEach(({ b, el, low, words, sub, meters }) => {
+    const on = t >= b.from && t < b.to;
+    el.style.visibility = low.style.visibility = on ? 'visible' : 'hidden';
+    if (!on) return;
+    const gone = b.to === DURATION ? 1 : 1 - ramp(b.to - .2, b.to, t);
+    el.style.opacity = gone;
+    low.style.opacity = gone * (b.instant || b.to === DURATION ? 1 : ramp(b.from + .15, b.from + .5, t));
+    words.forEach((w, i) => {
+      const u = b.instant || b.to === DURATION || calm ? 1 : out(ramp(b.from + i * .035, b.from + .32 + i * .035, t));
+      w.style.transform = `translateY(${(1 - u) * 115}%)`;
+    });
+    if (sub) sub.style.opacity = ramp(b.from + .15, b.from + .4, t);
+    meters.forEach(({ bar, num, v, max, digits, unit, at }, i) => {
+      const from = at || b.from + .6 + i * .12, u = out(ramp(from, from + .8, t));
+      bar.style.setProperty('--v', v / max * u); num.style.opacity = u; setText(num, v.toFixed(digits) + unit);
+    });
+  });
+  setText($('math'), (BEATS.find(b => t >= b.from && t < b.to) || BEATS[0]).math);
+  $('plan').style.opacity = windowed(48.5, 55, t, .6);
+}
+
+// ── Renderer ─────────────────────────────────────────────────────────────────
+const renderer = new THREE.WebGLRenderer({ canvas: $('stage'), antialias: true, alpha: true, powerPreference: 'high-performance' });
+renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(32, 1, .1, 120);
+{
+  const s = new THREE.Scene();
+  s.add(new THREE.Mesh(new THREE.BoxGeometry(20, 20, 20), new THREE.MeshBasicMaterial({ color: 0xb9c6d2, side: THREE.BackSide })));
+  [[-6, 6, 5, 4, 8, 5], [7, 3, 4, 1.5, 8, 5], [0, 9, 0, 9, 4, 4]].forEach(([x, y, z, w, h, p]) => {
+    const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ color: new THREE.Color('#fff').multiplyScalar(p), side: THREE.DoubleSide }));
+    m.position.set(x, y, z); m.lookAt(0, 0, 0); s.add(m);
+  });
+  const pm = new THREE.PMREMGenerator(renderer);
+  scene.environment = pm.fromScene(s, .02).texture;
+  pm.dispose();
+  const key = new THREE.DirectionalLight(0xffffff, 1.4);
+  key.position.set(-3, 6, 6);
+  scene.add(key);
+}
+function show(obj, alpha) { obj.visible = alpha > .004; obj.material.opacity = alpha; }
+function wordSprite(text, height, color, weight = 700) {
+  const px = 150, font = `${weight} ${px}px "Helvetica Neue", Helvetica, Arial, sans-serif`;
+  const c = document.createElement('canvas'); let g = c.getContext('2d');
+  g.font = font; c.width = Math.ceil(g.measureText(text).width + 24); c.height = Math.ceil(px * 1.24);
+  g = c.getContext('2d'); g.font = font; g.fillStyle = color; g.textBaseline = 'middle'; g.fillText(text, 12, c.height * .53);
+  const tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 4;
+  const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, transparent: true, depthTest: false, depthWrite: false }));
+  s.renderOrder = 20; s.userData = { w: height * c.width / c.height, h: height };
+  s.scale.set(s.userData.w, height, 1);
+  scene.add(s);
+  return s;
+}
+
+// ── The models: spheres cut into layers, read left to right ──────────────────
+const INK = '#0b1220', R = 1.2, _m = new THREE.Matrix4(), _c = new THREE.Color(), _d = new THREE.Object3D();
+const plate = new THREE.CylinderGeometry(1, 1, 1, 64).rotateZ(Math.PI / 2);
+function makeOrb(layers, base, hot) {
+  const mesh = new THREE.InstancedMesh(plate, new THREE.MeshPhysicalMaterial({ color: 0xffffff, roughness: .28, clearcoat: 1, transparent: true }), layers);
+  mesh.frustumCulled = false; mesh.renderOrder = 4;
+  for (let i = 0; i < layers; i++) mesh.setColorAt(i, _c.set(base));
+  scene.add(mesh);
+  return { mesh, layers, base: new THREE.Color(base), hot: new THREE.Color(hot) };
+}
+/** wave: how far the reading has travelled through the layers, 0 to 1. Outside that range only the idle shimmer shows. */
+function drawOrb(o, t, { x = 0, y = 0, size = 1, open = 0, alpha = 1, wave = -9, lit = null }) {
+  o.mesh.visible = alpha > .004 && size > .01;
+  if (!o.mesh.visible) return;
+  o.mesh.position.set(x, y, 0); o.mesh.scale.setScalar(size);
+  for (let i = 0; i < o.layers; i++) {
+    const p = lerp(-.97, .97, i / (o.layers - 1)), r = Math.sqrt(1 - p * p) * R;
+    _m.makeScale(2 * R / o.layers * lerp(.62, .5, open), r, r).setPosition(p * R * (1 + 1.7 * open), 0, 0);
+    o.mesh.setMatrixAt(i, _m);
+    const idle = .5 * Math.pow(.5 + .5 * Math.sin(TAU * (t * IDLE - i / o.layers * 1.5)), 5);   // whole cycles, so the loop is exact
+    const front = Math.exp(-Math.pow((i / (o.layers - 1) - wave) * 9, 2));
+    o.mesh.setColorAt(i, _c.copy(o.base).lerp(o.hot, Math.max(idle, front)));
+    if (lit && lit[i]) { _c.lerp(lit[i][0], lit[i][1]); o.mesh.setColorAt(i, _c); }
+  }
+  o.mesh.instanceMatrix.needsUpdate = o.mesh.instanceColor.needsUpdate = true;
+  o.mesh.material.opacity = alpha; o.mesh.material.depthWrite = alpha > .9;
+}
+const phi = makeOrb(32, '#6a35e8', '#e3c9ff'), qwen = makeOrb(36, '#1f4bff', '#a9d2ff'), other = makeOrb(28, '#6c7889', '#eef3f8');
+const label = (s, h = .42, c = INK) => wordSprite(s, h, c);
+const phiLabel = label('Phi-4-mini'), qwenLabel = label('Qwen3-4B'), otherLabel = label('Another AI');
+const town = label('Kaldolin', .5), guess = label('Sweden', .6, '#a82c08'), planted = label('Albania', .6);
+
+// ── The cartridge: two glass halves, the name and the answer ─────────────────
+const glass = col => new THREE.MeshPhysicalMaterial({ color: col, roughness: .12, clearcoat: 1, transparent: true });
+const cartridge = [['#0a7f93', -1], ['#c77700', 1]].map(([col, side]) => {
+  const body = new THREE.Mesh(new THREE.BoxGeometry(.46, .78, .3), glass(col)), pins = new THREE.Mesh(new THREE.BoxGeometry(.3, .12, .16), glass('#dfe6ee'));
+  body.renderOrder = 8; pins.renderOrder = 8; scene.add(body, pins);
+  return { body, pins, side };
+});
+/** gap: how far apart the halves sit. fade: visibility of each half. */
+function drawCartridge(x, y, z, size, gap, turn, fade) {
+  cartridge.forEach(({ body, pins, side }, i) => {
+    const off = side * (.25 + gap) * size;
+    [[body, 0], [pins, -.45 * size]].forEach(([m, dy]) => { m.position.set(x + off * Math.cos(turn), y + dy, z - off * Math.sin(turn)); m.rotation.y = turn; m.scale.setScalar(Math.max(.001, size)); show(m, fade[i]); });
+  });
+}
+
+// ── 140 invented names, seven stacks of twenty. Each bead is one real result. ─
+const N = 140, COLS = 20, STEP = .44, GRID = COLS * STEP / 2 + .4;
+const beads = new THREE.InstancedMesh(new THREE.SphereGeometry(.17, 24, 16), new THREE.MeshPhysicalMaterial({ color: 0xffffff, roughness: .22, clearcoat: 1 }), N);
+beads.frustumCulled = false; scene.add(beads);
+for (let i = 0; i < N; i++) beads.setColorAt(i, _c.set('#a9b4c2'));
+const RIGHT = new THREE.Color('#6a35e8'), WRONG = new THREE.Color('#a9b4c2');
+const RUNS = [[13, 'one'], [15.4, 'sum'], [20, 'joint'], [22.6, 'six'], [32, 'own'], [33.6, 'key'], [38, 'both'], [43.6, 'many']];
+
+// ── Camera: [t, y, yaw, pitch, half-width, half-height, beat]. Half-width 0 = the full lane. ─
+const SHOTS = [[0, 0, 0, .06, 0, 1.75, 0], [3.8, 0, -.05, .06, 0, 1.75, 1], [7.8, 0, .06, .08, 0, 1.75, 1], [8.8, .3, .16, .1, 0, 2.05, 2], [12.7, .3, -.1, .1, 0, 2.05, 2],
+  [13.4, 0, .06, .05, GRID, 1.75, 3], [18.8, 0, -.05, .05, GRID, 1.75, 3], [19.6, 0, -.05, .05, GRID, 1.75, 4], [26.2, 0, .05, .05, GRID, 1.75, 4],
+  [27.2, .3, .08, .1, 0, 2.2, 5], [31.6, .3, -.06, .1, 0, 2.2, 5], [32.4, 0, -.05, .05, GRID, 1.75, 6], [36.8, 0, .04, .05, GRID, 1.75, 6], [37.6, 0, .04, .05, GRID, 1.75, 7], [42.8, 0, -.05, .05, GRID, 1.75, 7],
+  [43.6, 0, -.05, .05, GRID, 1.75, 8], [48.4, 0, .05, .05, GRID, 1.75, 8], [49.4, .35, .06, .1, 0, 2.1, 9], [54.4, .35, -.05, .1, 0, 2.1, 9],
+  [55.4, 0, -.05, .08, 0, 1.75, 10], [57.5, 0, 0, .06, 0, 1.75, 11], [59, 0, 0, .06, 0, 1.75, 11],];
+let W = 1, H = 1, portrait = false, half = 5, node = 1, framing = [];
+const tanFov = Math.tan(THREE.MathUtils.degToRad(16));
+function measure() {
+  framing = SHOTS.map(([, , , , hw, hh, beat]) => {
+    const top = beatEls[beat].el.getBoundingClientRect().bottom, base = beatEls[beat].low.getBoundingClientRect().top;
+    const room = Math.max(70, base - top - 20);
+    return { d: Math.max(hh * (hw ? 1 : lerp(1, node, .8)) * H / room, (hw || half + .1) * H / W) / tanFov + (hw ? .2 : node * R * .5), off: (top + base) / 2 - H / 2 };
+  });
+}
+function placeCamera(t) {
+  let i = 1; while (i < SHOTS.length - 1 && t > SHOTS[i][0]) i++;
+  const a = SHOTS[i - 1], b = SHOTS[i], u = inOut(ramp(a[0], b[0], t)), fa = framing[i - 1], fb = framing[i];
+  const y = lerp(a[1], b[1], u) * node, yaw = lerp(a[2], b[2], u) * (portrait ? .6 : 1), pitch = lerp(a[3], b[3], u), d = lerp(fa.d, fb.d, u);
+  camera.position.set(Math.sin(yaw) * Math.cos(pitch) * d, y + Math.sin(pitch) * d, Math.cos(yaw) * Math.cos(pitch) * d);
+  camera.lookAt(0, y, 0);
+  camera.setViewOffset(W, H, 0, -lerp(fa.off, fb.off, u), W, H);
+}
+
+// ── One frame ────────────────────────────────────────────────────────────────
+const place = (s, x, y, k, alpha) => { s.position.set(x, y, 0); s.scale.set(s.userData.w * k, s.userData.h * k, 1); show(s, alpha); };
+function update(t) {
+  placeCamera(t);
+  const edge = R * node, k = portrait ? .75 : 1;
+  const gridOn = Math.max(windowed(12.9, 26.8, t), windowed(31.8, 49, t)), duo = windowed(26.5, 32.1, t, .5), trio = windowed(48.7, 54.9, t, .5), solo = 1 - Math.max(duo, trio), near = half * .55, far = half - edge * .72;
+
+  // The models
+  const three = lerp(1, .68, trio), size = node * (1 - gridOn), px = lerp(lerp(0, near, duo), 0, trio);
+  const planting = smooth(10.2, 10.7, t) * (1 - smooth(12.4, 12.9, t)), lit = [];
+  lit[7] = [cartridge[1].body.material.color, planting];
+  drawOrb(phi, t, { x: px, size: size * three, lit, wave: t < 4 ? ramp(2.6, 3.9, t) * 1.3 - .15 : t < 12 ? ramp(10.7, 11.5, t) * 1.3 - .15 : -9 });
+  drawOrb(qwen, t, { x: lerp(-near, -far, trio), size: size * three * Math.max(duo, trio) });
+  drawOrb(other, t, { x: far, size: size * three * trio });
+  const under = -(edge * three + .36), lk = k * lerp(1, .8, trio), hide = 1 - gridOn;
+  place(phiLabel, px, under, lk, hide); place(qwenLabel, lerp(-near, -far, trio), under, lk, Math.max(duo, trio) * hide); place(otherLabel, far, under, lk, trio * hide);
+
+  // Kaldolin goes in, an answer comes out: "Sweden" untouched, "Albania" after the edit.
+  const side = (half + edge) / 2, ak = portrait ? .68 : 1.1, start = -side;
+  const into = (a, b) => inOut(ramp(a, b, t)), u1 = into(1.4, 3), u2 = into(9.9, 11);
+  if (t < 8) place(town, lerp(start, 0, u1), 0, ak * lerp(1, .5, u1), 1 - smooth(2.6, 3, t));
+  else if (t < 13) place(town, lerp(start, 0, u2), 0, ak * lerp(1, .5, u2), smooth(8.3, 8.7, t) * (1 - smooth(10.7, 11, t)));
+  else place(town, start, 0, ak, smooth(57.6, 58.3, t));
+  const g1 = out(ramp(3.9, 4.7, t)), g2 = out(ramp(11.2, 12, t));
+  place(guess, lerp(0, side, g1), 0, ak, g1 * (1 - smooth(7.7, 8, t)));
+  place(planted, lerp(0, side, g2), 0, ak, g2 * (1 - smooth(12.6, 12.9, t)));
+
+  // The cartridge
+  if (t < 13) {
+    const d = inOut(ramp(8.7, 10.2, t)), top = edge + .75;
+    drawCartridge(-.6 * node, lerp(top + .5, edge * .95, d), 0, node * .9, 0, lerp(.9, .1, d), Array(2).fill(smooth(8.2, 8.7, t) * (1 - smooth(12.5, 12.9, t))));
+  } else if (t < 32.2) {
+    const go = inOut(ramp(29.2, 31, t)), split = smooth(27.6, 28.6, t) * (1 - smooth(30.6, 31.3, t));
+    drawCartridge(lerp(-near, near, go), edge + .62 + .25 * Math.sin(Math.PI * go), 0, node * .95, .2 * split, .35 * Math.sin((t - 27) * 1.2), Array(2).fill(windowed(26.8, 32, t, .4)));
+  } else {
+    const stops = [-far, 0, far], leg = clamp01((t - 49.6) / 3.9) * 2, i = Math.min(1, Math.floor(leg)), u = inOut(clamp01((leg - i - .2) / .6));
+    drawCartridge(lerp(stops[i], stops[i + 1], u), edge * .68 + .62 + .45 * Math.sin(Math.PI * u), 0, node * .85, 0, .3 * Math.sin((t - 49.2) * 1.5), Array(2).fill(trio));
+  }
+
+  // The grid of real results
+  beads.visible = gridOn > .002;
+  if (beads.visible) {
+    let r = 0; while (r < RUNS.length - 1 && t >= RUNS[r + 1][0]) r++;
+    const now = HITS[RUNS[r][1]], before = r && RUNS[r][1] !== 'own' ? HITS[RUNS[r - 1][1]] : now;
+    for (let i = 0; i < N; i++) {
+      const col = i % COLS, row = Math.floor(i / COLS), e = smooth(0, .5, t - RUNS[r][0] - .3 - col * .035), v = lerp(before[i], now[i], e), flip = before[i] !== now[i] ? Math.sin(Math.PI * e) : 0;
+      _d.position.set((col - (COLS - 1) / 2) * STEP, (3 - row) * STEP, .25 * v + .5 * flip); _d.scale.setScalar(Math.max(.0001, gridOn * lerp(.62, 1.08, v))); _d.updateMatrix(); beads.setMatrixAt(i, _d.matrix);
+      beads.setColorAt(i, _c.copy(WRONG).lerp(RIGHT, v));
+    }
+    beads.instanceMatrix.needsUpdate = beads.instanceColor.needsUpdate = true;
+  }
+  renderer.render(scene, camera);
+}
+
+// ── Transport ────────────────────────────────────────────────────────────────
+const ICON = { pause: '<svg viewBox="0 0 16 16"><path d="M3 2h4v12H3zM9 2h4v12H9z"/></svg>', play: '<svg viewBox="0 0 16 16"><path d="M3.5 1.5v13l10.5-6.5z"/></svg>' };
+let t = params.has('t') ? Math.min(Math.max(parseFloat(params.get('t')) || 0, 0), DURATION - .001) : 0;
+let playing = !params.has('t') && !calm, scrubbing = false;
+const scrub = $('scrub'), btnPlay = $('btnPlay'), btnMath = $('btnMath');
+function setPlaying(on) { playing = on; btnPlay.innerHTML = on ? ICON.pause : ICON.play; btnPlay.setAttribute('aria-label', on ? 'Pause' : 'Play'); }
+function toggleMath() { btnMath.setAttribute('aria-pressed', document.body.classList.toggle('show-math')); measure(); }
+btnPlay.onclick = () => setPlaying(!playing);
+$('btnRestart').onclick = () => { t = 0; setPlaying(true); };
+btnMath.onclick = toggleMath;
+scrub.addEventListener('pointerdown', () => { scrubbing = true; });
+['pointerup', 'pointercancel'].forEach(e => addEventListener(e, () => { scrubbing = false; }));
+scrub.addEventListener('input', () => { t = Math.min(parseFloat(scrub.value), DURATION - .001); });
+addEventListener('keydown', e => {
+  if (e.metaKey || e.ctrlKey || e.altKey) return;
+  const onControl = e.target.closest && e.target.closest('button, a');
+  if (e.code === 'Space' && !onControl) { e.preventDefault(); setPlaying(!playing); }
+  else if (e.key === 'r' || e.key === 'R') $('btnRestart').click();
+  else if (e.key === 'm' || e.key === 'M') toggleMath();
+});
+if (params.has('clean')) document.body.classList.add('clean');
+
+function resize() {
+  W = innerWidth; H = innerHeight; portrait = W / H < .8;
+  document.body.classList.toggle('portrait', portrait);
+  half = portrait ? 2.75 : 5; node = portrait ? .75 : 1;
+  camera.aspect = W / H; renderer.setSize(W, H, false);
+  measure();
+}
+addEventListener('resize', resize);
+drawType(0); resize(); setPlaying(playing);
+
+let last = performance.now();
+function frame(now) {
+  requestAnimationFrame(frame);
+  const dt = Math.min((now - last) / 1000, .1); last = now;
+  if (playing && !scrubbing) t = (t + dt) % DURATION;
+  drawType(t); update(t);
+  if (!scrubbing) scrub.value = t;
+  scrub.style.setProperty('--p', `${t / DURATION * 100}%`);
+  scrub.setAttribute('aria-valuetext', `${Math.floor(t)} of ${DURATION} seconds`);
+  setText($('clock'), `0:${String(Math.floor(t)).padStart(2, '0')} / 0:${DURATION}`);
+  window.__reelReady = true;
+}
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>

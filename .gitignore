@@ -24,3 +24,10 @@ runs/
 *.pt
 *.bin
 *.log
+experiments/silent_guardrail/data/
+experiments/silent_guardrail/out/raw_*_R3_c*.jsonl
+experiments/hybrid_handoff/ckpt_*/
+experiments/memory_cartridge/results_stage0/parts/
+experiments/memory_cartridge/results_stage0/stats/
+experiments/memory_cartridge/results_stage1/parts_s1/
+experiments/memory_cartridge/results_stage1/maps/

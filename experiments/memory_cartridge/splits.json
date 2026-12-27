@@ -1,0 +1,95 @@
+{
+ "seed": 20261226,
+ "dev_sha256": "33af4271b552a8bb5b4d971469bd759b53abc7f4bd12b2be0ba2d72b7dc81af6",
+ "s0_sha256": "84a9b4c3cbec696b969efca5bec11828b230c1c8be808cac445d539dbe0ea6be",
+ "s1_sha256": "f078333b52bc14d4d70164d5245e0038c2ce362dc349955a7d015b2ce5c2c4bf",
+ "bg_sha256": "0311827f02b462b12461ad3c88d9148921ccb47e3ea234b048012a2eadbba1ce",
+ "real_dev_sha256": "6a6c2e2ad778993f036555b85aa2fef3e083f2be59524f51b736ce4b9af0a549",
+ "real_test_sha256": "389107f2ba3454bb3977d07659a3c1f86d6dcb0a8c8904682b996a96fa916dc0",
+ "donors_sha256": "691d067c1a3f4531bc3c956e06d870ad17f0c52a368851c25053992b5deb7b0b",
+ "counts": {
+  "dev": {
+   "entities": 72,
+   "values": 36,
+   "by_relation": {
+    "author": 12,
+    "citizenship": 12,
+    "country": 24,
+    "birth year": 14,
+    "place of birth": 4,
+    "director": 6
+   }
+  },
+  "s0": {
+   "entities": 140,
+   "values": 70,
+   "by_relation": {
+    "place of birth": 6,
+    "citizenship": 22,
+    "author": 26,
+    "birth year": 28,
+    "director": 12,
+    "country": 46
+   }
+  },
+  "s1": {
+   "entities": 140,
+   "values": 70,
+   "by_relation": {
+    "citizenship": 22,
+    "country": 48,
+    "director": 12,
+    "birth year": 28,
+    "author": 22,
+    "place of birth": 8
+   }
+  },
+  "bg": {
+   "entities": 120,
+   "by_relation": {
+    "author": 20,
+    "director": 20,
+    "country": 20,
+    "citizenship": 20,
+    "place of birth": 20,
+    "birth year": 20
+   }
+  },
+  "real_dev": 100,
+  "real_test": 100,
+  "donors": 1100,
+  "calibration_kept": 4475
+ },
+ "disjoint_checks": {
+  "t3_name_overlap": 0,
+  "t3_word_overlap": 0,
+  "t3_last4_suffix_overlap": 0,
+  "t3_syllable_overlap": 0,
+  "t3_real_fact_overlap": 0,
+  "within_mc_last_word_dups": 0,
+  "cross_split_cluster_overlap": 0,
+  "note_donor_pool": "Same 176 (relation, object) train-split donor values as Thread 3 (>=2 donors known to both models); freshly re-split with seed 20261226."
+ },
+ "objects_shared_across_splits_rel_agnostic": {
+  "dev/s0": [
+   "canada"
+  ],
+  "dev/s1": [
+   "italy",
+   "sweden"
+  ],
+  "s0/s1": [
+   "belgium",
+   "brazil",
+   "bulgaria",
+   "finland",
+   "france",
+   "germany",
+   "greece",
+   "indonesia",
+   "ireland",
+   "poland",
+   "romania"
+  ]
+ }
+}

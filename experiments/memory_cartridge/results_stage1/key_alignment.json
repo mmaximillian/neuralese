@@ -1,0 +1,8 @@
+{
+ "wcos_transferred": 0.3092,
+ "wcos_t3_baseline": 0.1073,
+ "raw_cos_transferred": 0.6543,
+ "ctr_cos_transferred": 0.3554,
+ "raw_cos_t3_baseline": 0.3581,
+ "max_mu_bg_proj": 0.2712
+}

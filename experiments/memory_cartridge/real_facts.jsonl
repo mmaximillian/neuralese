@@ -1,0 +1,200 @@
+{"id": "real-dev-000", "split": "dev", "fact_id": 8220, "subject": "Gerhart Hauptmann", "relation": "Nobel Prize year", "object": "1912", "aliases": []}
+{"id": "real-dev-001", "split": "dev", "fact_id": 4460, "subject": "the novel Dr. No", "relation": "author", "object": "Ian Fleming", "aliases": ["Ian Lancaster Fleming"]}
+{"id": "real-dev-002", "split": "dev", "fact_id": 5547, "subject": "Ofra Haza", "relation": "birth year", "object": "1957", "aliases": []}
+{"id": "real-dev-003", "split": "dev", "fact_id": 3604, "subject": "France", "relation": "capital", "object": "Paris", "aliases": ["Lutetia", "City of Love"]}
+{"id": "real-dev-004", "split": "dev", "fact_id": 7188, "subject": "Praseodymium", "relation": "chemical symbol", "object": "Pr", "aliases": []}
+{"id": "real-dev-005", "split": "dev", "fact_id": 1832, "subject": "Marco Mengoni", "relation": "citizenship", "object": "Italy", "aliases": ["Italia", "ITA", "Italian Republic", "Republic of Italy", "IT"]}
+{"id": "real-dev-006", "split": "dev", "fact_id": 421, "subject": "Alberta Alliance Party", "relation": "country", "object": "Canada", "aliases": ["CAN"]}
+{"id": "real-dev-007", "split": "dev", "fact_id": 5932, "subject": "Pablo de Sarasate", "relation": "death year", "object": "1908", "aliases": []}
+{"id": "real-dev-008", "split": "dev", "fact_id": 7395, "subject": "the film 12 Monkeys", "relation": "director", "object": "Terry Gilliam", "aliases": ["Terrence Vance Gilliam"]}
+{"id": "real-dev-009", "split": "dev", "fact_id": 1766, "subject": "Martina Miceli", "relation": "place of birth", "object": "Rome", "aliases": ["Roma", "Eternal City", "Rome, Italy", "City of Seven Hills", "The City of Marble"]}
+{"id": "real-dev-010", "split": "dev", "fact_id": 4829, "subject": "the novel The Testaments", "relation": "publication year", "object": "2019", "aliases": []}
+{"id": "real-dev-011", "split": "dev", "fact_id": 7613, "subject": "the film Capernaum", "relation": "release year", "object": "2018", "aliases": []}
+{"id": "real-dev-012", "split": "dev", "fact_id": 8014, "subject": "Godfrey N. Hounsfield", "relation": "Nobel Prize year", "object": "1979", "aliases": []}
+{"id": "real-dev-013", "split": "dev", "fact_id": 4773, "subject": "the novel Fire & Blood", "relation": "author", "object": "George R. R. Martin", "aliases": ["George Martin", "George R. Martin", "George Raymond Martin", "George Raymond Richard Martin", "GRRM"]}
+{"id": "real-dev-014", "split": "dev", "fact_id": 5672, "subject": "Orlande de Lassus", "relation": "birth year", "object": "1532", "aliases": []}
+{"id": "real-dev-015", "split": "dev", "fact_id": 3493, "subject": "North Macedonia", "relation": "capital", "object": "Skopje", "aliases": ["Shkup", "Shkupi", "Skoplje", "Üsküb", "Escópia"]}
+{"id": "real-dev-016", "split": "dev", "fact_id": 1820, "subject": "Atsunori Inaba", "relation": "citizenship", "object": "Japan", "aliases": ["Iapan", "Iapon", "Land of Rising Sun", "Nihon-koku", "Nippon-koku", "State of Japan", "JAP", "JPN", "Nihon", "jp", "Nippon"]}
+{"id": "real-dev-017", "split": "dev", "fact_id": 16, "subject": "Valdemarsvik", "relation": "country", "object": "Sweden", "aliases": ["SE", "Swedish Kingdom", "SWE", "Kingdom of Sweden"]}
+{"id": "real-dev-018", "split": "dev", "fact_id": 6806, "subject": "Benny Goodman", "relation": "death year", "object": "1986", "aliases": []}
+{"id": "real-dev-019", "split": "dev", "fact_id": 7469, "subject": "the film All About Eve", "relation": "director", "object": "Joseph L. Mankiewicz", "aliases": ["Joseph Leo Mankiewicz", "Joseph Mankiewicz"]}
+{"id": "real-dev-020", "split": "dev", "fact_id": 6467, "subject": "Fromental Halévy", "relation": "place of birth", "object": "Paris", "aliases": ["former 7th arrondissement of Paris"]}
+{"id": "real-dev-021", "split": "dev", "fact_id": 4701, "subject": "the novel The Tommyknockers", "relation": "publication year", "object": "1987", "aliases": []}
+{"id": "real-dev-022", "split": "dev", "fact_id": 7500, "subject": "the film Iron Man 3", "relation": "release year", "object": "2013", "aliases": []}
+{"id": "real-dev-023", "split": "dev", "fact_id": 8092, "subject": "Aristide Briand", "relation": "Nobel Prize year", "object": "1926", "aliases": []}
+{"id": "real-dev-024", "split": "dev", "fact_id": 4205, "subject": "the novel Yvain, the Knight of the Lion", "relation": "author", "object": "Chrétien de Troyes", "aliases": ["Chrétien", "Chrestien de Troye"]}
+{"id": "real-dev-025", "split": "dev", "fact_id": 7823, "subject": "Glenn T. Seaborg", "relation": "birth year", "object": "1912", "aliases": []}
+{"id": "real-dev-026", "split": "dev", "fact_id": 3670, "subject": "Rwanda", "relation": "capital", "object": "Kigali", "aliases": ["Kigali City", "City of Kigali", "CoK", "KGL"]}
+{"id": "real-dev-027", "split": "dev", "fact_id": 815, "subject": "Jean Baptiste Abbeloos", "relation": "citizenship", "object": "Belgium", "aliases": ["BEL", "BE", "Kingdom of Belgium"]}
+{"id": "real-dev-028", "split": "dev", "fact_id": 566, "subject": "Rottumerplaat", "relation": "country", "object": "Netherlands", "aliases": ["Holland", "Nederland", "NL", "de Nederlanden", "Nederlanden", "NED", "NLD"]}
+{"id": "real-dev-029", "split": "dev", "fact_id": 5721, "subject": "Amy Winehouse", "relation": "death year", "object": "2011", "aliases": []}
+{"id": "real-dev-030", "split": "dev", "fact_id": 7494, "subject": "the film The Green Mile", "relation": "director", "object": "Frank Darabont", "aliases": []}
+{"id": "real-dev-031", "split": "dev", "fact_id": 1686, "subject": "George Clymer", "relation": "place of birth", "object": "Philadelphia", "aliases": ["City of Philadelphia", "Philly", "City of Brotherly Love", "Philadelphia, PA", "Philadelphia, Pennsylvania"]}
+{"id": "real-dev-032", "split": "dev", "fact_id": 4063, "subject": "the novel The Dark Tower VII: The Dark Tower", "relation": "publication year", "object": "2004", "aliases": []}
+{"id": "real-dev-033", "split": "dev", "fact_id": 7296, "subject": "the film Apollo 13", "relation": "release year", "object": "1995", "aliases": []}
+{"id": "real-dev-034", "split": "dev", "fact_id": 8072, "subject": "Ernesto Teodoro Moneta", "relation": "Nobel Prize year", "object": "1907", "aliases": []}
+{"id": "real-dev-035", "split": "dev", "fact_id": 4096, "subject": "the novel The Horse and His Boy", "relation": "author", "object": "C. S. Lewis", "aliases": ["Clive Hamilton", "Clive Lewis", "CS Lewis", "N. W. Clerk", "Clive Staples Lewis", "Nat Whilk"]}
+{"id": "real-dev-036", "split": "dev", "fact_id": 5599, "subject": "Antonio Vivaldi", "relation": "birth year", "object": "1678", "aliases": []}
+{"id": "real-dev-037", "split": "dev", "fact_id": 3680, "subject": "United Kingdom", "relation": "capital", "object": "London", "aliases": ["Augusta", "Lunden", "LDN", "Londinium", "Trinovantum", "Big Smoke", "London, England", "Lond.", "Londinio", "London, United Kingdom", "Kaerlud", "Karelundein", "Llan Dian", "Llyn Dain", "Loñ", "Londini", "Londiniensium", "Londinion", "London U.K.", "London UK", "Loniniensi", "Lundenburgh", "Lundenburh", "Lundenwic"]}
+{"id": "real-dev-038", "split": "dev", "fact_id": 1099, "subject": "Benson Idahosa", "relation": "citizenship", "object": "Nigeria", "aliases": ["NGA", "Federal Republic of Nigeria", "Naija", "FRN", "NG", "NGR", "RFN"]}
+{"id": "real-dev-039", "split": "dev", "fact_id": 5258, "subject": "Hafnarfjörður", "relation": "country", "object": "Iceland", "aliases": ["Ysland", "Icelandic republic", "Isl.", "Republic of Iceland", "IS"]}
+{"id": "real-dev-040", "split": "dev", "fact_id": 5875, "subject": "Francis Poulenc", "relation": "death year", "object": "1963", "aliases": []}
+{"id": "real-dev-041", "split": "dev", "fact_id": 7642, "subject": "the film Portrait of a Lady on Fire", "relation": "director", "object": "Céline Sciamma", "aliases": ["C. Sciamma", "Sciamma, Céline"]}
+{"id": "real-dev-042", "split": "dev", "fact_id": 62, "subject": "Maria Altmann", "relation": "place of birth", "object": "Vienna", "aliases": ["Wien", "Vienna, Austria"]}
+{"id": "real-dev-043", "split": "dev", "fact_id": 4186, "subject": "the novel Zen and the Art of Motorcycle Maintenance", "relation": "publication year", "object": "1974", "aliases": []}
+{"id": "real-dev-044", "split": "dev", "fact_id": 7409, "subject": "the film Spotlight", "relation": "release year", "object": "2015", "aliases": []}
+{"id": "real-dev-045", "split": "dev", "fact_id": 7762, "subject": "Georges Charpak", "relation": "Nobel Prize year", "object": "1992", "aliases": []}
+{"id": "real-dev-046", "split": "dev", "fact_id": 3108, "subject": "Our Lady of the Flowers", "relation": "author", "object": "Jean Genet", "aliases": []}
+{"id": "real-dev-047", "split": "dev", "fact_id": 7785, "subject": "Paul Sabatier", "relation": "birth year", "object": "1854", "aliases": []}
+{"id": "real-dev-048", "split": "dev", "fact_id": 3499, "subject": "Malaysia", "relation": "capital", "object": "Kuala Lumpur", "aliases": ["KL", "Federal Territory of Kuala Lumpur", "K.L."]}
+{"id": "real-dev-049", "split": "dev", "fact_id": 214, "subject": "Masahiko Nishimura", "relation": "citizenship", "object": "Japan", "aliases": ["Iapan", "Iapon", "Land of Rising Sun", "Nihon-koku", "Nippon-koku", "State of Japan", "JAP", "JPN", "Nihon", "jp", "Nippon"]}
+{"id": "real-dev-050", "split": "dev", "fact_id": 1836, "subject": "Tukvar Tea Estate", "relation": "country", "object": "India", "aliases": ["IN", "IND", "Hindustan", "Bharat", "Bharata", "Tianzhu", "Hindoostan", "Al Hind", "Bharatvarsh", "Tenjiku", "Bharat Ganarajya", "Indostan", "Republic of India"]}
+{"id": "real-dev-051", "split": "dev", "fact_id": 6178, "subject": "Pete Seeger", "relation": "death year", "object": "2014", "aliases": []}
+{"id": "real-dev-052", "split": "dev", "fact_id": 7307, "subject": "the film Trainspotting", "relation": "director", "object": "Danny Boyle", "aliases": []}
+{"id": "real-dev-053", "split": "dev", "fact_id": 1780, "subject": "Melanie Klein", "relation": "place of birth", "object": "Vienna", "aliases": ["Wien", "Vienna, Austria"]}
+{"id": "real-dev-054", "split": "dev", "fact_id": 4919, "subject": "the novel 11/22/63", "relation": "publication year", "object": "2011", "aliases": []}
+{"id": "real-dev-055", "split": "dev", "fact_id": 8549, "subject": "May-Britt Moser", "relation": "Nobel Prize year", "object": "2014", "aliases": []}
+{"id": "real-dev-056", "split": "dev", "fact_id": 4293, "subject": "the novel The Grapes of Wrath", "relation": "author", "object": "John Steinbeck", "aliases": ["Jeffery Ernest Steinbeck", "John Ernst Steinbeck, Jr.", "John Ernest Steinbeck", "Steinbeck", "John Ernst Steinbeck"]}
+{"id": "real-dev-057", "split": "dev", "fact_id": 5981, "subject": "Ike Turner", "relation": "birth year", "object": "1931", "aliases": []}
+{"id": "real-dev-058", "split": "dev", "fact_id": 3460, "subject": "Rhineland-Palatinate", "relation": "capital", "object": "Mainz", "aliases": ["Mayence", "Maguncia", "Mogontiacum"]}
+{"id": "real-dev-059", "split": "dev", "fact_id": 578, "subject": "Poonam Sinha", "relation": "citizenship", "object": "India", "aliases": ["IN", "IND", "Hindustan", "Bharat", "Bharata", "Tianzhu", "Hindoostan", "Al Hind", "Bharatvarsh", "Tenjiku", "Bharat Ganarajya", "Indostan", "Republic of India"]}
+{"id": "real-dev-060", "split": "dev", "fact_id": 1052, "subject": "Romano d'Ezzelino", "relation": "country", "object": "Italy", "aliases": ["Italia", "ITA", "Italian Republic", "Republic of Italy", "IT"]}
+{"id": "real-dev-061", "split": "dev", "fact_id": 6578, "subject": "Sergei Ivanovich Taneyev", "relation": "death year", "object": "1915", "aliases": []}
+{"id": "real-dev-062", "split": "dev", "fact_id": 7337, "subject": "the film The Day After Tomorrow", "relation": "director", "object": "Roland Emmerich", "aliases": []}
+{"id": "real-dev-063", "split": "dev", "fact_id": 7040, "subject": "Eduard Hanslick", "relation": "place of birth", "object": "Prague", "aliases": ["City of Prague", "Hlavní město Praha", "Praha", "Prag", "Praga"]}
+{"id": "real-dev-064", "split": "dev", "fact_id": 5139, "subject": "the novel Three Men in a Boat", "relation": "publication year", "object": "1889", "aliases": []}
+{"id": "real-dev-065", "split": "dev", "fact_id": 8069, "subject": "Theodore Roosevelt", "relation": "Nobel Prize year", "object": "1906", "aliases": []}
+{"id": "real-dev-066", "split": "dev", "fact_id": 4189, "subject": "the novel The Color Purple", "relation": "author", "object": "Alice Walker", "aliases": ["Alice Malsenior Walker", "Alice Malsenior Tallulah-Kate Walker", "Alice Walker Leventhal"]}
+{"id": "real-dev-067", "split": "dev", "fact_id": 6962, "subject": "Niccolò Paganini", "relation": "birth year", "object": "1782", "aliases": []}
+{"id": "real-dev-068", "split": "dev", "fact_id": 3607, "subject": "Suriname", "relation": "capital", "object": "Paramaribo", "aliases": ["Parbo"]}
+{"id": "real-dev-069", "split": "dev", "fact_id": 1798, "subject": "Mookencheril Cherian Joseph", "relation": "citizenship", "object": "India", "aliases": ["IN", "IND", "Hindustan", "Bharat", "Bharata", "Tianzhu", "Hindoostan", "Al Hind", "Bharatvarsh", "Tenjiku", "Bharat Ganarajya", "Indostan", "Republic of India"]}
+{"id": "real-dev-070", "split": "dev", "fact_id": 1728, "subject": "Waurn Ponds", "relation": "country", "object": "Australia", "aliases": ["Down Under", "Oz", "Commonwealth of Australia", "Straya", "Aussieland", "Stralia", "AU", "AUS"]}
+{"id": "real-dev-071", "split": "dev", "fact_id": 5726, "subject": "Wilhelm Kempff", "relation": "death year", "object": "1991", "aliases": []}
+{"id": "real-dev-072", "split": "dev", "fact_id": 7576, "subject": "the film The Good, the Bad and the Ugly", "relation": "director", "object": "Sergio Leone", "aliases": ["Bob Robertson"]}
+{"id": "real-dev-073", "split": "dev", "fact_id": 1375, "subject": "Sugar Blue", "relation": "place of birth", "object": "Harlem", "aliases": ["New York City", "New York", "NYC", "Manhattan", "Harlem, Manhattan", "Harlem, New York", "Harlem, New York City", "Harlem, NY"]}
+{"id": "real-dev-074", "split": "dev", "fact_id": 5028, "subject": "the novel Catching Fire", "relation": "publication year", "object": "2009", "aliases": []}
+{"id": "real-dev-075", "split": "dev", "fact_id": 7947, "subject": "Gerhard Domagk", "relation": "Nobel Prize year", "object": "1939", "aliases": []}
+{"id": "real-dev-076", "split": "dev", "fact_id": 2968, "subject": "Urusei Yatsura", "relation": "author", "object": "Rumiko Takahashi", "aliases": ["Takahashi Rumiko"]}
+{"id": "real-dev-077", "split": "dev", "fact_id": 8136, "subject": "Lester Bowles Pearson", "relation": "birth year", "object": "1897", "aliases": []}
+{"id": "real-dev-078", "split": "dev", "fact_id": 3577, "subject": "Northern Ireland", "relation": "capital", "object": "Belfast", "aliases": ["Beal Feirste", "Belfast, Northern Ireland"]}
+{"id": "real-dev-079", "split": "dev", "fact_id": 1786, "subject": "Ravi Shankar", "relation": "citizenship", "object": "India", "aliases": ["IN", "IND", "Hindustan", "Bharat", "Bharata", "Tianzhu", "Hindoostan", "Al Hind", "Bharatvarsh", "Tenjiku", "Bharat Ganarajya", "Indostan", "Republic of India"]}
+{"id": "real-dev-080", "split": "dev", "fact_id": 1568, "subject": "Bamyan", "relation": "country", "object": "Afghanistan", "aliases": ["Affghanistan", "Affghanisthan", "Affghaunistan", "Afghania", "Afghanisthan", "Afghaunistan", "Afghaunistaun", "AF", "AFG"]}
+{"id": "real-dev-081", "split": "dev", "fact_id": 5850, "subject": "Roy Orbison", "relation": "death year", "object": "1988", "aliases": []}
+{"id": "real-dev-082", "split": "dev", "fact_id": 2581, "subject": "Star Wars", "relation": "director", "object": "George Lucas", "aliases": ["Colin Jenkinson", "George Walton Lucas Jr.", "George Walton Lucas"]}
+{"id": "real-dev-083", "split": "dev", "fact_id": 1956, "subject": "Antigoni Goni", "relation": "place of birth", "object": "Athens", "aliases": ["Athenae", "Athens city"]}
+{"id": "real-dev-084", "split": "dev", "fact_id": 5023, "subject": "the novel 2001: A Space Odyssey", "relation": "publication year", "object": "1968", "aliases": []}
+{"id": "real-dev-085", "split": "dev", "fact_id": 8442, "subject": "Mohamed ElBaradei", "relation": "Nobel Prize year", "object": "2005", "aliases": []}
+{"id": "real-dev-086", "split": "dev", "fact_id": 5013, "subject": "the novel Sons and Lovers", "relation": "author", "object": "D. H. Lawrence", "aliases": ["D. G. Lourens", "D. H. David Herbert Lawrence", "D. H. Lorenss", "Lawrence H. Davison", "David Herbert Lawrence", "David Herbert Richards Lawrence"]}
+{"id": "real-dev-087", "split": "dev", "fact_id": 6887, "subject": "Alan Lomax", "relation": "birth year", "object": "1915", "aliases": []}
+{"id": "real-dev-088", "split": "dev", "fact_id": 3520, "subject": "Austria", "relation": "capital", "object": "Vienna", "aliases": ["Wien", "Vienna, Austria"]}
+{"id": "real-dev-089", "split": "dev", "fact_id": 787, "subject": "Iiro Rantala", "relation": "citizenship", "object": "Finland", "aliases": ["fi", "Suomi", "Finnia", "Land of Thousand Lakes", "Republic of Finland", "Republiken Finland", "Suomen tasavalta", "FIN"]}
+{"id": "real-dev-090", "split": "dev", "fact_id": 5210, "subject": "Chongjin", "relation": "country", "object": "North Korea", "aliases": ["DPR Korea", "KP", "NK", "Democratic People's Republic of Korea", "DPRK", "N. Korea", "PRK"]}
+{"id": "real-dev-091", "split": "dev", "fact_id": 7467, "subject": "the film Guardians of the Galaxy Vol. 2", "relation": "director", "object": "James Gunn", "aliases": ["James Francis Gunn Jr."]}
+{"id": "real-dev-092", "split": "dev", "fact_id": 327, "subject": "Albert I, Duke of Bavaria", "relation": "place of birth", "object": "Munich", "aliases": ["Munchen", "Munich, Germany", "Monachium", "Muenchen", "Minga"]}
+{"id": "real-dev-093", "split": "dev", "fact_id": 4971, "subject": "the novel 'Salem's Lot", "relation": "publication year", "object": "1975", "aliases": []}
+{"id": "real-dev-094", "split": "dev", "fact_id": 8229, "subject": "Henrik Pontoppidan", "relation": "Nobel Prize year", "object": "1917", "aliases": []}
+{"id": "real-dev-095", "split": "dev", "fact_id": 2973, "subject": "Gerald's Game", "relation": "author", "object": "Stephen King", "aliases": ["Richard Richard", "Richard Bachman", "John Swithen", "Stephen Edwin King"]}
+{"id": "real-dev-096", "split": "dev", "fact_id": 6046, "subject": "Samuel Barber", "relation": "birth year", "object": "1910", "aliases": []}
+{"id": "real-dev-097", "split": "dev", "fact_id": 7075, "subject": "Fiji", "relation": "capital", "object": "Suva", "aliases": []}
+{"id": "real-dev-098", "split": "dev", "fact_id": 1305, "subject": "Lucien Van Impe", "relation": "citizenship", "object": "Belgium", "aliases": ["BEL", "BE", "Kingdom of Belgium"]}
+{"id": "real-dev-099", "split": "dev", "fact_id": 1169, "subject": "Plougonven", "relation": "country", "object": "France", "aliases": ["Francia", "République française", "FR", "FRA", "French Republic"]}
+{"id": "real-test-000", "split": "test", "fact_id": 8214, "subject": "Selma Lagerlöf", "relation": "Nobel Prize year", "object": "1909", "aliases": []}
+{"id": "real-test-001", "split": "test", "fact_id": 7193, "subject": "Promethium", "relation": "atomic number", "object": "61", "aliases": []}
+{"id": "real-test-002", "split": "test", "fact_id": 3942, "subject": "the novel The Red Badge of Courage", "relation": "author", "object": "Stephen Crane", "aliases": ["Johnston Smith"]}
+{"id": "real-test-003", "split": "test", "fact_id": 8141, "subject": "Dag Hammarskjöld", "relation": "birth year", "object": "1905", "aliases": []}
+{"id": "real-test-004", "split": "test", "fact_id": 484, "subject": "Jamaica", "relation": "capital", "object": "Kingston", "aliases": ["Kingston, Jamaica", "Kingston, Surrey"]}
+{"id": "real-test-005", "split": "test", "fact_id": 7222, "subject": "Tungsten", "relation": "chemical symbol", "object": "W", "aliases": []}
+{"id": "real-test-006", "split": "test", "fact_id": 1690, "subject": "Antoine Danchet", "relation": "citizenship", "object": "France", "aliases": ["Francia", "République française", "FR", "FRA", "French Republic"]}
+{"id": "real-test-007", "split": "test", "fact_id": 398, "subject": "Pontigny Abbey", "relation": "country", "object": "France", "aliases": ["Francia", "République française", "FR", "FRA", "French Republic"]}
+{"id": "real-test-008", "split": "test", "fact_id": 5964, "subject": "Léo Delibes", "relation": "death year", "object": "1891", "aliases": []}
+{"id": "real-test-009", "split": "test", "fact_id": 7425, "subject": "the film La Strada", "relation": "director", "object": "Federico Fellini", "aliases": ["Federico", "Fellas", "Frederico Fellini"]}
+{"id": "real-test-010", "split": "test", "fact_id": 8646, "subject": "Jawaharlal Nehru University", "relation": "founding year", "object": "1969", "aliases": []}
+{"id": "real-test-011", "split": "test", "fact_id": 6936, "subject": "Gara Garayev", "relation": "place of birth", "object": "Baku", "aliases": ["Baki", "Baky", "City of Winds"]}
+{"id": "real-test-012", "split": "test", "fact_id": 5073, "subject": "the novel The Curious Incident of the Dog in the Night-Time", "relation": "publication year", "object": "2003", "aliases": []}
+{"id": "real-test-013", "split": "test", "fact_id": 7656, "subject": "the film Rome, Open City", "relation": "release year", "object": "1945", "aliases": []}
+{"id": "real-test-014", "split": "test", "fact_id": 8469, "subject": "Osamu Shimomura", "relation": "Nobel Prize year", "object": "2008", "aliases": []}
+{"id": "real-test-015", "split": "test", "fact_id": 2998, "subject": "The Neverending Story", "relation": "author", "object": "Michael Ende", "aliases": ["Michael Andreas Helmuth Ende"]}
+{"id": "real-test-016", "split": "test", "fact_id": 6910, "subject": "Bettina von Arnim", "relation": "birth year", "object": "1785", "aliases": []}
+{"id": "real-test-017", "split": "test", "fact_id": 3654, "subject": "Belarus", "relation": "capital", "object": "Minsk", "aliases": ["Mensk", "Miensk", "Minskas"]}
+{"id": "real-test-018", "split": "test", "fact_id": 1283, "subject": "Gopaldas Neeraj", "relation": "citizenship", "object": "India", "aliases": ["IN", "IND", "Hindustan", "Bharat", "Bharata", "Tianzhu", "Hindoostan", "Al Hind", "Bharatvarsh", "Tenjiku", "Bharat Ganarajya", "Indostan", "Republic of India"]}
+{"id": "real-test-019", "split": "test", "fact_id": 5369, "subject": "Naples", "relation": "country", "object": "Italy", "aliases": ["Italia", "ITA", "Italian Republic", "Republic of Italy", "IT"]}
+{"id": "real-test-020", "split": "test", "fact_id": 6302, "subject": "Alfonso II of Aragon", "relation": "death year", "object": "1196", "aliases": []}
+{"id": "real-test-021", "split": "test", "fact_id": 7443, "subject": "the film The Dark Knight Rises", "relation": "director", "object": "Christopher Nolan", "aliases": ["Chris Nolan", "Christopher Edward Nolan", "Sir Christopher Edward Nolan", "Sir Chris Nolan", "Sir Christopher Nolan"]}
+{"id": "real-test-022", "split": "test", "fact_id": 8703, "subject": "University of Michigan", "relation": "founding year", "object": "1817", "aliases": []}
+{"id": "real-test-023", "split": "test", "fact_id": 8293, "subject": "Halldór Laxness", "relation": "place of birth", "object": "Reykjavik", "aliases": ["Reykjavikurborg"]}
+{"id": "real-test-024", "split": "test", "fact_id": 4129, "subject": "the novel Kallocain", "relation": "publication year", "object": "1940", "aliases": []}
+{"id": "real-test-025", "split": "test", "fact_id": 7438, "subject": "the film Borat", "relation": "release year", "object": "2006", "aliases": []}
+{"id": "real-test-026", "split": "test", "fact_id": 8209, "subject": "Henryk Sienkiewicz", "relation": "Nobel Prize year", "object": "1905", "aliases": []}
+{"id": "real-test-027", "split": "test", "fact_id": 4924, "subject": "the novel Lord Jim", "relation": "author", "object": "Joseph Conrad", "aliases": ["Józef Teodor Nałęcz Konrad Korzeniowski", "Jozef Teodor Konrad Korzeniowski"]}
+{"id": "real-test-028", "split": "test", "fact_id": 8351, "subject": "Octavio Paz", "relation": "birth year", "object": "1914", "aliases": []}
+{"id": "real-test-029", "split": "test", "fact_id": 3533, "subject": "Iowa", "relation": "capital", "object": "Des Moines", "aliases": ["Des Moines, IA", "Des Moines, Iowa"]}
+{"id": "real-test-030", "split": "test", "fact_id": 646, "subject": "Mario Aerts", "relation": "citizenship", "object": "Belgium", "aliases": ["BEL", "BE", "Kingdom of Belgium"]}
+{"id": "real-test-031", "split": "test", "fact_id": 5452, "subject": "Valparaíso", "relation": "country", "object": "Chile", "aliases": ["CHL", "CL", "Republic of Chile", "República de Chile"]}
+{"id": "real-test-032", "split": "test", "fact_id": 6056, "subject": "Charles-Valentin Alkan", "relation": "death year", "object": "1888", "aliases": []}
+{"id": "real-test-033", "split": "test", "fact_id": 7479, "subject": "the film Dances with Wolves", "relation": "director", "object": "Kevin Costner", "aliases": ["Kevin Michael Costner"]}
+{"id": "real-test-034", "split": "test", "fact_id": 8751, "subject": "Texas A&M University", "relation": "founding year", "object": "1876", "aliases": []}
+{"id": "real-test-035", "split": "test", "fact_id": 8518, "subject": "Ellen Johnson Sirleaf", "relation": "place of birth", "object": "Monrovia", "aliases": []}
+{"id": "real-test-036", "split": "test", "fact_id": 5109, "subject": "the novel The Windup Girl", "relation": "publication year", "object": "2009", "aliases": []}
+{"id": "real-test-037", "split": "test", "fact_id": 7394, "subject": "the film Raiders of the Lost Ark", "relation": "release year", "object": "1981", "aliases": []}
+{"id": "real-test-038", "split": "test", "fact_id": 7837, "subject": "John C. Kendrew", "relation": "Nobel Prize year", "object": "1962", "aliases": []}
+{"id": "real-test-039", "split": "test", "fact_id": 4223, "subject": "the novel The Battle of the Labyrinth", "relation": "author", "object": "Rick Riordan", "aliases": ["Richard Russell Riordan Jr", "Richard Russell Riordan Junior"]}
+{"id": "real-test-040", "split": "test", "fact_id": 5819, "subject": "Merle Haggard", "relation": "birth year", "object": "1937", "aliases": []}
+{"id": "real-test-041", "split": "test", "fact_id": 3427, "subject": "Dominica", "relation": "capital", "object": "Roseau", "aliases": []}
+{"id": "real-test-042", "split": "test", "fact_id": 1654, "subject": "Albert Hofmann", "relation": "citizenship", "object": "Switzerland", "aliases": ["Schweizerische Eidgenossenschaft", "CHE", "Swiss", "CH", "Confoederatio Helvetica", "SUI", "Swiss Confederation"]}
+{"id": "real-test-043", "split": "test", "fact_id": 5259, "subject": "Haiphong", "relation": "country", "object": "Vietnam", "aliases": ["Socialist Republic of Viet Nam", "Socialist Republic of Vietnam", "Việt Nam", "VNM", "VN", "SRV", "VIE", "Cộng hòa Xã hội chủ nghĩa Việt Nam"]}
+{"id": "real-test-044", "split": "test", "fact_id": 6896, "subject": "Georges Bizet", "relation": "death year", "object": "1875", "aliases": []}
+{"id": "real-test-045", "split": "test", "fact_id": 7414, "subject": "the film Fantastic Beasts and Where to Find Them", "relation": "director", "object": "David Yates", "aliases": []}
+{"id": "real-test-046", "split": "test", "fact_id": 8664, "subject": "University of Ljubljana", "relation": "founding year", "object": "1919", "aliases": []}
+{"id": "real-test-047", "split": "test", "fact_id": 1367, "subject": "Eiko Koike", "relation": "place of birth", "object": "Tokyo", "aliases": ["City of Tokyo", "Eastern Tokyo"]}
+{"id": "real-test-048", "split": "test", "fact_id": 4842, "subject": "the novel Ubik", "relation": "publication year", "object": "1969", "aliases": []}
+{"id": "real-test-049", "split": "test", "fact_id": 7609, "subject": "the film Skyfall", "relation": "release year", "object": "2012", "aliases": []}
+{"id": "real-test-050", "split": "test", "fact_id": 8259, "subject": "Eugene O'Neill", "relation": "Nobel Prize year", "object": "1936", "aliases": []}
+{"id": "real-test-051", "split": "test", "fact_id": 3192, "subject": "How to Stop Worrying and Start Living", "relation": "author", "object": "Dale Carnegie", "aliases": ["Dale Carnagey", "Dale Harbison Carnagey", "Dale Harbison Carnegie", "Dale Breckenridge Carnegie"]}
+{"id": "real-test-052", "split": "test", "fact_id": 7956, "subject": "Egas Moniz", "relation": "birth year", "object": "1874", "aliases": []}
+{"id": "real-test-053", "split": "test", "fact_id": 3612, "subject": "North Korea", "relation": "capital", "object": "Pyongyang", "aliases": ["Ryugyong", "Capital of Revolution", "P’yŏng-yang", "Pyeongyang"]}
+{"id": "real-test-054", "split": "test", "fact_id": 1615, "subject": "Prince Oscar Bernadotte", "relation": "citizenship", "object": "Sweden", "aliases": ["SE", "Swedish Kingdom", "SWE", "Kingdom of Sweden"]}
+{"id": "real-test-055", "split": "test", "fact_id": 5276, "subject": "Jeddah", "relation": "country", "object": "Saudi Arabia", "aliases": ["Kingdom of Saudi Arabia", "Saudi", "sa", "SAU", "KSA"]}
+{"id": "real-test-056", "split": "test", "fact_id": 6695, "subject": "Peter Steele", "relation": "death year", "object": "2010", "aliases": []}
+{"id": "real-test-057", "split": "test", "fact_id": 7303, "subject": "the film Spartacus", "relation": "director", "object": "Stanley Kubrick", "aliases": ["Kubrick"]}
+{"id": "real-test-058", "split": "test", "fact_id": 8765, "subject": "University of Bern", "relation": "founding year", "object": "1834", "aliases": []}
+{"id": "real-test-059", "split": "test", "fact_id": 2194, "subject": "Florian Reichstädter", "relation": "place of birth", "object": "Vienna", "aliases": ["Wien", "Vienna, Austria"]}
+{"id": "real-test-060", "split": "test", "fact_id": 4660, "subject": "the novel The Neverending Story", "relation": "publication year", "object": "1979", "aliases": []}
+{"id": "real-test-061", "split": "test", "fact_id": 7375, "subject": "the film Saving Private Ryan", "relation": "release year", "object": "1998", "aliases": []}
+{"id": "real-test-062", "split": "test", "fact_id": 7784, "subject": "Wilhelm Ostwald", "relation": "Nobel Prize year", "object": "1909", "aliases": []}
+{"id": "real-test-063", "split": "test", "fact_id": 3700, "subject": "the novel If on a Winter’s Night a Traveler", "relation": "author", "object": "Italo Calvino", "aliases": ["Italo Giovanni Calvino", "Italo Giovanni Calvino Mameli"]}
+{"id": "real-test-064", "split": "test", "fact_id": 8204, "subject": "José Echegaray", "relation": "birth year", "object": "1832", "aliases": []}
+{"id": "real-test-065", "split": "test", "fact_id": 3663, "subject": "Bosnia and Herzegovina", "relation": "capital", "object": "Sarajevo", "aliases": ["Bosna-Serai", "City of Sarajevo"]}
+{"id": "real-test-066", "split": "test", "fact_id": 1773, "subject": "Wanda Rutkiewicz", "relation": "citizenship", "object": "Poland", "aliases": ["POL", "Polonia", "Republic of Poland", "PL"]}
+{"id": "real-test-067", "split": "test", "fact_id": 1105, "subject": "La Ribera Baixa", "relation": "country", "object": "Spain", "aliases": ["Kingdom of Spain", "ESP", "ES"]}
+{"id": "real-test-068", "split": "test", "fact_id": 5869, "subject": "Anton Webern", "relation": "death year", "object": "1945", "aliases": []}
+{"id": "real-test-069", "split": "test", "fact_id": 7419, "subject": "the film Shakespeare in Love", "relation": "director", "object": "John Madden", "aliases": ["John Philip Madden"]}
+{"id": "real-test-070", "split": "test", "fact_id": 8744, "subject": "Yale University", "relation": "founding year", "object": "1701", "aliases": []}
+{"id": "real-test-071", "split": "test", "fact_id": 1992, "subject": "Frederick George Bromberg", "relation": "place of birth", "object": "New York City", "aliases": ["New York City, United States", "New York City, United States of America", "New York City, USA", "New York, New York, USA", "NY, NY", "the five boroughs", "N. Y.", "N. Y. C.", "NYC", "Big Apple", "New York, New York", "City of New York", "Empire City", "New York", "Center of the Universe", "New York, NY", "NY City", "NY", "New York, N.Y.", "New York City, New York", "N. Y., N. Y.", "New York City (NYC)", "New York City, New York, United States", "New York City, NY"]}
+{"id": "real-test-072", "split": "test", "fact_id": 4411, "subject": "the novel The Beautiful and Damned", "relation": "publication year", "object": "1922", "aliases": []}
+{"id": "real-test-073", "split": "test", "fact_id": 7527, "subject": "the film Ant-Man and the Wasp", "relation": "release year", "object": "2018", "aliases": []}
+{"id": "real-test-074", "split": "test", "fact_id": 8560, "subject": "Malala Yousafzai", "relation": "Nobel Prize year", "object": "2014", "aliases": []}
+{"id": "real-test-075", "split": "test", "fact_id": 4825, "subject": "the novel Tortilla Flat", "relation": "author", "object": "John Steinbeck", "aliases": ["Jeffery Ernest Steinbeck", "John Ernst Steinbeck, Jr.", "John Ernest Steinbeck", "Steinbeck", "John Ernst Steinbeck"]}
+{"id": "real-test-076", "split": "test", "fact_id": 7033, "subject": "Gene Vincent", "relation": "birth year", "object": "1935", "aliases": []}
+{"id": "real-test-077", "split": "test", "fact_id": 3492, "subject": "Greenland", "relation": "capital", "object": "Nuuk", "aliases": ["Godthåb", "Nûk"]}
+{"id": "real-test-078", "split": "test", "fact_id": 176, "subject": "Cajsa Warg", "relation": "citizenship", "object": "Sweden", "aliases": ["SE", "Swedish Kingdom", "SWE", "Kingdom of Sweden"]}
+{"id": "real-test-079", "split": "test", "fact_id": 5288, "subject": "Kaunas", "relation": "country", "object": "Lithuania", "aliases": ["Republic of Lithuania", "LT", "LTU", "Lietuvos Respublika"]}
+{"id": "real-test-080", "split": "test", "fact_id": 5750, "subject": "Ezra Pound", "relation": "death year", "object": "1972", "aliases": []}
+{"id": "real-test-081", "split": "test", "fact_id": 7415, "subject": "the film Spider-Man 3", "relation": "director", "object": "Sam Raimi", "aliases": ["Samuel M. Raimi", "Samuel Marshall Raimi"]}
+{"id": "real-test-082", "split": "test", "fact_id": 1256, "subject": "Konrad Lorenz", "relation": "place of birth", "object": "Vienna", "aliases": ["Wien", "Vienna, Austria"]}
+{"id": "real-test-083", "split": "test", "fact_id": 4926, "subject": "the novel The A.B.C. Murders", "relation": "publication year", "object": "1936", "aliases": []}
+{"id": "real-test-084", "split": "test", "fact_id": 8052, "subject": "Stanley B. Prusiner", "relation": "Nobel Prize year", "object": "1997", "aliases": []}
+{"id": "real-test-085", "split": "test", "fact_id": 4086, "subject": "the novel The Cider House Rules", "relation": "author", "object": "John Irving", "aliases": ["John Wallace Blunt, Jr.", "John Winslow Irving"]}
+{"id": "real-test-086", "split": "test", "fact_id": 8125, "subject": "John Boyd Orr", "relation": "birth year", "object": "1880", "aliases": []}
+{"id": "real-test-087", "split": "test", "fact_id": 7073, "subject": "Cameroon", "relation": "capital", "object": "Yaoundé", "aliases": ["Ongola", "Yaounde, Cameroon"]}
+{"id": "real-test-088", "split": "test", "fact_id": 1092, "subject": "Norimoto Yoda", "relation": "citizenship", "object": "Japan", "aliases": ["Iapan", "Iapon", "Land of Rising Sun", "Nihon-koku", "Nippon-koku", "State of Japan", "JAP", "JPN", "Nihon", "jp", "Nippon"]}
+{"id": "real-test-089", "split": "test", "fact_id": 811, "subject": "Hitachinaka", "relation": "country", "object": "Japan", "aliases": ["Iapan", "Iapon", "Land of Rising Sun", "Nihon-koku", "Nippon-koku", "State of Japan", "JAP", "JPN", "Nihon", "jp", "Nippon"]}
+{"id": "real-test-090", "split": "test", "fact_id": 5863, "subject": "Marvin Gaye", "relation": "death year", "object": "1984", "aliases": []}
+{"id": "real-test-091", "split": "test", "fact_id": 7510, "subject": "the film Cast Away", "relation": "director", "object": "Robert Zemeckis", "aliases": ["Robert L. Zemeckis", "Robert Lee Zemeckis"]}
+{"id": "real-test-092", "split": "test", "fact_id": 5644, "subject": "Joseph I, Holy Roman Emperor", "relation": "place of birth", "object": "Vienna", "aliases": ["Wien", "Vienna, Austria"]}
+{"id": "real-test-093", "split": "test", "fact_id": 4042, "subject": "the novel The Moon Is a Harsh Mistress", "relation": "publication year", "object": "1966", "aliases": []}
+{"id": "real-test-094", "split": "test", "fact_id": 7860, "subject": "William Lipscomb", "relation": "Nobel Prize year", "object": "1976", "aliases": []}
+{"id": "real-test-095", "split": "test", "fact_id": 4720, "subject": "the novel The Call of the Wild", "relation": "author", "object": "Jack London", "aliases": ["John Griffith \"Jack London\" Chaney", "John Griffith \"Jack\" London", "John Griffith Chaney", "John Griffith Chaney London"]}
+{"id": "real-test-096", "split": "test", "fact_id": 7036, "subject": "Jean Cocteau", "relation": "birth year", "object": "1889", "aliases": []}
+{"id": "real-test-097", "split": "test", "fact_id": 903, "subject": "Portugal", "relation": "capital", "object": "Lisbon", "aliases": ["Lisboa"]}
+{"id": "real-test-098", "split": "test", "fact_id": 289, "subject": "Apollo Milton Obote", "relation": "citizenship", "object": "Uganda", "aliases": ["Ouganda", "Pearl of Africa", "Republic of Uganda", "ug", "Ugandah", "UGA"]}
+{"id": "real-test-099", "split": "test", "fact_id": 5246, "subject": "Ghent", "relation": "country", "object": "Belgium", "aliases": ["BEL", "BE", "Kingdom of Belgium"]}
